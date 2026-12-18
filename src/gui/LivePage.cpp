@@ -48,7 +48,6 @@ LivePage::LivePage(QWidget* parent) : PageBase(parent), ui(new Ui::LivePage)
     connect(ui->startButton, &QPushButton::clicked, this, &LivePage::startRequested);
     connect(ui->stopButton, &QPushButton::clicked, this, &LivePage::stopRequested);
     connect(ui->settingsButton, &QPushButton::clicked, this, &LivePage::settingsRequested);
-    connect(ui->freezeCheck, &QCheckBox::toggled, this, &LivePage::freezeToggled);
     connect(ui->channelsTable, &QTableWidget::cellDoubleClicked, this, [this](int r, int) {
         const QVariant k = ui->channelsTable->keyOfRow(r);
         if (k.isValid()) emit prnSelected(k.toInt());
@@ -60,9 +59,9 @@ LivePage::~LivePage()
     delete ui;
 }
 
-bool LivePage::frozen() const
+void LivePage::setInteractive(bool on)
 {
-    return ui->freezeCheck->isChecked();
+    ui->splitter->setEnabled(on);
 }
 
 void LivePage::clearContents()
@@ -78,7 +77,6 @@ void LivePage::setRunning(bool running)
     ui->startButton->setEnabled(!running);
     ui->stopButton->setEnabled(running);
     ui->settingsButton->setEnabled(!running);
-    if (!running) ui->freezeCheck->setChecked(false);
 }
 
 void LivePage::setMessage(const QString& text)
@@ -86,16 +84,21 @@ void LivePage::setMessage(const QString& text)
     ui->stateLabel->setText(text);
 }
 
-void LivePage::setStatus(const LiveStatus& st, const std::vector<LiveChannelStatus>& channels)
+void LivePage::setStatus(const LiveStatus& st, const std::vector<LiveChannelStatus>& channels, bool frozen)
 {
-    status_ = st;
-    channels_ = channels;
     for (const LiveChannelStatus& c : channels) {
         QVector<QPointF>& h = history_[c.prn];
         h.append(QPointF(st.streamSec, c.cn0));
         if (h.size() > kMaxHistory) h.remove(0, h.size() - kMaxHistory);
     }
+    int gps = 0, galileo = 0, glonass = 0;
+    for (const LiveChannelStatus& c : channels) ++(isGlonass(c.prn) ? glonass : isGalileo(c.prn) ? galileo : gps);
+    ui->stateLabel->setText(st.running ? tr("Running: %1 GPS, %2 Galileo and %3 GLONASS channels, %4 with orbit and timing").arg(gps).arg(galileo).arg(glonass).arg(st.usable)
+                                       : tr("Stopped"));
+    if (frozen) return;               // the history above goes on, so the plot has no gap once the page follows again
 
+    status_ = st;
+    channels_ = channels;
     ui->sourceValue->setText(st.source);
     ui->streamValue->setText(tr("%1 s received, %2 MS/s").arg(st.streamSec, 0, 'f', 1).arg(st.measuredRate / 1e6, 0, 'f', 3));
     if (st.levelDbfs != 0.0) {
@@ -112,10 +115,6 @@ void LivePage::setStatus(const LiveStatus& st, const std::vector<LiveChannelStat
     ui->recordValue->setText(st.recordFile.isEmpty() ? tr("off")
                                                      : tr("%1 (%2 MB)").arg(QFileInfo(st.recordFile).fileName())
                                                            .arg(st.recordedBytes / 1048576.0, 0, 'f', 0));
-    int gps = 0, galileo = 0, glonass = 0;
-    for (const LiveChannelStatus& c : channels) ++(isGlonass(c.prn) ? glonass : isGalileo(c.prn) ? galileo : gps);
-    ui->stateLabel->setText(st.running ? tr("Running: %1 GPS, %2 Galileo and %3 GLONASS channels, %4 with orbit and timing").arg(gps).arg(galileo).arg(glonass).arg(st.usable)
-                                       : tr("Stopped"));
     ui->ttffValue->setText(st.ttffSec >= 0 ? tr("%1 s").arg(st.ttffSec, 0, 'f', 1) : tr("waiting for a fix"));
 
     DataTable* t = ui->channelsTable;

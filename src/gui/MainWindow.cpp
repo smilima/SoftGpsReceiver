@@ -143,8 +143,9 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->livePage, &LivePage::stopRequested, this, &MainWindow::stopLive);
     connect(ui->livePage, &LivePage::settingsRequested, this, &MainWindow::onSettings);
     connect(ui->livePage, &LivePage::prnSelected, this, &MainWindow::selectPrnEverywhere);
+    connect(ui->freezeCheck, &QCheckBox::toggled, this, &MainWindow::updatePageAccess);
     connect(ui->pages, &QTabWidget::currentChanged, this, [this] {
-        if (liveMode() && !ui->livePage->frozen()) refreshVisiblePage();
+        if (liveMode() && !ui->freezeCheck->isChecked()) refreshVisiblePage();
     });
     connect(&live_, &LiveEngine::logMessage, this, &MainWindow::onLog, Qt::QueuedConnection);
     connect(&live_, &LiveEngine::snapshotReady, this, &MainWindow::onLiveSnapshot, Qt::QueuedConnection);
@@ -371,8 +372,9 @@ void MainWindow::onLiveSnapshot()
     LiveSnapshot snap;
     if (!live_.takeSnapshot(snap)) return;
     const LiveStatus status = snap.status;
-    ui->livePage->setStatus(status, snap.channels);
-    if (ui->livePage->frozen() && status.running) {
+    const bool frozen = ui->freezeCheck->isChecked() && status.running;   // the last snapshot of a run is always shown
+    ui->livePage->setStatus(status, snap.channels, frozen);
+    if (frozen) {
         if (snap.hasAcq) {
             pendingAcq_ = std::move(snap.acq);
             havePendingAcq_ = true;
@@ -413,6 +415,7 @@ void MainWindow::leaveLive()
     setLiveMode(false);
     PlotWidget::setKeepUserView(false);
     ui->livePage->setRunning(false);
+    ui->freezeCheck->setChecked(false);
     refreshVisiblePage();
     updateActions();
 }
@@ -443,6 +446,17 @@ void MainWindow::updateActions()
     const bool solved = !busy && readableStage() >= Receiver::StageSolved;
     ui->actionExportCsv->setEnabled(solved);
     ui->actionExportKml->setEnabled(solved);
+    updatePageAccess();
+}
+
+// While a live run updates the pages they are read-only, so nothing can be clicked as it changes. Freezing them gives
+// their controls back. The tabs themselves, Freeze pages and the Live tab's Start and Stop stay usable throughout.
+void MainWindow::updatePageAccess()
+{
+    const bool live = liveMode();
+    ui->freezeCheck->setEnabled(live);
+    const bool interactive = !live || ui->freezeCheck->isChecked();
+    for (PageBase* p : pages_) p->setInteractive(interactive);
 }
 
 void MainWindow::onLog(const QString& text)

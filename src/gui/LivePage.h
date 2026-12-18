@@ -25,14 +25,15 @@ public:
     void clearContents() override;
     void setRunning(bool running);
     void setMessage(const QString& text);
-    void setStatus(const gnss::LiveStatus& status, const std::vector<gnss::LiveChannelStatus>& channels);
-    bool frozen() const;
+    // When 'frozen' only the state line and the signal history follow the stream; the rest of the page holds still
+    void setStatus(const gnss::LiveStatus& status, const std::vector<gnss::LiveChannelStatus>& channels, bool frozen = false);
+    // Start, Stop and Live settings stay usable; only the dashboard below them is switched off
+    void setInteractive(bool on) override;
 
 signals:
     void startRequested();
     void stopRequested();
     void settingsRequested();
-    void freezeToggled(bool on);
     void prnSelected(int prn);
 
 private:

@@ -13,6 +13,24 @@
     <property name="rightMargin"><number>2</number></property>
     <property name="bottomMargin"><number>2</number></property>
     <item>
+     <layout class="QHBoxLayout" name="freezeLayout">
+      <property name="leftMargin"><number>4</number></property>
+      <item>
+       <widget class="QCheckBox" name="freezeCheck">
+        <property name="enabled"><bool>false</bool></property>
+        <property name="toolTip"><string>Stop updating the pages so that they can be examined. While a live run updates them, their tables, plots and other controls are switched off. The receiver keeps running.</string></property>
+        <property name="text"><string>Freeze pages</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="freezeSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+     </layout>
+    </item>
+    <item>
      <widget class="QTabWidget" name="pages">
       <property name="currentIndex"><number>0</number></property>
       <property name="documentMode"><bool>true</bool></property>

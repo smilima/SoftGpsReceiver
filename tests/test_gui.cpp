@@ -20,6 +20,7 @@
 
 #include <QAction>
 #include <QApplication>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDialog>
 #include <QDir>
@@ -298,9 +299,22 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(w.openFile(path), QStringLiteral("opened the recording"));
     action(w, "actionStartLive")->trigger();
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off while live"));
+    auto* freeze = w.findChild<QCheckBox*>(QStringLiteral("freezeCheck"));
+    QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
+    QWidget* channels = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QWidget*>(QStringLiteral("channelsTable"));
+    QWidget* stop = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QPushButton*>(QStringLiteral("stopButton"));
+    check(freeze->isEnabled() && !tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
+          QStringLiteral("pages are read-only while live, Stop and Freeze pages are not"));
+    freeze->setChecked(true);
+    check(tracking->isEnabled() && channels->isEnabled(), QStringLiteral("freezing the pages makes them usable"));
+    freeze->setChecked(false);
+    check(!tracking->isEnabled() && !channels->isEnabled(), QStringLiteral("unfreezing makes them read-only again"));
     QLabel* fix = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("fixValue"));
     check(waitFor([fix] { return fix->text() == QLatin1String("Current"); }, 90000), QStringLiteral("live fix reached"));
+    freeze->setChecked(true);
     stopLive(w);
+    check(!freeze->isChecked() && !freeze->isEnabled() && tracking->isEnabled() && channels->isEnabled(),
+          QStringLiteral("stopping unfreezes the pages and makes them usable"));
     check(filledPlots(w) >= 4, QStringLiteral("%1 plots filled").arg(filledPlots(w)));
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on after stopping"));
     action(w, "actionClose")->trigger();

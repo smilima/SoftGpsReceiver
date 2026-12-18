@@ -58,6 +58,7 @@ private:
     void updateActions();
     void refreshVisiblePage();
     void leaveLive();
+    void updatePageAccess();
     void openHelp(const QString& topic);
 
     Ui::MainWindow* ui;

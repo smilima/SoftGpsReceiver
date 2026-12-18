@@ -11,7 +11,6 @@
      <item><widget class="QPushButton" name="startButton"><property name="text"><string>Start live</string></property></widget></item>
      <item><widget class="QPushButton" name="stopButton"><property name="enabled"><bool>false</bool></property><property name="text"><string>Stop</string></property></widget></item>
      <item><widget class="QPushButton" name="settingsButton"><property name="text"><string>Live settings...</string></property></widget></item>
-     <item><widget class="QCheckBox" name="freezeCheck"><property name="toolTip"><string>Stop updating the pages so that they can be examined. The receiver keeps running.</string></property><property name="text"><string>Freeze pages</string></property></widget></item>
      <item>
       <widget class="QLabel" name="stateLabel">
        <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Preferred"><horstretch>1</horstretch><verstretch>0</verstretch></sizepolicy></property>

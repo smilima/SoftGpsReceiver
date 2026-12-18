@@ -130,8 +130,9 @@ tab: tick a group's title to show them. The group of the chosen live source open
 * **Overflows** (samples lost on the way to the computer) are counted on the Live tab. The gap is filled so later
   samples stay at the right time and the loops coast across it. Adding `recv_buff_size=50000000` to the device address
   can help, and so can using a lower sample rate.
-* **Examining a page:** tick *Freeze pages* to stop the display while the receiver keeps running. Plots you zoom keep
-  their zoom across updates; double-click to release it.
+* **Examining a page:** while a live run updates the pages, their tables, plots and other controls are switched off so
+  that nothing changes under the mouse. Tick *Freeze pages*, above the tabs, to stop the display and use them; the
+  receiver keeps running. A plot you zoom keeps its zoom after you untick it; double-click it while frozen to release it.
 * **Recording:** tick *Record the samples to disk* in *Settings > Live* (20 MB/s at 5 MS/s). The file name starts
   with the radio and carries the rate, IF and format, such as `hackrf-20261105-102314-fs2_500000-if0_000000-int16iq.bin`,
   so *File > Open* processes it later like any recording.

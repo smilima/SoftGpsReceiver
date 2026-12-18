@@ -34,6 +34,9 @@ public:
     // Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels, group titles, plot
     // titles and table columns that pages rewrite to describe their data. Follow it with refresh().
     virtual void clearContents();
+    // While a live run updates the pages they are read-only, unless they are frozen (see MainWindow). A page with
+    // controls that must stay usable meanwhile overrides this to switch off only the rest.
+    virtual void setInteractive(bool on) { setEnabled(on); }
 
 protected:
     bool readable(int stage) const;
