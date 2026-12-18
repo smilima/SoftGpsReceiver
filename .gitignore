@@ -75,3 +75,7 @@ CMakeLists.txt.user*
 
 # Signal Hound SDK files: local only, the licence restricts distributing them
 third_party/signal_hound/
+
+# The HackRF driver and its libusb are open source, so git keeps them: every copy of the project has them
+# (see third_party/hackrf/README.md)
+!third_party/hackrf/**/*.dll
