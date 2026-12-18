@@ -28,16 +28,17 @@ each one is needed only for its radio.
   `windeployqt SoftGpsReceiver.exe` copies Qt's DLLs next to it.
 * **UHD** was 4.11.0 here. The receiver finds `uhd.dll` through `UHD_PKG_PATH`, in `C:\Program Files\UHD\bin` and on
   `PATH`, or *Settings > Live* gives its path. [Setting up the N200](#setting-up-the-n200) covers the radio itself.
-* **HackRF.** `third_party/` holds nothing in git, so create the folder. One `hackrf.dll` serves SoftGpsReceiver and
-  GPSSim both. Windows 10 and later install the WinUSB driver a HackRF needs.
+* **HackRF.** Git keeps a built `hackrf.dll` and `libusb-1.0.dll` in `third_party/hackrf/windows_x64/`, so every clone
+  has them; `third_party/hackrf/README.md` gives their versions and licences. One `hackrf.dll` serves SoftGpsReceiver
+  and GPSSim both. Windows 10 and later install the WinUSB driver a HackRF needs.
 * **Signal Hound.** Its licence restricts sharing the SDK's files, so `third_party/signal_hound/` is kept out of git. From the SDK, copy `device_apis/sm_series/lib/windows/vs2019_ver_<version>/x64/sm_api.dll` (2.3.10 here), or
   give its path in *Settings > Live*. The SM200's own driver and firmware are on its
   [download page](https://signalhound.com/support/product-downloads/sm200a-downloads/).
 * `uhd.dll` and `sm_api.dll` are built with Visual C++: if one will not load, install the
   [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) for
   x64.
-* CMake looks for the DLLs in `third_party/` when it configures, so run CMake again after adding them (*Build > Run
-  CMake* in Qt Creator). The build then copies them next to the programs.
+* Every build copies the DLLs it finds in `third_party/` next to the programs (`cmake/CopyDlls.cmake`), so after adding
+  them just build again. The paths are relative to the project folder, so a copy of the project anywhere works the same.
 * **HTML Help Workshop.** Microsoft no longer offers its installer, `htmlhelp.exe`. Without it CMake reports *HTML Help
   Workshop not found* and builds everything else, and *Help* says the file is missing.
 * **Recordings** are not in git either. `GPSdata-DiscreteComponents-fs38_192-if9_55.bin` and
@@ -201,9 +202,9 @@ version. Without UHD, take `libusb-1.0.dll` from the Windows binaries of a libus
    gcc -O2 -shared -Ihackrf/host/libhackrf/src -Ilibusb/libusb hackrf/host/libhackrf/src/hackrf.c -o hackrf.dll -L"C:/Program Files/UHD/bin" -l:libusb-1.0.dll -static-libgcc -Wl,-Bstatic -lwinpthread -Wl,-Bdynamic
    ```
 
-3. Copy `hackrf.dll` and `C:\Program Files\UHD\bin\libusb-1.0.dll` into `third_party/hackrf/windows_x64/` and run CMake
-   again. The build copies them next to the programs. The HackRF must use the WinUSB driver, which Windows 10 and later
-   install for it.
+3. Copy `hackrf.dll` and `C:\Program Files\UHD\bin\libusb-1.0.dll` into `third_party/hackrf/windows_x64/`. The next
+   build copies them next to the programs. The HackRF must use the WinUSB driver, which Windows 10 and later install
+   for it.
 
 ### Trying it without a radio
 

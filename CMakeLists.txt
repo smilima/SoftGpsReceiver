@@ -12,6 +12,28 @@ endif()
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Concurrent Network)
 qt_standard_project_setup()
 
+# Driver DLLs that git does not hold (see the README) go in third_party/<folder>, a path relative to this file, so any
+# copy of the project finds them. Every build copies whatever DLLs are there next to the programs, so adding them needs
+# no new CMake run. They are loaded at run time, so nothing links to them.
+#   gnss_copy_dlls(<target> <folder> <main dll> <programs that need it>...)
+function(gnss_copy_dlls target folder dll)
+    if(NOT WIN32)
+        return()
+    endif()
+    if(NOT EXISTS ${CMAKE_SOURCE_DIR}/third_party/${folder}/${dll})
+        message(STATUS "${dll} is not in third_party/${folder}: the build copies it next to the programs once it is")
+    endif()
+    add_custom_target(${target}
+        COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_SOURCE_DIR}/third_party/${folder} -DDEST=$<TARGET_FILE_DIR:gnss_cli>
+                -P ${CMAKE_SOURCE_DIR}/cmake/CopyDlls.cmake
+        VERBATIM)
+    foreach(program IN LISTS ARGN)
+        if(TARGET ${program})
+            add_dependencies(${program} ${target})
+        endif()
+    endforeach()
+endfunction()
+
 # Sources are UTF-8 (degree signs etc.)
 if(MSVC)
     add_compile_options(/utf-8)
@@ -106,13 +128,8 @@ endif()
 target_include_directories(SoftGpsReceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/gui)
 target_link_libraries(SoftGpsReceiver PRIVATE gnsscore Qt6::Widgets Qt6::Gui)
 
-# The Signal Hound driver, found next to the executable. Its licence keeps it out of git, so it is optional here. It is loaded at run time, so nothing links to it.
-if(WIN32 AND EXISTS ${CMAKE_SOURCE_DIR}/third_party/signal_hound/windows_x64/sm_api.dll)
-    add_custom_target(sm_api_dll
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_SOURCE_DIR}/third_party/signal_hound/windows_x64/sm_api.dll $<TARGET_FILE_DIR:SoftGpsReceiver>
-        VERBATIM)
-    add_dependencies(SoftGpsReceiver sm_api_dll)
-endif()
+# The Signal Hound driver. Its licence keeps it out of git, so it is optional here.
+gnss_copy_dlls(sm_api_dll signal_hound/windows_x64 sm_api.dll SoftGpsReceiver)
 
 # Help file, next to the executable. Needs Microsoft HTML Help Workshop.
 find_program(GNSS_HHC hhc PATHS "C:/Program Files (x86)/HTML Help Workshop" "C:/Program Files/HTML Help Workshop")
@@ -137,19 +154,8 @@ endif()
 qt_add_executable(gnss_cli src/cli/main_cli.cpp)
 target_link_libraries(gnss_cli PRIVATE gnsscore)
 
-# The HackRF driver and its libusb, found next to the executables. They are built from the HackRF sources (see the
-# README), so they are optional here. They are loaded at run time, so nothing links to them.
-set(GNSS_HACKRF_DIR ${CMAKE_SOURCE_DIR}/third_party/hackrf/windows_x64)
-if(WIN32 AND EXISTS ${GNSS_HACKRF_DIR}/hackrf.dll)
-    add_custom_target(hackrf_dll
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${GNSS_HACKRF_DIR}/hackrf.dll ${GNSS_HACKRF_DIR}/libusb-1.0.dll
-                $<TARGET_FILE_DIR:gnss_cli>
-        VERBATIM)
-    add_dependencies(gnss_cli hackrf_dll)
-    if(TARGET SoftGpsReceiver)
-        add_dependencies(SoftGpsReceiver hackrf_dll)
-    endif()
-endif()
+# The HackRF driver and its libusb. They are built from the HackRF sources (see the README), so they are optional here.
+gnss_copy_dlls(hackrf_dll hackrf/windows_x64 hackrf.dll gnss_cli SoftGpsReceiver)
 
 # ---------------------------------------------------------------------------
 # Decoder test against the worked example in the Galileo ICD
