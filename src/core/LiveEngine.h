@@ -99,6 +99,9 @@ public:
     // Stops, and frees the sample buffer and everything kept from the last run, which otherwise stay until the next start()
     void release();
     bool isRunning() const { return running_.load(); }
+    // How often the position is solved and a snapshot published (Settings > Live, Update every). Takes effect at
+    // once, also while running; start() sets it from the settings.
+    void setUpdatePeriod(int ms) { updateMs_.store(ms < 50 ? 50 : ms); }
 
     // Latest snapshot, if there is a new one
     bool takeSnapshot(LiveSnapshot& out);
@@ -130,6 +133,7 @@ private:
     std::atomic<bool> stop_{false};
     std::atomic<bool> running_{false};
     std::atomic<bool> searchNow_{false};
+    std::atomic<int> updateMs_{1000};                  // update period; the GUI thread may change it while running
     QThread* pipelineThread_ = nullptr;
     QThread* acqThread_ = nullptr;
     QThread* recordThread_ = nullptr;

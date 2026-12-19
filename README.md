@@ -132,8 +132,11 @@ tab: tick a group's title to show them. The group of the chosen live source open
   samples stay at the right time and the loops coast across it. Adding `recv_buff_size=50000000` to the device address
   can help, and so can using a lower sample rate.
 * **Examining a page:** while a live run updates the pages, their tables, plots and other controls are switched off so
-  that nothing changes under the mouse. Tick *Freeze pages*, above the tabs, to stop the display and use them; the
-  receiver keeps running. A plot you zoom keeps its zoom after you untick it; double-click it while frozen to release it.
+  that nothing changes under the mouse. Press the green *Freeze Pages* button, above the tabs during a live run, to
+  stop the display and use them: it turns red and reads *Pages Freezed*, and the receiver keeps running. Press it again
+  to let the pages follow. A plot you zoom keeps its zoom after that; double-click it while frozen to release it.
+  *Stop Live*, beside it, ends the run like *Stop*. *Refresh every* sets how often the pages and the position update,
+  at once; it is the same setting as *Update every* in *Settings > Live*.
 * **Recording:** tick *Record the samples to disk* in *Settings > Live* (20 MB/s at 5 MS/s). The file name starts
   with the radio and carries the rate, IF and format, such as `hackrf-20261105-102314-fs2_500000-if0_000000-int16iq.bin`,
   so *File > Open* processes it later like any recording.

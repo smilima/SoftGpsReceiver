@@ -13,22 +13,73 @@
     <property name="rightMargin"><number>2</number></property>
     <property name="bottomMargin"><number>2</number></property>
     <item>
-     <layout class="QHBoxLayout" name="freezeLayout">
-      <property name="leftMargin"><number>4</number></property>
-      <item>
-       <widget class="QCheckBox" name="freezeCheck">
-        <property name="enabled"><bool>false</bool></property>
-        <property name="toolTip"><string>Stop updating the pages so that they can be examined. While a live run updates them, their tables, plots and other controls are switched off. The receiver keeps running.</string></property>
-        <property name="text"><string>Freeze pages</string></property>
-       </widget>
-      </item>
-      <item>
-       <spacer name="freezeSpacer">
-        <property name="orientation"><enum>Qt::Horizontal</enum></property>
-        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
-       </spacer>
-      </item>
-     </layout>
+     <widget class="QWidget" name="freezePanel">
+      <layout class="QHBoxLayout" name="freezeLayout">
+       <property name="leftMargin"><number>0</number></property>
+       <property name="topMargin"><number>2</number></property>
+       <property name="rightMargin"><number>0</number></property>
+       <property name="bottomMargin"><number>2</number></property>
+       <item>
+        <spacer name="freezeSpacerLeft">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="freezeButton">
+         <property name="minimumSize"><size><width>170</width><height>30</height></size></property>
+         <property name="toolTip"><string>Stop updating the pages so that they can be examined and used; press again to let them follow the receiver. While a live run updates the pages, their tables, plots and other controls are switched off. The receiver keeps running.</string></property>
+         <property name="styleSheet">
+          <string notr="true">QPushButton { color: white; font-weight: bold; background-color: #2e7d32; border: 1px solid #1b5e20; border-radius: 4px; padding: 5px 16px; }
+QPushButton:hover { background-color: #388e3c; }
+QPushButton:pressed { background-color: #1b5e20; }
+QPushButton:checked { background-color: #c62828; border-color: #8e0000; }
+QPushButton:checked:hover { background-color: #d32f2f; }
+QPushButton:checked:pressed { background-color: #8e0000; }</string>
+         </property>
+         <property name="text"><string>Freeze Pages</string></property>
+         <property name="checkable"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="stopLiveButton">
+         <property name="minimumSize"><size><width>120</width><height>30</height></size></property>
+         <property name="toolTip"><string>Stop the live run, like Stop on the toolbar and on the Live tab</string></property>
+         <property name="text"><string>Stop Live</string></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="refreshGap">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>16</width><height>20</height></size></property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="refreshLabel">
+         <property name="text"><string>Refresh every</string></property>
+         <property name="buddy"><cstring>refreshSpin</cstring></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="refreshSpin">
+         <property name="toolTip"><string>How often the pages and the position solution are updated during a live run. A change takes effect at once and is kept as Update every in Settings &gt; Live.</string></property>
+         <property name="keyboardTracking"><bool>false</bool></property>
+         <property name="suffix"><string> ms</string></property>
+         <property name="minimum"><number>100</number></property>
+         <property name="maximum"><number>10000</number></property>
+         <property name="singleStep"><number>100</number></property>
+         <property name="value"><number>1000</number></property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="freezeSpacerRight">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
     </item>
     <item>
      <widget class="QTabWidget" name="pages">

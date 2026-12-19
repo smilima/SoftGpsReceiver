@@ -45,6 +45,7 @@ bool LiveEngine::start(const ReceiverSettings& settings, SignalSource* source, Q
 {
     if (running_.load()) return false;
     s_ = settings;
+    setUpdatePeriod(s_.live.updateMs);
     src_ = source;
     stop_ = false;
     clearState();
@@ -353,7 +354,6 @@ void LiveEngine::pipeline()
     QElapsedTimer tick;
     tick.start();
     qint64 lastPublish = 0;
-    const qint64 period = std::max(50, s_.live.updateMs);
     QString reason;
     while (!stop_.load()) {
         const qint64 head = src_->numSamples();
@@ -365,7 +365,7 @@ void LiveEngine::pipeline()
             reason = why.isEmpty() ? QStringLiteral("End of recording") : why;
             break;
         }
-        if (tick.elapsed() - lastPublish >= period) {
+        if (tick.elapsed() - lastPublish >= updateMs_.load()) {
             lastPublish = tick.elapsed();
             publish(head, false);
         } else {
@@ -442,7 +442,7 @@ void LiveEngine::advanceChannels(qint64 head)
 // Drops channels that no longer follow a signal, and limits the history of the others
 void LiveEngine::updateChannels()
 {
-    const double dt = std::max(50, s_.live.updateMs) * 1e-3;
+    const double dt = updateMs_.load() * 1e-3;
     for (auto& cp : channels_) {
         Channel& c = *cp;
         TrackingChannel& t = *c.data;

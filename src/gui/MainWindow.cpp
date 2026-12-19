@@ -141,11 +141,16 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     });
     connect(ui->livePage, &LivePage::startRequested, this, &MainWindow::startLive);
     connect(ui->livePage, &LivePage::stopRequested, this, &MainWindow::stopLive);
+    connect(ui->stopLiveButton, &QPushButton::clicked, this, &MainWindow::stopLive);
+    connect(ui->refreshSpin, &QSpinBox::valueChanged, this, [this](int ms) {
+        rx_.settings.live.updateMs = ms;      // saved with the other settings when the window closes
+        live_.setUpdatePeriod(ms);
+    });
     connect(ui->livePage, &LivePage::settingsRequested, this, &MainWindow::onSettings);
     connect(ui->livePage, &LivePage::prnSelected, this, &MainWindow::selectPrnEverywhere);
-    connect(ui->freezeCheck, &QCheckBox::toggled, this, &MainWindow::updatePageAccess);
+    connect(ui->freezeButton, &QPushButton::toggled, this, &MainWindow::updatePageAccess);
     connect(ui->pages, &QTabWidget::currentChanged, this, [this] {
-        if (liveMode() && !ui->freezeCheck->isChecked()) refreshVisiblePage();
+        if (liveMode() && !ui->freezeButton->isChecked()) refreshVisiblePage();
     });
     connect(&live_, &LiveEngine::logMessage, this, &MainWindow::onLog, Qt::QueuedConnection);
     connect(&live_, &LiveEngine::snapshotReady, this, &MainWindow::onLiveSnapshot, Qt::QueuedConnection);
@@ -350,6 +355,10 @@ void MainWindow::startLive()
     }
     setLiveMode(true);
     PlotWidget::setKeepUserView(true);
+    {
+        const QSignalBlocker block(ui->refreshSpin);
+        ui->refreshSpin->setValue(rx_.settings.live.updateMs);
+    }
     rx_.liveDescription = rx_.settings.live.source == LiveSourceKind::GpsSim ? tr("Live stream from GPSSim at %1").arg(rx_.settings.live.tcpHost)
                           : rx_.settings.live.source == LiveSourceKind::Usrp ? tr("Live stream from %1").arg(rx_.settings.live.deviceArgs)
                                                                            : QString();
@@ -372,7 +381,7 @@ void MainWindow::onLiveSnapshot()
     LiveSnapshot snap;
     if (!live_.takeSnapshot(snap)) return;
     const LiveStatus status = snap.status;
-    const bool frozen = ui->freezeCheck->isChecked() && status.running;   // the last snapshot of a run is always shown
+    const bool frozen = ui->freezeButton->isChecked() && status.running;   // the last snapshot of a run is always shown
     ui->livePage->setStatus(status, snap.channels, frozen);
     if (frozen) {
         if (snap.hasAcq) {
@@ -415,7 +424,7 @@ void MainWindow::leaveLive()
     setLiveMode(false);
     PlotWidget::setKeepUserView(false);
     ui->livePage->setRunning(false);
-    ui->freezeCheck->setChecked(false);
+    ui->freezeButton->setChecked(false);
     refreshVisiblePage();
     updateActions();
 }
@@ -449,14 +458,17 @@ void MainWindow::updateActions()
     updatePageAccess();
 }
 
-// While a live run updates the pages they are read-only, so nothing can be clicked as it changes. Freezing them gives
-// their controls back. The tabs themselves, Freeze pages and the Live tab's Start and Stop stay usable throughout.
+// While a live run updates the pages they are read-only, so nothing can be clicked as it changes. The Freeze Pages
+// button above the tabs, there only during a live run, freezes them and gives their controls back (green: following
+// the receiver, red: frozen); Stop Live beside it ends the run and Refresh every sets how often the pages and the
+// position update. The tabs themselves and the Live tab's Start and Stop stay usable throughout.
 void MainWindow::updatePageAccess()
 {
     const bool live = liveMode();
-    ui->freezeCheck->setEnabled(live);
-    const bool interactive = !live || ui->freezeCheck->isChecked();
-    for (PageBase* p : pages_) p->setInteractive(interactive);
+    const bool frozen = ui->freezeButton->isChecked();
+    ui->freezePanel->setVisible(live);
+    ui->freezeButton->setText(frozen ? tr("Pages Freezed") : tr("Freeze Pages"));
+    for (PageBase* p : pages_) p->setInteractive(!live || frozen);
 }
 
 void MainWindow::onLog(const QString& text)
