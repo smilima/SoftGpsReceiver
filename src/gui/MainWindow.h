@@ -222,6 +222,7 @@ private:
     QString liveReason_;                    ///< Why the last live run ended (set by onLiveFinished(); not read).
     QThread* worker_ = nullptr;             ///< Thread of the batch run going on; nullptr when none runs.
     QElapsedTimer runTimer_;                ///< Started with a batch run, for its duration in the status line.
+    int runTarget_ = 0;                     ///< The stage (Receiver::Stage) the batch run in progress is to reach.
     QLabel* stageLabel_ = nullptr;          ///< Status line while nothing runs (and the live display refresh time)
     /// Progress panel of the status bar, shown instead of stageLabel_ while a batch run goes on: the whole run on one
     /// row, the stage being worked on and what it is doing on the other.

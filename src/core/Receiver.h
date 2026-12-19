@@ -160,7 +160,8 @@ public:
     ///       end. The flag stays set until runAcquisition() or runTracking() clears it at their start.
     void cancel() { cancel_ = true; }
     /// Tells whether a stop was requested.
-    /// @return True when cancel() was called since the flag was last cleared.
+    /// @return True when cancel() was called since the flag was last cleared: by runAcquisition() and runTracking()
+    ///         as they start, and by MainWindow::startRun() before every run.
     bool isCancelled() const { return cancel_.load(); }
     /// Clears the cancel flag.
     void clearCancel() { cancel_ = false; }

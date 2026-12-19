@@ -375,6 +375,9 @@ void MainWindow::startRun(int target, bool fromScratch)
     setReadableStage(from - 1);
     refreshPages(-1);
     setWorkerRunning(true);
+    // A Stop pressed during an earlier run's decoding or solving, which do not look at the flag, must not stop this one
+    rx_.clearCancel();
+    runTarget_ = target;
     // The worker calls the run function of the target stage; it runs the earlier stages it still lacks first. Its
     // signals (progress, stage completed, log) reach this window queued; QThread::finished ends the run here.
     worker_ = QThread::create([this, target] {
@@ -411,8 +414,10 @@ void MainWindow::onRunFinished()
     // reached is readable now that no thread writes to it
     if (rx_.stage() > readableStage()) setReadableStage(rx_.stage());
     const QString took = formatDuration(runTimer_.elapsed() / 1000.0);
-    stageLabel_->setText(rx_.isCancelled() ? tr("Stopped after %1").arg(took)
-                                           : tr("Finished (stage %1 of 4) in %2").arg(readableStage()).arg(took));
+    // Stopped only if the run ended short of its target: decoding and solving do not look at the flag
+    const bool stopped = rx_.isCancelled() && rx_.stage() < runTarget_;
+    stageLabel_->setText(stopped ? tr("Stopped after %1").arg(took)
+                                 : tr("Finished (stage %1 of 4) in %2").arg(readableStage()).arg(took));
     // The Overview and the stage 4 pages tell why no position was solved only once no worker runs (they test
     // workerRunning()), so they are refreshed again now
     ui->overviewPage->refresh();
