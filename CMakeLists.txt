@@ -211,6 +211,40 @@ if(GNSS_BUILD_TESTS)
 endif()
 
 # ---------------------------------------------------------------------------
+# Runtime DLLs next to the programs
+# ---------------------------------------------------------------------------
+# A program started from the build folder (from Explorer, a shortcut or a terminal) needs the Qt DLLs, their plugins
+# and the compiler's runtime next to it: only what Qt Creator starts gets their folders on PATH. So after each link,
+# windeployqt copies what the program needs into its folder (cmake/DeployRuntime.cmake). A static Qt needs none of
+# this, and the option turns it off.
+option(GNSS_DEPLOY_RUNTIME "Copy the Qt and compiler runtime DLLs next to the programs after each link" ON)
+get_target_property(qt_core_type Qt6::Core TYPE)
+if(WIN32 AND GNSS_DEPLOY_RUNTIME AND NOT qt_core_type STREQUAL "STATIC_LIBRARY")
+    if(TARGET Qt6::windeployqt)
+        get_property(targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+        foreach(program IN LISTS targets)
+            get_target_property(type ${program} TYPE)
+            if(NOT type STREQUAL "EXECUTABLE")
+                continue()
+            endif()
+            # test_gui runs with QT_QPA_PLATFORM=offscreen, a platform plugin that nothing in it shows it needs
+            set(plugins "")
+            if(program STREQUAL "test_gui")
+                set(plugins qoffscreen)
+            endif()
+            add_custom_command(TARGET ${program} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -DWINDEPLOYQT=$<TARGET_FILE:Qt6::windeployqt>
+                        -DPROGRAM=$<TARGET_FILE:${program}> -DLOCK=${CMAKE_BINARY_DIR}/CMakeFiles/deploy_runtime.lock
+                        -DPLUGINS=${plugins} -P ${CMAKE_SOURCE_DIR}/cmake/DeployRuntime.cmake
+                COMMENT "Copying the DLLs that ${program} needs next to it"
+                VERBATIM)
+        endforeach()
+    else()
+        message(STATUS "windeployqt not found: the programs start only with the Qt and compiler folders on PATH")
+    endif()
+endif()
+
+# ---------------------------------------------------------------------------
 # Reference documentation from the comments in the code (docs/Doxyfile), with call graphs:
 #   cmake --build <build dir> --target docs   ->   docs/reference/html/index.html
 # Needs Doxygen, and Graphviz's dot for the graphs; without Doxygen the target is not made.

@@ -24,8 +24,11 @@ each one is needed only for its radio.
 
 * **Qt.** Only Qt Base's modules are used (Core, Gui, Widgets, Concurrent and Network), so no add-ons are needed. The
   receiver was written with Qt 6.11.2 and MinGW 13.1, in a static build of Qt, whose programs run on their own. The
-  installer's Qt is a shared build: the programs run from Qt Creator, and to run one anywhere else,
-  `windeployqt SoftGpsReceiver.exe` copies Qt's DLLs next to it.
+  installer's Qt is a shared build, so after linking each program the build runs Qt's `windeployqt` to copy what it
+  needs next to it: the Qt DLLs, their plugins (such as `platforms\qwindows.dll`) and the compiler's runtime
+  (`libc++.dll` and `libunwind.dll` with LLVM-MinGW). The programs then start from the build folder too, from Explorer
+  or a terminal, not only from Qt Creator. Only missing or older files are copied (`cmake/DeployRuntime.cmake`); with
+  a static Qt nothing is, and `-DGNSS_DEPLOY_RUNTIME=OFF` turns it off.
 * **UHD** was 4.11.0 here. The receiver finds `uhd.dll` through `UHD_PKG_PATH`, in `C:\Program Files\UHD\bin` and on
   `PATH`, or *Settings > Live* gives its path. [Setting up the N200](#setting-up-the-n200) covers the radio itself.
 * **HackRF.** Git keeps a built `hackrf.dll` and `libusb-1.0.dll` in `third_party/hackrf/windows_x64/`, so every clone
