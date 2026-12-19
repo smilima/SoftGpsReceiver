@@ -35,9 +35,10 @@ constexpr int kStringMs = 2000, kSymbolMs = 10, kMarkMs = kMarkSymbols * kSymbol
 /// The time mark: a shortened pseudo-random sequence of 30 symbols, sent with '1' as -1 and '0' as +1.
 constexpr char kMark[] = "111110001101110101000010010110";
 
-/// Bytes hold b85 first, so bit 84 of the buffer is b1. One row per check bit.
+/// Bytes hold b85 first, so bit 84 of the buffer is b1. One row per check sum of the ICD's Table 4.13 (section 4.7).
 /// Row r (0..7) selects check bit b(r + 1) together with the data bits that check bit covers; a string passes when
-/// every row has even parity. Row 7, for b8, covers b8..b85.
+/// every row has even parity. Row 7 is the overall check C-sigma: every bit, the check bits b1..b8 included
+/// (setHamming() fills it last, after b1..b7).
 constexpr uint8_t kMasks[8][11] = {
     {0x55, 0x55, 0x5A, 0xAA, 0xAA, 0xAA, 0xB5, 0x55, 0x6A, 0xD8, 0x08},
     {0x66, 0x66, 0x6C, 0xCC, 0xCC, 0xCC, 0xD9, 0x99, 0xB3, 0x68, 0x10},
@@ -46,7 +47,7 @@ constexpr uint8_t kMasks[8][11] = {
     {0xF8, 0x00, 0x0F, 0xFF, 0xF0, 0x00, 0x1F, 0xFF, 0xC0, 0x00, 0x80},
     {0x00, 0x00, 0x0F, 0xFF, 0xFF, 0xFF, 0xE0, 0x00, 0x00, 0x01, 0x00},
     {0xFF, 0xFF, 0xF0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00},
-    {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFC, 0x00}};
+    {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xF8}};
 
 /// Returns the parity of the bits of a string that a row of kMasks selects.
 /// @param b the string
@@ -97,7 +98,8 @@ bool hammingOk(const StringBits& b)
 
 void setHamming(StringBits& b)
 {
-    // Clear b1..b8 first, so that each row's parity is that of its data bits alone; that parity is the check bit
+    // Clear b1..b8 first, so that each row's parity is that of its data bits alone; that parity is the check bit.
+    // Row 7 comes last: it also covers b1..b7, so b8 makes the parity of the whole string even.
     for (int i = 1; i <= 8; ++i) b[size_t(i)] = 0;
     for (int r = 0; r < 8; ++r) b[size_t(r + 1)] = uint8_t(maskParity(b, r));
 }

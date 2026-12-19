@@ -124,13 +124,15 @@ static void testSearchAndTrack()
 /// Tests the GLONASS navigation message: the Hamming check, and decoding a channel's prompt output.
 ///
 /// Three minutes of prompt correlator output carrying frames, with noise, a cycle slip's polarity and an offset start.
-/// First, string 1 of an encoded frame must pass the Hamming check and fail it with any one of bits b1 to b84
-/// inverted. Then six 30 s frames are modulated into one prompt value per millisecond, as tracking would give them:
-/// strings 1 to 5 carry the ephemeris below, strings 6 to 15 only their number and check bits. The values are
-/// inverted (as after a half-cycle slip), have unit Gaussian noise added to an amplitude of 1.5, and start 1234 ms
-/// into the first frame. glo::decodeChannel() must pass all strings but one at most (of more than 80), decode the
-/// ephemeris to within the message's resolution (positions to 0.3 m, as the step is 2^-11 km, about 0.49 m), and
-/// time the frame that starts 30 s in (39630 s of the day) at the right millisecond.
+/// First, string 1 of an encoded frame must pass the Hamming check and fail it with any one of bits b1 to b84 inverted,
+/// and 200 random strings encoded by setHamming() must meet the check sums of the ICD's Table 4.13, written out
+/// independently of the decoder's masks (C-sigma covers all 85 bits, b1..b8 included). Then six 30 s frames are
+/// modulated into one prompt value per millisecond, as tracking would give them: strings 1 to 5 carry the ephemeris
+/// below, strings 6 to 15 only their number and check bits. The values are inverted (as after a half-cycle slip), have
+/// unit Gaussian noise added to an amplitude of 1.5, and start 1234 ms into the first frame. glo::decodeChannel() must
+/// pass all strings but one at most (of more than 80), decode the ephemeris to within the message's resolution
+/// (positions to 0.3 m, as the step is 2^-11 km, about 0.49 m), and time the frame that starts 30 s in (39630 s of the
+/// day) at the right millisecond.
 static void testMessage()
 {
     // An ephemeris with values that exercise signs and fractions. Units: m, m/s, m/s^2, s of the day (tb is
@@ -154,6 +156,49 @@ static void testMessage()
         flip[size_t(i)] ^= 1;
     }
     check(caught, "Hamming check rejects every single-bit error");
+
+    // The check sums of the ICD's Table 4.13 (Edition 5.1, section 4.7), written out from the table rather than taken
+    // from the decoder's masks: C1..C7 each cover their check bit b1..b7 and the data bits listed; C-sigma covers all
+    // 85 bits. Random strings encoded by setHamming() must give zero for every one and pass hammingOk(). About half of
+    // them have odd parity in b1..b7, which an overall check leaving out b1..b7 would reject.
+    {
+        const auto span = [](std::vector<int> v, int a, int b) {   // v with a..b appended
+            for (int k = a; k <= b; ++k) v.push_back(k);
+            return v;
+        };
+        std::vector<std::vector<int>> sums{
+            {1, 9, 10, 12, 13, 15, 17, 19, 20, 22, 24, 26, 28, 30, 32, 34, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53,
+             55, 57, 59, 61, 63, 65, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84},
+            {2, 9, 11, 12, 14, 15, 18, 19, 21, 22, 25, 26, 29, 30, 33, 34, 36, 37, 40, 41, 44, 45, 48, 49, 52, 53,
+             56, 57, 60, 61, 64, 65, 67, 68, 71, 72, 75, 76, 79, 80, 83, 84},
+            {3, 10, 11, 12, 16, 17, 18, 19, 23, 24, 25, 26, 31, 32, 33, 34, 38, 39, 40, 41, 46, 47, 48, 49, 54, 55,
+             56, 57, 62, 63, 64, 65, 69, 70, 71, 72, 77, 78, 79, 80, 85},
+            span(span(span(span(span({4}, 13, 19), 27, 34), 42, 49), 58, 65), 73, 80),
+            span(span(span({5}, 20, 34), 50, 65), 81, 85),
+            span({6}, 35, 65),
+            span({7}, 66, 85),
+            span({}, 1, 85)};
+        std::mt19937 bitsGen(7);
+        int icdOk = 0, accepted = 0, oddCheckBits = 0;
+        const int n = 200;
+        for (int s = 0; s < n; ++s) {
+            glo::StringBits b{};
+            for (int k = 9; k <= 84; ++k) b[size_t(k)] = uint8_t(bitsGen() & 1);   // b85 is always 0
+            glo::setHamming(b);
+            bool zero = true;
+            for (const auto& sum : sums) {
+                int parity = 0;
+                for (int k : sum) parity ^= b[size_t(k)];
+                zero = zero && parity == 0;
+            }
+            icdOk += zero ? 1 : 0;
+            accepted += glo::hammingOk(b) ? 1 : 0;
+            oddCheckBits += (b[1] ^ b[2] ^ b[3] ^ b[4] ^ b[5] ^ b[6] ^ b[7]) ? 1 : 0;
+        }
+        std::printf("       %d of %d random strings have odd parity in b1..b7\n", oddCheckBits, n);
+        check(icdOk == n && oddCheckBits > 0, "setHamming() meets every ICD check sum, C-sigma over all 85 bits");
+        check(accepted == n, "hammingOk() accepts every string that meets the ICD's check sums");
+    }
 
     // ---- A channel's prompt output, made by hand: 6 frames x 15 strings x 200 symbols x 10 ms = 180 s
     std::mt19937 gen(2);
