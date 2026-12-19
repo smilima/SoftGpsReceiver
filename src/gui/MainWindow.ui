@@ -156,8 +156,15 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title"><string>&amp;Help</string></property>
-    <addaction name="actionSetupGuide"/>
     <addaction name="actionAlgorithms"/>
+    <addaction name="separator"/>
+    <addaction name="actionSetupGuide"/>
+    <addaction name="actionHelpHardware"/>
+    <addaction name="actionHelpSdrOptions"/>
+    <addaction name="actionHelpConnect"/>
+    <addaction name="actionHelpLiveSettings"/>
+    <addaction name="actionHelpTroubleshooting"/>
+    <addaction name="separator"/>
     <addaction name="actionAbout"/>
    </widget>
    <addaction name="menuFile"/>
@@ -270,6 +277,21 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
   </action>
   <action name="actionSetupGuide">
    <property name="text"><string>Live receiver &amp;setup guide</string></property>
+  </action>
+  <action name="actionHelpHardware">
+   <property name="text"><string>Choosing the &amp;hardware</string></property>
+  </action>
+  <action name="actionHelpSdrOptions">
+   <property name="text"><string>S&amp;DR options</string></property>
+  </action>
+  <action name="actionHelpConnect">
+   <property name="text"><string>&amp;Connecting a USRP N200</string></property>
+  </action>
+  <action name="actionHelpLiveSettings">
+   <property name="text"><string>Settings for &amp;live mode</string></property>
+  </action>
+  <action name="actionHelpTroubleshooting">
+   <property name="text"><string>&amp;Troubleshooting</string></property>
   </action>
   <action name="actionAbout">
    <property name="text"><string>&amp;About</string></property>

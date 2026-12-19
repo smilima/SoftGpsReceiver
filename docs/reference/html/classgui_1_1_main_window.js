@@ -10,7 +10,6 @@ var classgui_1_1_main_window =
     [ "closeRecording", "classgui_1_1_main_window.html#a6042652bbc7b4aa2d9819e9aa85aee18", null ],
     [ "onSettings", "classgui_1_1_main_window.html#acdc6bba046bf676fe555ea67c128af08", null ],
     [ "onAbout", "classgui_1_1_main_window.html#a0ef5a1c5239e40cf1526a35cac3a4baf", null ],
-    [ "onSetupGuide", "classgui_1_1_main_window.html#a9b11c86e5f155bcccdbd6bb6f916a9cd", null ],
     [ "onLog", "classgui_1_1_main_window.html#a9ba7a1f8e13524f9a453dabc835df802", null ],
     [ "onProgress", "classgui_1_1_main_window.html#aeda9a5dbb0b1515f58e585cdeb05a605", null ],
     [ "onStageCompleted", "classgui_1_1_main_window.html#a1fcdb5e8dbcf523bc209751a6ebb52b8", null ],

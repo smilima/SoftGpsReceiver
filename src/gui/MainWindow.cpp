@@ -218,8 +218,18 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionExportCsv, &QAction::triggered, ui->positionPage, &PositionPage::exportCsv);
     connect(ui->actionExportKml, &QAction::triggered, ui->positionPage, &PositionPage::exportKml);
     connect(ui->actionAbout, &QAction::triggered, this, &MainWindow::onAbout);
-    connect(ui->actionSetupGuide, &QAction::triggered, this, &MainWindow::onSetupGuide);
-    connect(ui->actionAlgorithms, &QAction::triggered, this, [this] { openHelp(QStringLiteral("how-it-works.html")); });
+    // Every page of the help file has an item in the Help menu, which opens it there. The page is kept as the
+    // action's data, where test_gui checks that none of the help file's contents is missing from the menu.
+    const std::pair<QAction*, const char*> helpPages[] = {
+        {ui->actionAlgorithms, "how-it-works.html"},    {ui->actionSetupGuide, "index.html"},
+        {ui->actionHelpHardware, "hardware.html"},      {ui->actionHelpSdrOptions, "sdr-options.html"},
+        {ui->actionHelpConnect, "connect.html"},        {ui->actionHelpLiveSettings, "settings.html"},
+        {ui->actionHelpTroubleshooting, "troubleshooting.html"}};
+    for (const auto& entry : helpPages) {
+        QAction* item = entry.first;
+        item->setData(QString::fromLatin1(entry.second));
+        connect(item, &QAction::triggered, this, [this, item] { openHelp(item->data().toString()); });
+    }
     connect(ui->overviewPage, &OverviewPage::prnSelected, this, &MainWindow::selectPrnEverywhere);
 
     // ---- Batch receiver: signals mostly from the worker thread and the thread pool, so queued to the GUI thread
@@ -701,11 +711,6 @@ void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool us
         stopLive();
         QCoreApplication::processEvents();
     }
-}
-
-void MainWindow::onSetupGuide()
-{
-    openHelp(QStringLiteral("index.html"));
 }
 
 void MainWindow::openHelp(const QString& topic)

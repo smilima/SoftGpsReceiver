@@ -120,8 +120,6 @@ private slots:
     void onSettings();
     /// Shows the About box (Help > About).
     void onAbout();
-    /// Opens the live receiver setup guide in the help file (Help > Live receiver setup guide).
-    void onSetupGuide();
     /// Appends a line with the time of day (hh:mm:ss.zzz) to the processing log.
     /// Connected (queued) to the log messages of the receiver and of the live engine; also called directly.
     /// @param text The message.
@@ -198,7 +196,8 @@ private:
     /// interactive unless a live run updates them. Connected to the Freeze Pages button's toggled signal.
     void updatePageAccess();
     /// Opens a topic of the compiled help file SoftGpsReceiver.chm, next to the program, in the Windows HTML Help
-    /// viewer (hh.exe). Warns in a message box if the file is missing or the viewer cannot be started.
+    /// viewer (hh.exe). Warns in a message box if the file is missing or the viewer cannot be started. Each item of
+    /// the Help menu but About calls it with its page, which the constructor keeps as the item's data.
     /// @param topic Page inside the help file, e.g. "index.html".
     void openHelp(const QString& topic);
     /// Returns the page on a tab. Each page sits in a scroll area of its own (see the constructor), so the tab's

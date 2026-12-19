@@ -17,6 +17,7 @@
 /// - testGalileoLabels(): Galileo and GPS satellites with the same number are told apart in names, chart axes, the
 ///   Live and Acquisition tables, the sky plot and the Navigation page's wording (no recording needed).
 /// - testWindowFits(): the main window can shrink to a 1280 x 720 screen, and every page scrolls inside its tab.
+/// - testHelpMenu(): every page of the help file has an item in the Help menu, and every item opens one.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -64,7 +65,9 @@
 #include <QFileInfo>
 #include <QGroupBox>
 #include <QLabel>
+#include <QMenu>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QSet>
 #include <QSettings>
@@ -747,6 +750,47 @@ void testWindowFits()
     check(scrolled, QStringLiteral("every page scrolls in its tab"));
 }
 
+/// Tests that the Help menu reaches the whole help file.
+///
+/// Reads the pages listed in the help file's contents (docs/help/SoftGpsReceiver.hhc, from the source tree) and the
+/// pages the Help menu's items open (each item keeps its page as its data). Every page of the contents must have an
+/// item, and every item must open a page of the contents that exists in docs/help.
+/// @note Needs neither the compiled help file nor its viewer: nothing is opened. Defined outside the anonymous
+/// namespace.
+void testHelpMenu()
+{
+    note(QStringLiteral("The Help menu"));
+    MainWindow w;
+    const QDir help(QStringLiteral(GNSS_HELP_DIR));
+    QFile hhc(help.filePath(QStringLiteral("SoftGpsReceiver.hhc")));
+    QStringList contents;
+    if (hhc.open(QIODevice::ReadOnly)) {
+        static const QRegularExpression local(QStringLiteral("name=\"Local\"\\s+value=\"([^\"]+)\""),
+                                              QRegularExpression::CaseInsensitiveOption);
+        for (auto m = local.globalMatch(QString::fromUtf8(hhc.readAll())); m.hasNext();)
+            contents << m.next().captured(1);
+    }
+    check(!contents.isEmpty(), QStringLiteral("the help file's contents list %1 pages").arg(contents.size()));
+
+    QStringList items;
+    for (QAction* a : widget<QMenu>(w, "menuHelp")->actions())
+        if (!a->data().toString().isEmpty()) items << a->data().toString();
+    QStringList missing, wrong;
+    for (const QString& page : contents)
+        if (!items.contains(page)) missing << page;
+    for (const QString& page : items)
+        if (!contents.contains(page) || !help.exists(page)) wrong << page;
+    // Names the pages at fault after the check, if there are any
+    const auto pages = [](const QString& what, const QStringList& list) {
+        return list.isEmpty() ? QString() : QStringLiteral(" (%1 %2)").arg(what, list.join(QStringLiteral(", ")));
+    };
+    check(missing.isEmpty(), QStringLiteral("every page of the help file has an item in the Help menu")
+                                 + pages(QStringLiteral("none for"), missing));
+    check(wrong.isEmpty() && !items.isEmpty(),
+          QStringLiteral("each of the %1 items opens a page of the help file").arg(items.size())
+              + pages(QStringLiteral("not"), wrong));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -796,6 +840,7 @@ int main(int argc, char** argv)
 
     testGalileoLabels();
     testWindowFits();
+    testHelpMenu();
     testCoreReservation();
 
     if (argc >= 2) {

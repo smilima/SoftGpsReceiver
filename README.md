@@ -64,6 +64,9 @@ each one is needed only for its radio.
    or the epoch being solved.
 6. *File > Close recording* (Ctrl+W) closes the file and clears all results, plots and sample buffers, leaving the
    program as it was when it started. It is available when nothing is running, and works on a stopped live stream too.
+7. The *Help* menu opens every page of the help file: *How it works (algorithms)* (F1), then the live receiver setup
+   guide and its pages on choosing the hardware, SDR options, connecting a USRP N200, settings for live mode and
+   troubleshooting.
 
 The sampling frequency, IF and sample format come from the file name (`fs38_192` = 38.192 MHz,
 `if9_55` = 9.55 MHz, `if_-0_25` = -0.25 MHz, int8 real samples by default, packed 2-bit real samples if the name

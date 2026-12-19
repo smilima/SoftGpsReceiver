@@ -1,7 +1,5 @@
 var NAVTREEINDEX9 =
 {
-"namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#ad2b6b6e43596878dd0c8934395af9a0c":[1,0,7,15,0,7],
-"namespacegui.html":[1,0,8],
 "namespacegui.html#a05e054d0c6d77977f433227a60e86c85":[1,0,8,24],
 "namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac":[1,0,8,23],
 "namespacegui.html#a1975e968d4e4fcee384082d98fcfee2c":[1,0,8,47],
@@ -249,5 +247,7 @@ var NAVTREEINDEX9 =
 "structgnss_1_1_acq_result.html#a48c290d281fe5cfa2478d7731c4bdaa5":[2,0,4,6,22],
 "structgnss_1_1_acq_result.html#a5212e501e35664ca4d868bd39a249dd8":[1,0,7,16,3],
 "structgnss_1_1_acq_result.html#a5212e501e35664ca4d868bd39a249dd8":[2,0,4,6,3],
-"structgnss_1_1_acq_result.html#a5653b6b53c2beca7b67b9109235a967c":[1,0,7,16,4]
+"structgnss_1_1_acq_result.html#a5653b6b53c2beca7b67b9109235a967c":[1,0,7,16,4],
+"structgnss_1_1_acq_result.html#a5653b6b53c2beca7b67b9109235a967c":[2,0,4,6,4],
+"structgnss_1_1_acq_result.html#a6bca51a9cd9c611ce21b4f21e42cce1b":[1,0,7,16,18]
 };

@@ -137,7 +137,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('test__gui_8cpp
 <code>#include &lt;QFileInfo&gt;</code><br />
 <code>#include &lt;QGroupBox&gt;</code><br />
 <code>#include &lt;QLabel&gt;</code><br />
+<code>#include &lt;QMenu&gt;</code><br />
 <code>#include &lt;QPushButton&gt;</code><br />
+<code>#include &lt;QRegularExpression&gt;</code><br />
 <code>#include &lt;QScrollArea&gt;</code><br />
 <code>#include &lt;QSet&gt;</code><br />
 <code>#include &lt;QSettings&gt;</code><br />
@@ -218,6 +220,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a8384dfbe1044a8e99b5c59c82a3c2ce7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that Galileo satellites are told apart from GPS satellites of the same number, from made-up results.  <br /></td></tr>
 <tr class="memitem:aee6966498f387fd3e4d6fc11da23739b" id="r_aee6966498f387fd3e4d6fc11da23739b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee6966498f387fd3e4d6fc11da23739b">testWindowFits</a> ()</td></tr>
 <tr class="memdesc:aee6966498f387fd3e4d6fc11da23739b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that the main window fits a small screen.  <br /></td></tr>
+<tr class="memitem:a7188c28ae7e24211cfe3de151e68ccf2" id="r_a7188c28ae7e24211cfe3de151e68ccf2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7188c28ae7e24211cfe3de151e68ccf2">testHelpMenu</a> ()</td></tr>
+<tr class="memdesc:a7188c28ae7e24211cfe3de151e68ccf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that the Help menu reaches the whole help file.  <br /></td></tr>
 <tr class="memitem:ab7c9ac95c281f00874c15c4873ecb792" id="r_ab7c9ac95c281f00874c15c4873ecb792"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7c9ac95c281f00874c15c4873ecb792">testCoreReservation</a> ()</td></tr>
 <tr class="memdesc:ab7c9ac95c281f00874c15c4873ecb792"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests <a class="el" href="classgnss_1_1_core_reservation.html" title="Keeps the threads of this process off one logical processor, so that the thread that made the reserva...">CoreReservation</a> on its own, from the GUI thread.  <br /></td></tr>
 <tr class="memitem:a8d4f67087dccf7e6711204d521b1a116" id="r_a8d4f67087dccf7e6711204d521b1a116"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8d4f67087dccf7e6711204d521b1a116">main_test_gui</a> (int argc, char **argv)</td></tr>
@@ -240,6 +244,7 @@ test_gui &lt;file.bin&gt; &lt;uhd.dll&gt; &lt;iq.bin&gt;     also the same after
 </pre><p>Tests that always run:</p><ul>
 <li><a class="el" href="namespaceanonymous__namespace_02test__gui_8cpp_03.html#a8384dfbe1044a8e99b5c59c82a3c2ce7" title="Tests that Galileo satellites are told apart from GPS satellites of the same number,...">testGalileoLabels()</a>: Galileo and GPS satellites with the same number are told apart in names, chart axes, the Live and <a class="el" href="classgnss_1_1_acquisition.html" title="The acquisition stage: a single static entry point, run().">Acquisition</a> tables, the sky plot and the Navigation page's wording (no recording needed).</li>
 <li><a class="el" href="#aee6966498f387fd3e4d6fc11da23739b" title="Tests that the main window fits a small screen.">testWindowFits()</a>: the main window can shrink to a 1280 x 720 screen, and every page scrolls inside its tab.</li>
+<li><a class="el" href="#a7188c28ae7e24211cfe3de151e68ccf2" title="Tests that the Help menu reaches the whole help file.">testHelpMenu()</a>: every page of the help file has an item in the Help menu, and every item opens one.</li>
 <li><a class="el" href="#ab7c9ac95c281f00874c15c4873ecb792" title="Tests CoreReservation on its own, from the GUI thread.">testCoreReservation()</a>: <a class="el" href="classgnss_1_1_core_reservation.html" title="Keeps the threads of this process off one logical processor, so that the thread that made the reserva...">CoreReservation</a> keeps the other threads off one processor and releases it (Windows only).</li>
 </ul>
 <p>With a recording (<a class="el" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Starts the GUI program: parses the command line, shows the main window and runs the Qt event loop.">main()</a> first copies at most its first 800 MiB into a temporary directory, as the tests move the file about):</p><ul>
@@ -272,11 +277,11 @@ test_gui &lt;file.bin&gt; &lt;uhd.dll&gt; &lt;iq.bin&gt;     also the same after
 <p>Tests that the main window fits a small screen. </p>
 <p>The window must fit a small screen: the pages scroll inside their tabs rather than make it as tall as the tallest. Checks that the window's minimum size hint fits 1280 x 680, without and with the freeze panel shown (as during a live run), and that every tab holds a QScrollArea with a page (<a class="el" href="classgui_1_1_page_base.html" title="Base class of every inspection page.">PageBase</a>) inside. </p><dl class="section note"><dt>Note</dt><dd>Defined outside the anonymous namespace, unlike the other tests; it needs no recording. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00722">722</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00725">725</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00097">anonymous_namespace{test_gui.cpp}::check()</a>, <a class="el" href="test__gui_8cpp_source.html#l00106">anonymous_namespace{test_gui.cpp}::note()</a>, <a class="el" href="test__gui_8cpp_source.html#l00722">testWindowFits()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00209">anonymous_namespace{test_gui.cpp}::widget()</a>.</p>
+<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00100">anonymous_namespace{test_gui.cpp}::check()</a>, <a class="el" href="test__gui_8cpp_source.html#l00109">anonymous_namespace{test_gui.cpp}::note()</a>, <a class="el" href="test__gui_8cpp_source.html#l00725">testWindowFits()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00212">anonymous_namespace{test_gui.cpp}::widget()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00786">main_test_gui()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00722">testWindowFits()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00830">main_test_gui()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00725">testWindowFits()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -286,6 +291,42 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="test__gui_8cpp_aee6966498f387fd3e4d6fc11da23739b_icgraph.svg" width="274" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7188c28ae7e24211cfe3de151e68ccf2" name="a7188c28ae7e24211cfe3de151e68ccf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7188c28ae7e24211cfe3de151e68ccf2">&#9670;&#160;</a></span>testHelpMenu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void testHelpMenu </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tests that the Help menu reaches the whole help file. </p>
+<p>Reads the pages listed in the help file's contents (docs/help/SoftGpsReceiver.hhc, from the source tree) and the pages the Help menu's items open (each item keeps its page as its data). Every page of the contents must have an item, and every item must open a page of the contents that exists in docs/help. </p><dl class="section note"><dt>Note</dt><dd>Needs neither the compiled help file nor its viewer: nothing is opened. Defined outside the anonymous namespace. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00760">760</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00100">anonymous_namespace{test_gui.cpp}::check()</a>, <a class="el" href="test__gui_8cpp_source.html#l00109">anonymous_namespace{test_gui.cpp}::note()</a>, <a class="el" href="test__gui_8cpp_source.html#l00760">testHelpMenu()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00212">anonymous_namespace{test_gui.cpp}::widget()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00830">main_test_gui()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00760">testHelpMenu()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="test__gui_8cpp_a7188c28ae7e24211cfe3de151e68ccf2_cgraph.svg" width="324" height="259"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="test__gui_8cpp_a7188c28ae7e24211cfe3de151e68ccf2_icgraph.svg" width="264" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -308,11 +349,11 @@ Here is the caller graph for this function:</div>
 <p>Tests <a class="el" href="classgnss_1_1_core_reservation.html" title="Keeps the threads of this process off one logical processor, so that the thread that made the reserva...">CoreReservation</a> on its own, from the GUI thread. </p>
 <p>Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single processor nothing may be reserved. Otherwise: reserve() must leave the other threads n - 1 processors and give the calling thread all n; a second reserve() must change nothing; release() must remove both restrictions; and a reservation still held must end when its <a class="el" href="classgnss_1_1_core_reservation.html" title="Keeps the threads of this process off one logical processor, so that the thread that made the reserva...">CoreReservation</a> is destroyed. </p><dl class="section note"><dt>Note</dt><dd>Windows only (CPU Sets); elsewhere it does nothing. Defined outside the anonymous namespace. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00757">757</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00801">801</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00097">anonymous_namespace{test_gui.cpp}::check()</a>, <a class="el" href="test__gui_8cpp_source.html#l00131">anonymous_namespace{test_gui.cpp}::defaultCpuSets()</a>, <a class="el" href="test__gui_8cpp_source.html#l00163">anonymous_namespace{test_gui.cpp}::guiCoreReserved()</a>, <a class="el" href="_core_reservation_8h_source.html#l00046">gnss::CoreReservation::isActive()</a>, <a class="el" href="test__gui_8cpp_source.html#l00171">anonymous_namespace{test_gui.cpp}::noCoreReserved()</a>, <a class="el" href="test__gui_8cpp_source.html#l00106">anonymous_namespace{test_gui.cpp}::note()</a>, <a class="el" href="test__gui_8cpp_source.html#l00147">anonymous_namespace{test_gui.cpp}::ownCpuSets()</a>, <a class="el" href="_core_reservation_8cpp_source.html#l00077">gnss::CoreReservation::release()</a>, <a class="el" href="_core_reservation_8cpp_source.html#l00025">gnss::CoreReservation::reserve()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00757">testCoreReservation()</a>.</p>
+<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00100">anonymous_namespace{test_gui.cpp}::check()</a>, <a class="el" href="test__gui_8cpp_source.html#l00134">anonymous_namespace{test_gui.cpp}::defaultCpuSets()</a>, <a class="el" href="test__gui_8cpp_source.html#l00166">anonymous_namespace{test_gui.cpp}::guiCoreReserved()</a>, <a class="el" href="_core_reservation_8h_source.html#l00046">gnss::CoreReservation::isActive()</a>, <a class="el" href="test__gui_8cpp_source.html#l00174">anonymous_namespace{test_gui.cpp}::noCoreReserved()</a>, <a class="el" href="test__gui_8cpp_source.html#l00109">anonymous_namespace{test_gui.cpp}::note()</a>, <a class="el" href="test__gui_8cpp_source.html#l00150">anonymous_namespace{test_gui.cpp}::ownCpuSets()</a>, <a class="el" href="_core_reservation_8cpp_source.html#l00077">gnss::CoreReservation::release()</a>, <a class="el" href="_core_reservation_8cpp_source.html#l00025">gnss::CoreReservation::reserve()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00801">testCoreReservation()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00786">main_test_gui()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00757">testCoreReservation()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00830">main_test_gui()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00801">testCoreReservation()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -355,11 +396,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 if every check passed, 1 if any failed, 2 if the recording could not be copied </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00786">786</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="test__gui_8cpp_source.html#l00830">830</a> of file <a class="el" href="test__gui_8cpp_source.html">test_gui.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00092">anonymous_namespace{test_gui.cpp}::failures</a>, <a class="el" href="test__gui_8cpp_source.html#l00244">anonymous_namespace{test_gui.cpp}::fingerprint()</a>, <a class="el" href="test__gui_8cpp_source.html#l00786">main_test_gui()</a>, <a class="el" href="test__gui_8cpp_source.html#l00377">anonymous_namespace{test_gui.cpp}::testBatch()</a>, <a class="el" href="test__gui_8cpp_source.html#l00757">testCoreReservation()</a>, <a class="el" href="test__gui_8cpp_source.html#l00606">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="test__gui_8cpp_source.html#l00452">anonymous_namespace{test_gui.cpp}::testNextStart()</a>, <a class="el" href="test__gui_8cpp_source.html#l00490">anonymous_namespace{test_gui.cpp}::testReplay()</a>, <a class="el" href="test__gui_8cpp_source.html#l00548">anonymous_namespace{test_gui.cpp}::testStream()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00722">testWindowFits()</a>.</p>
+<p class="reference">References <a class="el" href="test__gui_8cpp_source.html#l00095">anonymous_namespace{test_gui.cpp}::failures</a>, <a class="el" href="test__gui_8cpp_source.html#l00247">anonymous_namespace{test_gui.cpp}::fingerprint()</a>, <a class="el" href="test__gui_8cpp_source.html#l00830">main_test_gui()</a>, <a class="el" href="test__gui_8cpp_source.html#l00380">anonymous_namespace{test_gui.cpp}::testBatch()</a>, <a class="el" href="test__gui_8cpp_source.html#l00801">testCoreReservation()</a>, <a class="el" href="test__gui_8cpp_source.html#l00609">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="test__gui_8cpp_source.html#l00760">testHelpMenu()</a>, <a class="el" href="test__gui_8cpp_source.html#l00455">anonymous_namespace{test_gui.cpp}::testNextStart()</a>, <a class="el" href="test__gui_8cpp_source.html#l00493">anonymous_namespace{test_gui.cpp}::testReplay()</a>, <a class="el" href="test__gui_8cpp_source.html#l00551">anonymous_namespace{test_gui.cpp}::testStream()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00725">testWindowFits()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00786">main_test_gui()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00830">main_test_gui()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
