@@ -1,3 +1,16 @@
+/// @file MainWindow.cpp
+/// @brief Implementation of MainWindow: wiring of actions and pages, batch runs on a worker thread, live mode.
+///
+/// The constructor wraps every page in a scroll area, builds the progress panel of the status bar, connects the
+/// actions, the pages and the signals of both receivers, and restores the settings and the window layout. The rest
+/// follows the two ways of processing:
+/// - batch run: startRun() -> worker thread (Receiver::run...) -> onProgress() and onStageCompleted() as it goes ->
+///   onRunFinished();
+/// - live run: startLive() -> onLiveSnapshot() at every update -> stopLive() or the end of the stream ->
+///   onLiveFinished() -> leaveLive().
+///
+/// captureScreenshots() drives either from the command line (--screenshots). See MainWindow.h for the threading rules.
+
 #include "MainWindow.h"
 #include "ui_MainWindow.h"
 
@@ -46,10 +59,14 @@ namespace gui {
 
 namespace {
 
-// 75.4 -> "1:15", 3725 -> "1:02:05"
+/// Formats a duration for the status bar as m:ss, or h:mm:ss from one hour on: 75.4 -> "1:15", 3725 -> "1:02:05".
+/// @param sec Duration in seconds; rounded to the nearest second, negative values show as "0:00".
+/// @return The text.
 QString formatDuration(double sec)
 {
     const int t = std::max(0, int(sec + 0.5));
+    // Minutes within the hour and two-digit seconds; from one hour on the hours go in front and the minutes get a
+    // leading zero ("2:05" -> "02:05")
     const QString ms = QStringLiteral("%1:%2").arg(t / 60 % 60).arg(t % 60, 2, 10, QLatin1Char('0'));
     return t >= 3600 ? QStringLiteral("%1:%2").arg(t / 3600).arg(ms.rightJustified(5, QLatin1Char('0'))) : ms;
 }
@@ -59,14 +76,18 @@ QString formatDuration(double sec)
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    // ---- Page tabs
     // Each page scrolls inside its tab. Otherwise the window could get no smaller than the tallest page, with the
     // toolbar, the log and the status bar around it: more than a laptop screen has. The scroll bars stay usable while a
     // live run switches the page itself off.
+    // Each tab's page is taken out and put back at the same index inside a new scroll area; the scroll area is named
+    // after the page ("overviewPageArea", ...) and owned by the tab widget once inserted.
     const int firstTab = ui->pages->currentIndex();
     for (int i = 0; i < ui->pages->count(); ++i) {
         QWidget* page = ui->pages->widget(i);
         const QString title = ui->pages->tabText(i);
         ui->pages->removeTab(i);
+        // Resizable: the page grows with the window, and scroll bars appear only below its minimum size
         auto* area = new QScrollArea;
         area->setObjectName(page->objectName() + QStringLiteral("Area"));
         area->setFrameShape(QFrame::NoFrame);
@@ -78,6 +99,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         ui->pages->insertTab(i, area, title);
     }
     ui->pages->setCurrentIndex(firstTab);
+    // Every page, in tab order. Each gets the receiver whose results it shows; setReceiver() also records the texts
+    // of the form, which clearContents() puts back.
     pages_ = {ui->overviewPage, ui->livePage, ui->rawSignalPage, ui->caCodePage, ui->acquisitionPage, ui->trackingPage,
               ui->bitSyncPage, ui->navMessagePage, ui->ephemerisPage, ui->satellitesPage, ui->measurementsPage,
               ui->positionPage};
@@ -96,9 +119,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->actionStartLive->setIcon(st->standardIcon(QStyle::SP_DriveNetIcon));
     ui->actionStop->setIcon(st->standardIcon(QStyle::SP_MediaStop));
     ui->actionAbout->setIcon(st->standardIcon(QStyle::SP_MessageBoxInformation));
+    // View menu: show or hide the processing log and the toolbar
     ui->menuView->addAction(ui->logDock->toggleViewAction());
     ui->menuView->addAction(ui->toolBar->toggleViewAction());
 
+    // ---- Status bar: a line of text while nothing runs, which stretches over the bar's width
     stageLabel_ = new QLabel(tr("Ready"));
     ui->statusbar->addWidget(stageLabel_, 1);
 
@@ -108,6 +133,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     grid->setContentsMargins(0, 2, 0, 2);
     grid->setHorizontalSpacing(8);
     grid->setVerticalSpacing(2);
+    // A bar of fixed size (220 px wide, one line of text high) with the percentage in its middle
     const auto makeBar = [this] {
         auto* bar = new QProgressBar;
         bar->setRange(0, 100);
@@ -115,11 +141,14 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         bar->setAlignment(Qt::AlignCenter);
         return bar;
     };
+    // A line of text beside a bar
     const auto makeText = [] {
         auto* text = new QLabel;
         text->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);   // long text must not widen the window
         return text;
     };
+    // Both captions as wide as the widest of "Overall" and the stage names, so the bars stay in place as the
+    // caption of the second row changes from stage to stage
     auto* overallCaption = new QLabel(tr("Overall"));
     stageCaption_ = new QLabel;
     int captionWidth = fontMetrics().horizontalAdvance(overallCaption->text());
@@ -131,6 +160,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     stageBar_ = makeBar();
     overallText_ = makeText();
     stageText_ = makeText();
+    // Row 0: the whole run; row 1: the stage being worked on. Column 2, the text, takes the spare width.
     grid->addWidget(overallCaption, 0, 0);
     grid->addWidget(overallBar_, 0, 1);
     grid->addWidget(overallText_, 0, 2);
@@ -140,9 +170,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     grid->setColumnStretch(2, 1);
     // The status bar makes room for the smallest height its widgets accept, which would cut off the second row
     progressPanel_->setMinimumHeight(progressPanel_->sizeHint().height());
-    progressPanel_->setVisible(false);
+    progressPanel_->setVisible(false);                 // shown by startRun() in place of stageLabel_
     ui->statusbar->addWidget(progressPanel_, 1);
 
+    // ---- Actions. Run all and 1 Acquire start from scratch; 2 Track, 3 Decode and 4 Solve keep what is readable.
     connect(ui->actionOpen, &QAction::triggered, this, &MainWindow::onOpen);
     connect(ui->actionClose, &QAction::triggered, this, &MainWindow::closeRecording);
     connect(ui->actionSettings, &QAction::triggered, this, &MainWindow::onSettings);
@@ -152,6 +183,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionDecode, &QAction::triggered, this, [this] { startRun(Receiver::StageDecoded, false); });
     connect(ui->actionSolve, &QAction::triggered, this, [this] { startRun(Receiver::StageSolved, false); });
     connect(ui->actionStartLive, &QAction::triggered, this, &MainWindow::startLive);
+    // Stop ends a live run, or asks a batch run to stop: the stage checks the cancel flag and returns early, and
+    // onRunFinished() follows when the worker thread ends
     connect(ui->actionStop, &QAction::triggered, this, [this] {
         if (liveMode()) {
             stopLive();
@@ -160,9 +193,11 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         rx_.cancel();
         onLog(tr("Stop requested"));
     });
+    // ---- The Live page's buttons and the Freeze Pages panel above the tabs (Freeze Pages, Stop Live, Refresh every)
     connect(ui->livePage, &LivePage::startRequested, this, &MainWindow::startLive);
     connect(ui->livePage, &LivePage::stopRequested, this, &MainWindow::stopLive);
     connect(ui->stopLiveButton, &QPushButton::clicked, this, &MainWindow::stopLive);
+    // Refresh every (ms) takes effect at once: the engine reads the period at each pass of its pipeline loop
     connect(ui->refreshSpin, &QSpinBox::valueChanged, this, [this](int ms) {
         rx_.settings.live.updateMs = ms;      // saved with the other settings when the window closes
         live_.setUpdatePeriod(ms);
@@ -170,12 +205,16 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->livePage, &LivePage::settingsRequested, this, &MainWindow::onSettings);
     connect(ui->livePage, &LivePage::prnSelected, this, &MainWindow::selectPrnEverywhere);
     connect(ui->freezeButton, &QPushButton::toggled, this, &MainWindow::updatePageAccess);
+    // In live mode only the page on view follows the snapshots, so a page is brought up to date when its tab is
+    // chosen (not while the pages are frozen)
     connect(ui->pages, &QTabWidget::currentChanged, this, [this] {
         if (liveMode() && !ui->freezeButton->isChecked()) refreshVisiblePage();
     });
+    // ---- Live engine: its signals come from its own threads (snapshotReady and finished from the pipeline thread)
     connect(&live_, &LiveEngine::logMessage, this, &MainWindow::onLog, Qt::QueuedConnection);
     connect(&live_, &LiveEngine::snapshotReady, this, &MainWindow::onLiveSnapshot, Qt::QueuedConnection);
     connect(&live_, &LiveEngine::finished, this, &MainWindow::onLiveFinished, Qt::QueuedConnection);
+    // ---- Exports (handled by the Position page), help, and a satellite chosen on the Overview
     connect(ui->actionExportCsv, &QAction::triggered, ui->positionPage, &PositionPage::exportCsv);
     connect(ui->actionExportKml, &QAction::triggered, ui->positionPage, &PositionPage::exportKml);
     connect(ui->actionAbout, &QAction::triggered, this, &MainWindow::onAbout);
@@ -183,16 +222,21 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionAlgorithms, &QAction::triggered, this, [this] { openHelp(QStringLiteral("how-it-works.html")); });
     connect(ui->overviewPage, &OverviewPage::prnSelected, this, &MainWindow::selectPrnEverywhere);
 
+    // ---- Batch receiver: signals mostly from the worker thread and the thread pool, so queued to the GUI thread
     connect(&rx_, &Receiver::logMessage, this, &MainWindow::onLog, Qt::QueuedConnection);
     connect(&rx_, &Receiver::progressChanged, this, &MainWindow::onProgress, Qt::QueuedConnection);
     connect(&rx_, &Receiver::stageCompleted, this, &MainWindow::onStageCompleted, Qt::QueuedConnection);
 
+    // ---- Saved receiver settings and window layout (written by closeEvent()). On the first start the window takes
+    // the form's size (1600 x 1000 in MainWindow.ui) cut to 90 % of the screen's free area, and the log dock about
+    // six lines of text.
     QSettings qs;
     rx_.settings.load(qs);
     if (!restoreGeometry(qs.value("window/geometry").toByteArray()))
-        resize(size().boundedTo(screen()->availableGeometry().size() * 0.9));   // first start: the form's size, if it fits
+        resize(size().boundedTo(screen()->availableGeometry().size() * 0.9));   // first start: form size, if it fits
     if (!restoreState(qs.value("window/state").toByteArray()))
         resizeDocks({ui->logDock}, {fontMetrics().lineSpacing() * 6}, Qt::Vertical);   // the pages get the room
+    // Nothing is open yet: actions to match, and every page in its empty state
     updateActions();
     refreshPages(-1);
 }
@@ -204,11 +248,14 @@ MainWindow::~MainWindow()
 
 void MainWindow::openInitialFile(const QString& commandLinePath)
 {
+    // 1. The file named on the command line
     if (!commandLinePath.isEmpty() && openFile(commandLinePath)) return;
+    // 2. The last recording opened, if it is still there
     QSettings qs;
     const QString last = qs.value("lastFile").toString();
     if (!last.isEmpty() && QFileInfo::exists(last) && openFile(last)) return;
-    // Look for a recording next to (or a few levels above) the executable and in the working directory
+    // 3. Look for a recording next to (or a few levels above) the executable and in the working directory
+    // (the program's directory and up to four above it). The search is skipped if the user closed the recording.
     QStringList dirs{QDir::currentPath()};
     QDir d(QCoreApplication::applicationDirPath());
     for (int i = 0; i < 5; ++i) {
@@ -216,6 +263,9 @@ void MainWindow::openInitialFile(const QString& commandLinePath)
         if (!d.cdUp()) break;
     }
     if (qs.contains("lastFile") && last.isEmpty()) dirs.clear();    // closed by the user: stay empty
+    // The first directory that has one gives its smallest .bin file over 10 MiB (QDir::Size lists the largest first,
+    // Reversed the smallest). Both name patterns feed one list, so a name holding fs and IF is not preferred to any
+    // other .bin file. Only that file is tried, whether or not it opens.
     for (const QString& dir : dirs) {
         const QFileInfoList files = QDir(dir).entryInfoList({"*fs*if*.bin", "*.bin"}, QDir::Files, QDir::Size | QDir::Reversed);
         for (const QFileInfo& f : files)
@@ -224,18 +274,21 @@ void MainWindow::openInitialFile(const QString& commandLinePath)
                 return;
             }
     }
+    // Nothing found: tell the user how to open one
     onLog(tr("Use File > Open to load a recording. Sampling and IF frequencies are read from file names such as "
              "\"...-fs38_192-if9_55.bin\" (MHz)."));
 }
 
 bool MainWindow::openFile(const QString& path)
 {
+    // The receiver's source and results must not change under a batch or live run
     if (worker_ || liveMode()) return false;
     QString err;
     if (!rx_.openFile(path, &err)) {
         QMessageBox::warning(this, tr("Open recording"), err);
         return false;
     }
+    // Receiver::openFile() dropped every result: no stage is readable, and every page is refreshed (emptied)
     setReadableStage(Receiver::StageNone);
     QSettings().setValue("lastFile", path);
     setWindowTitle(tr("Software GPS Receiver - %1").arg(QFileInfo(path).fileName()));
@@ -247,6 +300,7 @@ bool MainWindow::openFile(const QString& path)
 
 void MainWindow::onOpen()
 {
+    // Start in the folder of the last file chosen here, else in that of the recording named in the settings
     QSettings qs;
     const QString dir = qs.value("lastDir", QFileInfo(rx_.settings.fileName).absolutePath()).toString();
     const QString fn = QFileDialog::getOpenFileName(this, tr("Open recorded IF samples"), dir,
@@ -259,13 +313,17 @@ void MainWindow::onOpen()
 void MainWindow::closeRecording()
 {
     if (worker_ || liveMode()) return;
+    // Name for the log, taken before the source forgets it
     const QString name = rx_.source.isLive() ? tr("the live stream") : QFileInfo(rx_.source.path()).fileName();
+    // Free the memory: the live engine's sample buffer and kept state, the receiver's samples and results
     live_.release();
     rx_.closeFile();
     pendingAcq_ = AcquisitionOutput();
     havePendingAcq_ = false;
     setReadableStage(Receiver::StageNone);
+    // Back to the empty form: plots, tables and the texts pages rewrote (PageBase::clearContents())
     for (PageBase* p : pages_) p->clearContents();
+    // Saved empty (not removed): openInitialFile() then opens nothing at the next start
     QSettings().setValue("lastFile", QString());
     setWindowTitle(tr("Software GPS Receiver"));
     stageLabel_->setText(tr("Ready"));
@@ -280,10 +338,13 @@ void MainWindow::onSettings()
     SettingsDialog dlg(rx_.settings, this);
     if (dlg.exec() != QDialog::Accepted) return;
     const ReceiverSettings ns = dlg.settings();
+    // The sample format and the bytes skipped at the start change how the recording is read, so it is opened again.
+    // A live stream left open by a radio run is not a file and is never reopened.
     const bool reopen = rx_.source.isOpen() && !rx_.source.isLive() && (ns.format != rx_.settings.format || ns.skipBytes != rx_.settings.skipBytes);
     rx_.settings = ns;
     QSettings qs;
     rx_.settings.save(qs);
+    // Either way the results no longer match the settings and are dropped (reopen() drops them too)
     if (reopen) {
         QString err;
         if (!rx_.reopen(&err)) QMessageBox::warning(this, tr("Settings"), err);
@@ -299,17 +360,23 @@ void MainWindow::onSettings()
 void MainWindow::startRun(int target, bool fromScratch)
 {
     if (worker_ || liveMode()) return;
+    // No recording yet: ask for one, and give up if none was chosen
     if (!rx_.source.isOpen()) {
         onOpen();
         if (!rx_.source.isOpen()) return;
     }
     // first stage that must be (re)computed
+    // (the stage after the last readable one, or the target itself when the user asks for an earlier stage again)
     int from = fromScratch ? int(Receiver::StageAcquired) : std::min(target, readableStage() + 1);
     from = std::max(from, int(Receiver::StageAcquired));
+    // The worker will rewrite the results of 'from' and later stages: the receiver forgets them and the pages stop
+    // reading them before the thread starts. The pages are refreshed so they no longer show them either.
     rx_.invalidateFrom(from);
     setReadableStage(from - 1);
     refreshPages(-1);
     setWorkerRunning(true);
+    // The worker calls the run function of the target stage; it runs the earlier stages it still lacks first. Its
+    // signals (progress, stage completed, log) reach this window queued; QThread::finished ends the run here.
     worker_ = QThread::create([this, target] {
         switch (target) {
         case Receiver::StageAcquired: rx_.runAcquisition(); break;
@@ -319,6 +386,7 @@ void MainWindow::startRun(int target, bool fromScratch)
         }
     });
     connect(worker_, &QThread::finished, this, &MainWindow::onRunFinished);
+    // The progress panel replaces the status line until onRunFinished()
     overallBar_->setValue(0);
     stageBar_->setValue(0);
     stageCaption_->setText(Receiver::stageName(from));
@@ -327,21 +395,26 @@ void MainWindow::startRun(int target, bool fromScratch)
     stageLabel_->setVisible(false);
     progressPanel_->setVisible(true);
     runTimer_.start();
-    updateActions();
+    updateActions();                  // worker_ is set: only Stop of the processing actions stays enabled
     worker_->start();
 }
 
 void MainWindow::onRunFinished()
 {
+    // The thread has ended; its object goes once control is back in the event loop
     worker_->deleteLater();
     worker_ = nullptr;
     setWorkerRunning(false);
     progressPanel_->setVisible(false);
     stageLabel_->setVisible(true);
+    // onStageCompleted() has normally raised the readable stage already; in any case whatever stage the receiver
+    // reached is readable now that no thread writes to it
     if (rx_.stage() > readableStage()) setReadableStage(rx_.stage());
     const QString took = formatDuration(runTimer_.elapsed() / 1000.0);
     stageLabel_->setText(rx_.isCancelled() ? tr("Stopped after %1").arg(took)
                                            : tr("Finished (stage %1 of 4) in %2").arg(readableStage()).arg(took));
+    // The Overview and the stage 4 pages tell why no position was solved only once no worker runs (they test
+    // workerRunning()), so they are refreshed again now
     ui->overviewPage->refresh();
     refreshPages(Receiver::StageSolved);
     updateActions();
@@ -349,6 +422,8 @@ void MainWindow::onRunFinished()
 
 void MainWindow::onStageCompleted(int stage)
 {
+    // This stage's results are final: the later stages of the run only read them. The Overview (a stage 0 page) sums
+    // up every stage, so it is refreshed as well.
     if (stage > readableStage()) setReadableStage(stage);
     refreshPages(stage);
     ui->overviewPage->refresh();
@@ -358,13 +433,17 @@ void MainWindow::startLive()
 {
     if (worker_ || liveMode()) return;
     live_.stop();                     // threads of a run that ended by itself
+    // A replay needs a recording: ask for one if none is open, or if the source is still a radio's stream
     if (rx_.settings.live.source == LiveSourceKind::Replay && (!rx_.source.isOpen() || rx_.source.isLive())) {
         onOpen();
         if (!rx_.source.isOpen() || rx_.source.isLive()) return;
     }
+    // Start from nothing: the snapshots will fill the results in again
     rx_.resetResults();
     setReadableStage(Receiver::StageNone);
     ui->livePage->clearContents();
+    // The engine switches rx_.source to the live stream (or to paced reading of the recording) and reads it from its
+    // own threads until stopped
     QString err;
     if (!live_.start(rx_.settings, &rx_.source, &err)) {
         ui->livePage->setMessage(tr("Could not start"));
@@ -376,12 +455,16 @@ void MainWindow::startLive()
         updateActions();
         return;
     }
+    // Live mode: pages read-only (updateActions() -> updatePageAccess()), plots keep a view the user zoomed to
     setLiveMode(true);
     PlotWidget::setKeepUserView(true);
+    // Refresh every shows the period from the settings; blocked so that this does not echo back to the engine
     {
         const QSignalBlocker block(ui->refreshSpin);
         ui->refreshSpin->setValue(rx_.settings.live.updateMs);
     }
+    // What the Overview shows in place of the file name; empty for a replay (the recording's name is shown) and for
+    // the HackRF and the Signal Hound
     rx_.liveDescription = rx_.settings.live.source == LiveSourceKind::GpsSim ? tr("Live stream from GPSSim at %1").arg(rx_.settings.live.tcpHost)
                           : rx_.settings.live.source == LiveSourceKind::Usrp ? tr("Live stream from %1").arg(rx_.settings.live.deviceArgs)
                                                                            : QString();
@@ -389,6 +472,7 @@ void MainWindow::startLive()
     ui->livePage->setMessage(tr("Starting..."));
     showPage(ui->livePage);
     stageLabel_->setText(tr("Live"));
+    // Every page shows the (empty) results once; from here on only the page on view follows the snapshots
     refreshPages(-1);
     updateActions();
 }
@@ -396,28 +480,36 @@ void MainWindow::startLive()
 void MainWindow::stopLive()
 {
     if (!liveMode()) return;
+    // Blocks until the engine's threads have ended; the pipeline thread publishes its final snapshot and emits
+    // finished on the way out
     live_.stop();                     // onLiveFinished follows with the final snapshot
 }
 
 void MainWindow::onLiveSnapshot()
 {
+    // Several snapshotReady signals may be queued: the first call takes the newest snapshot, later ones find none
     LiveSnapshot snap;
     if (!live_.takeSnapshot(snap)) return;
     const LiveStatus status = snap.status;
     const bool frozen = ui->freezeButton->isChecked() && status.running;   // the last snapshot of a run is always shown
+    // The Live page's state line and signal history follow the stream even while frozen
     ui->livePage->setStatus(status, snap.channels, frozen);
     if (frozen) {
+        // A snapshot carries acquisition results only when they changed: keep the newest for when the pages follow
+        // again, and drop the rest
         if (snap.hasAcq) {
             pendingAcq_ = std::move(snap.acq);
             havePendingAcq_ = true;
         }
         return;
     }
+    // Acquisition results held back while frozen go in with this snapshot, unless it brings newer ones
     if (havePendingAcq_ && !snap.hasAcq) {
         snap.acq = std::move(pendingAcq_);
         snap.hasAcq = true;
     }
     havePendingAcq_ = false;
+    // The snapshot replaces the receiver's results here in the GUI thread, so the pages may read up to its stage
     const int stage = snap.stage;
     rx_.applyLiveSnapshot(std::move(snap));
     setReadableStage(stage);
@@ -426,6 +518,7 @@ void MainWindow::onLiveSnapshot()
 
 void MainWindow::refreshVisiblePage()
 {
+    // Timed: the status bar shows how long the page took to refresh
     QElapsedTimer t;
     t.start();
     if (auto* p = qobject_cast<PageBase*>(pageAt(ui->pages->currentIndex()))) p->refresh();
@@ -435,9 +528,11 @@ void MainWindow::refreshVisiblePage()
 void MainWindow::onLiveFinished(const QString& reason)
 {
     liveReason_ = reason;
+    // Join the engine's threads (needed when the run ended by itself; after stopLive() there is nothing left to join)
     live_.stop();
     onLiveSnapshot();                 // whatever arrived last
     leaveLive();
+    // Set after leaveLive(), whose page refresh writes the refresh time into the status line
     ui->livePage->setMessage(tr("Stopped: %1").arg(reason));
     stageLabel_->setText(tr("Live stopped: %1").arg(reason));
 }
@@ -447,13 +542,16 @@ void MainWindow::leaveLive()
     setLiveMode(false);
     PlotWidget::setKeepUserView(false);
     ui->livePage->setRunning(false);
+    // Unchecking emits toggled -> updatePageAccess(): with live mode off it hides the panel and enables the pages
     ui->freezeButton->setChecked(false);
+    // The page on view, once more with live mode off
     refreshVisiblePage();
     updateActions();
 }
 
 void MainWindow::refreshPages(int stage)
 {
+    // Stage 0 pages (Overview, Live, Raw signal, C/A codes) are refreshed only when every page is
     QApplication::setOverrideCursor(Qt::WaitCursor);
     for (PageBase* p : pages_)
         if (stage < 0 || p->stage() == stage) p->refresh();
@@ -462,11 +560,12 @@ void MainWindow::refreshPages(int stage)
 
 void MainWindow::updateActions()
 {
+    // busy: a batch run or a live run owns the receiver, so nothing may change its source, settings or results
     const bool live = liveMode();
     const bool busy = worker_ != nullptr || live;
     const bool open = rx_.source.isOpen() && !rx_.source.isLive();   // the batch stages need a whole recording
     ui->actionOpen->setEnabled(!busy);
-    ui->actionClose->setEnabled(!busy && rx_.source.isOpen());
+    ui->actionClose->setEnabled(!busy && rx_.source.isOpen());      // also closes a stream left by a radio run
     ui->actionSettings->setEnabled(!busy);
     ui->actionStartLive->setEnabled(!busy);
     ui->actionRunAll->setEnabled(!busy && open);
@@ -475,6 +574,7 @@ void MainWindow::updateActions()
     ui->actionDecode->setEnabled(!busy && open);
     ui->actionSolve->setEnabled(!busy && open);
     ui->actionStop->setEnabled(busy);
+    // The Position page exports the solutions; only when they are complete and nothing replaces them
     const bool solved = !busy && readableStage() >= Receiver::StageSolved;
     ui->actionExportCsv->setEnabled(solved);
     ui->actionExportKml->setEnabled(solved);
@@ -490,12 +590,15 @@ void MainWindow::updatePageAccess()
     const bool live = liveMode();
     const bool frozen = ui->freezeButton->isChecked();
     ui->freezePanel->setVisible(live);
+    // The button's style sheet in MainWindow.ui colours it green, and red while checked (frozen)
     ui->freezeButton->setText(frozen ? tr("Pages Freezed") : tr("Freeze Pages"));
+    // Pages sit in scroll areas that stay enabled, so a read-only page can still be scrolled
     for (PageBase* p : pages_) p->setInteractive(!live || frozen);
 }
 
 void MainWindow::onLog(const QString& text)
 {
+    // Each line starts with the time of day, to the millisecond; the log is plain text
     ui->logView->appendPlainText(QStringLiteral("[%1] %2").arg(QDateTime::currentDateTime().toString("hh:mm:ss.zzz"), text));
 }
 
@@ -505,6 +608,8 @@ void MainWindow::onProgress(const RunProgress& p)
     overallBar_->setValue(p.overallPercent);
     stageBar_->setValue(p.stagePercent);
     stageCaption_->setText(p.stage);
+    // Row 1: "Step 2 of 4: Tracking  -  elapsed 0:12, about 1:05 left"; the receiver gives a negative remaining time
+    // until it can estimate one. Row 2: what the stage is doing, in full in the tooltip as the label may cut it off.
     const QString left = p.remainingSec >= 0 ? tr("about %1 left").arg(formatDuration(p.remainingSec)) : tr("estimating the time left");
     overallText_->setText(tr("Step %1 of %2: %3  -  elapsed %4, %5")
                               .arg(p.step).arg(p.steps).arg(p.stage, formatDuration(p.elapsedSec), left));
@@ -519,12 +624,14 @@ void MainWindow::selectPrnEverywhere(int prn)
     ui->bitSyncPage->selectPrn(prn);
     ui->navMessagePage->selectPrn(prn);
     ui->satellitesPage->selectPrn(prn);
+    // Tracking shows the most about one satellite; before tracking results exist, Acquisition does
     showPage(readableStage() >= Receiver::StageTracked ? static_cast<QWidget*>(ui->trackingPage)
                                                         : static_cast<QWidget*>(ui->acquisitionPage));
 }
 
 QWidget* MainWindow::pageAt(int tab) const
 {
+    // widget() is nullptr for an index out of range, and the cast of nullptr is nullptr
     auto* area = qobject_cast<QScrollArea*>(ui->pages->widget(tab));
     return area ? area->widget() : nullptr;
 }
@@ -540,6 +647,7 @@ void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool us
     if (!rx_.source.isOpen() && !usrp) return;
     QDir().mkpath(dir);
     if (liveSeconds > 0) {
+        // Live: run for liveSeconds while a local event loop delivers the snapshots to this window
         rx_.settings.live.source = usrp ? LiveSourceKind::Usrp : LiveSourceKind::Replay;
         startLive();
         QEventLoop loop;
@@ -548,6 +656,7 @@ void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool us
     } else {
         // Same threaded path as "Run all", including the per-stage page refreshes
         startRun(Receiver::StageSolved, true);
+        // A local event loop runs until the worker ends; onRunFinished() was connected first, so it has run by then
         if (worker_ && !worker_->isFinished()) {
             QEventLoop loop;
             connect(worker_, &QThread::finished, &loop, &QEventLoop::quit);
@@ -555,7 +664,10 @@ void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool us
         }
     }
     QCoreApplication::processEvents();
+    // A tab title as part of a file name: "Bit sync && data bits" -> "Bit_sync__data_bits", "C/A codes" -> "C-A_codes"
     auto safe = [](QString s) { return s.replace('&', "").replace('/', '-').replace(' ', '_'); };
+    // Every tab, and every sub-tab of a page that has a tab widget of its own; events are processed after each
+    // switch so that the page shows (and, in live mode, refreshes) before it is grabbed
     int shot = 0;
     for (int i = 0; i < ui->pages->count(); ++i) {
         ui->pages->setCurrentIndex(i);
@@ -573,11 +685,13 @@ void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool us
                 QTimer::singleShot(1200, &loop, &QEventLoop::quit);
                 loop.exec();
             }
+            // The whole window, with toolbar, log and status bar, as it stands
             grab().save(QDir(dir).filePath(name + QStringLiteral(".png")));
         }
         if (sub) sub->setCurrentIndex(0);
     }
     ui->pages->setCurrentIndex(0);
+    // End the live run; processing events delivers the queued finished signal to onLiveFinished()
     if (liveSeconds > 0) {
         stopLive();
         QCoreApplication::processEvents();
@@ -591,6 +705,7 @@ void MainWindow::onSetupGuide()
 
 void MainWindow::openHelp(const QString& topic)
 {
+    // hh.exe opens a page inside a .chm with the syntax "file.chm::/page.html". It runs as a process of its own.
     const QString chm = QDir::toNativeSeparators(QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("SoftGpsReceiver.chm")));
     if (!QFileInfo::exists(chm) || !QProcess::startDetached(QStringLiteral("hh.exe"), {chm + QStringLiteral("::/") + topic}))
         QMessageBox::warning(this, tr("Help"), tr("Could not open %1. Building it needs Microsoft HTML Help Workshop.").arg(chm));
@@ -598,6 +713,7 @@ void MainWindow::openHelp(const QString& topic)
 
 void MainWindow::onAbout()
 {
+    // Rich text; %1 is the Qt version the program was compiled with
     QMessageBox::about(this, tr("About Software GPS Receiver"),
                        tr("<h3>Software GPS Receiver</h3>"
                           "<p>A GPS L1 C/A and Galileo E1 receiver for recorded IF samples or a live USRP, built to expose every "
@@ -612,11 +728,14 @@ void MainWindow::onAbout()
 
 void MainWindow::closeEvent(QCloseEvent* e)
 {
+    // No thread may use the receiver after this: the live engine's threads are joined, and a batch run is told to
+    // stop and waited for (the window stays until its stage notices the cancel flag)
     live_.stop();
     if (worker_) {
         rx_.cancel();
         worker_->wait();
     }
+    // Restored by the constructor at the next start; the settings include Refresh every (live.updateMs)
     QSettings qs;
     qs.setValue("window/geometry", saveGeometry());
     qs.setValue("window/state", saveState());

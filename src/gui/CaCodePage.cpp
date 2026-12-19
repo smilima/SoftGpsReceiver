@@ -1,3 +1,12 @@
+/// @file CaCodePage.cpp
+/// @brief Implementation of the C/A codes tab.
+///
+/// buildTable() verifies all 32 codes once: the first ten chips against the octal values of IS-GPS-200 Table 3-Ia,
+/// the G2 phase-selector (tap) generation against the equivalent G2 delay generation, and the correlation bounds of
+/// Gold codes from FFT circular correlations of every pair. updatePlots() draws one code's chips with its G1 and G2i
+/// sequences, its autocorrelation and a cross-correlation, the correlation peak as it looks at the receiver's
+/// sampling rate, and the line spectrum of one code period under its sinc^2 envelope.
+
 #include "CaCodePage.h"
 #include "ui_CaCodePage.h"
 #include "DataTable.h"
@@ -15,11 +24,14 @@ namespace gui {
 CaCodePage::CaCodePage(QWidget* parent) : PageBase(parent), ui(new Ui::CaCodePage)
 {
     ui->setupUi(this);
+    // The plots get 3/5 of the height, the table 2/5
     ui->splitter->setStretchFactor(0, 3);
     ui->splitter->setStretchFactor(1, 2);
+    // One row per PRN 1..32; correlation values are integer sums of +/-1 chip products over 1023 chips
     ui->codeTable->setColumns({tr("PRN"), tr("G2 taps"), tr("G2 delay (chips)"), tr("First 10 chips (octal)"), tr("ICD octal"),
                                tr("ICD check"), tr("Tap = delay method"), tr("Ones"), tr("Zeros"),
                                tr("Max |autocorr sidelobe|"), tr("Max |cross-corr|"), tr("Worst partner")});
+    // A click on a row shows that PRN; the spin box change redraws the plots
     connect(ui->codeTable, &QTableWidget::cellClicked, this, [this](int r, int) {
         const QVariant k = ui->codeTable->keyOfRow(r);
         if (k.isValid()) ui->prnASpin->setValue(k.toInt());
@@ -44,7 +56,8 @@ void CaCodePage::buildTable()
 {
     DataTable* table_ = ui->codeTable;
     tableBuilt_ = true;
-    // FFT-based circular correlations of all code pairs
+    // ---- FFT-based circular correlations of all code pairs. First the spectrum of each code's +/-1 chips
+    // (index = PRN; 1023 points, so Fft uses Bluestein's algorithm)
     Fft fft(kCaCodeLength);
     std::vector<std::vector<cplx>> spec(33);
     for (int p = 1; p <= 32; ++p) {
@@ -54,6 +67,9 @@ void CaCodePage::buildTable()
         fft.forward(x);
         spec[size_t(p)] = x;
     }
+    // ---- every pair a <= b: correlation over all 1023 lags = IFFT(A * conj(B)); its largest magnitude is the
+    // autocorrelation sidelobe (a == b, lag 0 left out) or the cross-correlation, kept for both codes with the
+    // partner that produced it. Gold codes of this length stay within 65 (values -1, -65 and +63)
     int maxAuto[33] = {}, maxCross[33] = {}, worst[33] = {};
     std::vector<cplx> y(kCaCodeLength);
     for (int a = 1; a <= 32; ++a) {
@@ -67,6 +83,8 @@ void CaCodePage::buildTable()
             if (m > maxCross[b]) { maxCross[b] = m; worst[b] = a; }
         }
     }
+    // ---- one row per PRN. The first ten chips (octal) come from the tap-generated code and must equal the value
+    // published in the ICD; the delay method must give the same 1023 chips
     table_->beginFill(32);
     for (int p = 1; p <= 32; ++p) {
         const int r = p - 1;
@@ -78,7 +96,7 @@ void CaCodePage::buildTable()
         for (auto b : bits) ones += b;
         table_->setNum(r, 0, p, 0);
         table_->setKey(r, p);
-        table_->setText(r, 1, QStringLiteral("%1 ⊕ %2").arg(ci.tap1).arg(ci.tap2));
+        table_->setText(r, 1, QStringLiteral("%1 ⊕ %2").arg(ci.tap1).arg(ci.tap2));   // the two G2 stages XORed
         table_->setNum(r, 2, ci.g2Delay, 0);
         table_->setText(r, 3, QString::number(oct, 8));
         table_->setText(r, 4, QString::number(ci.icdOctal, 8));
@@ -108,7 +126,8 @@ void CaCodePage::updatePlots()
     const auto g1 = CaCode::g1Sequence();
     const auto bitsA = CaCode::bits(a);
 
-    // sequences
+    // ---- sequences: the first n chips of the code (+/-1), with G1 drawn around +3 and G2i around +6 (logic 0 up).
+    // G2i, the delayed G2 sequence of this PRN, is recovered as G1 XOR C/A since C/A = G1 XOR G2i
     seq_->clear();
     seq_->setLabels(tr("PRN %1: first %2 chips (logic 0 -> +1, 1 -> -1)").arg(a).arg(n), tr("Chip"), QString());
     QVector<double> x(n), yc(n), y1(n), y2(n);
@@ -122,7 +141,8 @@ void CaCodePage::updatePlots()
     seq_->addSeries(tr("G1 (offset +3)"), x, y1, PlotWidget::Steps, QColor(44, 160, 44), 1.2);
     seq_->addSeries(tr("G2i (offset +6)"), x, y2, PlotWidget::Steps, QColor(214, 39, 40), 1.2);
 
-    // autocorrelation
+    // ---- autocorrelation R(k) for lags -511..+511 chips (the circular correlation is periodic in 1023), with the two
+    // sidelobe bounds +63 and -65 dotted
     const auto ac = CaCode::circularCorrelation(ca, ca);
     QVector<double> lx, ly;
     for (int k = -511; k <= 511; ++k) { lx << k; ly << ac[size_t((k + kCaCodeLength) % kCaCodeLength)]; }
@@ -132,6 +152,7 @@ void CaCodePage::updatePlots()
     auto_->addHLine(63, QColor(214, 39, 40), "63", Qt::DotLine);
     auto_->addHLine(-65, QColor(214, 39, 40), "-65", Qt::DotLine);
 
+    // ---- cross-correlation with the second PRN over lags 0..1022 chips, with the same bounds
     const auto cc = CaCode::circularCorrelation(ca, cb);
     QVector<double> cx, cy;
     for (int k = 0; k < kCaCodeLength; ++k) { cx << k; cy << cc[size_t(k)]; }
@@ -141,13 +162,17 @@ void CaCodePage::updatePlots()
     cross_->addHLine(63, QColor(214, 39, 40), "63", Qt::DotLine);
     cross_->addHLine(-65, QColor(214, 39, 40), "-65", Qt::DotLine);
 
-    // correlation triangle at the receiver sampling rate
+    // ---- correlation triangle at the receiver sampling rate: one code period sampled at fs (sample i holds chip
+    // floor(i * 1.023 MHz / fs)), circularly correlated with itself for lags of up to two chips either side,
+    // normalised to 1 at lag 0; x in chips. The ideal curve is the autocorrelation of a 1023-chip maximal-length
+    // sequence: 1 - |d| (1 + 1/1023) within a chip, -1/1023 beyond. The vertical lines show the GPS tracking loop's
+    // early (E) and late (L) replica offsets (ReceiverSettings::dllSpacing)
     const double fs = rx_->settings.samplingFreq;
     const int N = rx_->settings.samplesPerCode();
     std::vector<float> s(static_cast<size_t>(N));
     for (int i = 0; i < N; ++i) s[size_t(i)] = ca[size_t(int(std::floor(i * kCaChipRate / fs)) % kCaCodeLength)];
-    const double spc = fs / kCaChipRate;
-    const int maxLag = int(std::ceil(2.0 * spc));
+    const double spc = fs / kCaChipRate;                 // samples per chip
+    const int maxLag = int(std::ceil(2.0 * spc));        // two chips, in samples
     QVector<double> tx, ty;
     for (int k = -maxLag; k <= maxLag; ++k) {
         double acc = 0;
@@ -166,7 +191,10 @@ void CaCodePage::updatePlots()
     tri_->addVLine(-rx_->settings.dllSpacing, QColor(44, 160, 44), tr("L"), Qt::DotLine);
     tri_->addVLine(rx_->settings.dllSpacing, QColor(44, 160, 44), tr("E"), Qt::DotLine);
 
-    // spectrum of the sampled code: 1 kHz line spectrum under a sinc^2 envelope
+    // ---- spectrum of the sampled code: 1 kHz line spectrum under a sinc^2 envelope. The N-point FFT of the sampled
+    // period has bins fs / N apart, about 1 kHz, the code's repetition rate, so each bin holds one spectral line.
+    // Power |X|^2 / N^2 (all lines together give the mean power of the +/-1 chips, 1), in dB, within +/-3 MHz (or the
+    // Nyquist band if narrower)
     Fft f(N);
     std::vector<cplx> X(static_cast<size_t>(N));
     for (int i = 0; i < N; ++i) X[size_t(i)] = cplx(s[size_t(i)], 0);
@@ -177,8 +205,9 @@ void CaCodePage::updatePlots()
         const double fr = k * fs / N;
         fx << fr / 1e6;
         const double p = std::norm(X[size_t((k + N) % N)]) / (double(N) * N);
-        fy << 10 * std::log10(std::max(p, 1e-12));
+        fy << 10 * std::log10(std::max(p, 1e-12));     // floor at -120 dB
     }
+    // Envelope: power per 1 kHz line of a random +/-1 code, sinc^2(pi f / 1.023 MHz) / 1023, every 5 kHz
     for (double fr = -3e6; fr <= 3e6; fr += 5e3) {
         const double xx = kPi * fr / kCaChipRate;
         const double sinc = std::fabs(xx) < 1e-12 ? 1.0 : std::sin(xx) / xx;

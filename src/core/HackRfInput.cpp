@@ -1,3 +1,11 @@
+/// @file HackRfInput.cpp
+/// @brief HackRfInput: a HackRF One through libhackrf, loaded at run time with QLibrary.
+///
+/// The program is not built against libhackrf: it declares the few values and the transfer structure of hackrf.h it
+/// needs (below), loads hackrf.dll when live mode starts and resolves each function by name. libhackrf delivers the
+/// 8-bit I/Q samples to onTransfer() on a thread of its own; they are scaled to int16 there and written to the ring.
+/// Because libhackrf reports nothing when the device is unplugged, a watchdog thread fails the input when samples
+/// stop arriving.
 #include "LiveInput.h"
 
 #include <QCoreApplication>
@@ -17,44 +25,50 @@ namespace {
 // ---------------------------------------------------------------------------
 // The part of libhackrf's hackrf.h used here. It has kept these since 2018. GPSSim's HackRfOutput.cpp uses the same.
 // ---------------------------------------------------------------------------
+/// HACKRF_SUCCESS and HACKRF_TRUE.
+///@{
 constexpr int kSuccess = 0, kTrue = 1;
+///@}
 
+/// The layout of libhackrf's hackrf_transfer: one block of samples handed to the receive callback.
 struct Transfer
 {
-    void* device;
-    uint8_t* buffer;
-    int buffer_length;
-    int valid_length;
-    void* rx_ctx;
-    void* tx_ctx;
+    void* device;          ///< the hackrf_device that received it
+    uint8_t* buffer;       ///< the samples: interleaved int8 I, Q
+    int buffer_length;     ///< bytes of room in buffer
+    int valid_length;      ///< bytes of samples in buffer (2 per complex sample)
+    void* rx_ctx;          ///< the context given to hackrf_start_rx: the HackRfInput
+    void* tx_ctx;          ///< transmit context, unused here
 };
 
 } // namespace
 
+/// The libhackrf functions used, resolved by name from the loaded hackrf.dll by HackRfInput::open(). Each member is
+/// the hackrf_ function of the same name (open_by_serial is hackrf_open_by_serial, and so on).
 struct HackRfInput::Api
 {
-    QLibrary lib;
-    int (*init)() = nullptr;
-    int (*exit)() = nullptr;
-    int (*open_by_serial)(const char*, void**) = nullptr;
-    int (*close)(void*) = nullptr;
-    int (*start_rx)(void*, int (*)(void*), void*) = nullptr;
-    int (*stop_rx)(void*) = nullptr;
-    int (*is_streaming)(void*) = nullptr;
-    int (*set_freq)(void*, uint64_t) = nullptr;
-    int (*set_sample_rate)(void*, double) = nullptr;
-    int (*set_baseband_filter_bandwidth)(void*, uint32_t) = nullptr;
-    uint32_t (*compute_baseband_filter_bw)(uint32_t) = nullptr;
-    int (*set_amp_enable)(void*, uint8_t) = nullptr;
-    int (*set_lna_gain)(void*, uint32_t) = nullptr;
-    int (*set_vga_gain)(void*, uint32_t) = nullptr;
-    int (*set_antenna_enable)(void*, uint8_t) = nullptr;
-    const char* (*error_name)(int) = nullptr;
-    int (*board_id_read)(void*, uint8_t*) = nullptr;
-    const char* (*board_id_name)(int) = nullptr;
-    int (*version_string_read)(void*, char*, uint8_t) = nullptr;
-    int (*get_clkin_status)(void*, uint8_t*) = nullptr;     // optional, like the one below
-    const char* (*library_version)() = nullptr;
+    QLibrary lib;                                                     ///< hackrf.dll, once loaded
+    int (*init)() = nullptr;                                          ///< starts libhackrf
+    int (*exit)() = nullptr;                                          ///< ends libhackrf
+    int (*open_by_serial)(const char*, void**) = nullptr;             ///< opens a device; null serial = the first
+    int (*close)(void*) = nullptr;                                    ///< closes a device
+    int (*start_rx)(void*, int (*)(void*), void*) = nullptr;          ///< starts receiving into a callback
+    int (*stop_rx)(void*) = nullptr;                                  ///< stops receiving
+    int (*is_streaming)(void*) = nullptr;                             ///< HACKRF_TRUE while streaming
+    int (*set_freq)(void*, uint64_t) = nullptr;                       ///< tunes (Hz)
+    int (*set_sample_rate)(void*, double) = nullptr;                  ///< sets the sample rate (Hz)
+    int (*set_baseband_filter_bandwidth)(void*, uint32_t) = nullptr;  ///< sets the baseband filter (Hz)
+    uint32_t (*compute_baseband_filter_bw)(uint32_t) = nullptr;       ///< the filter bandwidth nearest one wanted (Hz)
+    int (*set_amp_enable)(void*, uint8_t) = nullptr;                  ///< switches the 14 dB RF amplifier
+    int (*set_lna_gain)(void*, uint32_t) = nullptr;                   ///< LNA gain (dB, steps of 8)
+    int (*set_vga_gain)(void*, uint32_t) = nullptr;                   ///< VGA gain (dB, steps of 2)
+    int (*set_antenna_enable)(void*, uint8_t) = nullptr;              ///< switches 3.3 V on the antenna port
+    const char* (*error_name)(int) = nullptr;                         ///< the name of an error code
+    int (*board_id_read)(void*, uint8_t*) = nullptr;                  ///< reads the board id
+    const char* (*board_id_name)(int) = nullptr;                      ///< the name of a board id
+    int (*version_string_read)(void*, char*, uint8_t) = nullptr;      ///< reads the firmware version
+    int (*get_clkin_status)(void*, uint8_t*) = nullptr;     ///< reads the CLKIN status (optional, like the next)
+    const char* (*library_version)() = nullptr;                       ///< libhackrf's version (optional)
 };
 
 HackRfInput::HackRfInput(const LiveSettings& s) : cfg_(s), api_(new Api) {}
@@ -72,6 +86,7 @@ HackRfInput::~HackRfInput()
 
 QString HackRfInput::failure(const QString& what, int code) const
 {
+    // libhackrf's own name for the error when it is loaded, else the number
     const char* name = api_->error_name ? api_->error_name(code) : nullptr;
     return QStringLiteral("%1: %2").arg(what, name ? QString::fromLatin1(name) : QStringLiteral("error %1").arg(code));
 }
@@ -82,6 +97,8 @@ bool HackRfInput::open(QString* error)
         if (error) *error = QStringLiteral("A HackRF samples at 2 to 20 MS/s");
         return false;
     }
+    // ---- load hackrf.dll: the configured path alone, else next to the program, then the system search path.
+    // A configured path is tried even if it does not exist, so that the error names it.
     Api& a = *api_;
     QStringList candidates;
     if (!cfg_.hackrfLibrary.isEmpty())
@@ -105,6 +122,7 @@ bool HackRfInput::open(QString* error)
                                     "Settings > Live (see the README).%1").arg(tried);
         return false;
     }
+    // ---- resolve the functions; all but the last two are required
     QStringList missing;
     const auto get = [&](auto& fn, const char* name, bool required = true) {
         fn = reinterpret_cast<std::remove_reference_t<decltype(fn)>>(a.lib.resolve(name));
@@ -136,6 +154,8 @@ bool HackRfInput::open(QString* error)
         return false;
     }
 
+    // ---- start the library and open the device (the first one found when no serial number is given)
+    // True if a call succeeded; otherwise puts "what: <error name>" in *error
     const auto check = [&](int code, const QString& what) {
         if (code == kSuccess) return true;
         if (error) *error = failure(what, code);
@@ -150,13 +170,16 @@ bool HackRfInput::open(QString* error)
         return false;
     }
 
+    // ---- configure
     // Asking for less makes a fast crystal give the exact frequency and sample rate
+    // (both are divided by 1 + ppm * 1e-6; the gains are rounded down to the steps the HackRF offers)
     const double scale = 1.0 + cfg_.hackrfPpm * 1e-6;
     const double tuned = cfg_.centerFreq + cfg_.loOffset;      // no down-converter to move the band back: it sits at -offset
     const uint32_t lna = uint32_t(std::clamp(cfg_.hackrfLnaGain, 0, 40) / 8 * 8);
     const uint32_t vga = uint32_t(std::clamp(cfg_.hackrfVgaGain, 0, 62) / 2 * 2);
     if (!check(a.set_sample_rate(device_, cfg_.sampleRate / scale), QStringLiteral("Setting the sample rate"))) return false;
     // After the rate, which picks a filter of its own; at least the C/A main lobe
+    // (0.75 of the sample rate, at least 2.5 MHz, rounded to a bandwidth the filter offers)
     const uint32_t filter = a.compute_baseband_filter_bw(uint32_t(std::max(0.75 * cfg_.sampleRate, 2.5e6)));
     if (!check(a.set_baseband_filter_bandwidth(device_, filter), QStringLiteral("Setting the filter"))) return false;
     if (!check(a.set_freq(device_, uint64_t(std::llround(tuned / scale))), QStringLiteral("Tuning"))) return false;
@@ -165,6 +188,8 @@ bool HackRfInput::open(QString* error)
     if (!check(a.set_amp_enable(device_, cfg_.hackrfAmp ? 1 : 0), QStringLiteral("Setting the amplifier"))) return false;
     if (!check(a.set_antenna_enable(device_, cfg_.hackrfAntennaPower ? 1 : 0), QStringLiteral("Setting the antenna power"))) return false;
 
+    // ---- describe it: board, firmware, and whether it runs from an external clock (CLKIN) or its own crystal.
+    // The rate and frequency reported are those wanted, which the ppm correction makes the true ones.
     uint8_t board = 0, clkin = 0;
     a.board_id_read(device_, &board);
     char version[255] = {0};
@@ -193,6 +218,7 @@ bool HackRfInput::start(QString* error)
         if (error) *error = QStringLiteral("HackRF not open");
         return false;
     }
+    // libhackrf calls onTransfer() with this input as its context, on a thread of its own
     const int e = api_->start_rx(device_, &HackRfInput::onTransfer, this);
     if (e != kSuccess) {
         if (error) *error = failure(QStringLiteral("Starting the stream"), e);
@@ -206,6 +232,7 @@ bool HackRfInput::start(QString* error)
 
 void HackRfInput::stop()
 {
+    // The watchdog first, so that it does not report the stopped stream as a lost device
     stop_ = true;
     if (watchdog_) {
         watchdog_->wait();
@@ -223,7 +250,9 @@ int HackRfInput::onTransfer(void* transfer)
 {
     auto* t = static_cast<Transfer*>(transfer);
     auto* self = static_cast<HackRfInput*>(t->rx_ctx);
+    // Once stopping, what still arrives is dropped
     if (self->stop_.load()) return 0;
+    // 2 bytes per complex sample; int8 times 256 is the int16 scale the ring holds
     const qint64 samples = t->valid_length / 2;
     self->iq_.resize(size_t(samples) * 2);
     const auto* in = reinterpret_cast<const int8_t*>(t->buffer);
@@ -236,6 +265,7 @@ int HackRfInput::onTransfer(void* transfer)
 // The library reports nothing when the HackRF goes away: its samples just stop
 void HackRfInput::watch()
 {
+    // Every 100 ms: 30 checks in a row without a new sample (3 s), or libhackrf no longer streaming, is a failure
     qint64 last = -1;
     int quiet = 0;
     while (!stop_.load()) {

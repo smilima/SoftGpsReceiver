@@ -1,3 +1,9 @@
+/// @file GuiUtil.cpp
+/// @brief PageBase's record and restore of the empty form, the GUI-thread global state and the GUI helpers.
+///
+/// The global state (readable stage, worker running, live mode) is a set of file-local variables behind the
+/// functions declared in GuiUtil.h. They are plain variables, not atomics: only the GUI thread reads or writes them.
+
 #include "GuiUtil.h"
 #include "DataTable.h"
 #include "PlotWidget.h"
@@ -9,8 +15,10 @@
 
 namespace gui {
 
+/// Highest gnss::Receiver::Stage the pages may read (readableStage()); GUI thread only.
 static int g_readableStage = 0;
 
+/// A batch run is going on (workerRunning()); GUI thread only.
 static bool g_workerRunning = false;
 
 int readableStage() { return g_readableStage; }
@@ -18,6 +26,7 @@ void setReadableStage(int s) { g_readableStage = s; }
 bool workerRunning() { return g_workerRunning; }
 void setWorkerRunning(bool on) { g_workerRunning = on; }
 
+/// A live run is going on (liveMode()); GUI thread only.
 static bool g_liveMode = false;
 
 bool liveMode() { return g_liveMode; }
@@ -28,9 +37,10 @@ bool PageBase::readable(int stage) const { return rx_ && g_readableStage >= stag
 void PageBase::setReceiver(gnss::Receiver* rx)
 {
     rx_ = rx;
+    // Record the form's texts. findChildren() searches the whole page, sub-tabs included.
     for (PlotWidget* p : findChildren<PlotWidget*>()) plotLabels_.push_back({p, p->title(), p->xLabel(), p->yLabel()});
     for (DataTable* t : findChildren<DataTable*>()) {
-        QStringList headers;
+        QStringList headers;                // a column without a header item counts as empty
         for (int c = 0; c < t->columnCount(); ++c)
             headers << (t->horizontalHeaderItem(c) ? t->horizontalHeaderItem(c)->text() : QString());
         tableColumns_.push_back({t, headers});
@@ -45,37 +55,42 @@ void PageBase::clearContents()
         l.plot->clear();
         l.plot->setLabels(l.title, l.x, l.y);
     }
+    // Tables keep no rows and get back the columns of the form
     for (const TableColumns& c : tableColumns_) {
         c.table->beginFill(0);
         c.table->setColumns(c.headers);
         c.table->endFill();
     }
+    // Sky plots have no texts to restore, only satellites, tracks and the mask to drop
     for (SkyPlotWidget* s : findChildren<SkyPlotWidget*>()) {
         s->setData({}, {});
         s->setElevationMask(0);
     }
     for (const LabelText& l : labelTexts_) l.label->setText(l.text);
     for (const GroupTitle& g : groupTitles_) g.group->setTitle(g.title);
+    // The epoch selector, on the pages that have one, by its object name in the .ui form
     if (auto* spin = findChild<QSpinBox*>(QStringLiteral("epochSpin")))
         setEpochRange(spin, findChild<QSlider*>(QStringLiteral("epochSlider")), 0);
 }
 
 QColor seriesColor(int i)
 {
+    // matplotlib's tab10 (blue, orange, green, red, purple, brown, pink, grey, olive, cyan), then navy and olive
     static const QColor c[] = {QColor(31, 119, 180), QColor(255, 127, 14), QColor(44, 160, 44), QColor(214, 39, 40),
                                QColor(148, 103, 189), QColor(140, 86, 75), QColor(227, 119, 194), QColor(127, 127, 127),
                                QColor(188, 189, 34), QColor(23, 190, 207), QColor(0, 0, 128), QColor(128, 128, 0)};
     const int n = int(sizeof(c) / sizeof(c[0]));
-    return c[((i % n) + n) % n];
+    return c[((i % n) + n) % n];      // the C++ remainder of a negative i is negative: brought into 0 .. n-1
 }
 
 QColor prnColor(int prn)
 {
-    return QColor::fromHsv((prn * 47) % 360, 200, 200);
+    return QColor::fromHsv((prn * 47) % 360, 200, 200);     // hue in degrees, saturation and value out of 255
 }
 
 QString satLabel(int id)
 {
+    // satName() gives "E30" and "R-7"; for GPS it gives "PRN 3", so GPS takes the bare number
     return gnss::isGalileo(id) || gnss::isGlonass(id) ? gnss::satName(id) : QString::number(id);
 }
 
@@ -90,10 +105,11 @@ QString satFullName(int id)
 double satAxis(int id)
 {
     if (gnss::isGlonass(id)) return 80.0 + gnss::svidOf(id);        // channels -7..+6 at 73..86
-    return gnss::isGalileo(id) ? 35.0 + gnss::svidOf(id) : double(id);
+    return gnss::isGalileo(id) ? 35.0 + gnss::svidOf(id) : double(id);   // E01..E36 at 36..71, PRN 1..32 at 1..32
 }
 QString satAxisText(double x)
 {
+    // The inverse of satAxis(): only whole positions name a satellite
     const int n = int(std::lround(x));
     if (std::fabs(x - n) > 1e-6) return QString();
     if (n >= 73 && n <= 86) return gnss::satName(gnss::glonassId(n - 80));
@@ -148,6 +164,7 @@ QLabel* valueLabel()
 
 void setEpochRange(QSpinBox* spin, QSlider* slider, int count)
 {
+    // Read before the range changes: was the selector on the newest epoch?
     const bool atEnd = spin->value() >= spin->maximum();
     slider->setRange(0, count - 1);
     spin->setRange(0, count - 1);

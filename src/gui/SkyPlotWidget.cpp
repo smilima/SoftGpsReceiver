@@ -1,3 +1,9 @@
+/// @file SkyPlotWidget.cpp
+/// @brief Implementation of SkyPlotWidget: the polar projection, drawing and the mouse read-out.
+///
+/// The projection is the simple polar one of sky plots: the distance from the centre is proportional to the zenith
+/// angle (90 degrees minus the elevation), the angle from "up" is the azimuth, clockwise.
+
 #include "SkyPlotWidget.h"
 #include "GuiUtil.h"
 
@@ -11,7 +17,7 @@ namespace gui {
 
 SkyPlotWidget::SkyPlotWidget(QWidget* parent) : QWidget(parent)
 {
-    setMouseTracking(true);
+    setMouseTracking(true);   // move events without a button too, for the tooltips
     setMinimumSize(240, 240);
 }
 
@@ -24,6 +30,7 @@ void SkyPlotWidget::setData(const QVector<Sat>& sats, const QVector<Track>& trac
 
 QPointF SkyPlotWidget::project(double az, double el) const
 {
+    // Zenith at the centre, horizon at radius_; azimuth 0 (north) up, 90 (east) to the right
     const double r = radius_ * (90.0 - el) / 90.0;
     const double a = az * 3.14159265358979323846 / 180.0;
     return QPointF(center_.x() + r * std::sin(a), center_.y() - r * std::cos(a));
@@ -31,6 +38,7 @@ QPointF SkyPlotWidget::project(double az, double el) const
 
 int SkyPlotWidget::satAt(const QPoint& p) const
 {
+    // Backwards: the satellite drawn last is on top. 12 px is about the size of a symbol.
     for (int i = int(sats_.size()) - 1; i >= 0; --i) {
         const QPointF q = project(sats_[i].az, sats_[i].el);
         if (std::hypot(q.x() - p.x(), q.y() - p.y()) < 12) return i;
@@ -44,6 +52,8 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
     p.setRenderHint(QPainter::Antialiasing);
     p.fillRect(rect(), palette().color(QPalette::Window));
     const QFontMetrics fm(font());
+    // The disc fills the widget below the title, leaving a line of text plus 8 px around it for the azimuth labels.
+    // Too small a widget draws nothing but the background.
     const int top = title_.isEmpty() ? 0 : fm.height() + 4;
     center_ = QPointF(width() / 2.0, top + (height() - top) / 2.0);
     radius_ = std::min(width(), height() - top) / 2.0 - fm.height() - 8;
@@ -51,9 +61,12 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
     const QColor text = palette().color(QPalette::Text);
     QColor grid = palette().color(QPalette::Mid);
 
+    // Horizon disc
     p.setPen(QPen(grid, 1));
     p.setBrush(palette().color(QPalette::Base));
     p.drawEllipse(center_, radius_, radius_);
+    // Elevation mask: a translucent red ring between the horizon and the mask elevation (two ellipses in one
+    // path: the default odd-even fill leaves the inner one empty)
     if (mask_ > 0) {
         QColor m(200, 80, 80, 40);
         p.setBrush(m);
@@ -65,6 +78,8 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
         p.drawPath(path);
     }
     p.setBrush(Qt::NoBrush);
+    // Elevation rings every 15 degrees (the horizon solid, the others dotted), each labelled at its top
+    // (0 degrees is the horizon, the centre is 90)
     for (int el = 0; el < 90; el += 15) {
         const double r = radius_ * (90.0 - el) / 90.0;
         p.setPen(QPen(grid, 1, el == 0 ? Qt::SolidLine : Qt::DotLine));
@@ -72,6 +87,8 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
         p.setPen(text);
         p.drawText(QPointF(center_.x() + 3, center_.y() - r + fm.ascent()), QStringLiteral("%1°").arg(el));
     }
+    // Azimuth spokes every 30 degrees, labelled outside the horizon (at -8 degrees of elevation), with N, E, S
+    // and W at the cardinal points
     for (int az = 0; az < 360; az += 30) {
         p.setPen(QPen(grid, 1, Qt::DotLine));
         p.drawLine(center_, project(az, 0));
@@ -85,6 +102,7 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
         const int w = fm.horizontalAdvance(lab);
         p.drawText(QPointF(q.x() - w / 2.0, q.y() + fm.ascent() / 2.0), lab);
     }
+    // Tracks under the satellites
     for (const Track& t : tracks_) {
         if (t.azel.size() < 2) continue;
         QPolygonF poly;
@@ -92,6 +110,9 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
         p.setPen(QPen(t.color, 2));
         p.drawPolyline(poly);
     }
+    // Satellites: GLONASS a triangle, Galileo a rounded square, GPS a circle, with the short label inside in bold
+    // (white on a filled symbol). Filled ones count towards the legend; those more than 5 degrees below the horizon
+    // are left out. A hollow (predicted) symbol is filled with the background colour.
     int gps = 0, galileo = 0, glonass = 0;
     for (const Sat& s : sats_) {
         if (s.el < -5) continue;
@@ -112,6 +133,8 @@ void SkyPlotWidget::paintEvent(QPaintEvent*)
         p.drawText(QRectF(q.x() - 12, q.y() - 10, 24, 20), Qt::AlignCenter, satLabel(s.prn));
         p.setFont(font());
     }
+    // Legend in the lower left corner, one line per system (GLONASS, GPS, Galileo): its symbol and the number of
+    // filled satellites
     if (!sats_.isEmpty()) {
         const int lh = fm.height() + 4;
         const QPointF t(12, height() - 3 * lh), a(12, height() - 2 * lh), b(12, height() - lh);
@@ -138,6 +161,7 @@ void SkyPlotWidget::mouseMoveEvent(QMouseEvent* e)
     const int i = satAt(e->pos());
     if (i >= 0) {
         const Sat& s = sats_[i];
+        // Name, azimuth and elevation with one decimal, then the caller's extra text
         QToolTip::showText(e->globalPosition().toPoint(),
                            QStringLiteral("%1\naz %2°  el %3°\n%4").arg(satFullName(s.prn)).arg(s.az, 0, 'f', 1)
                                .arg(s.el, 0, 'f', 1).arg(s.tip), this);

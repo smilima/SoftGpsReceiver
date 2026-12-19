@@ -1,3 +1,6 @@
+/// @file DataTable.cpp
+/// @brief Implementation of DataTable: cells that sort numbers by value, row keys, CSV text, copy and export.
+
 #include "DataTable.h"
 
 #include <QApplication>
@@ -15,13 +18,21 @@ namespace gui {
 
 namespace {
 
+/// Item data role holding a cell's numeric value for sorting (set by setNum() and setSci()). Any role from
+/// Qt::UserRole up is free for the application.
 constexpr int kSortRole = Qt::UserRole + 10;
+/// Item data role holding a row's key, on its column 0 cell (setKey()).
 constexpr int kKeyRole = Qt::UserRole + 11;
 
+/// Table cell that sorts by its numeric value when both cells compared have one, and by text otherwise.
+/// QTableWidgetItem alone compares the texts, which would put "10" before "9".
 class SortItem : public QTableWidgetItem
 {
 public:
     using QTableWidgetItem::QTableWidgetItem;
+    /// Compares with another cell of the same column, for sorting.
+    /// @param o The other cell.
+    /// @return true if this cell sorts before o.
     bool operator<(const QTableWidgetItem& o) const override
     {
         const QVariant a = data(kSortRole), b = o.data(kSortRole);
@@ -37,10 +48,10 @@ DataTable::DataTable(QWidget* parent) : QTableWidget(parent)
     setAlternatingRowColors(true);
     setSelectionBehavior(QAbstractItemView::SelectRows);
     setEditTriggers(QAbstractItemView::NoEditTriggers);
-    verticalHeader()->setDefaultSectionSize(fontMetrics().height() + 6);
-    verticalHeader()->setVisible(false);
+    verticalHeader()->setDefaultSectionSize(fontMetrics().height() + 6);   // compact rows: one line of text
+    verticalHeader()->setVisible(false);   // no row numbers
     horizontalHeader()->setHighlightSections(false);
-    horizontalHeader()->setSectionsMovable(true);
+    horizontalHeader()->setSectionsMovable(true);   // the user may drag columns into another order
     setWordWrap(false);
 }
 
@@ -52,6 +63,7 @@ void DataTable::setColumns(const QStringList& headers)
 
 void DataTable::beginFill(int rows)
 {
+    // With sorting on, a row would move as soon as its cell in the sort column is set
     setSortingEnabled(false);
     clearContents();
     setRowCount(rows);
@@ -60,11 +72,12 @@ void DataTable::beginFill(int rows)
 void DataTable::endFill(bool resizeColumns)
 {
     if (resizeColumns) resizeColumnsToContents();
-    setSortingEnabled(sortable_);
+    setSortingEnabled(sortable_);   // sorts the rows again by the column the user chose
 }
 
 QTableWidgetItem* DataTable::item_(int r, int c)
 {
+    // Cells are created on first use: as SortItem, so that they sort numbers by value
     QTableWidgetItem* it = item(r, c);
     if (!it) {
         it = new SortItem();
@@ -85,6 +98,7 @@ void DataTable::setNum(int r, int c, double v, int prec, const QColor& bg)
 {
     QTableWidgetItem* it = item_(r, c);
     it->setText(std::isfinite(v) ? QString::number(v, 'f', prec) : QStringLiteral("-"));
+    // the value itself, for numeric sorting
     it->setData(kSortRole, v);
     it->setTextAlignment(Qt::AlignRight | Qt::AlignVCenter);
     if (bg.isValid()) it->setBackground(bg);
@@ -127,6 +141,7 @@ QString DataTable::toCsv(bool selectionOnly) const
 {
     QString out;
     QTextStream ts(&out);
+    // CSV quoting: a field with a comma or a double quote goes in quotes, inner quotes doubled
     auto esc = [](QString s) {
         if (s.contains(',') || s.contains('"')) s = '"' + s.replace('"', "\"\"") + '"';
         return s;
@@ -136,6 +151,7 @@ QString DataTable::toCsv(bool selectionOnly) const
         hdr << esc(horizontalHeaderItem(c) ? horizontalHeaderItem(c)->text() : QString());
     ts << hdr.join(',') << '\n';
     for (int r = 0; r < rowCount(); ++r) {
+        // A row counts as selected if any of its cells is (rows are selected whole)
         if (selectionOnly) {
             bool sel = false;
             for (int c = 0; c < columnCount() && !sel; ++c)
@@ -151,6 +167,8 @@ QString DataTable::toCsv(bool selectionOnly) const
 
 void DataTable::copySelection()
 {
+    // Tab-separated text pastes into a spreadsheet as cells. Every comma becomes a tab, including commas inside a
+    // quoted field.
     QApplication::clipboard()->setText(toCsv(true).replace(',', '\t'));
 }
 
@@ -164,6 +182,7 @@ void DataTable::exportCsv()
 
 void DataTable::keyPressEvent(QKeyEvent* e)
 {
+    // The platform's copy key (Ctrl+C on Windows)
     if (e->matches(QKeySequence::Copy)) { copySelection(); return; }
     QTableWidget::keyPressEvent(e);
 }

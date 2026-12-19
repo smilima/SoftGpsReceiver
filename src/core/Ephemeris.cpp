@@ -1,3 +1,10 @@
+/// @file Ephemeris.cpp
+/// @brief Orbit and clock evaluation: Keplerian broadcast ephemeris, GLONASS state integration and almanac positions.
+///
+/// satState() follows IS-GPS-200 Table 20-IV step by step and logs each step when asked, so the Satellites page can
+/// show the whole computation. The velocity is the analytic time derivative of the same equations. GLONASS satellites
+/// broadcast a state vector instead of Keplerian elements; glonassState() integrates it with a fourth-order
+/// Runge-Kutta scheme as the GLONASS ICD prescribes.
 #include "Ephemeris.h"
 #include "Constants.h"
 
@@ -9,19 +16,22 @@ namespace orbit {
 SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
 {
     SatState st;
+    // Records one step for the display; does nothing when no list was given
     auto log = [&](const char* sym, const char* desc, double v, const char* units) {
         if (steps) steps->push_back({QString::fromUtf8(sym), QString::fromUtf8(desc), v, QString::fromUtf8(units)});
     };
 
+    // Galileo uses its own values of mu and F (Galileo OS SIS ICD), otherwise the algorithm is the same
     const bool gal = isGalileo(e.prn);
     const double mu = gal ? kMuGal : kMu;
     const double F = gal ? kRelFGal : kRelF;
 
+    // ---- Mean motion and mean anomaly
     const double A = e.sqrtA * e.sqrtA;
     log("A", "Semi-major axis  A = (sqrt A)^2", A, "m");
     const double n0 = std::sqrt(mu / (A * A * A));
     log("n0", "Computed mean motion  n0 = sqrt(mu / A^3)", n0, "rad/s");
-    const double tk = wrapHalfWeek(t - e.toe);
+    const double tk = wrapHalfWeek(t - e.toe);   // the ICD's week crossover correction
     log("t", "GPS time of transmission", t, "s");
     log("tk", "Time from ephemeris reference epoch  tk = t - toe", tk, "s");
     const double n = n0 + e.deltaN;
@@ -29,6 +39,7 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
     const double M = e.m0 + n * tk;
     log("Mk", "Mean anomaly  Mk = M0 + n tk", M, "rad");
 
+    // ---- Kepler's equation M = E - e sin E by fixed-point iteration, to 1e-13 rad or at most 30 iterations
     double E = M;
     int it = 0;
     for (; it < 30; ++it) {
@@ -42,6 +53,7 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
     st.keplerIterations = it;
     log("Ek", "Eccentric anomaly (converged)", E, "rad");
 
+    // ---- True anomaly, argument of latitude and the second-harmonic corrections
     const double sinE = std::sin(E), cosE = std::cos(E);
     const double nu = std::atan2(std::sqrt(1.0 - e.e * e.e) * sinE, cosE - e.e);
     log("vk", "True anomaly  vk = atan2(sqrt(1-e^2) sin E, cos E - e)", nu, "rad");
@@ -60,9 +72,12 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
     log("uk", "Corrected argument of latitude", u, "rad");
     log("rk", "Corrected radius  A(1 - e cos E) + drk", r, "m");
     log("ik", "Corrected inclination  i0 + dik + IDOT tk", inc, "rad");
+
+    // ---- Position in the orbital plane, then rotated into ECEF by the inclination and the node longitude
     const double xp = r * std::cos(u), yp = r * std::sin(u);
     log("xk'", "Position in orbital plane x", xp, "m");
     log("yk'", "Position in orbital plane y", yp, "m");
+    // Omega0 is the node longitude at the start of the week: Earth rotation since then is taken off
     const double Om = e.omega0 + (e.omegaDot - kOmegaEDot) * tk - kOmegaEDot * e.toe;
     log("Omegak", "Corrected longitude of ascending node", Om, "rad");
     const double cO = std::cos(Om), sO = std::sin(Om), ci = std::cos(inc), si = std::sin(inc);
@@ -73,6 +88,7 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
     log("|r|", "Geocentric distance", st.pos.norm(), "m");
 
     // velocity (time derivatives of the above)
+    // Edot = dE/dt, nudot = dv/dt; udot, rdot and idot include the derivatives of the harmonic corrections
     const double Edot = n / (1.0 - e.e * cosE);
     const double nudot = Edot * std::sqrt(1.0 - e.e * e.e) / (1.0 - e.e * cosE);
     const double udot = nudot * (1.0 + 2.0 * (e.cus * c2 - e.cuc * s2));
@@ -81,6 +97,7 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
     const double Omdot = e.omegaDot - kOmegaEDot;
     const double xpd = rdot * std::cos(u) - r * udot * std::sin(u);
     const double ypd = rdot * std::sin(u) + r * udot * std::cos(u);
+    // The -Y Omdot / +X Omdot terms come from the rotation of the node relative to the rotating Earth
     st.vel.x = xpd * cO - ypd * ci * sO + yp * si * sO * idot - st.pos.y * Omdot;
     st.vel.y = xpd * sO + ypd * ci * cO - yp * si * idot * cO + st.pos.x * Omdot;
     st.vel.z = ypd * si + yp * ci * idot;
@@ -89,6 +106,7 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
     log("Vz", "ECEF velocity Z", st.vel.z, "m/s");
 
     // clock
+    // IS-GPS-200 20.3.3.3.3.1: polynomial from toc, relativistic term, and the L1 group delay (BGD for Galileo)
     const double dt = wrapHalfWeek(t - e.toc);
     st.relativistic = F * e.e * e.sqrtA * sinE;
     st.clockBias = e.af0 + e.af1 * dt + e.af2 * dt * dt + st.relativistic - e.tgd;
@@ -102,10 +120,19 @@ SatState satState(const Ephemeris& e, double t, std::vector<KeplerStep>* steps)
 
 namespace {
 
+/// Computes the time derivative of a GLONASS state vector (equations of motion of the GLONASS ICD, in PZ-90).
+///
+/// Central gravity, the J2 zonal harmonic, centrifugal and Coriolis terms of the rotating frame, plus the broadcast
+/// luni-solar acceleration, which is held constant over the integration.
+/// @param y   State: position x, y, z (m) then velocity vx, vy, vz (m/s).
+/// @param acc Broadcast acceleration (m/s^2).
+/// @param out Receives the derivative: velocity (m/s) then acceleration (m/s^2).
 void glonassRates(const double y[6], const double acc[3], double out[6])
 {
+    // PZ-90 constants: GM (m^3/s^2), equatorial radius (m), second zonal harmonic J2, Earth rotation rate (rad/s)
     constexpr double mu = 398600.4418e9, ae = 6378136.0, j2 = 1.08262575e-3, w = 7.292115e-5;
     const double r2 = y[0] * y[0] + y[1] * y[1] + y[2] * y[2], r = std::sqrt(r2), r3 = r2 * r;
+    // a = 3/2 J2 mu ae^2 / r^5, b = 5 z^2 / r^2: the J2 term is -a (1 - b) on x and y, -a (3 - b) on z
     const double a = 1.5 * j2 * mu * ae * ae / (r2 * r3);
     const double b = 5.0 * y[2] * y[2] / r2;
     const double k = -mu / r3 - a * (1.0 - b);
@@ -120,6 +147,7 @@ void glonassRates(const double y[6], const double acc[3], double out[6])
 SatState glonassState(const GlonassEphemeris& e, double t)
 {
     double y[6] = {e.pos[0], e.pos[1], e.pos[2], e.vel[0], e.vel[1], e.vel[2]};
+    // Integrate from t_b to t (either direction) in equal steps of at most 30 s
     const double span = t - e.tb;
     const int n = std::max(1, int(std::ceil(std::fabs(span) / 30.0)));
     const double h = span / n;
@@ -138,6 +166,7 @@ SatState glonassState(const GlonassEphemeris& e, double t)
     st.pos = Vec3(y[0], y[1], y[2]);
     st.vel = Vec3(y[3], y[4], y[5]);
     st.tk = span;
+    // Satellite clock offset: tau_n at t_b, changing at the relative frequency offset gamma_n
     st.clockBias = -e.tauN + e.gammaN * span;
     st.clockDrift = e.gammaN;
     return st;
@@ -145,6 +174,7 @@ SatState glonassState(const GlonassEphemeris& e, double t)
 
 double glonassTime(const GlonassEphemeris& e, double tsv, double* clockBias)
 {
+    // The ICD evaluates the drift term at the satellite time, so no iteration is needed
     const double bias = -e.tauN + e.gammaN * (tsv - e.tb);
     if (clockBias) *clockBias = bias;
     return tsv - bias;
@@ -152,6 +182,8 @@ double glonassTime(const GlonassEphemeris& e, double tsv, double* clockBias)
 
 double correctedTransmitTime(const Ephemeris& e, double tsv, double* clockBias)
 {
+    // The clock offset depends only very weakly on the time it is evaluated at, so a few fixed-point passes of
+    // t = tsv - offset(t) converge
     double t = tsv;
     double bias = 0;
     for (int i = 0; i < 3; ++i) {
@@ -166,15 +198,16 @@ double correctedTransmitTime(const Ephemeris& e, double tsv, double* clockBias)
 Vec3 almanacPosition(const AlmanacEntry& a, double t)
 {
     const double A = a.sqrtA * a.sqrtA;
-    if (A <= 0) return Vec3();
+    if (A <= 0) return Vec3();                               // entry not filled in
     const double n = std::sqrt(kMu / (A * A * A));
     const double tk = wrapHalfWeek(t - a.toa);
     const double M = a.m0 + n * tk;
     double E = M;
-    for (int i = 0; i < 20; ++i) E = M + a.e * std::sin(E);
+    for (int i = 0; i < 20; ++i) E = M + a.e * std::sin(E);   // GPS orbits are nearly circular: this converges fast
     const double nu = std::atan2(std::sqrt(1 - a.e * a.e) * std::sin(E), std::cos(E) - a.e);
     const double u = nu + a.omega;
     const double r = A * (1 - a.e * std::cos(E));
+    // The almanac gives the inclination as an offset from the reference 0.30 semicircles (IS-GPS-200 Table 20-VI)
     const double inc = 0.30 * kGpsPi + a.deltaI;
     const double Om = a.omega0 + (a.omegaDot - kOmegaEDot) * tk - kOmegaEDot * a.toa;
     const double xp = r * std::cos(u), yp = r * std::sin(u);

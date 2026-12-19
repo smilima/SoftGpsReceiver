@@ -1,3 +1,12 @@
+/// @file NavMessagePage.cpp
+/// @brief Implementation of the "Navigation message" tab (gui::NavMessagePage).
+///
+/// Lays out the navigation data decoded for one channel: GPS LNAV subframes (IS-GPS-200 section 20.3), Galileo I/NAV
+/// words (OS SIS ICD section 4.3) and GLONASS strings (GLONASS ICD). The field definitions, raw values, scaling and
+/// interpretations come from gnss::nav::decodeFields, gnss::inav::decodeFields and gnss::glo::decodeFields; this file
+/// only fills the tables, colours each field consistently in the bit map and the fields table, and keeps the tables'
+/// columns and titles in step with the satellite system shown.
+
 #include "NavMessagePage.h"
 #include "ui_NavMessagePage.h"
 #include "DataTable.h"
@@ -16,11 +25,18 @@ namespace gui {
 
 namespace {
 
+/// Formats a value as a binary string.
+/// @param v the value; only its low n bits are meaningful.
+/// @param n number of digits, zero-padded on the left.
+/// @return the n binary digits, most significant first.
 QString bin(uint32_t v, int n)
 {
     return QStringLiteral("%1").arg(v, n, 2, QLatin1Char('0'));
 }
 
+/// Describes what a GPS subframe carries, for the Content column of the subframes table.
+/// @param sf a decoded subframe; for subframes 4 and 5 its page and SV (page) ID name the page.
+/// @return a short text such as "Ephemeris (part 1)" or "Page 18: ionospheric and UTC parameters".
 QString contentOf(const Subframe& sf)
 {
     switch (sf.id) {
@@ -33,6 +49,14 @@ QString contentOf(const Subframe& sf)
     }
 }
 
+/// Returns the background colour of a field, used alike in the bit map and the fields table.
+///
+/// Parity bits are mid grey, the parity-solving bits t (key "t") pale yellow, other reserved bits light grey and the
+/// preamble orange. Every other field gets a pastel hue that steps by 53 degrees per field, so neighbouring fields
+/// differ visibly.
+/// @param f the field definition.
+/// @param idx the field's position in the list of decoded fields.
+/// @return the colour.
 QColor fieldColor(const NavFieldDef& f, int idx)
 {
     switch (f.kind) {
@@ -49,12 +73,14 @@ QColor fieldColor(const NavFieldDef& f, int idx)
 NavMessagePage::NavMessagePage(QWidget* parent) : PageBase(parent), ui(new Ui::NavMessagePage)
 {
     ui->setupUi(this);
+    // Left list : right detail = 2 : 3; on the right, words : bit map : fields = 2 : 2 : 4
     ui->splitter->setStretchFactor(0, 2);
     ui->splitter->setStretchFactor(1, 3);
     ui->rightSplitter->setStretchFactor(0, 2);
     ui->rightSplitter->setStretchFactor(1, 2);
     ui->rightSplitter->setStretchFactor(2, 4);
     setSubframeColumns(false);
+    // Bit map: 30 columns, one per bit of a word; the row headers name the word, and cells are not selectable
     QStringList bc;
     for (int i = 1; i <= 30; ++i) bc << QString::number(i);
     ui->bitmapTable->setColumns(bc);
@@ -63,6 +89,7 @@ NavMessagePage::NavMessagePage(QWidget* parent) : PageBase(parent), ui(new Ui::N
     ui->fieldsTable->setColumns({tr("Field"), tr("Word"), tr("Bits"), tr("Length"), tr("Raw bits"), tr("Raw (unsigned)"),
                                  tr("Raw (signed)"), tr("Scale"), tr("Value"), tr("Units"), tr("Interpretation")});
     connect(ui->channelCombo, &QComboBox::currentIndexChanged, this, &NavMessagePage::showChannel);
+    // A row's key is its unit's index in the channel's list, which stays right when the user sorts the table
     connect(ui->subframesTable, &QTableWidget::currentCellChanged, this, [this](int r, int, int, int) {
         const QVariant k = ui->subframesTable->keyOfRow(r);
         if (k.isValid()) showSubframe(k.toInt());
@@ -76,6 +103,7 @@ NavMessagePage::~NavMessagePage()
 void NavMessagePage::refresh()
 {
     QComboBox* channel_ = ui->channelCombo;
+    // Remember the selection, then rebuild the list without letting each change redraw the page
     const int keep = channel_->currentIndex();
     const QString keepName = channel_->currentText();
     channel_->blockSignals(true);
@@ -87,6 +115,7 @@ void NavMessagePage::refresh()
         const int same = channel_->findText(keepName);    // channels come and go on a live stream
         channel_->setCurrentIndex(same >= 0 ? same : std::clamp(keep, 0, channel_->count() - 1));
     }
+    // Redraw explicitly: setCurrentIndex emits nothing when the index did not change
     showChannel();
 }
 
@@ -94,6 +123,7 @@ void NavMessagePage::selectPrn(int prn)
 {
     QComboBox* channel_ = ui->channelCombo;
     if (!readable(Receiver::StageDecoded)) return;
+    // The combo box lists Receiver::nav in order, so a channel's index in nav is its index in the combo box
     for (int i = 0; i < int(rx_->nav.size()); ++i)
         if (rx_->nav[size_t(i)].prn == prn) channel_->setCurrentIndex(i);
 }
@@ -101,6 +131,7 @@ void NavMessagePage::selectPrn(int prn)
 void NavMessagePage::setSubframeColumns(bool galileo)
 {
     if (galileo) {
+        // Galileo I/NAV: one row per 128-bit word (even + odd page part), checked by CRC-24Q
         ui->subframesGroup->setTitle(tr("I/NAV words (select one)"));
         ui->wordsGroup->setTitle(tr("Word: CRC-24Q over the even and odd page parts"));
         ui->bitmapGroup->setTitle(tr("Bit map of the 128-bit word (colour = field, hover for its name, dark = word failed the CRC)"));
@@ -108,6 +139,7 @@ void NavMessagePage::setSubframeColumns(bool galileo)
                                         tr("CRC"), tr("Polarity"), tr("Content")});
         ui->wordsTable->setColumns({tr("Type"), tr("Content"), tr("Word bits"), tr("Hex"), tr("Status")});
     } else {
+        // GPS LNAV: one row per 300-bit subframe; the words table lists its ten 30-bit words
         ui->subframesGroup->setTitle(tr("Subframes (select one)"));
         ui->wordsGroup->setTitle(tr("Words: parity check per IS-GPS-200 Table 20-XIV (d = D xor D30*)"));
         ui->bitmapGroup->setTitle(tr("Bit map of source data bits (colour = field, hover for its name, grey = parity, dark = word failed parity)"));
@@ -127,7 +159,9 @@ void NavMessagePage::showChannel()
     DataTable* bitmap_ = ui->bitmapTable;
     DataTable* fields_ = ui->fieldsTable;
     QLabel* header_ = ui->headerLabel;
+    // In live mode the row selected before the refresh is selected again (by position)
     const int keepRow = subframes_->currentRow();
+    // Start from empty tables, so that an early return leaves nothing stale on screen
     subframes_->beginFill(0);
     subframes_->endFill();
     for (DataTable* t : {words_, bitmap_, fields_}) { t->beginFill(0); t->endFill(); }
@@ -137,6 +171,7 @@ void NavMessagePage::showChannel()
     const NavChannel& n = rx_->nav[size_t(ci)];
     setSubframeColumns(isGalileo(n.prn));
     if (isGlonass(n.prn)) {
+        // GLONASS: one row per 2 s string; replace the GPS titles and columns set just above
         ui->subframesGroup->setTitle(tr("Strings (select one)"));
         ui->wordsGroup->setTitle(tr("String: Hamming check over the data bits"));
         ui->bitmapGroup->setTitle(tr("Bit map of the string, b85 first, 30 to a row (colour = field, hover for its name, dark = failed its check)"));
@@ -144,6 +179,8 @@ void NavMessagePage::showChannel()
         words_->setColumns({tr("Bits b85..b1"), tr("Check bits b8..b1"), tr("Status")});
         header_->setText(tr("   %1: %2 of %3 strings pass the Hamming check. %4")
                              .arg(satName(n.prn)).arg(n.parityOkWords).arg(n.parityTotalWords).arg(n.status));
+        // Columns: index (red if the check failed), tracking ms of the string's first data bit, string number m,
+        // GLONASS time of day at its start (once timing is known), Hamming result, polarity, what the string carries
         subframes_->beginFill(int(n.gloStrings.size()));
         for (int i = 0; i < int(n.gloStrings.size()); ++i) {
             const GlonassString& s = n.gloStrings[size_t(i)];
@@ -167,6 +204,8 @@ void NavMessagePage::showChannel()
     if (isGalileo(n.prn)) {
         header_->setText(tr("   %1: %2 of %3 I/NAV words pass the CRC. %4")
                              .arg(satName(n.prn)).arg(n.parityOkWords).arg(n.parityTotalWords).arg(n.status));
+        // Columns: index (red if the CRC failed), start in ms (startMs counts 4 ms code periods), word type, GST time
+        // of week at the word's start for the types that carry it, CRC, polarity, what the word type carries
         subframes_->beginFill(int(n.inavWords.size()));
         for (int i = 0; i < int(n.inavWords.size()); ++i) {
             const InavWord& w = n.inavWords[size_t(i)];
@@ -189,8 +228,13 @@ void NavMessagePage::showChannel()
         }
         return;
     }
+    // GPS LNAV subframes
     header_->setText(tr("   PRN %1: %2 subframes, %3/%4 words pass parity. %5")
                          .arg(n.prn).arg(n.subframes.size()).arg(n.parityOkWords).arg(n.parityTotalWords).arg(n.status));
+    // Columns: index (red unless all ten words pass parity), tracking ms of the preamble's first bit, index in the
+    // channel's bit stream, subframe ID, page (subframes 4/5), HOW TOW count (6 s units, refers to the next
+    // subframe), time of week at this subframe's start in s and as day/time, words passing parity, polarity, HOW
+    // alert, anti-spoof and integrity status flags, whether the TOW fits the subframe's position, content
     subframes_->beginFill(int(n.subframes.size()));
     for (int i = 0; i < int(n.subframes.size()); ++i) {
         const Subframe& sf = n.subframes[size_t(i)];
@@ -213,6 +257,9 @@ void NavMessagePage::showChannel()
         subframes_->setText(i, 14, contentOf(sf));
     }
     subframes_->endFill();
+    // Select a row and show its subframe (likewise for strings and words above). When the current cell changes,
+    // selectRow() also shows the row through currentCellChanged, by its key; the explicit call then takes the row
+    // position as the subframe index, which matches while the rows are in the order they were filled.
     if (!n.subframes.empty()) {
         const int row = liveMode() ? std::clamp(keepRow, 0, int(n.subframes.size()) - 1) : 0;
         subframes_->selectRow(row);
@@ -228,6 +275,7 @@ void NavMessagePage::showSubframe(int index)
     DataTable* bitmap_ = ui->bitmapTable;
     DataTable* fields_ = ui->fieldsTable;
     QLabel* header_ = ui->headerLabel;
+    // Not used here; the casts silence the unused-variable warnings
     (void)subframes_;
     (void)header_;
     const int ci = channel_->currentIndex();
@@ -245,6 +293,9 @@ void NavMessagePage::showSubframe(int index)
     const Subframe& sf = n.subframes[size_t(index)];
 
     // words
+    // One row per 30-bit word: received bits D1..D30 (polarity corrected), source data bits d1..d24 (D1..D24
+    // inverted when D30* of the previous word is 1), the same in hex, D29* D30*, received and computed parity
+    // D25..D30 and the result. Rows of words that fail parity are red; bit columns use a monospaced font.
     words_->beginFill(10);
     QFont mono(QStringLiteral("Consolas"));
     mono.setStyleHint(QFont::Monospace);
@@ -267,6 +318,8 @@ void NavMessagePage::showSubframe(int index)
     words_->endFill();
 
     // fields
+    // owner[b] is the index of the field that subframe bit b + 1 belongs to (-1: none). A field may have a second
+    // segment elsewhere in the subframe (IODC, M_0, e, sqrt(A), ...), which belongs to it as well.
     const auto fields = nav::decodeFields(sf);
     std::vector<int> owner(300, -1);
     for (int i = 0; i < int(fields.size()); ++i) {
@@ -275,6 +328,9 @@ void NavMessagePage::showSubframe(int index)
         for (int b = 0; b < f.l2; ++b) owner[size_t(f.s2 - 1 + b)] = i;
     }
     // bit map
+    // 10 rows (words, headed "1 TLM", "2 HOW", "3".."10") by 30 columns (bit within the word). Each cell holds a
+    // source data bit d, coloured by its field and darkened when its word failed parity; the tooltip gives the bit
+    // number within the subframe, the word, the bit within the word and the field name.
     bitmap_->setUpdatesEnabled(false);
     bitmap_->beginFill(10);
     QStringList vh;
@@ -295,6 +351,10 @@ void NavMessagePage::showSubframe(int index)
     for (int c = 0; c < 30; ++c) bitmap_->setColumnWidth(c, 26);
     bitmap_->setUpdatesEnabled(true);
 
+    // Fields table, one row per field of the subframe's layout: name (in its bit map colour), word(s), bit
+    // range(s) within the subframe (1-based, two ranges for a split field), length, raw bits, raw value unsigned and
+    // (for signed fields) two's complement, scale factor (LSB), value in ICD units, units, interpretation. A parity
+    // field whose interpretation reports a failure is red.
     fields_->beginFill(int(fields.size()));
     for (int i = 0; i < int(fields.size()); ++i) {
         const DecodedField& d = fields[size_t(i)];
@@ -328,6 +388,7 @@ void NavMessagePage::showGlonassString(const NavChannel& n, int index)
     const GlonassString& s = n.gloStrings[size_t(index)];
     QFont mono(QStringLiteral("Consolas"));
     mono.setStyleHint(QFont::Monospace);
+    // bits[] is indexed by ICD bit number 1..85; the string is written b85 first, as transmitted
     QString all, check;
     for (int b = glo::kStringBits; b >= 1; --b) all += QLatin1Char(s.bits[size_t(b)] ? '1' : '0');
     for (int b = 8; b >= 1; --b) check += QLatin1Char(s.bits[size_t(b)] ? '1' : '0');
@@ -339,10 +400,13 @@ void NavMessagePage::showGlonassString(const NavChannel& n, int index)
     words_->item(0, 1)->setFont(mono);
     words_->endFill();
 
+    // owner[b] is the field that ICD bit b belongs to; a GLONASS field definition gives its top bit s1 and length
+    // l1, so it covers bits s1 down to s1 - l1 + 1
     const auto fields = glo::decodeFields(s);
     std::vector<int> owner(size_t(glo::kStringBits) + 1, -1);
     for (int i = 0; i < int(fields.size()); ++i)
         for (int b = 0; b < fields[size_t(i)].def.l1; ++b) owner[size_t(fields[size_t(i)].def.s1 - b)] = i;
+    // Bit map: 85 bits, b85 first, 30 to a row: rows start at b85, b55 and b25
     constexpr int kRows = 3;
     bitmap_->setUpdatesEnabled(false);
     bitmap_->beginFill(kRows);
@@ -358,6 +422,8 @@ void NavMessagePage::showGlonassString(const NavChannel& n, int index)
     for (int c = 0; c < 30; ++c) bitmap_->setColumnWidth(c, 26);
     bitmap_->setUpdatesEnabled(true);
 
+    // Fields table: the Word column holds the string number, Bits the ICD bit range from the top bit down, and
+    // Scale the LSB value as a number (the GLONASS definitions carry no scale text)
     fields_->beginFill(int(fields.size()));
     for (int i = 0; i < int(fields.size()); ++i) {
         const DecodedField& d = fields[size_t(i)];
@@ -390,6 +456,7 @@ void NavMessagePage::showInavWord(const NavChannel& n, int index)
     QFont mono(QStringLiteral("Consolas"));
     mono.setStyleHint(QFont::Monospace);
 
+    // Words table, one row: type, what it carries, the 128 bits, 32 hex digits and the CRC result
     QString bitText, hex;
     for (int b = 0; b < 128; ++b) bitText += QLatin1Char(w.bits[size_t(b)] ? '1' : '0');
     for (int b = 0; b < 128; b += 4) hex += QString::number(w.field(b, 4), 16).toUpper();
@@ -402,11 +469,14 @@ void NavMessagePage::showInavWord(const NavChannel& n, int index)
     if (QTableWidgetItem* it = words_->item(0, 2)) it->setFont(mono);
     words_->endFill();
 
+    // owner[b] is the field that word bit b + 1 belongs to; I/NAV field starts s1 are 1-based from the first bit of
+    // the word type
     const auto fields = inav::decodeFields(w);
     std::vector<int> owner(128, -1);
     for (int i = 0; i < int(fields.size()); ++i)
         for (int b = 0; b < fields[size_t(i)].def.l1; ++b) owner[size_t(fields[size_t(i)].def.s1 - 1 + b)] = i;
 
+    // Bit map: 5 rows of 30 bits (the last one partly filled); each row is headed by the number of its first bit
     const int rows = 5;
     bitmap_->setUpdatesEnabled(false);
     bitmap_->beginFill(rows);
@@ -425,6 +495,9 @@ void NavMessagePage::showInavWord(const NavChannel& n, int index)
     for (int c = 0; c < 30; ++c) bitmap_->setColumnWidth(c, 26);
     bitmap_->setUpdatesEnabled(true);
 
+    // Fields table: the Word column holds the word type. The raw value of fields wider than 64 bits (the 80-bit
+    // almanac block of word 10, the spare bits of word 0, the undecoded data of other types) does not fit and shows
+    // as "-".
     fields_->beginFill(int(fields.size()));
     for (int i = 0; i < int(fields.size()); ++i) {
         const DecodedField& d = fields[size_t(i)];

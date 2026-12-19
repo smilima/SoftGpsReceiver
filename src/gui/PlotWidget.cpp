@@ -1,3 +1,12 @@
+/// @file PlotWidget.cpp
+/// @brief Implementation of PlotWidget: automatic scaling, tick choice, drawing with decimation, mouse handling.
+///
+/// Everything is drawn with QPainter in paintEvent(). Large series stay fast because only the visible index range
+/// of a sorted series is drawn (found by binary search), and with more than three points per pixel column each
+/// column is drawn as its first, minimum, maximum and last value, which draws the same envelope as every point.
+/// The heat map is rendered into an image with no more pixels than cells or screen pixels in view, each pixel
+/// taking the largest cell it covers (max pooling).
+
 #include "PlotWidget.h"
 
 #include <QApplication>
@@ -19,6 +28,9 @@ namespace gui {
 
 namespace {
 
+/// Returns the i-th colour of the default series palette (matplotlib's tab10), wrapping after ten.
+/// @param i Series index, 0 or more.
+/// @return The colour.
 QColor defaultColor(int i)
 {
     static const QColor c[] = {QColor(31, 119, 180), QColor(255, 127, 14), QColor(44, 160, 44), QColor(214, 39, 40),
@@ -27,10 +39,19 @@ QColor defaultColor(int i)
     return c[i % 10];
 }
 
+/// Clamps a pixel coordinate to +/-1e6 pixels, far outside any widget, so that QPainter is not given huge
+/// coordinates when a point lies far outside a zoomed-in view.
+/// @param v Pixel coordinate.
+/// @return The clamped coordinate.
 inline double clampPx(double v) { return std::clamp(v, -1.0e6, 1.0e6); }
 
+/// Formats a number with 9 significant digits, for the hover read-out and the CSV export.
+/// @param v The value.
+/// @return The text.
 QString num(double v) { return QString::number(v, 'g', 9); }
 
+/// Keep a view the user zoomed or panned to when a plot is refilled (setKeepUserView()). One flag for every plot,
+/// set by MainWindow for a live run; GUI thread only.
 bool g_keepUserView = false;
 
 } // namespace
@@ -42,8 +63,8 @@ void PlotWidget::setKeepUserView(bool on)
 
 PlotWidget::PlotWidget(QWidget* parent) : QWidget(parent)
 {
-    setMouseTracking(true);
-    setAttribute(Qt::WA_OpaquePaintEvent);
+    setMouseTracking(true);   // move events without a button too, for the hover read-out
+    setAttribute(Qt::WA_OpaquePaintEvent);   // paintEvent() fills every pixel: Qt need not clear first
     setFocusPolicy(Qt::ClickFocus);
 }
 
@@ -54,12 +75,14 @@ void PlotWidget::clear()
     circles_.clear();
     texts_.clear();
     spans_.clear();
-    hz_ = QVector<float>();    // a clear() keeps the memory
+    hz_ = QVector<float>();    // a clear() keeps the memory (Qt 6); assigning an empty vector frees it
     hnx_ = hny_ = 0;
+    // Live updates refill the plots at every snapshot: a view the user chose stays
     if (g_keepUserView && userView_) {
         update();
         return;
     }
+    // Otherwise forget the view: the next add or paint fits it to the new data
     userView_ = false;
     hasView_ = false;
     update();
@@ -76,12 +99,14 @@ int PlotWidget::addSeries(const QString& name, const QVector<double>& x, const Q
 {
     Series s;
     s.name = name;
+    // Only points that have both coordinates
     const int n = std::min(x.size(), y.size());
     s.x = x.mid(0, n);
     s.y = y.mid(0, n);
     s.style = style;
     s.color = color.isValid() ? color : defaultColor(int(series_.size()));
     s.width = width;
+    // Increasing x allows the binary searches and the decimation in drawSeries() and hoverText()
     s.sorted = std::is_sorted(s.x.begin(), s.x.end());
     series_.push_back(s);
     autoScale();
@@ -127,6 +152,7 @@ void PlotWidget::setHeatmap(const QVector<float>& z, int nx, int ny, double x0, 
     hx0_ = x0; hx1_ = x1; hy0_ = y0; hy1_ = y1;
     hLabel_ = zLabel;
     hlog_ = logScale;
+    // Range of the finite values: the ends of the colour scale. A constant map gets a range of 1.
     hmin_ = std::numeric_limits<float>::max();
     hmax_ = -std::numeric_limits<float>::max();
     for (float v : hz_)
@@ -137,6 +163,7 @@ void PlotWidget::setHeatmap(const QVector<float>& z, int nx, int ny, double x0, 
 
 void PlotWidget::dataBounds(double& x0, double& x1, double& y0, double& y1) const
 {
+    // Start from an empty extent (min above max) and widen it
     x0 = y0 = std::numeric_limits<double>::max();
     x1 = y1 = -std::numeric_limits<double>::max();
     for (const Series& s : series_) {
@@ -146,6 +173,7 @@ void PlotWidget::dataBounds(double& x0, double& x1, double& y0, double& y1) cons
             x0 = std::min(x0, x); x1 = std::max(x1, x);
             y0 = std::min(y0, y); y1 = std::max(y1, y);
         }
+        // Bars and sticks rise from y = 0, which must be in view; bars also need room for their width at both ends
         if (s.style == Bars || s.style == Sticks) { y0 = std::min(y0, 0.0); y1 = std::max(y1, 0.0); }
         if (s.style == Bars && !s.x.isEmpty()) { x0 -= 0.6; x1 += 0.6; }
     }
@@ -157,6 +185,7 @@ void PlotWidget::dataBounds(double& x0, double& x1, double& y0, double& y1) cons
         x0 = std::min(x0, hx0_); x1 = std::max(x1, hx1_);
         y0 = std::min(y0, hy0_); y1 = std::max(y1, hy1_);
     }
+    // Nothing finite to show: a default extent
     if (x0 > x1) { x0 = 0; x1 = 1; }
     if (y0 > y1) { y0 = 0; y1 = 1; }
 }
@@ -167,8 +196,11 @@ void PlotWidget::autoScale()
         update();
         return;
     }
+    // During a live run a view the user chose is kept (above); otherwise fit the data
     double x0, x1, y0, y1;
     dataBounds(x0, x1, y0, y1);
+    // A heat map alone fills the frame exactly; anything else gets a margin: 2 % of the range on each side of x,
+    // 6 % on y. A fixed range replaces the data range; the zero line is added before the margin.
     const bool heatOnly = !hz_.isEmpty() && series_.empty();
     if (fixX_) { x0 = fx0_; x1 = fx1_; }
     else if (!heatOnly) {
@@ -181,6 +213,8 @@ void PlotWidget::autoScale()
         const double p = (y1 - y0) * 0.06;
         y0 -= p; y1 += p;
     }
+    // A range of (nearly) zero width, as for constant data, is widened: x by 0.5 each side, y by 1 % of its value
+    // but at least 0.5
     if (x1 - x0 < 1e-12 * std::max(1.0, std::fabs(x0))) { x0 -= 0.5; x1 += 0.5; }
     if (y1 - y0 < 1e-12 * std::max(1.0, std::fabs(y0))) {
         const double d = std::max(0.5, std::fabs(y0) * 0.01);
@@ -202,7 +236,7 @@ void PlotWidget::setView(double x0, double x1, double y0, double y1)
 
 void PlotWidget::setXView(double x0, double x1)
 {
-    if (!(x1 > x0)) return;
+    if (!(x1 > x0)) return;   // also rejects NaN
     userView_ = true;
     vx0_ = x0;
     vx1_ = x1;
@@ -214,6 +248,7 @@ void PlotWidget::applyAspect()
     if (!aspect_) return;
     const QRect r = plotRect();
     if (r.width() <= 0 || r.height() <= 0) return;
+    // Data units per pixel on each axis. The larger applies to both, widening the other range about its centre.
     const double ux = (vx1_ - vx0_) / r.width();
     const double uy = (vy1_ - vy0_) / r.height();
     const double u = std::max(ux, uy);
@@ -227,11 +262,15 @@ QVector<double> PlotWidget::ticks(double a, double b, int approx, double* step)
     QVector<double> t;
     *step = 1;
     if (!(b > a) || !std::isfinite(a) || !std::isfinite(b)) return t;
+    // Raw step for 'approx' ticks, rounded to 1, 2, 5 or 10 times its power of ten (mantissa below 1.5 -> 1,
+    // below 3 -> 2, below 7 -> 5, else 10)
     const double raw = (b - a) / std::max(1, approx);
     const double mag = std::pow(10.0, std::floor(std::log10(raw)));
     const double nrm = raw / mag;
     const double st = (nrm < 1.5 ? 1 : nrm < 3 ? 2 : nrm < 7 ? 5 : 10) * mag;
     *step = st;
+    // The multiples of the step inside [a, b], at most 200. A tolerance of 1e-9 step keeps an end tick that rounding
+    // pushed out, and rounding noise around zero is shown as 0.
     const double first = std::ceil(a / st) * st;
     for (int i = 0; i < 200; ++i) {
         double v = first + i * st;
@@ -244,8 +283,10 @@ QVector<double> PlotWidget::ticks(double a, double b, int approx, double* step)
 
 QString PlotWidget::tickLabel(double v, double step)
 {
+    // Very large values, or tiny ones with a tiny step, in 'g' format
     if (std::fabs(v) >= 1e9 || (std::fabs(v) > 0 && std::fabs(v) < 1e-5 && step < 1e-5))
         return QString::number(v, 'g', 6);
+    // As many decimals as the step needs (0.5 -> 1, 0.05 -> 2, 10 -> 0); more than 9 falls back to the 'g' format
     const int dec = std::max(0, int(std::ceil(-std::log10(step) - 1e-9)));
     if (dec > 9) return QString::number(v, 'g', 6);
     return QString::number(v, 'f', dec);
@@ -255,10 +296,14 @@ QRect PlotWidget::plotRect() const
 {
     const QFontMetrics fm(font());
     double st;
+    // Left margin: the widest y tick label of the view, 10 px, and a line for the rotated y label. The ticks are
+    // counted on the widget height here (one per 45 px) but on the frame height in drawAxes(), so the two can differ.
     const QVector<double> yt = ticks(vy0_, vy1_, std::max(3, height() / 45), &st);
     int lw = fm.horizontalAdvance(QStringLiteral("0.0"));
     for (double v : yt) lw = std::max(lw, fm.horizontalAdvance(tickLabel(v, st)));
     const int left = lw + 10 + (yLabel_.isEmpty() ? 0 : fm.height() + 4);
+    // Top: the title line; bottom: the tick labels and the x label; right: 14 px, or 96 px for the colour bar and its
+    // labels. The frame keeps at least 10 x 10 pixels.
     const int top = title_.isEmpty() ? 8 : fm.height() + 10;
     const int bottom = fm.height() + 8 + (xLabel_.isEmpty() ? 0 : fm.height() + 2);
     const int right = hz_.isEmpty() ? 14 : 96;
@@ -268,6 +313,7 @@ QRect PlotWidget::plotRect() const
 QPointF PlotWidget::toPx(double x, double y) const
 {
     const QRect r = plotRect();
+    // Linear map of the view onto the frame; y grows upwards on screen
     return QPointF(clampPx(r.left() + (x - vx0_) / (vx1_ - vx0_) * r.width()),
                    clampPx(r.bottom() - (y - vy0_) / (vy1_ - vy0_) * r.height()));
 }
@@ -281,6 +327,8 @@ QPointF PlotWidget::toData(const QPointF& p) const
 
 QColor PlotWidget::colormap(double t) const
 {
+    // Six anchor colours (dark violet, blue, teal, green, orange, red), linear in between: t picks one of the five
+    // intervals (i) and the fraction across it (f)
     static const int anchors[6][3] = {{48, 18, 59}, {50, 101, 212}, {30, 186, 171}, {140, 222, 60}, {250, 186, 40}, {200, 30, 20}};
     t = std::clamp(t, 0.0, 1.0) * 5.0;
     const int i = std::min(4, int(t));
@@ -293,20 +341,27 @@ QColor PlotWidget::colormap(double t) const
 void PlotWidget::drawHeatmap(QPainter& p, const QRect& r) const
 {
     if (hz_.isEmpty() || hnx_ <= 0 || hny_ <= 0) return;
+    // Cell size in data units, and the cells in view: columns c0 .. c1-1, rows r0 .. r1-1
     const double dx = (hx1_ - hx0_) / hnx_, dy = (hy1_ - hy0_) / hny_;
     const int c0 = std::clamp(int(std::floor((vx0_ - hx0_) / dx)), 0, hnx_);
     const int c1 = std::clamp(int(std::ceil((vx1_ - hx0_) / dx)), 0, hnx_);
     const int r0 = std::clamp(int(std::floor((vy0_ - hy0_) / dy)), 0, hny_);
     const int r1 = std::clamp(int(std::ceil((vy1_ - hy0_) / dy)), 0, hny_);
     if (c1 <= c0 || r1 <= r0) return;
+    // Their rectangle on screen (the top row, r1, at the top)
     const QPointF tl = toPx(hx0_ + c0 * dx, hy0_ + r1 * dy);
     const QPointF br = toPx(hx0_ + c1 * dx, hy0_ + r0 * dy);
     const QRectF target(tl, br);
+    // Image size: one pixel per cell in view, but no more pixels than the rectangle covers on screen (plus one)
     const int outW = std::max(1, std::min(c1 - c0, int(target.width()) + 1));
     const int outH = std::max(1, std::min(r1 - r0, int(target.height()) + 1));
     QImage img(outW, outH, QImage::Format_RGB32);
+    // Colour scale ends, as log10 on a log scale (values below 1e-12 count as 1e-12)
     const double lmin = hlog_ ? std::log10(std::max(1e-12f, hmin_)) : hmin_;
     const double lmax = hlog_ ? std::log10(std::max(1e-12f, hmax_)) : hmax_;
+    // Each image pixel takes the largest value of the cells it covers (max pooling), so that a narrow peak such as
+    // the correlation peak of the acquisition search does not vanish when zoomed out. Image row 0 is the top, the
+    // highest y. Products of indices are computed in 64 bits.
     for (int oy = 0; oy < outH; ++oy) {
         const int rb0 = r0 + int((long long)(outH - 1 - oy) * (r1 - r0) / outH);
         const int rb1 = std::max(rb0 + 1, r0 + int((long long)(outH - oy) * (r1 - r0) / outH));
@@ -326,7 +381,8 @@ void PlotWidget::drawHeatmap(QPainter& p, const QRect& r) const
     p.drawImage(target, img);
     p.restore();
 
-    // colour bar
+    // colour bar: 14 px wide, 14 px right of the frame, highest value at the top; the maximum and minimum are
+    // written beside its ends and the z label runs down its right side
     const QRect cb(r.right() + 14, r.top(), 14, r.height());
     for (int y = 0; y < cb.height(); ++y) {
         p.setPen(colormap(1.0 - double(y) / std::max(1, cb.height() - 1)));
@@ -350,9 +406,12 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
 {
     const int n = int(s.x.size());
     if (n == 0) return;
+    // Pixels per data unit, and the data-to-pixel maps for this frame (clamped, see clampPx())
     const double sx = r.width() / (vx1_ - vx0_), sy = r.height() / (vy1_ - vy0_);
     auto X = [&](double x) { return clampPx(r.left() + (x - vx0_) * sx); };
     auto Y = [&](double y) { return clampPx(r.bottom() - (y - vy0_) * sy); };
+    // Index range to draw. For a sorted series: from one point before the view to one after it, so that lines run to
+    // the frame edges.
     int i0 = 0, i1 = n;
     if (s.sorted && n > 2) {
         i0 = std::max(0, int(std::lower_bound(s.x.begin(), s.x.end(), vx0_) - s.x.begin()) - 1);
@@ -370,10 +429,13 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
     case Steps: {
         const int count = i1 - i0;
         QPolygonF poly;
+        // Decimation: with more than three points per pixel column, each column gets its first, minimum, maximum and
+        // last value, joined in that order, which draws the same envelope as all the points
         if (s.style != Steps && s.sorted && count > 3 * r.width()) {
             poly.reserve(4 * r.width() + 8);
             int col = INT_MIN;
             double mn = 0, mx = 0, first = 0, last = 0, cx = 0;
+            // Ends the column in hand: first, then min and max if they differ from it, then last
             auto flush = [&] {
                 if (col == INT_MIN) return;
                 poly << QPointF(cx, Y(first));
@@ -382,6 +444,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             };
             for (int i = i0; i < i1; ++i) {
                 const double y = s.y[i];
+                // A non-finite y leaves a gap: draw the line so far and start a new one
                 if (!std::isfinite(y)) {
                     flush();
                     if (poly.size() > 1) p.drawPolyline(poly);
@@ -391,6 +454,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
                 }
                 const double px = X(s.x[i]);
                 const int c = int(std::floor(px));
+                // A new pixel column starts, or the point joins the current one
                 if (c != col) {
                     flush();
                     col = c; cx = c + 0.5;
@@ -402,6 +466,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             flush();
             if (poly.size() > 1) p.drawPolyline(poly);
         } else {
+            // Every point: a polyline broken at non-finite values. Steps add the horizontal run to each new x first.
             poly.reserve(count * (s.style == Steps ? 2 : 1));
             for (int i = i0; i < i1; ++i) {
                 if (!std::isfinite(s.y[i]) || !std::isfinite(s.x[i])) {
@@ -413,9 +478,11 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
                 if (s.style == Steps && !poly.isEmpty()) poly << QPointF(pt.x(), poly.last().y());
                 poly << pt;
             }
+            // Steps: the last value gets a step as wide as the one before, when the end of the data is in view
             if (s.style == Steps && !poly.isEmpty() && i1 == n && n > 1)
                 poly << QPointF(X(s.x[n - 1] + (s.x[n - 1] - s.x[n - 2])), poly.last().y());
             if (poly.size() > 1) p.drawPolyline(poly);
+            // Dots only while fewer than 5000 points are in view
             if (s.style == LinesPoints && count < 5000) {
                 p.setBrush(s.color);
                 for (int i = i0; i < i1; ++i)
@@ -425,6 +492,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
         break;
     }
     case Points: {
+        // A round pen of pointSize pixels draws each point as a dot; only points within 5 px of the frame are drawn
         QPen pp(s.color, s.pointSize, Qt::SolidLine, Qt::RoundCap);
         p.setPen(pp);
         QPolygonF pts;
@@ -440,11 +508,13 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
     }
     case Bars: {
         double bw = s.barWidth;
+        // Automatic width: 80 % of the smallest x spacing (all points), or 0.8 for a single bar
         if (bw <= 0) {
             double md = std::numeric_limits<double>::max();
             for (int i = 1; i < n; ++i) md = std::min(md, std::fabs(s.x[i] - s.x[i - 1]));
             bw = (md < std::numeric_limits<double>::max() && md > 0) ? md * 0.8 : 0.8;
         }
+        // Each bar from y = 0 to its value, outlined in a darker shade
         p.setPen(QPen(s.color.darker(140), 1));
         p.setBrush(s.color);
         for (int i = i0; i < i1; ++i) {
@@ -459,6 +529,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             if (!std::isfinite(s.y[i])) continue;
             p.drawLine(QPointF(X(s.x[i]), Y(0)), QPointF(X(s.x[i]), Y(s.y[i])));
         }
+        // A dot on top of each stick while fewer than 600 are in view
         if (i1 - i0 < 600) {
             p.setBrush(s.color);
             for (int i = i0; i < i1; ++i)
@@ -473,12 +544,15 @@ void PlotWidget::drawAxes(QPainter& p, const QRect& r) const
 {
     const QFontMetrics fm(font());
     const QColor text = palette().color(QPalette::Text);
+    // Grid: dotted lines in the palette's mid colour, partly transparent
     QColor gridC = palette().color(QPalette::Mid);
     gridC.setAlpha(110);
     double xs, ys;
+    // About one x tick per 95 pixels of frame and one y tick per 45, at least three each
     const QVector<double> xt = ticks(vx0_, vx1_, std::max(3, r.width() / 95), &xs);
     const QVector<double> yt = ticks(vy0_, vy1_, std::max(3, r.height() / 45), &ys);
     for (double x : xt) {
+        // Grid line, 4-pixel tick mark below the frame and the label centred under it
         const double px = toPx(x, 0).x();
         if (grid_) { p.setPen(QPen(gridC, 1, Qt::DotLine)); p.drawLine(QPointF(px, r.top()), QPointF(px, r.bottom())); }
         p.setPen(text);
@@ -488,6 +562,7 @@ void PlotWidget::drawAxes(QPainter& p, const QRect& r) const
         p.drawText(QPointF(px - w / 2.0, r.bottom() + 5 + fm.ascent()), lab);
     }
     for (double y : yt) {
+        // Grid line, tick mark left of the frame and the label right-aligned before it
         const double py = toPx(0, y).y();
         if (grid_) { p.setPen(QPen(gridC, 1, Qt::DotLine)); p.drawLine(QPointF(r.left(), py), QPointF(r.right(), py)); }
         p.setPen(text);
@@ -498,6 +573,8 @@ void PlotWidget::drawAxes(QPainter& p, const QRect& r) const
     }
     p.setPen(text);
     p.setBrush(Qt::NoBrush);
+    // Frame; x label under the tick labels; y label rotated to read upwards; bold title centred on
+    // the widget
     p.drawRect(r);
     if (!xLabel_.isEmpty())
         p.drawText(QRect(r.left(), r.bottom() + 6 + fm.height(), r.width(), fm.height() + 2), Qt::AlignCenter, xLabel_);
@@ -522,6 +599,7 @@ void PlotWidget::drawLegend(QPainter& p, const QRect& r) const
     if (!legend_) return;
     QStringList names;
     std::vector<const Series*> items;
+    // Named series that ask to be listed; no legend at all for more than 16
     for (const Series& s : series_)
         if (s.legend && !s.name.isEmpty()) { names << s.name; items.push_back(&s); }
     if (items.empty() || items.size() > 16) return;
@@ -529,6 +607,7 @@ void PlotWidget::drawLegend(QPainter& p, const QRect& r) const
     int w = 0;
     for (const QString& n : names) w = std::max(w, fm.horizontalAdvance(n));
     const int lh = fm.height();
+    // One line per series in a translucent box at the top right of the frame
     const QRect box(r.right() - w - 34, r.top() + 4, w + 30, lh * int(items.size()) + 6);
     QColor bg = palette().color(QPalette::Base);
     bg.setAlpha(210);
@@ -538,6 +617,7 @@ void PlotWidget::drawLegend(QPainter& p, const QRect& r) const
     for (size_t i = 0; i < items.size(); ++i) {
         const int y = box.top() + 3 + int(i) * lh + lh / 2;
         p.setPen(QPen(items[i]->color, 2.5));
+        // Swatch: a small box for points and bars, a short line for the others
         if (items[i]->style == Points || items[i]->style == Bars) {
             p.setBrush(items[i]->color);
             p.drawRect(box.left() + 7, y - 3, 8, 6);
@@ -552,12 +632,14 @@ void PlotWidget::drawLegend(QPainter& p, const QRect& r) const
 QString PlotWidget::hoverText(const QPointF& pos) const
 {
     const QPointF d = toData(pos);
+    // First line: the cursor in data units (the custom x text is not used here), and the heat-map value under it
     QString t = QStringLiteral("x = %1   y = %2").arg(num(d.x()), num(d.y()));
     if (!hz_.isEmpty() && d.x() >= hx0_ && d.x() < hx1_ && d.y() >= hy0_ && d.y() < hy1_) {
         const int c = std::clamp(int((d.x() - hx0_) / (hx1_ - hx0_) * hnx_), 0, hnx_ - 1);
         const int rr = std::clamp(int((d.y() - hy0_) / (hy1_ - hy0_) * hny_), 0, hny_ - 1);
         t += QStringLiteral("   z = %1").arg(num(hz_[rr * hnx_ + c]));
     }
+    // Nearest point of any series within 9 pixels: best holds the squared distance in pixels
     double best = 81.0;
     const Series* bs = nullptr;
     int bi = -1;
@@ -572,6 +654,8 @@ QString PlotWidget::hoverText(const QPointF& pos) const
             const double dd = (q.x() - pos.x()) * (q.x() - pos.x()) + (q.y() - pos.y()) * (q.y() - pos.y());
             if (dd < best) { best = dd; bs = &s; bi = i; }
         };
+        // Sorted: only the indices within about 10 pixels of the cursor's x (at least 4, at most 2000 either side),
+        // from the average pixels per index. Unsorted: every point, up to 60000; larger unsorted series are skipped.
         if (s.sorted && n > 64) {
             const int c = int(std::lower_bound(s.x.begin(), s.x.end(), d.x()) - s.x.begin());
             const double pxPerIdx = n > 1 ? std::max(1e-9, std::fabs(px(s.x[n - 1], 0).x() - px(s.x[0], 0).x()) / n) : 1;
@@ -581,6 +665,7 @@ QString PlotWidget::hoverText(const QPointF& pos) const
             for (int i = 0; i < n; ++i) test(i);
         }
     }
+    // Second line: that point, with its series name ("point" if it has none)
     if (bs) t += QStringLiteral("\n%1:  x = %2   y = %3").arg(bs->name.isEmpty() ? QStringLiteral("point") : bs->name,
                                                             xTickText_ ? xTickText_(bs->x[bi]) : num(bs->x[bi]), num(bs->y[bi]));
     return t;
@@ -589,11 +674,14 @@ QString PlotWidget::hoverText(const QPointF& pos) const
 void PlotWidget::paintEvent(QPaintEvent*)
 {
     QPainter p(this);
+    // Window colour around the frame, base colour inside
     p.fillRect(rect(), palette().color(QPalette::Window));
     const QRect r = plotRect();
     p.fillRect(r, palette().color(QPalette::Base));
-    if (!hasView_) autoScale();
+    if (!hasView_) autoScale();   // first paint since clear(): fit the view
 
+    // The heat map (an image) without antialiasing; then the data and markers antialiased,
+    // clipped to the inside of the frame line
     drawHeatmap(p, r);
     p.setRenderHint(QPainter::Antialiasing, true);
     p.save();
@@ -604,6 +692,7 @@ void PlotWidget::paintEvent(QPaintEvent*)
     }
     for (const Series& s : series_) drawSeries(p, s, r);
     const QFontMetrics fm(font());
+    // Marker lines across the frame, labels at the top (vertical) or the left (horizontal)
     for (const Line& l : lines_) {
         p.setPen(QPen(l.c, 1.2, l.style));
         if (l.vertical) {
@@ -616,6 +705,7 @@ void PlotWidget::paintEvent(QPaintEvent*)
             if (!l.label.isEmpty()) p.drawText(QPointF(r.left() + 4, y - 3), l.label);
         }
     }
+    // Dashed circles with their label centred above
     for (const Circle& c : circles_) {
         p.setPen(QPen(c.c, 1.5, Qt::DashLine));
         p.setBrush(Qt::NoBrush);
@@ -627,15 +717,18 @@ void PlotWidget::paintEvent(QPaintEvent*)
             p.drawText(QPointF(0.5 * (a.x() + b.x()) - w / 2, a.y() - 3), c.label);
         }
     }
+    // Texts 3 px right of and above their point
     for (const Text& t : texts_) {
         p.setPen(t.c);
         p.drawText(toPx(t.x, t.y) + QPointF(3, -3), t.text);
     }
     p.restore();
     p.setRenderHint(QPainter::Antialiasing, false);
+    // Axes and legend on top, without antialiasing
     drawAxes(p, r);
     drawLegend(p, r);
 
+    // Box zoom in progress: a translucent highlight rectangle
     if (drag_ == Zoom) {
         p.setPen(QPen(palette().color(QPalette::Highlight), 1, Qt::DashLine));
         QColor f = palette().color(QPalette::Highlight);
@@ -643,6 +736,7 @@ void PlotWidget::paintEvent(QPaintEvent*)
         p.setBrush(f);
         p.drawRect(QRect(pressPos_, lastPos_).normalized());
     }
+    // Hover read-out: a tooltip-coloured box in the top left corner of the frame, and a dotted crosshair
     if (hovering_ && r.contains(hover_) && drag_ == None) {
         const QString t = hoverText(hover_);
         const QStringList lines = t.split('\n');
@@ -669,6 +763,7 @@ void PlotWidget::mousePressEvent(QMouseEvent* e)
 {
     pressPos_ = lastPos_ = e->pos();
     moved_ = false;
+    // Left: box zoom. Right or middle: pan (a right click that does not move opens the menu on release).
     if (e->button() == Qt::LeftButton) drag_ = Zoom;
     else if (e->button() == Qt::RightButton || e->button() == Qt::MiddleButton) drag_ = Pan;
 }
@@ -679,6 +774,8 @@ void PlotWidget::mouseMoveEvent(QMouseEvent* e)
     hovering_ = true;
     if (drag_ == Pan) {
         const QRect r = plotRect();
+        // Shift the view by the mouse movement in data units; dragging up moves the data up. More than 3 px from
+        // the press (Manhattan distance) counts as a pan, not a click.
         const QPoint d = e->pos() - lastPos_;
         if ((e->pos() - pressPos_).manhattanLength() > 3) moved_ = true;
         const double dx = -d.x() * (vx1_ - vx0_) / r.width();
@@ -696,12 +793,14 @@ void PlotWidget::mouseMoveEvent(QMouseEvent* e)
 void PlotWidget::mouseReleaseEvent(QMouseEvent* e)
 {
     if (drag_ == Zoom && e->button() == Qt::LeftButton) {
+        // A box more than 5 px wide zooms: both axes if it is also more than 5 px tall, else x only. Anything
+        // narrower is a click.
         const QRect sel = QRect(pressPos_, e->pos()).normalized();
         drag_ = None;
         if (sel.width() > 5) userView_ = true;
         if (sel.width() > 5 && sel.height() > 5) {
             const QPointF a = toData(sel.topLeft()), b = toData(sel.bottomRight());
-            vx0_ = a.x(); vx1_ = b.x(); vy0_ = b.y(); vy1_ = a.y();
+            vx0_ = a.x(); vx1_ = b.x(); vy0_ = b.y(); vy1_ = a.y();   // the top left corner holds the largest y
             applyAspect();
             emit xViewChanged(vx0_, vx1_);
         } else if (sel.width() > 5) {
@@ -717,6 +816,7 @@ void PlotWidget::mouseReleaseEvent(QMouseEvent* e)
     }
     if (drag_ == Pan) {
         drag_ = None;
+        // A right press and release without movement opens the menu
         if (!moved_ && e->button() == Qt::RightButton) showMenu(e->globalPosition().toPoint());
         update();
         return;
@@ -733,6 +833,8 @@ void PlotWidget::mouseDoubleClickEvent(QMouseEvent*)
 
 void PlotWidget::wheelEvent(QWheelEvent* e)
 {
+    // One wheel notch is 120 units; each zooms in by 0.8 (out by 1 / 0.8 backwards) about the point under the cursor.
+    // Shift keeps x (y only), Ctrl keeps y (x only).
     const double steps = e->angleDelta().y() / 120.0;
     if (steps == 0) return;
     const double f = std::pow(0.8, steps);
@@ -769,6 +871,7 @@ void PlotWidget::showMenu(const QPoint& global)
     m.addAction(tr("Save image as PNG..."), this, &PlotWidget::savePng);
     m.addAction(tr("Export data to CSV..."), this, &PlotWidget::exportCsv);
     m.addSeparator();
+    // A disabled entry that reminds of the mouse controls
     QAction* help = m.addAction(tr("Wheel: zoom (Ctrl = x only, Shift = y only); left-drag: box zoom; right-drag: pan"));
     help->setEnabled(false);
     m.exec(global);
@@ -781,6 +884,7 @@ void PlotWidget::copyImage()
 
 void PlotWidget::savePng()
 {
+    // The default file name is the title; the image is the widget as drawn on screen
     const QString fn = QFileDialog::getSaveFileName(this, tr("Save plot"), title_.isEmpty() ? QStringLiteral("plot.png") : title_ + ".png",
                                                     tr("PNG images (*.png)"));
     if (!fn.isEmpty()) grab().save(fn, "PNG");
@@ -793,6 +897,8 @@ void PlotWidget::exportCsv()
     QFile f(fn);
     if (!f.open(QIODevice::WriteOnly | QIODevice::Text)) return;
     QTextStream ts(&f);
+    // Every point of every series, the name in quotes; then the heat map, one row per cell at
+    // its centre
     ts << "series,x,y\n";
     for (const Series& s : series_)
         for (int i = 0; i < s.x.size(); ++i)
