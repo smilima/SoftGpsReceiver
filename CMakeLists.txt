@@ -71,6 +71,7 @@ add_library(gnsscore STATIC
     src/core/SmInput.cpp           src/core/TcpInput.cpp          src/core/HackRfInput.cpp
     src/core/BandSplitter.h        src/core/BandSplitter.cpp
     src/core/LiveEngine.h          src/core/LiveEngine.cpp
+    src/core/CoreReservation.h     src/core/CoreReservation.cpp
 )
 target_include_directories(gnsscore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(gnsscore PUBLIC Qt6::Core Qt6::Concurrent Qt6::Network)

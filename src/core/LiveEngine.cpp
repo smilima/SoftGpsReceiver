@@ -135,6 +135,7 @@ bool LiveEngine::start(const ReceiverSettings& settings, SignalSource* source, Q
         return false;
     }
     running_ = true;
+    reservedCore_.reserve();
     pipelineThread_ = QThread::create([this] { pipeline(); });
     pipelineThread_->start(QThread::HighPriority);
     acqThread_ = QThread::create([this] { acquisitionLoop(); });
@@ -193,6 +194,7 @@ void LiveEngine::stop()
     if (input_) input_->stop();
     input_.reset();
     if (recordFile_.isOpen()) recordFile_.close();
+    reservedCore_.release();
     running_ = false;
 }
 

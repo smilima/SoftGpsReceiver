@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Acquisition.h"
+#include "CoreReservation.h"
 #include "LiveInput.h"
 #include "NavMessage.h"
 #include "Pvt.h"
@@ -140,6 +141,9 @@ private:
     // Channels must keep up with the stream whatever else runs. An acquisition fills the global pool for
     // seconds at a time, so the real-time work has threads of its own.
     QThreadPool pool_;
+    // While running, every other thread keeps off one processor, left to the thread that called start() (the GUI):
+    // tracking and acquisition together would otherwise fill every one and leave the window unresponsive
+    CoreReservation reservedCore_;
 
     std::vector<std::unique_ptr<Channel>> channels_;   // pipeline thread only
 

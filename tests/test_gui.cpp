@@ -17,6 +17,7 @@
 #include "PlotWidget.h"
 #include "SkyPlotWidget.h"
 #include "core/Constants.h"
+#include "core/CoreReservation.h"
 
 #include <QAction>
 #include <QApplication>
@@ -75,6 +76,42 @@ double privateMb()
 #else
     return 0;
 #endif
+}
+
+// Processors the threads of the process keep to unless they chose their own (0: all of them), and those the calling
+// thread chose (0: none, it follows the process)
+int defaultCpuSets()
+{
+#ifdef Q_OS_WIN
+    ULONG n = 0;
+    GetProcessDefaultCpuSets(GetCurrentProcess(), nullptr, 0, &n);
+    return int(n);
+#else
+    return 0;
+#endif
+}
+
+int ownCpuSets()
+{
+#ifdef Q_OS_WIN
+    ULONG n = 0;
+    GetThreadSelectedCpuSets(GetCurrentThread(), nullptr, 0, &n);
+    return int(n);
+#else
+    return 0;
+#endif
+}
+
+// Every thread but this one (the GUI's) keeps off one processor, which this one may still use
+bool guiCoreReserved()
+{
+    const int n = QThread::idealThreadCount();
+    return defaultCpuSets() == n - 1 && ownCpuSets() == n;
+}
+
+bool noCoreReserved()
+{
+    return defaultCpuSets() == 0 && ownCpuSets() == 0;
 }
 
 bool waitFor(const std::function<bool()>& done, int ms)
@@ -202,6 +239,7 @@ void runAll(MainWindow& w)
     QAction* run = action(w, "actionRunAll");
     run->trigger();
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off while processing"));
+    check(noCoreReserved(), QStringLiteral("processing a recording may use every processor"));
     check(waitFor([run] { return run->isEnabled(); }, 300000), QStringLiteral("processing finished"));
     visitPages(w);
 }
@@ -312,6 +350,10 @@ void testReplay(const QString& path, const QStringList& fresh)
           QStringLiteral("unfreezing makes them read-only again"));
     QLabel* fix = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("fixValue"));
     check(waitFor([fix] { return fix->text() == QLatin1String("Current"); }, 90000), QStringLiteral("live fix reached"));
+#ifdef Q_OS_WIN
+    if (QThread::idealThreadCount() > 1)
+        check(guiCoreReserved(), QStringLiteral("live, every thread but the GUI's keeps off one processor"));
+#endif
     auto* stopLiveButton = w.findChild<QPushButton*>(QStringLiteral("stopLiveButton"));
     check(stopLiveButton->isVisibleTo(&w), QStringLiteral("Stop Live shows beside Freeze Pages"));
     auto* refresh = w.findChild<QSpinBox*>(QStringLiteral("refreshSpin"));
@@ -319,6 +361,7 @@ void testReplay(const QString& path, const QStringList& fresh)
     freeze->setChecked(true);
     stopLiveButton->click();
     check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop Live stops the run"));
+    check(noCoreReserved(), QStringLiteral("stopping gives every thread every processor again"));
     check(!freeze->isChecked() && !freeze->isVisibleTo(&w) && tracking->isEnabled() && channels->isEnabled(),
           QStringLiteral("stopping unfreezes the pages, hides Freeze Pages and makes the pages usable"));
     check(filledPlots(w) >= 4, QStringLiteral("%1 plots filled").arg(filledPlots(w)));
@@ -468,6 +511,31 @@ void testGalileoLabels()
 
 } // namespace
 
+// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive
+void testCoreReservation()
+{
+#ifdef Q_OS_WIN
+    note(QStringLiteral("Keeping a processor for the GUI thread"));
+    const int n = QThread::idealThreadCount();
+    if (n < 2) {
+        CoreReservation r;
+        check(!r.reserve() && noCoreReserved(), QStringLiteral("a single processor is not reserved"));
+        return;
+    }
+    {
+        CoreReservation r;
+        check(noCoreReserved() && r.reserve() && r.isActive(), QStringLiteral("reserved a processor"));
+        check(defaultCpuSets() == n - 1, QStringLiteral("other threads keep to %1 of %2 processors").arg(defaultCpuSets()).arg(n));
+        check(ownCpuSets() == n, QStringLiteral("the reserving thread may use all %1").arg(ownCpuSets()));
+        check(r.reserve() && guiCoreReserved(), QStringLiteral("reserving again changes nothing"));
+        r.release();
+        check(!r.isActive() && noCoreReserved(), QStringLiteral("releasing gives every thread every processor again"));
+        r.reserve();
+    }
+    check(noCoreReserved(), QStringLiteral("a reservation ends with its owner"));
+#endif
+}
+
 int main(int argc, char** argv)
 {
     QApplication app(argc, argv);
@@ -479,6 +547,7 @@ int main(int argc, char** argv)
     QCoreApplication::setApplicationName(QStringLiteral("test_gui"));
 
     testGalileoLabels();
+    testCoreReservation();
 
     if (argc >= 2) {
         QStringList fresh;

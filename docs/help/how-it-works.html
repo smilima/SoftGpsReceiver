@@ -188,6 +188,8 @@ a second and its Doppler gives the much longer Galileo search the receiver clock
 and adds the new epochs to the position solution, then hands the display a snapshot that shares nothing with the running
 receiver.</li>
 </ul>
+<p>On Windows these threads, and the pools of worker threads they hand their work to, keep off one processor, which is left
+to the window so that it stays responsive however busy the receiver is. Processing a recording uses every processor.</p>
 <p>A channel ends when its phase lock is gone for 3 s, or when it has produced no data passing parity or CRC for 25 s (a false
 lock). Its satellite is searched for again at once. Its orbit is remembered, so a satellite that returns needs only one
 verified subframe rather than a whole frame. A measurement counts only while the mean phase lock indicator over the last

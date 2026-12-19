@@ -499,6 +499,7 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   LiveInput          sample sources for it: UhdInput (USRP through the UHD C API), HackRfInput (HackRF One through
                      libhackrf), SmInput (SM200), TcpInput (GPSSim's stream), ReplayInput (a file at its real rate)
   LiveRing           sample ring buffer between the radio thread and everything that reads samples
+  CoreReservation    keeps live mode's threads off one processor, so the window stays responsive (Windows)
   GalileoCodes       E1-B and E1-C primary codes (memory codes, from a table)
   GalileoNav         I/NAV: page sync, deinterleaver, Viterbi decoder, CRC-24Q, word fields, ephemeris
 src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, DataTable)
