@@ -218,6 +218,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionExportCsv, &QAction::triggered, ui->positionPage, &PositionPage::exportCsv);
     connect(ui->actionExportKml, &QAction::triggered, ui->positionPage, &PositionPage::exportKml);
     connect(ui->actionAbout, &QAction::triggered, this, &MainWindow::onAbout);
+    connect(ui->actionCodeReference, &QAction::triggered, this, &MainWindow::onCodeReference);
     // Every page of the help file has an item in the Help menu, which opens it there. The page is kept as the
     // action's data, where test_gui checks that none of the help file's contents is missing from the menu.
     const std::pair<QAction*, const char*> helpPages[] = {
@@ -719,6 +720,45 @@ void MainWindow::openHelp(const QString& topic)
     const QString chm = QDir::toNativeSeparators(QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("SoftGpsReceiver.chm")));
     if (!QFileInfo::exists(chm) || !QProcess::startDetached(QStringLiteral("hh.exe"), {chm + QStringLiteral("::/") + topic}))
         QMessageBox::warning(this, tr("Help"), tr("Could not open %1. Building it needs Microsoft HTML Help Workshop.").arg(chm));
+}
+
+QString MainWindow::referenceIndex()
+{
+    const QString page = QStringLiteral("docs/reference/html/index.html");
+    // The program's directory and up to four above it, as for a recording (openInitialFile())
+    QStringList dirs;
+    QDir d(QCoreApplication::applicationDirPath());
+    for (int i = 0; i < 5; ++i) {
+        dirs << d.absolutePath();
+        if (!d.cdUp()) break;
+    }
+#ifdef GNSS_SOURCE_DIR
+    dirs << QStringLiteral(GNSS_SOURCE_DIR);
+#endif
+    for (const QString& dir : dirs) {
+        const QFileInfo index(QDir(dir).filePath(page));
+        if (index.isFile()) return index.absoluteFilePath();
+    }
+    return {};
+}
+
+void MainWindow::onCodeReference()
+{
+    const QString index = referenceIndex();
+    if (index.isEmpty()) {
+        QString where = tr("the program's folder and the four folders above it");
+#ifdef GNSS_SOURCE_DIR
+        where += tr(", and the source folder it was built from (%1)")
+                     .arg(QDir::toNativeSeparators(QStringLiteral(GNSS_SOURCE_DIR)));
+#endif
+        QMessageBox::warning(this, tr("Code reference"),
+                             tr("The code reference, docs\\reference\\html\\index.html, was not found in %1. It is "
+                                "built from the code with: cmake --build <build folder> --target docs").arg(where));
+        return;
+    }
+    if (!QDesktopServices::openUrl(QUrl::fromLocalFile(index)))
+        QMessageBox::warning(this, tr("Code reference"),
+                             tr("Could not open %1 in the web browser.").arg(QDir::toNativeSeparators(index)));
 }
 
 void MainWindow::onAbout()

@@ -1,9 +1,13 @@
 var NAVTREEINDEX5 =
 {
-"classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488":[1,0,8,11,20],
-"classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488":[2,0,5,7,20],
-"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[1,0,8,11,32],
-"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[2,0,5,7,32],
+"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23":[1,0,8,11,29],
+"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23":[2,0,5,7,29],
+"classgui_1_1_main_window.html#aeda9a5dbb0b1515f58e585cdeb05a605":[1,0,8,11,13],
+"classgui_1_1_main_window.html#aeda9a5dbb0b1515f58e585cdeb05a605":[2,0,5,7,13],
+"classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488":[1,0,8,11,22],
+"classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488":[2,0,5,7,22],
+"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[1,0,8,11,34],
+"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[2,0,5,7,34],
 "classgui_1_1_measurements_page.html":[1,0,8,12],
 "classgui_1_1_measurements_page.html":[2,0,5,8],
 "classgui_1_1_measurements_page.html#a3197f3011e37a786cdeb41bfa28f53f7":[1,0,8,12,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX5 =
 "classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0":[1,0,8,16,7],
 "classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0":[2,0,5,12,7],
 "classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[1,0,8,16,12],
-"classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[2,0,5,12,12],
-"classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f":[1,0,8,16,37],
-"classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f":[2,0,5,12,37],
-"classgui_1_1_plot_widget.html#a9e97311e8611b7146b393fd086bedc80":[1,0,8,16,32],
-"classgui_1_1_plot_widget.html#a9e97311e8611b7146b393fd086bedc80":[2,0,5,12,32]
+"classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[2,0,5,12,12]
 };

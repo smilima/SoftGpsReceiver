@@ -97,6 +97,14 @@ public:
     /// in the receiver settings (Replay or Usrp), which closeEvent() would save; main() ends a screenshot run without
     /// closing the window, so the saved settings keep their live source.
     void captureScreenshots(const QString& dir, int liveSeconds = 0, bool usrp = false);
+    /// Finds the start page of the code reference, the HTML documentation Doxygen generates from the comments in
+    /// the code (`docs/reference/html/index.html`, kept in git; rebuilt by the CMake target `docs`).
+    ///
+    /// Looks in the program's directory and up to four directories above it, which finds the copy in a project
+    /// folder that holds the build folder, wherever the project was moved, then in the source folder the program was
+    /// built from (GNSS_SOURCE_DIR, set by CMake), which finds it for a build folder kept anywhere else.
+    /// @return Absolute path of index.html; empty if it is in none of those places.
+    static QString referenceIndex();
 
 protected:
     /// Shuts down before the window closes: stops a live run, cancels a batch run and waits for its worker thread,
@@ -120,6 +128,9 @@ private slots:
     void onSettings();
     /// Shows the About box (Help > About).
     void onAbout();
+    /// Opens the code reference (see referenceIndex()) in the web browser (Help > Code reference). Says in a message
+    /// box where it looked if the reference is not found, or if no browser opens it.
+    void onCodeReference();
     /// Appends a line with the time of day (hh:mm:ss.zzz) to the processing log.
     /// Connected (queued) to the log messages of the receiver and of the live engine; also called directly.
     /// @param text The message.
@@ -197,7 +208,8 @@ private:
     void updatePageAccess();
     /// Opens a topic of the compiled help file SoftGpsReceiver.chm, next to the program, in the Windows HTML Help
     /// viewer (hh.exe). Warns in a message box if the file is missing or the viewer cannot be started. Each item of
-    /// the Help menu but About calls it with its page, which the constructor keeps as the item's data.
+    /// the Help menu for a page of the help file calls it with its page, which the constructor keeps as the item's
+    /// data.
     /// @param topic Page inside the help file, e.g. "index.html".
     void openHelp(const QString& topic);
     /// Returns the page on a tab. Each page sits in a scroll area of its own (see the constructor), so the tab's

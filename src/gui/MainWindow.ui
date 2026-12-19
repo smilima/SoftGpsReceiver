@@ -165,6 +165,8 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
     <addaction name="actionHelpLiveSettings"/>
     <addaction name="actionHelpTroubleshooting"/>
     <addaction name="separator"/>
+    <addaction name="actionCodeReference"/>
+    <addaction name="separator"/>
     <addaction name="actionAbout"/>
    </widget>
    <addaction name="menuFile"/>
@@ -292,6 +294,10 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
   </action>
   <action name="actionHelpTroubleshooting">
    <property name="text"><string>&amp;Troubleshooting</string></property>
+  </action>
+  <action name="actionCodeReference">
+   <property name="text"><string>Code &amp;reference (Doxygen)</string></property>
+   <property name="statusTip"><string>Opens the documentation generated from the source code, in the web browser</string></property>
   </action>
   <action name="actionAbout">
    <property name="text"><string>&amp;About</string></property>

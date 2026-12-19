@@ -66,7 +66,8 @@ each one is needed only for its radio.
    program as it was when it started. It is available when nothing is running, and works on a stopped live stream too.
 7. The *Help* menu opens every page of the help file: *How it works (algorithms)* (F1), then the live receiver setup
    guide and its pages on choosing the hardware, SDR options, connecting a USRP N200, settings for live mode and
-   troubleshooting.
+   troubleshooting. *Code reference (Doxygen)* opens the documentation generated from the code (see
+   [Code structure](#code-structure)) in the web browser.
 
 The sampling frequency, IF and sample format come from the file name (`fs38_192` = 38.192 MHz,
 `if9_55` = 9.55 MHz, `if_-0_25` = -0.25 MHz, int8 real samples by default, packed 2-bit real samples if the name
@@ -487,7 +488,8 @@ and the fields of an I/NAV word:
 For a reviewer, [docs/overview/overview.md](docs/overview/overview.md) shows how the program fits together, with flow
 graphs from `main()` down through the GUI, the processing stages and the live receiver's threads. The reference
 documentation, built from the comments in the code with a call graph and a caller graph for every function, is in
-[docs/reference/html/index.html](docs/reference/html/index.html): open it in a browser. After changing the code,
+[docs/reference/html/index.html](docs/reference/html/index.html): open it in a browser, or choose
+*Help > Code reference (Doxygen)* in the program. After changing the code,
 `cmake --build <build dir> --target docs` (needs Doxygen and Graphviz) rebuilds it.
 
 ```

@@ -13,7 +13,7 @@ documentation generated from the code comments, which also draws a call graph an
 | Document | Where | What it covers |
 |---|---|---|
 | This overview | `docs/overview/overview.md`, also the main page of the reference | structure, flow graphs, threads, reading order |
-| Reference documentation | `docs/reference/html/index.html` (generated, kept in git) | every file, class, function and field, with call graphs |
+| Reference documentation | `docs/reference/html/index.html` (generated, kept in git; *Help > Code reference* in the program) | every file, class, function and field, with call graphs |
 | How the receiver works | `docs/help/how-it-works.html` | the signal processing and the ICD references |
 | README | `README.md` | building, drivers, radios, recordings, results |
 

@@ -17,7 +17,8 @@
 /// - testGalileoLabels(): Galileo and GPS satellites with the same number are told apart in names, chart axes, the
 ///   Live and Acquisition tables, the sky plot and the Navigation page's wording (no recording needed).
 /// - testWindowFits(): the main window can shrink to a 1280 x 720 screen, and every page scrolls inside its tab.
-/// - testHelpMenu(): every page of the help file has an item in the Help menu, and every item opens one.
+/// - testHelpMenu(): every page of the help file has an item in the Help menu, and every item opens one; Help > Code
+///   reference finds the documentation generated from the code.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -754,7 +755,8 @@ void testWindowFits()
 ///
 /// Reads the pages listed in the help file's contents (docs/help/SoftGpsReceiver.hhc, from the source tree) and the
 /// pages the Help menu's items open (each item keeps its page as its data). Every page of the contents must have an
-/// item, and every item must open a page of the contents that exists in docs/help.
+/// item, and every item must open a page of the contents that exists in docs/help. The menu must also have the Code
+/// reference item, and MainWindow::referenceIndex() must find the reference's index.html.
 /// @note Needs neither the compiled help file nor its viewer: nothing is opened. Defined outside the anonymous
 /// namespace.
 void testHelpMenu()
@@ -789,6 +791,15 @@ void testHelpMenu()
     check(wrong.isEmpty() && !items.isEmpty(),
           QStringLiteral("each of the %1 items opens a page of the help file").arg(items.size())
               + pages(QStringLiteral("not"), wrong));
+
+    // Help > Code reference opens the reference Doxygen generates. test_gui's build folder may be anywhere, but the
+    // reference is kept in git, so it must be found: above the build folder or in the source folder.
+    QAction* reference = action(w, "actionCodeReference");
+    check(reference && widget<QMenu>(w, "menuHelp")->actions().contains(reference),
+          QStringLiteral("the Help menu has a Code reference item"));
+    const QString index = MainWindow::referenceIndex();
+    check(index.endsWith(QStringLiteral("docs/reference/html/index.html")) && QFileInfo(index).isFile(),
+          QStringLiteral("the code reference is found (%1)").arg(index.isEmpty() ? QStringLiteral("nowhere") : index));
 }
 
 /// Tests CoreReservation on its own, from the GUI thread.

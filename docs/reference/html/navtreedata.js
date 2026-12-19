@@ -71,18 +71,18 @@ var NAVTREEINDEX =
 "classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc",
 "classgnss_1_1_receiver.html#ac6289aba537b8af89b55aee2eb4a2189",
 "classgnss_1_1pvt_1_1_live_solver.html#a7d08f6de452522086a104a59e05fb8b4",
-"classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488",
-"classgui_1_1_plot_widget.html#a9f4235d48ec1f8235b968324fb3637b2",
-"dir_e7e685f8cece53ba6eef8e07bcfaf65b.html",
-"namespacegnss.html#a0bd5092a818951ad1c5f22bd3dddee3daca8107e2dc5343d74225b50d579587ab",
-"namespacegui.html#a05e054d0c6d77977f433227a60e86c85",
-"structgnss_1_1_acq_result.html#a6bca51a9cd9c611ce21b4f21e42cce1b",
-"structgnss_1_1_global_nav_data.html#a327014fcf35e10af959458105047d908",
-"structgnss_1_1_live_settings.html#a71977bdd6b02097d90850d40d4841d99",
-"structgnss_1_1_nav_solution.html#a60ab0032143de202f21afa204161011a",
-"structgnss_1_1_receiver_settings.html#aba2c14564c589f6feec47e71d5580bad",
-"structgnss_1_1_tracking_channel.html#a10ef71936767eaa92c5e09ab896048f1",
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a2e5ac9d84482a2858949e138d1e359f4"
+"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23",
+"classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f",
+"dir_68267d1309a1af8e8297ef4c3efbcdba.html",
+"namespacegnss.html#a0bd5092a818951ad1c5f22bd3dddee3d",
+"namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a5767e5252c2166dfcf9251c3eacebd2f",
+"structgnss_1_1_acq_result.html#a5212e501e35664ca4d868bd39a249dd8",
+"structgnss_1_1_global_nav_data.html",
+"structgnss_1_1_live_settings.html#a5d42ffeac927f805be7334e98467209e",
+"structgnss_1_1_nav_solution.html#a339d4f99c450592e6e8cdddb16703234",
+"structgnss_1_1_receiver_settings.html#ab32bdc3d1c5e3c4d371b4059df795cdd",
+"structgnss_1_1_tracking_channel.html#a0e0e8130ba0947d503a0936933c24a67",
+"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a0e00f4b10808366853147e548c536b49"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

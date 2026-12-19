@@ -128,6 +128,8 @@ if(WIN32)
 endif()
 target_include_directories(SoftGpsReceiver PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/gui)
 target_link_libraries(SoftGpsReceiver PRIVATE gnsscore Qt6::Widgets Qt6::Gui)
+# Where Help > Code reference looks for docs/reference/html last (MainWindow::referenceIndex())
+target_compile_definitions(SoftGpsReceiver PRIVATE GNSS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 
 # The Signal Hound driver. Its licence keeps it out of git, so it is optional here.
 gnss_copy_dlls(sm_api_dll signal_hound/windows_x64 sm_api.dll SoftGpsReceiver)
@@ -186,8 +188,10 @@ if(GNSS_BUILD_TESTS)
         qt_add_executable(test_gui tests/test_gui.cpp ${GNSS_GUI_SOURCES})
         target_include_directories(test_gui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/gui)
         target_link_libraries(test_gui PRIVATE gnsscore Qt6::Widgets Qt6::Gui)
-        # The help file's sources, whose contents testHelpMenu() compares with the Help menu
-        target_compile_definitions(test_gui PRIVATE GNSS_HELP_DIR="${CMAKE_CURRENT_SOURCE_DIR}/docs/help")
+        # The help file's sources, whose contents testHelpMenu() compares with the Help menu, and the source folder,
+        # where MainWindow::referenceIndex() looks last for the code reference
+        target_compile_definitions(test_gui PRIVATE GNSS_HELP_DIR="${CMAKE_CURRENT_SOURCE_DIR}/docs/help"
+                                                   GNSS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
         if(WIN32)
             target_link_libraries(test_gui PRIVATE psapi)
         endif()
