@@ -173,10 +173,11 @@ public:
     /// @note Call from the controlling thread. After a run that ended by itself, call stop() first: start() refuses
     ///       only while running, and the threads of the ended run are joined by stop().
     bool start(const ReceiverSettings& settings, SignalSource* source, QString* error);
-    /// Ends the run: sets the stop flag and joins the pipeline, acquisition and recorder threads (the pipeline
-    /// publishes a last snapshot and emits finished() as it ends), then stops and destroys the input, closes the
-    /// recording and frees the reserved processor. The sample ring and the results stay until release() or the next
-    /// start(). Safe to call when no run is in progress, and more than once.
+    /// Ends the run: sets the stop flag and joins the pipeline and acquisition threads (the pipeline publishes a last
+    /// snapshot and emits finished() as it ends), stops the input, joins the recorder once it has written what the ring
+    /// still holds, then destroys the input, closes the recording and frees the reserved processor. The sample ring and
+    /// the results stay until release() or the next start(). Safe to call when no run is in progress, and more than
+    /// once.
     /// @note Blocks until the threads end; a search in progress is cancelled through the stop flag.
     void stop();
     /// Stops, and frees the sample buffer and everything kept from the last run, which otherwise stay until the next

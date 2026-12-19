@@ -209,18 +209,23 @@ void LiveEngine::release()
 
 void LiveEngine::stop()
 {
-    // The workers first: the pipeline publishes its last snapshot and emits finished() as it ends; the recorder
-    // writes what is still in the ring (the input keeps filling it until it is stopped below)
+    // The pipeline and the acquisition first: the pipeline publishes its last snapshot and emits finished() as it
+    // ends. Both read the input's status, so the input is stopped only once they have ended.
     stop_ = true;
-    for (QThread** t : {&pipelineThread_, &acqThread_, &recordThread_}) {
-        if (*t) {
-            (*t)->wait();
-            delete *t;
-            *t = nullptr;
+    const auto join = [](QThread*& t) {
+        if (t) {
+            t->wait();
+            delete t;
+            t = nullptr;
         }
-    }
-    // Then the input, once nothing reads its status any more
+    };
+    join(pipelineThread_);
+    join(acqThread_);
+    // Then the input, so that the ring stops growing, and only then the recorder: it leaves once it has written
+    // everything up to the ring's head, which it could never reach while the input kept adding samples faster than
+    // the disk takes them. It still writes what the ring holds, so the recording keeps its last samples.
     if (input_) input_->stop();
+    join(recordThread_);
     input_.reset();
     if (recordFile_.isOpen()) recordFile_.close();
     reservedCore_.release();
