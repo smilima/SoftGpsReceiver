@@ -112,7 +112,8 @@ var searchData=
   ['gui_3a_3aanonymous_5fnamespace_7bmainwindow_2ecpp_7d_109',['anonymous_namespace{MainWindow.cpp}',['../namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html',1,'gui']]],
   ['gui_3a_3aanonymous_5fnamespace_7bnavmessagepage_2ecpp_7d_110',['anonymous_namespace{NavMessagePage.cpp}',['../namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html',1,'gui']]],
   ['gui_3a_3aanonymous_5fnamespace_7bplotwidget_2ecpp_7d_111',['anonymous_namespace{PlotWidget.cpp}',['../namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html',1,'gui']]],
-  ['guicorereserved_112',['guiCoreReserved',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a43370ab9b06a56a05b0acd5cf95ac801',1,'anonymous_namespace{test_gui.cpp}']]],
-  ['guiutil_2ecpp_113',['GuiUtil.cpp',['../_gui_util_8cpp.html',1,'']]],
-  ['guiutil_2eh_114',['GuiUtil.h',['../_gui_util_8h.html',1,'']]]
+  ['gui_3a_3aanonymous_5fnamespace_7bpopoutwindow_2ecpp_7d_112',['anonymous_namespace{PopOutWindow.cpp}',['../namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html',1,'gui']]],
+  ['guicorereserved_113',['guiCoreReserved',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a43370ab9b06a56a05b0acd5cf95ac801',1,'anonymous_namespace{test_gui.cpp}']]],
+  ['guiutil_2ecpp_114',['GuiUtil.cpp',['../_gui_util_8cpp.html',1,'']]],
+  ['guiutil_2eh_115',['GuiUtil.h',['../_gui_util_8h.html',1,'']]]
 ];

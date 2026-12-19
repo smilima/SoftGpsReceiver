@@ -39,6 +39,7 @@ void PageBase::setReceiver(gnss::Receiver* rx)
     rx_ = rx;
     // Record the form's texts. findChildren() searches the whole page, sub-tabs included.
     for (PlotWidget* p : findChildren<PlotWidget*>()) plotLabels_.push_back({p, p->title(), p->xLabel(), p->yLabel()});
+    skyPlots_ = findChildren<SkyPlotWidget*>().toVector();
     for (DataTable* t : findChildren<DataTable*>()) {
         QStringList headers;                // a column without a header item counts as empty
         for (int c = 0; c < t->columnCount(); ++c)
@@ -62,7 +63,7 @@ void PageBase::clearContents()
         c.table->endFill();
     }
     // Sky plots have no texts to restore, only satellites, tracks and the mask to drop
-    for (SkyPlotWidget* s : findChildren<SkyPlotWidget*>()) {
+    for (SkyPlotWidget* s : skyPlots_) {
         s->setData({}, {});
         s->setElevationMask(0);
     }

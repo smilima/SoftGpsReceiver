@@ -28,8 +28,9 @@ namespace gui {
 ///  - hover read-out of the cursor position and nearest data point
 ///
 /// Coordinates: everything added is in data units; the view (vx0_ .. vx1_, vy0_ .. vy1_) maps onto plotRect(), the
-/// frame inside the margins for the tick labels, axis labels, title and colour bar. The right-click menu also resets
-/// the view, toggles the legend and the grid, and copies, saves or exports the plot (image or CSV).
+/// frame inside the margins for the tick labels, axis labels, title and colour bar. The right-click menu also opens
+/// the plot in a window of its own and puts it back (PopOutWindow), resets the view, toggles the legend and the grid,
+/// and copies, saves or exports the plot (image or CSV).
 class PlotWidget : public QWidget
 {
     Q_OBJECT

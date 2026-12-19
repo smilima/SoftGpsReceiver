@@ -24,7 +24,7 @@ documentation generated from the code comments, which also draws a call graph an
 | Directory | Built as | Contents |
 |---|---|---|
 | `src/core/` | static library `gnsscore` (Qt Core, Concurrent, Network) | everything that does not need a window: sample input, codes, acquisition, tracking, navigation decoding, orbits, positioning, the batch pipeline `Receiver` and the real-time `LiveEngine` |
-| `src/gui/` | part of `SoftGpsReceiver` | `MainWindow`, the twelve tab pages (each a `PageBase` with a Qt Designer form), `PlotWidget`, `SkyPlotWidget`, `DataTable`, `SettingsDialog` |
+| `src/gui/` | part of `SoftGpsReceiver` | `MainWindow`, the twelve tab pages (each a `PageBase` with a Qt Designer form), `PlotWidget`, `SkyPlotWidget`, `PopOutWindow` (a plot in a window of its own), `DataTable`, `SettingsDialog` |
 | `src/main.cpp` | `SoftGpsReceiver` | the GUI program's `main()` |
 | `src/cli/` | `gnss_cli` | the command-line program |
 | `tests/` | test programs (option `GNSS_BUILD_TESTS`) | unit and GUI tests, recording generators, stand-in radio drivers |

@@ -13,6 +13,7 @@ var classgui_1_1_sky_plot_widget =
     [ "paintEvent", "classgui_1_1_sky_plot_widget.html#a40e24075b39fc6e38860e52aa364d4c7", null ],
     [ "mouseMoveEvent", "classgui_1_1_sky_plot_widget.html#aea6a35363d0f9f4218b57d4cc3b6d76e", null ],
     [ "mousePressEvent", "classgui_1_1_sky_plot_widget.html#a8b9a9897be85e0054c5c0384965ada61", null ],
+    [ "contextMenuEvent", "classgui_1_1_sky_plot_widget.html#a81f51763a1042b58e6c95548d6b87a12", null ],
     [ "project", "classgui_1_1_sky_plot_widget.html#aba892f2d5e7d193cc4e67f3305bc6b86", null ],
     [ "satAt", "classgui_1_1_sky_plot_widget.html#a21e78cf0b9b487e8d24ea8a03cc74000", null ],
     [ "sats_", "classgui_1_1_sky_plot_widget.html#a570af24b24f07caa8273565fa034b41d", null ],

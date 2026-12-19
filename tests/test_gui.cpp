@@ -20,6 +20,7 @@
 /// - testHelpMenu(): every page of the help file has an item in the Help menu, and every item opens one; Help > Code
 ///   reference finds the documentation generated from the code.
 /// - testGnssMenu(): the GNSS menu's ticks choose the systems searched for, with GLONASS on its own.
+/// - testPopOut(): every plot opens in a window of its own and goes back to the same place when it closes.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -28,7 +29,8 @@
 ///   are released, a second run gives identical fixes, and settings changed with nothing open bring nothing back.
 /// - testNextStart(): a program started after a close opens nothing, while a first start still finds a recording.
 /// - testReplay(): replays the recording live until a fix; checks the read-only pages, the disabled GNSS menu, Freeze
-///   Pages, Stop Live, the reserved processor, and closing after the run.
+///   Pages, a plot in a window of its own following the run, Stop Live, the reserved processor, and closing after
+///   the run.
 /// - testStream(): with uhd.dll (the fake_uhd build) and iq.bin, streams from the stand-in USRP and closes after it.
 ///
 /// Inputs: `<file.bin>` a recording whose name gives its sampling frequency and IF (ReceiverSettings::parseFileName())
@@ -53,6 +55,7 @@
 #include "MainWindow.h"
 #include "NavMessagePage.h"
 #include "PlotWidget.h"
+#include "PopOutWindow.h"
 #include "SkyPlotWidget.h"
 #include "core/Constants.h"
 #include "core/CoreReservation.h"
@@ -73,8 +76,11 @@
 #include <QScrollArea>
 #include <QSet>
 #include <QSettings>
+#include <QBoxLayout>
+#include <QGridLayout>
 #include <QSlider>
 #include <QSpinBox>
+#include <QSplitter>
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QThread>
@@ -214,6 +220,43 @@ template <typename T>
 T* widget(QWidget& w, const char* name)
 {
     return w.findChild<T*>(QLatin1String(name));
+}
+
+/// Describes where a widget sits: its parent, and the splitter slot or layout item that holds it, searched through
+/// nested layouts, with the item's grid cell and span, stretch and alignment. Equal descriptions mean the same place.
+/// @param w The widget.
+/// @return The description.
+QString placeOf(const QWidget* w)
+{
+    QWidget* parent = w->parentWidget();
+    if (!parent) return QStringLiteral("no parent");
+    const QString owner = QStringLiteral("%1 %2").arg(QLatin1String(parent->metaObject()->className()))
+                              .arg(quintptr(parent), 0, 16);
+    if (auto* s = qobject_cast<QSplitter*>(parent))
+        return QStringLiteral("%1 slot %2 of %3").arg(owner).arg(s->indexOf(const_cast<QWidget*>(w))).arg(s->count());
+    std::function<QString(QLayout*)> find = [&](QLayout* l) -> QString {
+        for (int i = 0; i < l->count(); ++i) {
+            QLayoutItem* item = l->itemAt(i);
+            if (item->widget() == w) {
+                QString at = QStringLiteral("layout %1 item %2 align %3").arg(quintptr(l), 0, 16).arg(i)
+                                 .arg(int(item->alignment()));
+                if (auto* g = qobject_cast<QGridLayout*>(l)) {
+                    int r = 0, c = 0, rs = 0, cs = 0;
+                    g->getItemPosition(i, &r, &c, &rs, &cs);
+                    at += QStringLiteral(" cell %1,%2 span %3x%4").arg(r).arg(c).arg(rs).arg(cs);
+                }
+                if (auto* b = qobject_cast<QBoxLayout*>(l)) at += QStringLiteral(" stretch %1").arg(b->stretch(i));
+                return at;
+            }
+            if (item->layout()) {
+                const QString at = find(item->layout());
+                if (!at.isEmpty()) return at;
+            }
+        }
+        return QString();
+    };
+    const QString at = parent->layout() ? find(parent->layout()) : QString();
+    return owner + QLatin1Char(' ') + (at.isEmpty() ? QStringLiteral("in no layout") : at);
 }
 
 /// Page and name of a widget, to say where a difference is.
@@ -519,6 +562,20 @@ void testReplay(const QString& path, const QStringList& fresh)
     // The Live page reads "Current" while the newest fix is under 3 s old
     QLabel* fix = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("fixValue"));
     check(waitFor([fix] { return fix->text() == QLatin1String("Current"); }, 90000), QStringLiteral("live fix reached"));
+    // A plot in a window of its own keeps up with the run though its page is not on view (the Live page is), and is
+    // read-only like its page. The position plot gains a point with each fix.
+    auto* enu = w.findChild<QWidget*>(QStringLiteral("positionPage"))
+                    ->findChild<PlotWidget*>(QStringLiteral("enuPlot"));
+    const auto lastFix = [enu] {
+        if (enu->seriesCount() == 0 || enu->series(0).x.isEmpty()) return QString();
+        return QStringLiteral("%1 points to %2 s").arg(enu->series(0).x.size()).arg(enu->series(0).x.last());
+    };
+    const QString before = lastFix();
+    PopOutWindow* window = PopOutWindow::popOut(enu);
+    check(waitFor([&] { return !lastFix().isEmpty() && lastFix() != before; }, 15000) && !enu->isEnabled(),
+          QStringLiteral("a position plot out of its page follows the run (%1, was %2) and is read-only")
+              .arg(lastFix(), before.isEmpty() ? QStringLiteral("empty") : before));
+    if (window) window->close();
 #ifdef Q_OS_WIN
     // Seen from this thread, the GUI thread that started the run
     if (QThread::idealThreadCount() > 1)
@@ -849,6 +906,108 @@ void testGnssMenu()
     click(gps, QStringLiteral("ticking GPS gives GPS and Galileo"), QStringLiteral("GE-"));
 }
 
+/// Tests opening plots in windows of their own (PopOutWindow) and putting them back.
+///
+/// Every PlotWidget and SkyPlotWidget of the window is opened in a window of its own and closed again. Out, it must
+/// be in an open window with a title; back, it must be in exactly the place it had (parent, splitter slot or layout
+/// item with its grid cell, stretch and alignment), shown or hidden as before, and no placeholder may be left. Then,
+/// with one plot out at a time: the right-click menu's item must move it both ways; it must be read-only whenever
+/// its page is; clearing its page must clear a sky plot; and closing the main window must put it back. Last, a main
+/// window deleted with a plot out must not crash.
+/// @note Defined outside the anonymous namespace; it needs no recording.
+void testPopOut()
+{
+    note(QStringLiteral("Plots in windows of their own"));
+    MainWindow w;
+    w.setAttribute(Qt::WA_DontShowOnScreen);
+    w.show();
+    QCoreApplication::processEvents();
+    // Lets the windows closed so far delete themselves, as the event loop would
+    const auto settle = [] {
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QCoreApplication::processEvents();
+    };
+
+    QList<QWidget*> plots;
+    for (PlotWidget* p : w.findChildren<PlotWidget*>()) plots << p;
+    for (SkyPlotWidget* s : w.findChildren<SkyPlotWidget*>()) plots << s;
+    QStringList notOut, notBack;
+    for (QWidget* plot : plots) {
+        const QString before = placeOf(plot);
+        const bool hidden = plot->isHidden();
+        PopOutWindow* win = PopOutWindow::popOut(plot);
+        if (!win || PopOutWindow::of(plot) != win || plot->window() != win || !win->isVisible()
+            || win->windowTitle().isEmpty())
+            notOut << where(plot);
+        if (win) win->close();
+        settle();
+        if (before.contains(QLatin1String("in no layout")) || placeOf(plot) != before || plot->isHidden() != hidden
+            || plot->window() != &w || PopOutWindow::of(plot))
+            notBack << QStringLiteral("%1 (%2, was %3)").arg(where(plot), placeOf(plot), before);
+    }
+    // Names the plots at fault after a check, if there are any
+    const auto plotList = [](const QString& what, const QStringList& list) {
+        return list.isEmpty() ? QString() : what + list.join(QStringLiteral("; "));
+    };
+    check(plots.size() >= 50 && notOut.isEmpty(), QStringLiteral("all %1 plots open in a window of their own")
+              .arg(plots.size()) + plotList(QStringLiteral(" but "), notOut));
+    check(notBack.isEmpty(), QStringLiteral("closing the window puts each back in its place")
+              + plotList(QStringLiteral(": not "), notBack));
+    const bool leftBehind = !w.findChildren<QWidget*>(QStringLiteral("popOutPlaceholder")).isEmpty()
+                            || !w.findChildren<PopOutWindow*>().isEmpty();
+    check(!leftBehind,
+          QStringLiteral("no window or placeholder is left behind"));
+
+    // The right-click menu's item, both ways; the move waits for the menu to be done
+    auto* tracking = w.findChild<PageBase*>(QStringLiteral("trackingPage"));
+    PlotWidget* plot = tracking->findChild<PlotWidget*>();
+    const QString place = placeOf(plot);
+    const auto menuItem = [&] {
+        QMenu menu;
+        PopOutWindow::addMenuAction(menu, plot);
+        QAction* item = menu.actions().value(0);
+        const QString text = item ? item->text() : QString();
+        if (item) item->trigger();
+        settle();
+        return text;
+    };
+    const QString open = menuItem();
+    check(open == QLatin1String("Open in its own window") && PopOutWindow::of(plot),
+          QStringLiteral("the menu's \"%1\" opens the plot in a window of its own").arg(open));
+    // Read-only with its page, as during a live run
+    tracking->setInteractive(false);
+    const bool offWithPage = !plot->isEnabled();
+    tracking->setInteractive(true);
+    check(offWithPage && plot->isEnabled(), QStringLiteral("a plot out is read-only whenever its page is"));
+    const QString back = menuItem();
+    check(back == QLatin1String("Put back in the page") && !PopOutWindow::of(plot) && placeOf(plot) == place,
+          QStringLiteral("the menu's \"%1\" puts it back").arg(back));
+
+    // A sky plot out is cleared with its page, which records its sky plots
+    auto* satellites = w.findChild<PageBase*>(QStringLiteral("satellitesPage"));
+    SkyPlotWidget* sky = satellites->findChild<SkyPlotWidget*>();
+    PopOutWindow::popOut(sky);
+    SkyPlotWidget::Sat sat;
+    sat.prn = 5;
+    sat.el = 45;
+    sky->setData({sat}, {});
+    satellites->clearContents();
+    check(sky->satellites().isEmpty(), QStringLiteral("clearing a page clears its sky plot while it is out"));
+
+    // Closing the main window puts the plot back and closes its window
+    w.close();
+    settle();
+    check(!PopOutWindow::of(sky) && sky->window() == &w && w.findChildren<PopOutWindow*>().isEmpty(),
+          QStringLiteral("closing the main window puts the plots back"));
+
+    // Deleted with a plot out: the page goes first, then the window with the plot (a crash would end the tests)
+    {
+        MainWindow other;
+        PopOutWindow::popOut(other.findChild<PlotWidget*>());
+    }
+    check(true, QStringLiteral("a main window deleted with a plot out goes cleanly"));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -900,6 +1059,7 @@ int main(int argc, char** argv)
     testWindowFits();
     testHelpMenu();
     testGnssMenu();
+    testPopOut();
     testCoreReservation();
 
     if (argc >= 2) {

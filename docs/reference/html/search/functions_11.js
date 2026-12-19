@@ -125,5 +125,6 @@ var searchData=
   ['summarise_122',['summarise',['../structgnss_1_1_tracking_channel.html#a0dca8095fca3d1480417d0a374247b7b',1,'gnss::TrackingChannel']]],
   ['summary_123',['summary',['../structgnss_1_1_receiver_settings.html#a3ac8dde00e5cc849ff5456889f0004cd',1,'gnss::ReceiverSettings']]],
   ['svconfigtext_124',['svConfigText',['../namespacegnss_1_1nav.html#a55f4dd5927b3bf2fb4a2b808501b4868',1,'gnss::nav']]],
-  ['svidof_125',['svidOf',['../namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f',1,'gnss']]]
+  ['svidof_125',['svidOf',['../namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f',1,'gnss']]],
+  ['swapwidgets_126',['swapWidgets',['../namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#a60646ccd0aad9b38bad77798d4dca3ac',1,'gui::anonymous_namespace{PopOutWindow.cpp}']]]
 ];

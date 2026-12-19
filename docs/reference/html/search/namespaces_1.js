@@ -27,5 +27,6 @@ var searchData=
   ['gui_3a_3aanonymous_5fnamespace_7blivepage_2ecpp_7d_24',['anonymous_namespace{LivePage.cpp}',['../namespacegui_1_1anonymous__namespace_02_live_page_8cpp_03.html',1,'gui']]],
   ['gui_3a_3aanonymous_5fnamespace_7bmainwindow_2ecpp_7d_25',['anonymous_namespace{MainWindow.cpp}',['../namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html',1,'gui']]],
   ['gui_3a_3aanonymous_5fnamespace_7bnavmessagepage_2ecpp_7d_26',['anonymous_namespace{NavMessagePage.cpp}',['../namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html',1,'gui']]],
-  ['gui_3a_3aanonymous_5fnamespace_7bplotwidget_2ecpp_7d_27',['anonymous_namespace{PlotWidget.cpp}',['../namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html',1,'gui']]]
+  ['gui_3a_3aanonymous_5fnamespace_7bplotwidget_2ecpp_7d_27',['anonymous_namespace{PlotWidget.cpp}',['../namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html',1,'gui']]],
+  ['gui_3a_3aanonymous_5fnamespace_7bpopoutwindow_2ecpp_7d_28',['anonymous_namespace{PopOutWindow.cpp}',['../namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html',1,'gui']]]
 ];

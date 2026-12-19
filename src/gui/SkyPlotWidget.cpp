@@ -6,7 +6,10 @@
 
 #include "SkyPlotWidget.h"
 #include "GuiUtil.h"
+#include "PopOutWindow.h"
 
+#include <QContextMenuEvent>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -174,6 +177,13 @@ void SkyPlotWidget::mousePressEvent(QMouseEvent* e)
 {
     const int i = satAt(e->pos());
     if (i >= 0) emit satelliteClicked(sats_[i].prn);
+}
+
+void SkyPlotWidget::contextMenuEvent(QContextMenuEvent* e)
+{
+    QMenu m(this);
+    PopOutWindow::addMenuAction(m, this);
+    m.exec(e->globalPos());
 }
 
 } // namespace gui

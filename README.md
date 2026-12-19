@@ -147,6 +147,8 @@ tab: tick a group's title to show them. The group of the chosen live source open
   that nothing changes under the mouse. Press the green *Freeze Pages* button, above the tabs during a live run, to
   stop the display and use them: it turns red and reads *Pages Freezed*, and the receiver keeps running. Press it again
   to let the pages follow. A plot you zoom keeps its zoom after that; double-click it while frozen to release it.
+  To watch a plot larger as the run goes on, open it in a window of its own (right-click it; freeze the pages first
+  during a run) and let the pages follow again: it keeps updating there.
   *Stop Live*, beside it, ends the run like *Stop*. *Refresh every* sets how often the pages and the position update,
   at once; it is the same setting as *Update every* in *Settings > Live*.
 * **Recording:** tick *Record the samples to disk* in *Settings > Live* (20 MB/s at 5 MS/s). The file name starts
@@ -266,6 +268,12 @@ Notes for editing:
 Plot interaction: mouse wheel zooms (Ctrl = x only, Shift = y only), left-drag box-zooms, right-drag pans,
 double-click resets, and right-click opens a menu (copy/save image, export CSV, legend, grid). The tracking-page
 time axes are linked. Tables support Ctrl+C and *Export to CSV* from the context menu.
+
+To see a plot larger, right-click it (a sky plot too) and choose *Open in its own window*. The plot moves into a
+window of its own, which can be resized or maximised, and a note with a *Put it back* button holds its place on the
+page. It keeps updating, also during a live run while its page is not on view, and is read-only when its page is.
+Closing the window (or Escape, *Put it back*, or *Put back in the page* on the plot's menu) returns the plot to
+exactly where it was; closing the main window returns every plot (`src/gui/PopOutWindow.cpp`).
 
 ## Command line
 
@@ -521,7 +529,7 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   CoreReservation    keeps live mode's threads off one processor, so the window stays responsive (Windows)
   GalileoCodes       E1-B and E1-C primary codes (memory codes, from a table)
   GalileoNav         I/NAV: page sync, deinterleaver, Viterbi decoder, CRC-24Q, word fields, ephemeris
-src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, DataTable)
+src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, PopOutWindow, DataTable)
 src/cli/             command-line front end
 tests/               decoder test against the worked example in the Galileo ICD (option GNSS_BUILD_TESTS)
 docs/help/          the help file, including how the receiver works

@@ -427,9 +427,9 @@ Private Attributes</h2></td></tr>
 <li>mouse: wheel = zoom (Ctrl: x only, Shift: y only), left drag = box zoom, right drag = pan, right click = menu, double click = reset view</li>
 <li>hover read-out of the cursor position and nearest data point</li>
 </ul>
-<p>Coordinates: everything added is in data units; the view (vx0_ .. vx1_, vy0_ .. vy1_) maps onto <a class="el" href="#a5b8bbc7fec19beae816d7d1413a122af" title="Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y labe...">plotRect()</a>, the frame inside the margins for the tick labels, axis labels, title and colour bar. The right-click menu also resets the view, toggles the legend and the grid, and copies, saves or exports the plot (image or CSV). </p>
+<p>Coordinates: everything added is in data units; the view (vx0_ .. vx1_, vy0_ .. vy1_) maps onto <a class="el" href="#a5b8bbc7fec19beae816d7d1413a122af" title="Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y labe...">plotRect()</a>, the frame inside the margins for the tick labels, axis labels, title and colour bar. The right-click menu also opens the plot in a window of its own and puts it back (<a class="el" href="classgui_1_1_pop_out_window.html" title="A top-level window holding one plot taken out of its page, until it is closed.">PopOutWindow</a>), resets the view, toggles the legend and the grid, and copies, saves or exports the plot (image or CSV). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00033">33</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00034">34</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a6703d2128f0f1e5d8baf2fd10402366e" name="a6703d2128f0f1e5d8baf2fd10402366e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6703d2128f0f1e5d8baf2fd10402366e">&#9670;&#160;</a></span>Style</h2>
@@ -461,7 +461,7 @@ Private Attributes</h2></td></tr>
 <tr><td class="fieldname"><a id="a6703d2128f0f1e5d8baf2fd10402366ead8860a680a2b520512e09411000e5a18" name="a6703d2128f0f1e5d8baf2fd10402366ead8860a680a2b520512e09411000e5a18"></a>Sticks&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00056">56</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00057">57</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -492,7 +492,7 @@ Private Attributes</h2></td></tr>
 <tr><td class="fieldname"><a id="a32a55b95a07fe41bfaff025776c298e9adaa56cb963a8f04ec861dc13e465d0cf" name="a32a55b95a07fe41bfaff025776c298e9adaa56cb963a8f04ec861dc13e465d0cf"></a>Pan&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00411">411</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00412">412</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -528,7 +528,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00064">64</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00065">65</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -551,9 +551,9 @@ Private Attributes</h2></td></tr>
 <p>Removes every series, marker and the heat map, and lets the next paint rescale to the data, unless the user has zoomed or panned while <a class="el" href="#a9dfa29117454fadc5a027ac25874652f" title="While on, a view the user zoomed or panned to survives the plot being refilled (live updates).">setKeepUserView()</a> is on (that view is kept). </p>
 <p>Titles, labels and fixed ranges stay. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00071">71</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00072">72</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00364">circles_</a>, <a class="el" href="_plot_widget_8h_source.html#l00406">hasView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">lines_</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00366">spans_</a>, <a class="el" href="_plot_widget_8h_source.html#l00365">texts_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00365">circles_</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">hasView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00364">lines_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00367">spans_</a>, <a class="el" href="_plot_widget_8h_source.html#l00366">texts_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">gui::RawSignalPage::analyse()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00328">gui::TrackingPage::computeShape()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_live_page_8cpp_source.html#l00250">gui::LivePage::refresh()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, and <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>.</p>
 <div class="dynheader">
@@ -582,9 +582,9 @@ Here is the caller graph for this function:</div>
 <p>Tells whether there is nothing to draw: no heat map, no marker, and no series with a point. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if the plot is empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00091">91</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00092">92</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00364">circles_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">lines_</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00366">spans_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00365">texts_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00365">circles_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00364">lines_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00367">spans_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00366">texts_</a>.</p>
 
 </div>
 </div>
@@ -641,9 +641,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Index of the new series, for <a class="el" href="#ab92530d338973c58f38437c4306c3708" title="Returns a series added before, for changing how it is drawn.">series()</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00097">97</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00098">98</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00065">gui::PlotWidget::Series::color</a>, <a class="el" href="_plot_widget_8h_source.html#l00061">gui::PlotWidget::Series::name</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00071">gui::PlotWidget::Series::sorted</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Series::style</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::Series::width</a>, <a class="el" href="_plot_widget_8h_source.html#l00063">gui::PlotWidget::Series::x</a>, and <a class="el" href="_plot_widget_8h_source.html#l00063">gui::PlotWidget::Series::y</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Series::color</a>, <a class="el" href="_plot_widget_8h_source.html#l00062">gui::PlotWidget::Series::name</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00072">gui::PlotWidget::Series::sorted</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::Series::style</a>, <a class="el" href="_plot_widget_8h_source.html#l00068">gui::PlotWidget::Series::width</a>, <a class="el" href="_plot_widget_8h_source.html#l00064">gui::PlotWidget::Series::x</a>, and <a class="el" href="_plot_widget_8h_source.html#l00064">gui::PlotWidget::Series::y</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">gui::RawSignalPage::analyse()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00328">gui::TrackingPage::computeShape()</a>, <a class="el" href="_position_page_8cpp_source.html#l00149">gui::PositionPage::fillPlots()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_live_page_8cpp_source.html#l00250">gui::LivePage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00147">gui::TrackingPage::showChannel()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, and <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>.</p>
 <div class="dynheader">
@@ -691,9 +691,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The series. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00097">97</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00098">98</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">gui::RawSignalPage::analyse()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00328">gui::TrackingPage::computeShape()</a>, <a class="el" href="_position_page_8cpp_source.html#l00149">gui::PositionPage::fillPlots()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_live_page_8cpp_source.html#l00250">gui::LivePage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00147">gui::TrackingPage::showChannel()</a>, and <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>.</p>
 <div class="dynheader">
@@ -730,9 +730,9 @@ Here is the caller graph for this function:</div>
 <p>Returns the number of series. </p>
 <dl class="section return"><dt>Returns</dt><dd>The count. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00100">100</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00101">101</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00328">gui::TrackingPage::computeShape()</a>.</p>
 <div class="dynheader">
@@ -783,9 +783,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00116">116</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00117">117</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00363">lines_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00364">lines_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">gui::RawSignalPage::analyse()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00328">gui::TrackingPage::computeShape()</a>, <a class="el" href="_position_page_8cpp_source.html#l00149">gui::PositionPage::fillPlots()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, and <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>.</p>
 <div class="dynheader">
@@ -836,9 +836,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00122">122</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00123">123</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00363">lines_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00364">lines_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00149">gui::PositionPage::fillPlots()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, and <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>.</p>
 <div class="dynheader">
@@ -895,9 +895,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00128">128</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00129">129</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00364">circles_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00365">circles_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00149">gui::PositionPage::fillPlots()</a>.</p>
 <div class="dynheader">
@@ -953,9 +953,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00134">134</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00135">135</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00365">texts_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00366">texts_</a>.</p>
 
 </div>
 </div>
@@ -993,9 +993,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00140">140</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00141">141</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00366">spans_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00367">spans_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>.</p>
 <div class="dynheader">
@@ -1076,9 +1076,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00146">146</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00147">147</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00383">hLabel_</a>, <a class="el" href="_plot_widget_8h_source.html#l00382">hlog_</a>, <a class="el" href="_plot_widget_8h_source.html#l00380">hmax_</a>, <a class="el" href="_plot_widget_8h_source.html#l00380">hmin_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy1_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00384">hLabel_</a>, <a class="el" href="_plot_widget_8h_source.html#l00383">hlog_</a>, <a class="el" href="_plot_widget_8h_source.html#l00381">hmax_</a>, <a class="el" href="_plot_widget_8h_source.html#l00381">hmin_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy1_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>.</p>
 <div class="dynheader">
@@ -1119,9 +1119,9 @@ Here is the caller graph for this function:</div>
 
 <p>Returns the title drawn above the plot. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00153">153</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00154">154</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">title_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">title_</a>.</p>
 
 </div>
 </div>
@@ -1150,9 +1150,9 @@ Here is the caller graph for this function:</div>
 
 <p>Returns the x axis label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00155">155</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00156">156</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">xLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">xLabel_</a>.</p>
 
 </div>
 </div>
@@ -1181,9 +1181,9 @@ Here is the caller graph for this function:</div>
 
 <p>Returns the y axis label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00157">157</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00158">158</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">yLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">yLabel_</a>.</p>
 
 </div>
 </div>
@@ -1212,9 +1212,9 @@ Here is the caller graph for this function:</div>
 
 <p>Tells whether the legend is shown. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00159">159</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00160">160</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00404">legend_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00405">legend_</a>.</p>
 
 </div>
 </div>
@@ -1243,9 +1243,9 @@ Here is the caller graph for this function:</div>
 
 <p>Tells whether one data unit is as long on the x axis as on the y axis. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00161">161</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00162">162</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00404">aspect_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00405">aspect_</a>.</p>
 
 </div>
 </div>
@@ -1274,9 +1274,9 @@ Here is the caller graph for this function:</div>
 
 <p>Sets the title drawn in bold above the plot. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00163">163</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00164">164</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">title_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">title_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00328">gui::TrackingPage::computeShape()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00147">gui::TrackingPage::showChannel()</a>.</p>
 <div class="dynheader">
@@ -1312,9 +1312,9 @@ Here is the caller graph for this function:</div>
 
 <p>Sets the x axis label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00165">165</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00166">166</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">xLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">xLabel_</a>.</p>
 
 </div>
 </div>
@@ -1343,9 +1343,9 @@ Here is the caller graph for this function:</div>
 
 <p>Sets the y axis label. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00167">167</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00168">168</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">yLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">yLabel_</a>.</p>
 
 </div>
 </div>
@@ -1391,9 +1391,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00172">172</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00173">173</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00038">title</a>, <a class="el" href="_plot_widget_8h_source.html#l00387">title_</a>, <a class="el" href="_plot_widget_8h_source.html#l00387">xLabel_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00387">yLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00039">title</a>, <a class="el" href="_plot_widget_8h_source.html#l00388">title_</a>, <a class="el" href="_plot_widget_8h_source.html#l00388">xLabel_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00388">yLabel_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, and <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>.</p>
 <div class="dynheader">
@@ -1429,9 +1429,9 @@ Here is the caller graph for this function:</div>
 
 <p>Locks the aspect ratio (equal data units per pixel on both axes, as for the ground track on the Satellites page) and rescales. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00175">175</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00176">176</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00404">aspect_</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00405">aspect_</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1465,9 +1465,9 @@ Here is the call graph for this function:</div>
 
 <p>Shows or hides the legend (also from the right-click menu). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00177">177</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00178">178</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00404">legend_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00405">legend_</a>.</p>
 
 </div>
 </div>
@@ -1507,9 +1507,9 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00181">181</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00182">182</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00396">fixX_</a>, <a class="el" href="_plot_widget_8h_source.html#l00400">fx0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00400">fx1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00397">fixX_</a>, <a class="el" href="_plot_widget_8h_source.html#l00401">fx0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00401">fx1_</a>.</p>
 
 </div>
 </div>
@@ -1549,9 +1549,9 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00185">185</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00186">186</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00396">fixY_</a>, <a class="el" href="_plot_widget_8h_source.html#l00400">fy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00400">fy1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00397">fixY_</a>, <a class="el" href="_plot_widget_8h_source.html#l00401">fy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00401">fy1_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>.</p>
 <div class="dynheader">
@@ -1587,9 +1587,9 @@ Here is the caller graph for this function:</div>
 
 <p>Lets the automatic scale fit both axes to the data again. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00187">187</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00188">188</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00396">fixX_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00396">fixY_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00397">fixX_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00397">fixY_</a>.</p>
 
 </div>
 </div>
@@ -1618,9 +1618,9 @@ Here is the caller graph for this function:</div>
 
 <p>Makes the automatic y range always include 0 (it applies at the next rescale). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00189">189</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00190">190</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00396">yZero_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00397">yZero_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>.</p>
 <div class="dynheader">
@@ -1662,9 +1662,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00193">193</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00194">194</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00389">xTickText_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00390">xTickText_</a>.</p>
 
 </div>
 </div>
@@ -1708,9 +1708,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00229">229</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00230">230</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1737,11 +1737,11 @@ Here is the call graph for this function:</div>
 <p>Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone), the fixed ranges and the zero line when set, a minimum span for constant data, and the locked aspect. </p>
 <p>Does nothing while the user's view is kept (<a class="el" href="#a9dfa29117454fadc5a027ac25874652f" title="While on, a view the user zoomed or panned to survives the plot being refilled (live updates).">setKeepUserView()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00193">193</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00194">194</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8h_source.html#l00396">fixX_</a>, <a class="el" href="_plot_widget_8h_source.html#l00396">fixY_</a>, <a class="el" href="_plot_widget_8h_source.html#l00400">fx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00400">fx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00400">fy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00400">fy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00406">hasView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00396">yZero_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8h_source.html#l00397">fixX_</a>, <a class="el" href="_plot_widget_8h_source.html#l00397">fixY_</a>, <a class="el" href="_plot_widget_8h_source.html#l00401">fx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00401">fx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00401">fy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00401">fy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">hasView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00397">yZero_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00128">addCircle()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00097">addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00827">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_live_page_8cpp_source.html#l00250">gui::LivePage::refresh()</a>, <a class="el" href="_plot_widget_8h_source.html#l00175">setAspectLocked()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00147">gui::TrackingPage::showChannel()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00129">addCircle()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00098">addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00828">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_live_page_8cpp_source.html#l00250">gui::LivePage::refresh()</a>, <a class="el" href="_plot_widget_8h_source.html#l00176">setAspectLocked()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00147">gui::TrackingPage::showChannel()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1786,9 +1786,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00059">59</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00060">60</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00604">gui::MainWindow::leaveLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00496">gui::MainWindow::startLive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00615">gui::MainWindow::leaveLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00497">gui::MainWindow::startLive()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -1822,9 +1822,9 @@ Here is the caller graph for this function:</div>
 
 <p>Returns the left end of the visible x range, in data units. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00211">211</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00212">212</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>.</p>
 
 </div>
 </div>
@@ -1853,9 +1853,9 @@ Here is the caller graph for this function:</div>
 
 <p>Returns the right end of the visible x range, in data units. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00213">213</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00214">214</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>.</p>
 
 </div>
 </div>
@@ -1884,7 +1884,7 @@ Here is the caller graph for this function:</div>
 
 <p>Preferred size: 420 x 260 pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00216">216</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00217">217</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -1913,7 +1913,7 @@ Here is the caller graph for this function:</div>
 
 <p>Smallest useful size: 200 x 140 pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00218">218</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00219">219</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -1953,9 +1953,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00237">237</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00238">238</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>.</p>
 
 </div>
 </div>
@@ -1984,11 +1984,11 @@ Here is the caller graph for this function:</div>
 
 <p>Asks for a file name and saves the plot as it looks on screen as a PNG image (menu: Save image as PNG). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00885">885</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00888">888</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00387">title_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00388">title_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2022,9 +2022,9 @@ Here is the caller graph for this function:</div>
 
 <p>Copies the plot as it looks on screen to the clipboard as an image (menu: Copy image). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00880">880</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00883">883</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2058,11 +2058,11 @@ Here is the caller graph for this function:</div>
 
 <p>Asks for a file name and writes the data as CSV (menu: Export data to CSV): one "series,x,y" row per point, then, if there is a heat map, one "x,y,z" row per cell at its centre. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00893">893</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00896">896</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00372">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00373">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2107,7 +2107,7 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00022">gui::AcquisitionPage::AcquisitionPage()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00022">gui::AcquisitionPage::AcquisitionPage()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2152,9 +2152,9 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00853">leaveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00827">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00762">mousePressEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00854">leaveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00828">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00763">mousePressEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00081">gui::TrackingPage::linkPlots()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00827">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00081">gui::TrackingPage::linkPlots()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00828">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2193,9 +2193,9 @@ Here is the caller graph for this function:</div>
 
 <p>Draws the background, the heat map, spans, series, marker lines, circles and texts (clipped to the frame), then the axes, the legend, the zoom box while dragging and the hover read-out. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00674">674</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00675">675</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00364">circles_</a>, <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00597">drawLegend()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00405">drawSeries()</a>, <a class="el" href="_plot_widget_8h_source.html#l00406">hasView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00417">hover_</a>, <a class="el" href="_plot_widget_8h_source.html#l00418">hovering_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">lastPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">lines_</a>, <a class="el" href="_plot_widget_8h_source.html#l00411">None</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">pressPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00366">spans_</a>, <a class="el" href="_plot_widget_8h_source.html#l00365">texts_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00411">Zoom</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00365">circles_</a>, <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00598">drawLegend()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00406">drawSeries()</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">hasView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00418">hover_</a>, <a class="el" href="_plot_widget_8h_source.html#l00419">hovering_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">lastPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00364">lines_</a>, <a class="el" href="_plot_widget_8h_source.html#l00412">None</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">pressPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, <a class="el" href="_plot_widget_8h_source.html#l00367">spans_</a>, <a class="el" href="_plot_widget_8h_source.html#l00366">texts_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00412">Zoom</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2236,9 +2236,9 @@ Here is the caller graph for this function:</div>
 
 <p>Starts a box zoom (left button) or a pan (right or middle button). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00762">762</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00763">763</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">lastPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00416">moved_</a>, <a class="el" href="_plot_widget_8h_source.html#l00411">Pan</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">pressPos_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00411">Zoom</a>.</p>
+<p class="reference">References <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">lastPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00417">moved_</a>, <a class="el" href="_plot_widget_8h_source.html#l00412">Pan</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">pressPos_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00412">Zoom</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2274,9 +2274,9 @@ Here is the caller graph for this function:</div>
 
 <p>Moves the hover read-out, pans the view while panning (emitting <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf" title="Emitted when the user changes the x range: pan, box or wheel zoom, double click or Reset view.">xViewChanged()</a>) and stretches the zoom box. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00771">771</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00772">772</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8h_source.html#l00417">hover_</a>, <a class="el" href="_plot_widget_8h_source.html#l00418">hovering_</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">lastPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00416">moved_</a>, <a class="el" href="_plot_widget_8h_source.html#l00411">Pan</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">pressPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00411">Zoom</a>.</p>
+<p class="reference">References <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8h_source.html#l00418">hover_</a>, <a class="el" href="_plot_widget_8h_source.html#l00419">hovering_</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">lastPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00417">moved_</a>, <a class="el" href="_plot_widget_8h_source.html#l00412">Pan</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">pressPos_</a>, <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00412">Zoom</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2317,9 +2317,9 @@ Here is the caller graph for this function:</div>
 
 <p>Ends a drag: a box zoom (both axes, or x only for a flat box), a click (<a class="el" href="#a4efb52971dfeb902bb67600acdf16baa" title="Emitted when the left button is released after moving no more than about 5 pixels sideways (otherwise...">clicked()</a>), or, for a right button that did not move, the context menu. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00793">793</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00794">794</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="#a4efb52971dfeb902bb67600acdf16baa">clicked()</a>, <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8h_source.html#l00416">moved_</a>, <a class="el" href="_plot_widget_8h_source.html#l00411">None</a>, <a class="el" href="_plot_widget_8h_source.html#l00411">Pan</a>, <a class="el" href="_plot_widget_8h_source.html#l00414">pressPos_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00411">Zoom</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="#a4efb52971dfeb902bb67600acdf16baa">clicked()</a>, <a class="el" href="#a467e16475be705b516d2eb0b4c00b7e7">drag_</a>, <a class="el" href="_plot_widget_8h_source.html#l00417">moved_</a>, <a class="el" href="_plot_widget_8h_source.html#l00412">None</a>, <a class="el" href="_plot_widget_8h_source.html#l00412">Pan</a>, <a class="el" href="_plot_widget_8h_source.html#l00415">pressPos_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00412">Zoom</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2360,9 +2360,9 @@ Here is the caller graph for this function:</div>
 
 <p>Returns to the automatic scale, drops the user's view and emits <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf" title="Emitted when the user changes the x range: pan, box or wheel zoom, double click or Reset view.">xViewChanged()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00827">827</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00828">828</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, and <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, and <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2403,9 +2403,9 @@ Here is the caller graph for this function:</div>
 
 <p>Zooms by 0.8 per wheel notch about the cursor: both axes, x only with Ctrl, y only with Shift. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00834">834</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00835">835</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, and <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, and <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2446,9 +2446,9 @@ Here is the caller graph for this function:</div>
 
 <p>Hides the hover read-out when the mouse leaves the widget. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00853">853</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00854">854</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00418">hovering_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00419">hovering_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 <div class="dynheader">
@@ -2485,11 +2485,11 @@ Here is the caller graph for this function:</div>
 <p>Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y label (left), the title (top), the x tick labels and x label (bottom) and the colour bar (right, only with a heat map). </p>
 <p>The left margin fits the widest y tick label of the current view. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00295">295</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00296">296</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00284">tickLabel()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00260">ticks()</a>, <a class="el" href="_plot_widget_8h_source.html#l00387">title_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00387">xLabel_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00387">yLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00285">tickLabel()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00261">ticks()</a>, <a class="el" href="_plot_widget_8h_source.html#l00388">title_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00388">xLabel_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00388">yLabel_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2532,11 +2532,11 @@ Here is the caller graph for this function:</div>
 
 <p>Converts data coordinates to widget pixels, clamped to +/-1e6 pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00313">313</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00314">314</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2575,11 +2575,11 @@ Here is the caller graph for this function:</div>
 
 <p>Converts widget pixels to data coordinates. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00321">321</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00322">322</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2641,11 +2641,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00164">164</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00165">165</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00056">Bars</a>, <a class="el" href="_plot_widget_8h_source.html#l00364">circles_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00056">Sticks</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00057">Bars</a>, <a class="el" href="_plot_widget_8h_source.html#l00365">circles_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00057">Sticks</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2679,11 +2679,11 @@ Here is the caller graph for this function:</div>
 
 <p>With the aspect locked, widens the x or the y range about its centre so that a data unit takes as many pixels on both axes. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00246">246</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00247">247</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00404">aspect_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00405">aspect_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00229">setView()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00230">setView()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2731,11 +2731,11 @@ Here is the caller graph for this function:</div>
 
 <p>Draws one series into the frame r: only the points in the visible x range for a sorted series, decimated to the minimum and maximum of each pixel column when there are many. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00405">405</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00406">406</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00056">Bars</a>, <a class="el" href="_plot_widget_8h_source.html#l00069">gui::PlotWidget::Series::barWidth</a>, <a class="el" href="_plot_widget_8h_source.html#l00065">gui::PlotWidget::Series::color</a>, <a class="el" href="_plot_widget_8h_source.html#l00056">Lines</a>, <a class="el" href="_plot_widget_8h_source.html#l00056">LinesPoints</a>, <a class="el" href="_plot_widget_8h_source.html#l00056">Points</a>, <a class="el" href="_plot_widget_8h_source.html#l00068">gui::PlotWidget::Series::pointSize</a>, <a class="el" href="_plot_widget_8h_source.html#l00071">gui::PlotWidget::Series::sorted</a>, <a class="el" href="_plot_widget_8h_source.html#l00056">Steps</a>, <a class="el" href="_plot_widget_8h_source.html#l00056">Sticks</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Series::style</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::Series::width</a>, <a class="el" href="_plot_widget_8h_source.html#l00063">gui::PlotWidget::Series::x</a>, and <a class="el" href="_plot_widget_8h_source.html#l00063">gui::PlotWidget::Series::y</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00057">Bars</a>, <a class="el" href="_plot_widget_8h_source.html#l00070">gui::PlotWidget::Series::barWidth</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Series::color</a>, <a class="el" href="_plot_widget_8h_source.html#l00057">Lines</a>, <a class="el" href="_plot_widget_8h_source.html#l00057">LinesPoints</a>, <a class="el" href="_plot_widget_8h_source.html#l00057">Points</a>, <a class="el" href="_plot_widget_8h_source.html#l00069">gui::PlotWidget::Series::pointSize</a>, <a class="el" href="_plot_widget_8h_source.html#l00072">gui::PlotWidget::Series::sorted</a>, <a class="el" href="_plot_widget_8h_source.html#l00057">Steps</a>, <a class="el" href="_plot_widget_8h_source.html#l00057">Sticks</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::Series::style</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00068">gui::PlotWidget::Series::width</a>, <a class="el" href="_plot_widget_8h_source.html#l00064">gui::PlotWidget::Series::x</a>, and <a class="el" href="_plot_widget_8h_source.html#l00064">gui::PlotWidget::Series::y</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2773,11 +2773,11 @@ Here is the caller graph for this function:</div>
 
 <p>Draws the visible part of the heat map, one image pixel per cell or fewer (max-pooled), and the colour bar. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00341">341</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00342">342</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00328">colormap()</a>, <a class="el" href="_plot_widget_8h_source.html#l00383">hLabel_</a>, <a class="el" href="_plot_widget_8h_source.html#l00382">hlog_</a>, <a class="el" href="_plot_widget_8h_source.html#l00380">hmax_</a>, <a class="el" href="_plot_widget_8h_source.html#l00380">hmin_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00329">colormap()</a>, <a class="el" href="_plot_widget_8h_source.html#l00384">hLabel_</a>, <a class="el" href="_plot_widget_8h_source.html#l00383">hlog_</a>, <a class="el" href="_plot_widget_8h_source.html#l00381">hmax_</a>, <a class="el" href="_plot_widget_8h_source.html#l00381">hmin_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2820,11 +2820,11 @@ Here is the caller graph for this function:</div>
 
 <p>Draws the grid, tick marks and labels, the frame, the axis labels and the title. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00543">543</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00544">544</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00404">grid_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00284">tickLabel()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00260">ticks()</a>, <a class="el" href="_plot_widget_8h_source.html#l00387">title_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00387">xLabel_</a>, <a class="el" href="_plot_widget_8h_source.html#l00389">xTickText_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00387">yLabel_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00405">grid_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00285">tickLabel()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00261">ticks()</a>, <a class="el" href="_plot_widget_8h_source.html#l00388">title_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00388">xLabel_</a>, <a class="el" href="_plot_widget_8h_source.html#l00390">xTickText_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00388">yLabel_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2867,11 +2867,11 @@ Here is the caller graph for this function:</div>
 
 <p>Draws the legend box in the top right corner of the frame, for up to 16 named series. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00597">597</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00598">598</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00056">Bars</a>, <a class="el" href="_plot_widget_8h_source.html#l00404">legend_</a>, <a class="el" href="_plot_widget_8h_source.html#l00056">Points</a>, and <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00057">Bars</a>, <a class="el" href="_plot_widget_8h_source.html#l00405">legend_</a>, <a class="el" href="_plot_widget_8h_source.html#l00057">Points</a>, and <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -2911,11 +2911,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00859">859</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00860">860</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00880">copyImage()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8h_source.html#l00404">grid_</a>, <a class="el" href="_plot_widget_8h_source.html#l00404">legend_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00885">savePng()</a>, <a class="el" href="_plot_widget_8h_source.html#l00407">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, and <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
+<p class="reference">References <a class="el" href="_pop_out_window_8cpp_source.html#l00120">gui::PopOutWindow::addMenuAction()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00883">copyImage()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8h_source.html#l00405">grid_</a>, <a class="el" href="_plot_widget_8h_source.html#l00405">legend_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00888">savePng()</a>, <a class="el" href="_plot_widget_8h_source.html#l00408">userView_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, and <a class="el" href="#a29debb2e5e8db89d6158c693841fecdf">xViewChanged()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -2961,11 +2961,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>One or two lines of text. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00632">632</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00633">633</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00372">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00372">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00376">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00369">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00061">gui::PlotWidget::Series::name</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00362">series_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00392">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00063">gui::PlotWidget::Series::x</a>, <a class="el" href="_plot_widget_8h_source.html#l00389">xTickText_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00063">gui::PlotWidget::Series::y</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8h_source.html#l00373">hnx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00373">hny_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00377">hy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00370">hz_</a>, <a class="el" href="_plot_widget_8h_source.html#l00062">gui::PlotWidget::Series::name</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00363">series_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vx1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy0_</a>, <a class="el" href="_plot_widget_8h_source.html#l00393">vy1_</a>, <a class="el" href="_plot_widget_8h_source.html#l00064">gui::PlotWidget::Series::x</a>, <a class="el" href="_plot_widget_8h_source.html#l00390">xTickText_</a>, and <a class="el" href="_plot_widget_8h_source.html#l00064">gui::PlotWidget::Series::y</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -3028,9 +3028,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The ticks inside the range (at most 200); none for an empty or invalid range. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00260">260</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00261">261</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -3076,9 +3076,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The text. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00284">284</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00285">285</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -3119,9 +3119,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The colour. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00328">328</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8cpp_source.html#l00329">329</a> of file <a class="el" href="_plot_widget_8cpp_source.html">PlotWidget.cpp</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -3153,9 +3153,9 @@ Here is the caller graph for this function:</div>
 
 <p>Data series, drawn in this order. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00362">362</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00363">363</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00097">addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00597">drawLegend()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00091">isEmpty()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>, <a class="el" href="_plot_widget_8h_source.html#l00097">series()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00100">seriesCount()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00098">addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00598">drawLegend()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00092">isEmpty()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>, <a class="el" href="_plot_widget_8h_source.html#l00098">series()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00101">seriesCount()</a>.</p>
 
 </div>
 </div>
@@ -3181,9 +3181,9 @@ Here is the caller graph for this function:</div>
 
 <p>Vertical and horizontal marker lines. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00363">363</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00364">364</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00122">addHLine()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00116">addVLine()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00091">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00123">addHLine()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00117">addVLine()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00092">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -3209,9 +3209,9 @@ Here is the caller graph for this function:</div>
 
 <p>Circles. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00364">364</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00365">365</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00128">addCircle()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00091">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00129">addCircle()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00092">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -3237,9 +3237,9 @@ Here is the caller graph for this function:</div>
 
 <p>Texts at data points. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00365">365</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00366">366</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00134">addText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00091">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00135">addText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00092">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -3265,9 +3265,9 @@ Here is the caller graph for this function:</div>
 
 <p>Shaded x ranges. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00366">366</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00367">367</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00140">addSpan()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00091">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00141">addSpan()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00092">isEmpty()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -3293,9 +3293,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map values, hny_ rows of hnx_, row 0 at hy0_; empty = no heat map. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00369">369</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00370">370</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00091">isEmpty()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00092">isEmpty()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3321,9 +3321,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map grid size: hnx_ cells per row (along x), hny_ rows (along y). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00372">372</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00373">373</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3349,9 +3349,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map grid size: hnx_ cells per row (along x), hny_ rows (along y). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00372">372</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00373">373</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3377,9 +3377,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map extent in data units: x from hx0_ to hx1_, y from hy0_ to hy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00376">376</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00377">377</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3405,9 +3405,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map extent in data units: x from hx0_ to hx1_, y from hy0_ to hy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00376">376</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00377">377</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3433,9 +3433,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map extent in data units: x from hx0_ to hx1_, y from hy0_ to hy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00376">376</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00377">377</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3461,9 +3461,9 @@ Here is the caller graph for this function:</div>
 
 <p>Heat-map extent in data units: x from hx0_ to hx1_, y from hy0_ to hy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00376">376</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00377">377</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00164">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00893">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00165">dataBounds()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00896">exportCsv()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3489,9 +3489,9 @@ Here is the caller graph for this function:</div>
 
 <p>Smallest and largest finite heat-map value (hmin_, hmax_): the ends of the colour scale. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00380">380</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00381">381</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3517,9 +3517,9 @@ Here is the caller graph for this function:</div>
 
 <p>Smallest and largest finite heat-map value (hmin_, hmax_): the ends of the colour scale. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00380">380</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00381">381</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3545,9 +3545,9 @@ Here is the caller graph for this function:</div>
 
 <p>Colour by log10 of the value. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00382">382</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00383">383</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3573,9 +3573,9 @@ Here is the caller graph for this function:</div>
 
 <p>Label of the colour bar. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00383">383</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00384">384</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00146">setHeatmap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00147">setHeatmap()</a>.</p>
 
 </div>
 </div>
@@ -3601,9 +3601,9 @@ Here is the caller graph for this function:</div>
 
 <p>Title above the frame and the axis labels (properties title, xLabel, yLabel); empty ones take no room. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00387">387</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00388">388</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00885">savePng()</a>, <a class="el" href="_plot_widget_8h_source.html#l00172">setLabels()</a>, <a class="el" href="_plot_widget_8h_source.html#l00163">setTitle()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00153">title()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00888">savePng()</a>, <a class="el" href="_plot_widget_8h_source.html#l00173">setLabels()</a>, <a class="el" href="_plot_widget_8h_source.html#l00164">setTitle()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00154">title()</a>.</p>
 
 </div>
 </div>
@@ -3629,9 +3629,9 @@ Here is the caller graph for this function:</div>
 
 <p>Title above the frame and the axis labels (properties title, xLabel, yLabel); empty ones take no room. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00387">387</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00388">388</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00172">setLabels()</a>, <a class="el" href="_plot_widget_8h_source.html#l00165">setXLabel()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00155">xLabel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00173">setLabels()</a>, <a class="el" href="_plot_widget_8h_source.html#l00166">setXLabel()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00156">xLabel()</a>.</p>
 
 </div>
 </div>
@@ -3657,9 +3657,9 @@ Here is the caller graph for this function:</div>
 
 <p>Title above the frame and the axis labels (properties title, xLabel, yLabel); empty ones take no room. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00387">387</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00388">388</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00172">setLabels()</a>, <a class="el" href="_plot_widget_8h_source.html#l00167">setYLabel()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00157">yLabel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00173">setLabels()</a>, <a class="el" href="_plot_widget_8h_source.html#l00168">setYLabel()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00158">yLabel()</a>.</p>
 
 </div>
 </div>
@@ -3685,9 +3685,9 @@ Here is the caller graph for this function:</div>
 
 <p>Custom x tick text (<a class="el" href="#a12c1130902c6e0e395575d359c90ce4b" title="Text of the x ticks and hover read-out, for an axis whose numbers are not what they mean (e....">setXTickText()</a>); empty for numbers. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00389">389</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00390">390</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00193">setXTickText()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00194">setXTickText()</a>.</p>
 
 </div>
 </div>
@@ -3713,9 +3713,9 @@ Here is the caller graph for this function:</div>
 
 <p>The visible ranges in data units: x from vx0_ to vx1_, y from vy0_ to vy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00392">392</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00393">393</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00405">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00827">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00229">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00237">setXView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00211">viewX0()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00406">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00828">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00230">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00238">setXView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00212">viewX0()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 
 </div>
 </div>
@@ -3741,9 +3741,9 @@ Here is the caller graph for this function:</div>
 
 <p>The visible ranges in data units: x from vx0_ to vx1_, y from vy0_ to vy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00392">392</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00393">393</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00405">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00827">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00229">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00237">setXView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00213">viewX1()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00406">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00828">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00230">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00238">setXView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, <a class="el" href="_plot_widget_8h_source.html#l00214">viewX1()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 
 </div>
 </div>
@@ -3769,9 +3769,9 @@ Here is the caller graph for this function:</div>
 
 <p>The visible ranges in data units: x from vx0_ to vx1_, y from vy0_ to vy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00392">392</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00393">393</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00405">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00229">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00406">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00230">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 
 </div>
 </div>
@@ -3797,9 +3797,9 @@ Here is the caller graph for this function:</div>
 
 <p>The visible ranges in data units: x from vx0_ to vx1_, y from vy0_ to vy1_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00392">392</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00393">393</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00341">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00405">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00632">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00295">plotRect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00229">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00321">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00313">toPx()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00342">drawHeatmap()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00406">drawSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00633">hoverText()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00296">plotRect()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00230">setView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00322">toData()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00314">toPx()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 
 </div>
 </div>
@@ -3825,9 +3825,9 @@ Here is the caller graph for this function:</div>
 
 <p>fixX_, fixY_: <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a> uses the fixed ranges below; yZero_: the automatic y range includes 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00396">396</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00397">397</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00187">clearFixedRanges()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00181">setFixedXRange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00188">clearFixedRanges()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00182">setFixedXRange()</a>.</p>
 
 </div>
 </div>
@@ -3853,9 +3853,9 @@ Here is the caller graph for this function:</div>
 
 <p>fixX_, fixY_: <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a> uses the fixed ranges below; yZero_: the automatic y range includes 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00396">396</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00397">397</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00187">clearFixedRanges()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00185">setFixedYRange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8h_source.html#l00188">clearFixedRanges()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00186">setFixedYRange()</a>.</p>
 
 </div>
 </div>
@@ -3881,9 +3881,9 @@ Here is the caller graph for this function:</div>
 
 <p>fixX_, fixY_: <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a> uses the fixed ranges below; yZero_: the automatic y range includes 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00396">396</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00397">397</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00189">setYIncludesZero()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00190">setYIncludesZero()</a>.</p>
 
 </div>
 </div>
@@ -3909,9 +3909,9 @@ Here is the caller graph for this function:</div>
 
 <p>Fixed ranges for <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a>: x from fx0_ to fx1_, y from fy0_ to fy1_ (data units). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00400">400</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00401">401</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00181">setFixedXRange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00182">setFixedXRange()</a>.</p>
 
 </div>
 </div>
@@ -3937,9 +3937,9 @@ Here is the caller graph for this function:</div>
 
 <p>Fixed ranges for <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a>: x from fx0_ to fx1_, y from fy0_ to fy1_ (data units). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00400">400</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00401">401</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00181">setFixedXRange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00182">setFixedXRange()</a>.</p>
 
 </div>
 </div>
@@ -3965,9 +3965,9 @@ Here is the caller graph for this function:</div>
 
 <p>Fixed ranges for <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a>: x from fx0_ to fx1_, y from fy0_ to fy1_ (data units). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00400">400</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00401">401</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00185">setFixedYRange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00186">setFixedYRange()</a>.</p>
 
 </div>
 </div>
@@ -3993,9 +3993,9 @@ Here is the caller graph for this function:</div>
 
 <p>Fixed ranges for <a class="el" href="#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">autoScale()</a>: x from fx0_ to fx1_, y from fy0_ to fy1_ (data units). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00400">400</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00401">401</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00185">setFixedYRange()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00186">setFixedYRange()</a>.</p>
 
 </div>
 </div>
@@ -4021,9 +4021,9 @@ Here is the caller graph for this function:</div>
 
 <p>aspect_: equal scale on both axes; legend_: legend shown; grid_: dotted grid at the ticks. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00404">404</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00405">405</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00246">applyAspect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00161">aspectLocked()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00175">setAspectLocked()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00247">applyAspect()</a>, <a class="el" href="_plot_widget_8h_source.html#l00162">aspectLocked()</a>, and <a class="el" href="_plot_widget_8h_source.html#l00176">setAspectLocked()</a>.</p>
 
 </div>
 </div>
@@ -4049,9 +4049,9 @@ Here is the caller graph for this function:</div>
 
 <p>aspect_: equal scale on both axes; legend_: legend shown; grid_: dotted grid at the ticks. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00404">404</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00405">405</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00597">drawLegend()</a>, <a class="el" href="_plot_widget_8h_source.html#l00159">legendVisible()</a>, <a class="el" href="_plot_widget_8h_source.html#l00177">setLegendVisible()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00598">drawLegend()</a>, <a class="el" href="_plot_widget_8h_source.html#l00160">legendVisible()</a>, <a class="el" href="_plot_widget_8h_source.html#l00178">setLegendVisible()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>.</p>
 
 </div>
 </div>
@@ -4077,9 +4077,9 @@ Here is the caller graph for this function:</div>
 
 <p>aspect_: equal scale on both axes; legend_: legend shown; grid_: dotted grid at the ticks. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00404">404</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00405">405</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00543">drawAxes()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00544">drawAxes()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>.</p>
 
 </div>
 </div>
@@ -4105,9 +4105,9 @@ Here is the caller graph for this function:</div>
 
 <p>The view has been fitted since the last <a class="el" href="#a9991b1b78add2d5bbb5ff576d273d14e" title="Removes every series, marker and the heat map, and lets the next paint rescale to the data,...">clear()</a>; else <a class="el" href="#a2c75560243d51f3a92ce1676170d242e" title="Draws the background, the heat map, spans, series, marker lines, circles and texts (clipped to the fr...">paintEvent()</a> fits it. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00406">406</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00407">407</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -4133,9 +4133,9 @@ Here is the caller graph for this function:</div>
 
 <p>The user zoomed or panned (or <a class="el" href="#a61b1f4819a47a590f7e2cb3a236e4bf4" title="Sets the visible x range and marks the view as the user&#39;s.">setXView()</a> was called) since the last reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00407">407</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00408">408</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00193">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00071">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00827">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00237">setXView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00859">showMenu()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00834">wheelEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00194">autoScale()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00072">clear()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00828">mouseDoubleClickEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00238">setXView()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00860">showMenu()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00835">wheelEvent()</a>.</p>
 
 </div>
 </div>
@@ -4161,7 +4161,7 @@ Here is the caller graph for this function:</div>
 
 <p>The drag in progress. </p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00762">mousePressEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00763">mousePressEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -4187,9 +4187,9 @@ Here is the caller graph for this function:</div>
 
 <p>Where the button went down, and the last position seen while dragging (widget pixels). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00414">414</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00415">415</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00762">mousePressEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00763">mousePressEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -4215,9 +4215,9 @@ Here is the caller graph for this function:</div>
 
 <p>Where the button went down, and the last position seen while dragging (widget pixels). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00414">414</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00415">415</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00762">mousePressEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00763">mousePressEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -4243,9 +4243,9 @@ Here is the caller graph for this function:</div>
 
 <p>The pan has moved more than 3 pixels: a right release is then no menu click. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00416">416</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00417">417</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00762">mousePressEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00793">mouseReleaseEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00763">mousePressEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00794">mouseReleaseEvent()</a>.</p>
 
 </div>
 </div>
@@ -4271,9 +4271,9 @@ Here is the caller graph for this function:</div>
 
 <p>Last mouse position over the widget (pixels), for the read-out. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00417">417</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00418">418</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -4299,9 +4299,9 @@ Here is the caller graph for this function:</div>
 
 <p>The mouse is over the widget. </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00418">418</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00419">419</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00853">leaveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00771">mouseMoveEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00674">paintEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8cpp_source.html#l00854">leaveEvent()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00772">mouseMoveEvent()</a>, and <a class="el" href="_plot_widget_8cpp_source.html#l00675">paintEvent()</a>.</p>
 
 </div>
 </div>
@@ -4328,9 +4328,9 @@ Here is the caller graph for this function:</div>
 
 <p>Title drawn above the plot (<a class="el" href="#a1f4a1d8c84447142db8351df40510fd8" title="Title drawn above the plot (title(), setTitle()).">title()</a>, <a class="el" href="#ad7a05637d8e72b98a0ff04963e30d6cd" title="Sets the title drawn in bold above the plot.">setTitle()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00038">38</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00039">39</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_plot_widget_8h_source.html#l00172">setLabels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_plot_widget_8h_source.html#l00173">setLabels()</a>.</p>
 
 </div>
 </div>
@@ -4356,7 +4356,7 @@ Here is the caller graph for this function:</div>
 
 <p>Label of the x axis (<a class="el" href="#a262df866db880ad361c1697989bec667" title="Label of the x axis (xLabel(), setXLabel()).">xLabel()</a>, <a class="el" href="#a29f9797d0f6d7f4696c4abc2e8b4f6c5" title="Sets the x axis label.">setXLabel()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00040">40</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00041">41</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -4382,7 +4382,7 @@ Here is the caller graph for this function:</div>
 
 <p>Label of the y axis (<a class="el" href="#a2ae66ac710be78836c369917c453f602" title="Label of the y axis (yLabel(), setYLabel()).">yLabel()</a>, <a class="el" href="#afb2adc1b2e911b847236f14d0b8c891f" title="Sets the y axis label.">setYLabel()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00042">42</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00043">43</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -4408,7 +4408,7 @@ Here is the caller graph for this function:</div>
 
 <p>Whether the legend is drawn (<a class="el" href="#aa82fa4fa369498bd03565a193517a331" title="Whether the legend is drawn (legendVisible(), setLegendVisible()).">legendVisible()</a>, <a class="el" href="#aea07315ed779285c2887ddb52d243ae9" title="Shows or hides the legend (also from the right-click menu).">setLegendVisible()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00044">44</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00045">45</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -4434,7 +4434,7 @@ Here is the caller graph for this function:</div>
 
 <p>Whether one x unit is as long as one y unit on screen (<a class="el" href="#a710254c027883b27a4a449ad66658e48" title="Whether one x unit is as long as one y unit on screen (aspectLocked(), setAspectLocked()).">aspectLocked()</a>, <a class="el" href="#a15ed762752beedfd2099da7ba5b2af7c" title="Locks the aspect ratio (equal data units per pixel on both axes, as for the ground track on the Satel...">setAspectLocked()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00046">46</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_plot_widget_8h_source.html#l00047">47</a> of file <a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>.</p>
 
 </div>
 </div>

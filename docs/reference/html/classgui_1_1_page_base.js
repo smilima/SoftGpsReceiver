@@ -13,6 +13,7 @@ var classgui_1_1_page_base =
     [ "readable", "classgui_1_1_page_base.html#a3635101c7485712fa17448c51fdd6e49", null ],
     [ "rx_", "classgui_1_1_page_base.html#af2187d4a81d1d351df88ff6145c6a1c5", null ],
     [ "plotLabels_", "classgui_1_1_page_base.html#ac38794b7bac7d74d3d6ba3ef8d45862d", null ],
+    [ "skyPlots_", "classgui_1_1_page_base.html#ac207850e6d311eecf8494ea7655d07a5", null ],
     [ "tableColumns_", "classgui_1_1_page_base.html#a5921ced63639b2dd62c7ffd90e347466", null ],
     [ "labelTexts_", "classgui_1_1_page_base.html#ae2e768fcfa7c656bcd8c6ce5cc4f8fe0", null ],
     [ "groupTitles_", "classgui_1_1_page_base.html#a983eb25a9538817f093b9b3f6be4a8cb", null ]

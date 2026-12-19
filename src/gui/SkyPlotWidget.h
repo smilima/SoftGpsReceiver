@@ -20,6 +20,7 @@ namespace gui {
 /// azimuth runs clockwise (east to the right). Rings mark every 15 degrees of elevation and spokes every 30 degrees of
 /// azimuth. An elevation mask is shaded, tracks are drawn as lines, and a legend in the lower left corner counts the
 /// filled satellites of each system. Hovering over a satellite shows a tooltip; clicking it emits satelliteClicked().
+/// The right-click menu opens the sky plot in a window of its own (PopOutWindow).
 class SkyPlotWidget : public QWidget
 {
     Q_OBJECT
@@ -79,6 +80,9 @@ protected:
     void mouseMoveEvent(QMouseEvent* e) override;
     /// Emits satelliteClicked() for a satellite under the mouse.
     void mousePressEvent(QMouseEvent* e) override;
+    /// Shows the right-click menu: open the sky plot in a window of its own, or put it back (PopOutWindow).
+    /// @param e The event, with the menu's screen position.
+    void contextMenuEvent(QContextMenuEvent* e) override;
 
 private:
     /// Converts azimuth and elevation to widget pixels, with center_ and radius_ from the last paint. Elevations below

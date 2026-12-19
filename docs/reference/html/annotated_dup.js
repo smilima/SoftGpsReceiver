@@ -117,6 +117,7 @@ var annotated_dup =
       [ "OverviewPage", "classgui_1_1_overview_page.html", "classgui_1_1_overview_page" ],
       [ "PageBase", "classgui_1_1_page_base.html", "classgui_1_1_page_base" ],
       [ "PlotWidget", "classgui_1_1_plot_widget.html", "classgui_1_1_plot_widget" ],
+      [ "PopOutWindow", "classgui_1_1_pop_out_window.html", "classgui_1_1_pop_out_window" ],
       [ "PositionPage", "classgui_1_1_position_page.html", "classgui_1_1_position_page" ],
       [ "RawSignalPage", "classgui_1_1_raw_signal_page.html", "classgui_1_1_raw_signal_page" ],
       [ "SatellitesPage", "classgui_1_1_satellites_page.html", "classgui_1_1_satellites_page" ],

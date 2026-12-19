@@ -19,6 +19,10 @@ var namespacegui =
       [ "num", "namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html#ab0aca29cb59ef6d0b6b1ab52c1113be2", null ],
       [ "g_keepUserView", "namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html#afae0d3627e1625c7a80e0c685aee4026", null ]
     ] ],
+    [ "anonymous_namespace{PopOutWindow.cpp}", "namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html", [
+      [ "swapWidgets", "namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#a60646ccd0aad9b38bad77798d4dca3ac", null ],
+      [ "plotName", "namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#adb04afc6da5d8b274113d33a16132db1", null ]
+    ] ],
     [ "AcquisitionPage", "classgui_1_1_acquisition_page.html", "classgui_1_1_acquisition_page" ],
     [ "BitSyncPage", "classgui_1_1_bit_sync_page.html", "classgui_1_1_bit_sync_page" ],
     [ "CaCodePage", "classgui_1_1_ca_code_page.html", "classgui_1_1_ca_code_page" ],
@@ -31,6 +35,7 @@ var namespacegui =
     [ "OverviewPage", "classgui_1_1_overview_page.html", "classgui_1_1_overview_page" ],
     [ "PageBase", "classgui_1_1_page_base.html", "classgui_1_1_page_base" ],
     [ "PlotWidget", "classgui_1_1_plot_widget.html", "classgui_1_1_plot_widget" ],
+    [ "PopOutWindow", "classgui_1_1_pop_out_window.html", "classgui_1_1_pop_out_window" ],
     [ "PositionPage", "classgui_1_1_position_page.html", "classgui_1_1_position_page" ],
     [ "RawSignalPage", "classgui_1_1_raw_signal_page.html", "classgui_1_1_raw_signal_page" ],
     [ "SatellitesPage", "classgui_1_1_satellites_page.html", "classgui_1_1_satellites_page" ],

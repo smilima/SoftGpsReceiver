@@ -24,6 +24,8 @@ var dir_99d0482cf009f9d97a0877749b817f19 =
     [ "OverviewPage.h", "_overview_page_8h.html", "_overview_page_8h" ],
     [ "PlotWidget.cpp", "_plot_widget_8cpp.html", "_plot_widget_8cpp" ],
     [ "PlotWidget.h", "_plot_widget_8h.html", "_plot_widget_8h" ],
+    [ "PopOutWindow.cpp", "_pop_out_window_8cpp.html", "_pop_out_window_8cpp" ],
+    [ "PopOutWindow.h", "_pop_out_window_8h.html", "_pop_out_window_8h" ],
     [ "PositionPage.cpp", "_position_page_8cpp.html", null ],
     [ "PositionPage.h", "_position_page_8h.html", "_position_page_8h" ],
     [ "RawSignalPage.cpp", "_raw_signal_page_8cpp.html", null ],

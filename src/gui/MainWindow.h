@@ -110,7 +110,8 @@ public:
 
 protected:
     /// Shuts down before the window closes: stops a live run, cancels a batch run and waits for its worker thread,
-    /// then saves the window geometry, the dock and toolbar layout and the receiver settings (QSettings).
+    /// closes the plots' windows of their own (putting the plots back), then saves the window geometry, the dock and
+    /// toolbar layout and the receiver settings (QSettings).
     /// @param e The close event; always accepted.
     void closeEvent(QCloseEvent* e) override;
 
@@ -196,8 +197,9 @@ private:
     /// and the exports only with a position solution. Ticks the GNSS menu's items to match the settings and enables
     /// them only while nothing runs. Also updates the page access (updatePageAccess()).
     void updateActions();
-    /// Refreshes only the page on the current tab and shows how long that took in the status bar. In live mode only
-    /// the page on view follows the snapshots; another page is refreshed when its tab is chosen.
+    /// Refreshes only the pages in view, and shows how long that took in the status bar: the page on the current tab,
+    /// and the page of each plot open in a window of its own (PopOutWindow). In live mode only these follow the
+    /// snapshots; another page is refreshed when its tab is chosen.
     void refreshVisiblePage();
     /// Leaves live mode: plots auto-scale again on refill, the Live page's Start and Settings buttons work again
     /// (Stop does not), Freeze Pages is released, the current page is refreshed and the actions and page access are

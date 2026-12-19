@@ -23,6 +23,7 @@ namespace gui {
 
 class DataTable;
 class PlotWidget;
+class SkyPlotWidget;
 
 /// Base class of every inspection page. Pages are laid out in Qt Designer
 /// (.ui files) and promoted into MainWindow.ui, so they only take a parent;
@@ -44,8 +45,8 @@ public:
     /// Attaches the receiver whose results the page shows, and records the page's texts as the form has them.
     ///
     /// Call once the form is built: clearContents() returns the text on the page to what it is now. Records the
-    /// title and axis labels of every PlotWidget, the column headers of every DataTable, the text of every QLabel
-    /// and the title of every QGroupBox on the page.
+    /// title and axis labels of every PlotWidget, every SkyPlotWidget, the column headers of every DataTable, the
+    /// text of every QLabel and the title of every QGroupBox on the page.
     /// @param rx The receiver; owned by MainWindow, which outlives the page.
     void setReceiver(gnss::Receiver* rx);
     /// Brings the page up to date with the receiver's results. Called in the GUI thread whenever the results it
@@ -103,6 +104,9 @@ private:
     /** @var GroupTitle::title
         Its title in the form. */
     QVector<PlotLabels> plotLabels_;        ///< Every plot of the page, recorded by setReceiver().
+    /// Every sky plot of the page, recorded by setReceiver(). Kept, rather than found when clearing, because a plot
+    /// open in a window of its own (PopOutWindow) is no longer a child of the page.
+    QVector<SkyPlotWidget*> skyPlots_;
     QVector<TableColumns> tableColumns_;    ///< Every table of the page, recorded by setReceiver().
     QVector<LabelText> labelTexts_;         ///< Every label of the page, recorded by setReceiver().
     QVector<GroupTitle> groupTitles_;       ///< Every group box of the page, recorded by setReceiver().

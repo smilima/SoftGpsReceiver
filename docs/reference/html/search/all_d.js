@@ -40,8 +40,9 @@ var searchData=
   ['estimatedber_37',['estimatedBer',['../structgnss_1_1_nav_channel.html#a542a32f50da1938e505770c22229d11a',1,'gnss::NavChannel']]],
   ['estimateseconds_38',['estimateSeconds',['../classgnss_1_1_receiver.html#a18a501e4e842fe48b96770094a53a8e5',1,'gnss::Receiver']]],
   ['evaluate_39',['evaluate',['../namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a4eb42adb3cefc6de996872b2e16bd8ea',1,'gnss::pvt::anonymous_namespace{Pvt.cpp}']]],
-  ['exit_40',['exit',['../structgnss_1_1_hack_rf_input_1_1_api.html#a2c51d32b1880d1c0ed899485d63c0c02',1,'gnss::HackRfInput::Api']]],
-  ['expectedchannels_41',['expectedChannels',['../classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493',1,'gnss::Receiver']]],
-  ['exportcsv_42',['exportCsv',['../classgui_1_1_data_table.html#a85093acff2c29d75de541f679d98aeb0',1,'gui::DataTable::exportCsv()'],['../classgui_1_1_plot_widget.html#a15934f17c3600b1bc7ce692d45546653',1,'gui::PlotWidget::exportCsv()'],['../classgui_1_1_position_page.html#ae590a880dbc8af4875198b48724020e8',1,'gui::PositionPage::exportCsv()']]],
-  ['exportkml_43',['exportKml',['../classgui_1_1_position_page.html#adefc2755ab84f260cd67c00824ac4ee1',1,'gui::PositionPage']]]
+  ['eventfilter_40',['eventFilter',['../classgui_1_1_pop_out_window.html#aeb09f6da27e76a85e95c2d8d54e14a5f',1,'gui::PopOutWindow']]],
+  ['exit_41',['exit',['../structgnss_1_1_hack_rf_input_1_1_api.html#a2c51d32b1880d1c0ed899485d63c0c02',1,'gnss::HackRfInput::Api']]],
+  ['expectedchannels_42',['expectedChannels',['../classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493',1,'gnss::Receiver']]],
+  ['exportcsv_43',['exportCsv',['../classgui_1_1_data_table.html#a85093acff2c29d75de541f679d98aeb0',1,'gui::DataTable::exportCsv()'],['../classgui_1_1_plot_widget.html#a15934f17c3600b1bc7ce692d45546653',1,'gui::PlotWidget::exportCsv()'],['../classgui_1_1_position_page.html#ae590a880dbc8af4875198b48724020e8',1,'gui::PositionPage::exportCsv()']]],
+  ['exportkml_44',['exportKml',['../classgui_1_1_position_page.html#adefc2755ab84f260cd67c00824ac4ee1',1,'gui::PositionPage']]]
 ];

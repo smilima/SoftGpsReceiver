@@ -24,6 +24,7 @@
 #include "NavMessagePage.h"
 #include "OverviewPage.h"
 #include "PlotWidget.h"
+#include "PopOutWindow.h"
 #include "PositionPage.h"
 #include "RawSignalPage.h"
 #include "SatellitesPage.h"
@@ -585,7 +586,17 @@ void MainWindow::refreshVisiblePage()
     // Timed: the status bar shows how long the page took to refresh
     QElapsedTimer t;
     t.start();
-    if (auto* p = qobject_cast<PageBase*>(pageAt(ui->pages->currentIndex()))) p->refresh();
+    auto* current = qobject_cast<PageBase*>(pageAt(ui->pages->currentIndex()));
+    if (current) current->refresh();
+    // So are the pages of plots open in windows of their own, which are in view as well: each page once
+    QList<PageBase*> done{current};
+    for (PopOutWindow* w : findChildren<PopOutWindow*>(Qt::FindDirectChildrenOnly)) {
+        PageBase* p = w->page();
+        if (p && !done.contains(p)) {
+            done << p;
+            p->refresh();
+        }
+    }
     stageLabel_->setText(tr("Live - display refresh %1 ms").arg(t.elapsed()));
 }
 
@@ -840,6 +851,8 @@ void MainWindow::closeEvent(QCloseEvent* e)
         rx_.cancel();
         worker_->wait();
     }
+    // Plots open in windows of their own go back to their pages, and the windows close with this one
+    for (PopOutWindow* w : findChildren<PopOutWindow*>(Qt::FindDirectChildrenOnly)) w->close();
     // Restored by the constructor at the next start; the settings include Refresh every (live.updateMs)
     QSettings qs;
     qs.setValue("window/geometry", saveGeometry());

@@ -67,22 +67,22 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_acquisition_8cpp.html",
-"classgnss_1_1_channel_tracker.html#a0561b7e8680aa539c9447dfdb71701bf",
-"classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc",
-"classgnss_1_1_receiver.html#ac6289aba537b8af89b55aee2eb4a2189",
-"classgnss_1_1pvt_1_1_live_solver.html#a7d08f6de452522086a104a59e05fb8b4",
-"classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398",
-"classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0",
-"dir_0dd01b3bf874b0acb78a5dbe6abe37ce.html",
-"namespacegnss.html#a05385f3a520c247b624b3d0c32ffd50ea06b9281e396db002010bde1de57262eb",
-"namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a29dd6a4e133d67720b0480a4030077dd",
-"structgnss_1_1_acq_result.html#a41bf692881762e555fff568c195c9106",
-"structgnss_1_1_geodetic.html#a9551611c177c80d7b7cc75a6c579891e",
-"structgnss_1_1_live_settings.html#a49f4c990f5fcd8160940d8a1b72be408",
-"structgnss_1_1_nav_solution.html#a2eb654cd1473777fa4d9e8ad75b9b423",
-"structgnss_1_1_receiver_settings.html#ab195594e42c23aec5f37f7381d818855",
-"structgnss_1_1_tracking_channel.html#a0c53d52923a7ac3cc7fe4cd56f904f27",
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#ae79ad554ebb2425173e53fe34da8d07b"
+"classgnss_1_1_channel_tracker.html",
+"classgnss_1_1_live_engine.html#a38ede33b7894b1db67f6dc0751c11d4c",
+"classgnss_1_1_receiver.html#ac3ecd7058105faf38f027fcab53a64bc",
+"classgnss_1_1pvt_1_1_live_solver.html#a6901a00134ee8c71cd693aba1ba55ac3",
+"classgui_1_1_main_window.html#ad3d8d74d27978e19f95b07b98e69271c",
+"classgui_1_1_plot_widget.html#a96c064ac45eeda57c9fb4ff368a26f47",
+"classgui_1_1_sky_plot_widget.html#af6675094ac298c03693475e07f1c636f",
+"namespaceanonymous__namespace_02test__galileo_8cpp_03.html#af09a0c9a1f751816f459579563b88c0e",
+"namespacegnss_1_1nav.html#ae09b03ba81f1e54c1d56d392a0e73530",
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#a1056e0ff4f66a3a801ad8c800b221f7c",
+"structgnss_1_1_galileo_global.html#a36a907648763345daee981dd4ab5caa2",
+"structgnss_1_1_live_engine_1_1_channel.html#a5d69da277a3717152fa8a2e3c27d5fbe",
+"structgnss_1_1_nav_channel.html#adef639410c9c50f5511ce1610b0d4d43",
+"structgnss_1_1_receiver_settings.html#a48a9923eedab6844ce2c8a16c9626b3a",
+"structgnss_1_1_subframe.html#a361b083d860b773148380aac9e12fd9a",
+"structgnss_1_1anonymous__namespace_02_hack_rf_input_8cpp_03_1_1_transfer.html#a3e7296adee26d4fc852a2dd6afa4daa4"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

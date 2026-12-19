@@ -117,6 +117,7 @@ set(GNSS_GUI_SOURCES
     src/gui/SkyPlotWidget.h        src/gui/SkyPlotWidget.cpp
     src/gui/DataTable.h            src/gui/DataTable.cpp
     src/gui/GuiUtil.h              src/gui/GuiUtil.cpp
+    src/gui/PopOutWindow.h         src/gui/PopOutWindow.cpp
 )
 qt_add_executable(SoftGpsReceiver WIN32 MACOSX_BUNDLE src/main.cpp ${GNSS_GUI_SOURCES})
 qt_add_resources(SoftGpsReceiver "icon"

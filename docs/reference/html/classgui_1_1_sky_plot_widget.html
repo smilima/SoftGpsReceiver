@@ -167,6 +167,8 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:aea6a35363d0f9f4218b57d4cc3b6d76e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows a tooltip (full name, azimuth, elevation and <a class="el" href="structgui_1_1_sky_plot_widget_1_1_sat.html#a2a94982380097802aa41d78dc931bcc2" title="Extra tooltip lines, under the name, azimuth and elevation.">Sat::tip</a>) while the mouse is over a satellite.  <br /></td></tr>
 <tr class="memitem:a8b9a9897be85e0054c5c0384965ada61" id="r_a8b9a9897be85e0054c5c0384965ada61"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8b9a9897be85e0054c5c0384965ada61">mousePressEvent</a> (QMouseEvent *e) override</td></tr>
 <tr class="memdesc:a8b9a9897be85e0054c5c0384965ada61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emits <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap).">satelliteClicked()</a> for a satellite under the mouse.  <br /></td></tr>
+<tr class="memitem:a81f51763a1042b58e6c95548d6b87a12" id="r_a81f51763a1042b58e6c95548d6b87a12"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a81f51763a1042b58e6c95548d6b87a12">contextMenuEvent</a> (QContextMenuEvent *e) override</td></tr>
+<tr class="memdesc:a81f51763a1042b58e6c95548d6b87a12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the right-click menu: open the sky plot in a window of its own, or put it back (<a class="el" href="classgui_1_1_pop_out_window.html" title="A top-level window holding one plot taken out of its page, until it is closed.">PopOutWindow</a>).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -197,9 +199,9 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Polar azimuth/elevation plot of satellite positions: circles for GPS, squares for Galileo, triangles for GLONASS. </p>
-<p>The zenith is at the centre and the horizon on the outer circle, the radius linear in elevation; north is up and azimuth runs clockwise (east to the right). Rings mark every 15 degrees of elevation and spokes every 30 degrees of azimuth. An elevation mask is shaded, tracks are drawn as lines, and a legend in the lower left corner counts the filled satellites of each system. Hovering over a satellite shows a tooltip; clicking it emits <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap).">satelliteClicked()</a>. </p>
+<p>The zenith is at the centre and the horizon on the outer circle, the radius linear in elevation; north is up and azimuth runs clockwise (east to the right). Rings mark every 15 degrees of elevation and spokes every 30 degrees of azimuth. An elevation mask is shaded, tracks are drawn as lines, and a legend in the lower left corner counts the filled satellites of each system. Hovering over a satellite shows a tooltip; clicking it emits <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap).">satelliteClicked()</a>. The right-click menu opens the sky plot in a window of its own (<a class="el" href="classgui_1_1_pop_out_window.html" title="A top-level window holding one plot taken out of its page, until it is closed.">PopOutWindow</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00023">23</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00024">24</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a917b5b2a221156838b6714785e9c8379" name="a917b5b2a221156838b6714785e9c8379"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a917b5b2a221156838b6714785e9c8379">&#9670;&#160;</a></span>SkyPlotWidget()</h2>
@@ -232,7 +234,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00018">18</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00021">21</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
 </div>
 </div>
@@ -265,9 +267,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00024">24</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00027">27</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00095">sats_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00096">tracks_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00099">sats_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00100">tracks_</a>.</p>
 
 </div>
 </div>
@@ -296,9 +298,9 @@ Private Attributes</h2></td></tr>
 
 <p>Returns the satellites set by <a class="el" href="#ac287c543aba85838f572da45f2a4bde6" title="Replaces the satellites and tracks shown and repaints.">setData()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00057">57</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00058">58</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00095">sats_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00099">sats_</a>.</p>
 
 </div>
 </div>
@@ -333,9 +335,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00060">60</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00061">61</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00144">gui::deg()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00097">mask_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00145">gui::deg()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00101">mask_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -369,9 +371,9 @@ Here is the call graph for this function:</div>
 
 <p>Returns the title drawn above the plot. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00062">62</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00063">63</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00098">title_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00102">title_</a>.</p>
 
 </div>
 </div>
@@ -400,9 +402,9 @@ Here is the call graph for this function:</div>
 
 <p>Sets the title drawn in bold above the plot; an empty title takes no room. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00064">64</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00065">65</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00098">title_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00102">title_</a>.</p>
 
 </div>
 </div>
@@ -431,7 +433,7 @@ Here is the call graph for this function:</div>
 
 <p>Preferred size: 380 x 380 pixels. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00066">66</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00067">67</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
 </div>
 </div>
@@ -466,9 +468,9 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8cpp_source.html#l00159">mouseMoveEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00173">mousePressEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00031">project()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00039">satAt()</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8cpp_source.html#l00182">contextMenuEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00162">mouseMoveEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00176">mousePressEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00034">project()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00042">satAt()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00173">mousePressEvent()</a>, and <a class="el" href="_satellites_page_8cpp_source.html#l00025">gui::SatellitesPage::SatellitesPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00176">mousePressEvent()</a>, and <a class="el" href="_satellites_page_8cpp_source.html#l00025">gui::SatellitesPage::SatellitesPage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -508,9 +510,9 @@ Here is the caller graph for this function:</div>
 <p>Draws the plot: background disc, mask, elevation rings, azimuth spokes and labels, tracks, satellites, the legend and the title. </p>
 <p>Also sets center_ and radius_ for the size of the widget. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">49</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">52</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00099">center_</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_constants_8h_source.html#l00076">gnss::isGlonass()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00097">mask_</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00031">project()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00100">radius_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00091">gui::satLabel()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00095">sats_</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00098">title_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00096">tracks_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00103">center_</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_constants_8h_source.html#l00076">gnss::isGlonass()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00101">mask_</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00034">project()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00104">radius_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00092">gui::satLabel()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00099">sats_</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00102">title_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00100">tracks_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
 <div class="dynheader">
@@ -551,9 +553,9 @@ Here is the caller graph for this function:</div>
 
 <p>Shows a tooltip (full name, azimuth, elevation and <a class="el" href="structgui_1_1_sky_plot_widget_1_1_sat.html#a2a94982380097802aa41d78dc931bcc2" title="Extra tooltip lines, under the name, azimuth and elevation.">Sat::tip</a>) while the mouse is over a satellite. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00159">159</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00162">162</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00034">gui::SkyPlotWidget::Sat::az</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00034">gui::SkyPlotWidget::Sat::el</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00032">gui::SkyPlotWidget::Sat::prn</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00039">satAt()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00101">gui::satFullName()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00095">sats_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00038">gui::SkyPlotWidget::Sat::tip</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00035">gui::SkyPlotWidget::Sat::az</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00035">gui::SkyPlotWidget::Sat::el</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00033">gui::SkyPlotWidget::Sat::prn</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00042">satAt()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00102">gui::satFullName()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00099">sats_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00039">gui::SkyPlotWidget::Sat::tip</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
 <div class="dynheader">
@@ -594,9 +596,9 @@ Here is the caller graph for this function:</div>
 
 <p>Emits <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap).">satelliteClicked()</a> for a satellite under the mouse. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00173">173</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00176">176</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8cpp_source.html#l00039">satAt()</a>, <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00095">sats_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8cpp_source.html#l00042">satAt()</a>, <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00099">sats_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
 <div class="dynheader">
@@ -608,6 +610,55 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_sky_plot_widget_a8b9a9897be85e0054c5c0384965ada61_icgraph.svg" width="507" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a81f51763a1042b58e6c95548d6b87a12" name="a81f51763a1042b58e6c95548d6b87a12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81f51763a1042b58e6c95548d6b87a12">&#9670;&#160;</a></span>contextMenuEvent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::SkyPlotWidget::contextMenuEvent </td>
+          <td>(</td>
+          <td class="paramtype">QContextMenuEvent *</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shows the right-click menu: open the sky plot in a window of its own, or put it back (<a class="el" href="classgui_1_1_pop_out_window.html" title="A top-level window holding one plot taken out of its page, until it is closed.">PopOutWindow</a>). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">e</td><td>The event, with the menu's screen position. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00182">182</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_pop_out_window_8cpp_source.html#l00120">gui::PopOutWindow::addMenuAction()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_sky_plot_widget_a81f51763a1042b58e6c95548d6b87a12_cgraph.svg" width="100%" height="450"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_sky_plot_widget_a81f51763a1042b58e6c95548d6b87a12_icgraph.svg" width="515" height="144"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -649,11 +700,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The point in widget pixels. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00031">31</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00034">34</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00099">center_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00100">radius_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8h_source.html#l00103">center_</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00104">radius_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00039">satAt()</a>, and <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00042">satAt()</a>, and <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -694,11 +745,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Index into sats_, or -1 if none. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00039">39</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8cpp_source.html#l00042">42</a> of file <a class="el" href="_sky_plot_widget_8cpp_source.html">SkyPlotWidget.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sky_plot_widget_8cpp_source.html#l00031">project()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00095">sats_</a>.</p>
+<p class="reference">References <a class="el" href="_sky_plot_widget_8cpp_source.html#l00034">project()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00099">sats_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00159">mouseMoveEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00173">mousePressEvent()</a>, and <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00162">mouseMoveEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00176">mousePressEvent()</a>, and <a class="el" href="#a3a7f30b3f3829ad775336f6764f4ae1d">satelliteClicked()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -735,9 +786,9 @@ Here is the caller graph for this function:</div>
 
 <p>Satellites to draw. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00095">95</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00099">99</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00159">mouseMoveEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00173">mousePressEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00039">satAt()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00057">satellites()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00024">setData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00162">mouseMoveEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00176">mousePressEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8cpp_source.html#l00042">satAt()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00058">satellites()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00027">setData()</a>.</p>
 
 </div>
 </div>
@@ -763,9 +814,9 @@ Here is the caller graph for this function:</div>
 
 <p>Tracks to draw. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00096">96</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00100">100</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00024">setData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00027">setData()</a>.</p>
 
 </div>
 </div>
@@ -791,9 +842,9 @@ Here is the caller graph for this function:</div>
 
 <p>Elevation mask in degrees; 0 = none. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00097">97</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00101">101</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00060">setElevationMask()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00061">setElevationMask()</a>.</p>
 
 </div>
 </div>
@@ -819,9 +870,9 @@ Here is the caller graph for this function:</div>
 
 <p>Title above the plot; empty for none. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00098">98</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00102">102</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00064">setTitle()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00062">title()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, <a class="el" href="_sky_plot_widget_8h_source.html#l00065">setTitle()</a>, and <a class="el" href="_sky_plot_widget_8h_source.html#l00063">title()</a>.</p>
 
 </div>
 </div>
@@ -847,9 +898,9 @@ Here is the caller graph for this function:</div>
 
 <p>Centre of the plot in widget pixels, set by <a class="el" href="#a40e24075b39fc6e38860e52aa364d4c7" title="Draws the plot: background disc, mask, elevation rings, azimuth spokes and labels,...">paintEvent()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00099">99</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00103">103</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00031">project()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00034">project()</a>.</p>
 
 </div>
 </div>
@@ -875,9 +926,9 @@ Here is the caller graph for this function:</div>
 
 <p>Radius of the horizon circle in pixels, set by <a class="el" href="#a40e24075b39fc6e38860e52aa364d4c7" title="Draws the plot: background disc, mask, elevation rings, azimuth spokes and labels,...">paintEvent()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00100">100</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00104">104</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00049">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00031">project()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sky_plot_widget_8cpp_source.html#l00052">paintEvent()</a>, and <a class="el" href="_sky_plot_widget_8cpp_source.html#l00034">project()</a>.</p>
 
 </div>
 </div>
@@ -904,7 +955,7 @@ Here is the caller graph for this function:</div>
 
 <p>Title drawn above the sky plot (<a class="el" href="#aca207ce43c54e84e4ccda1e819e61005" title="Title drawn above the sky plot (title(), setTitle()); editable in Qt Designer.">title()</a>, <a class="el" href="#a23fab23c6a7744fa4632568d04cc91b8" title="Sets the title drawn in bold above the plot; an empty title takes no room.">setTitle()</a>); editable in Qt Designer. </p>
 
-<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00027">27</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sky_plot_widget_8h_source.html#l00028">28</a> of file <a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>.</p>
 
 </div>
 </div>

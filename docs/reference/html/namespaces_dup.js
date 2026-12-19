@@ -29,6 +29,7 @@ var namespaces_dup =
       [ "waitFor", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#ac279d52c81da4c2238e8de9b249aabcc", null ],
       [ "action", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a3a7d804bcc0df7f1e757d37fb870a921", null ],
       [ "widget", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4545bbb3bbc78cc5fe0e79b4cd3ea10c", null ],
+      [ "placeOf", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#af149e50718dd7b718d909dc204018ccb", null ],
       [ "where", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#af1f128a4ea5776f38d27581c852f73e2", null ],
       [ "onCodePage", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#ac6fdfa0c2f5e921e230359f32ca48de8", null ],
       [ "fingerprint", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a21f17f75c82141d8da494acedca600b2", null ],

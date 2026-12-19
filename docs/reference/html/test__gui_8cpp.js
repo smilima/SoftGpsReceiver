@@ -10,6 +10,7 @@ var test__gui_8cpp =
     [ "anonymous_namespace{test_gui.cpp}::waitFor", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#ac279d52c81da4c2238e8de9b249aabcc", null ],
     [ "anonymous_namespace{test_gui.cpp}::action", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a3a7d804bcc0df7f1e757d37fb870a921", null ],
     [ "anonymous_namespace{test_gui.cpp}::widget", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4545bbb3bbc78cc5fe0e79b4cd3ea10c", null ],
+    [ "anonymous_namespace{test_gui.cpp}::placeOf", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#af149e50718dd7b718d909dc204018ccb", null ],
     [ "anonymous_namespace{test_gui.cpp}::where", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#af1f128a4ea5776f38d27581c852f73e2", null ],
     [ "anonymous_namespace{test_gui.cpp}::onCodePage", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#ac6fdfa0c2f5e921e230359f32ca48de8", null ],
     [ "anonymous_namespace{test_gui.cpp}::fingerprint", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a21f17f75c82141d8da494acedca600b2", null ],
@@ -28,6 +29,7 @@ var test__gui_8cpp =
     [ "testWindowFits", "test__gui_8cpp.html#aee6966498f387fd3e4d6fc11da23739b", null ],
     [ "testHelpMenu", "test__gui_8cpp.html#a7188c28ae7e24211cfe3de151e68ccf2", null ],
     [ "testGnssMenu", "test__gui_8cpp.html#a0b5f6ef01a7ae52761e527651431dab6", null ],
+    [ "testPopOut", "test__gui_8cpp.html#ae210dd61f658ff3fbf977476b617d02c", null ],
     [ "testCoreReservation", "test__gui_8cpp.html#ab7c9ac95c281f00874c15c4873ecb792", null ],
     [ "main_test_gui", "test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116", null ],
     [ "anonymous_namespace{test_gui.cpp}::failures", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a6f2a68190116bc8a00a7c2dfa2f6973d", null ]

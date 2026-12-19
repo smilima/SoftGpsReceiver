@@ -94,6 +94,7 @@ var hierarchy =
         [ "gui::TrackingPage", "classgui_1_1_tracking_page.html", null ]
       ] ],
       [ "gui::PlotWidget", "classgui_1_1_plot_widget.html", null ],
+      [ "gui::PopOutWindow", "classgui_1_1_pop_out_window.html", null ],
       [ "gui::SkyPlotWidget", "classgui_1_1_sky_plot_widget.html", null ]
     ] ],
     [ "gnss::RawStats", "structgnss_1_1_raw_stats.html", null ],

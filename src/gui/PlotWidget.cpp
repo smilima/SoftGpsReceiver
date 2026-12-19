@@ -8,6 +8,7 @@
 /// taking the largest cell it covers (max pooling).
 
 #include "PlotWidget.h"
+#include "PopOutWindow.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -859,6 +860,8 @@ void PlotWidget::leaveEvent(QEvent*)
 void PlotWidget::showMenu(const QPoint& global)
 {
     QMenu m(this);
+    PopOutWindow::addMenuAction(m, this);
+    m.addSeparator();
     m.addAction(tr("Reset view (double-click)"), this, [this] { userView_ = false; autoScale(); emit xViewChanged(vx0_, vx1_); });
     QAction* lg = m.addAction(tr("Show legend"), this, [this](bool on) { legend_ = on; update(); });
     lg->setCheckable(true);
