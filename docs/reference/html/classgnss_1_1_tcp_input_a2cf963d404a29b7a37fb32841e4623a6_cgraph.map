@@ -1,0 +1,11 @@
+<map id="gnss::TcpInput::open" name="gnss::TcpInput::open">
+<area shape="rect" id="Node000001" title="Connects and reads the rate and format from the stream (on the input&#39;s thread, which it starts; it wa..." alt="" coords="5,56,149,83"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_live_input.html#a096b5ddc0f4a4d2c7c308c6fb9a0fb71" title="Returns why the input failed, or an empty string if it has not failed (an ordinary end is not a failu..." alt="" coords="197,5,350,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,53,206,35,202,38,133,58"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_tcp_input.html#a31d2e05c845bd165c08c8e10cd86e25a" title="Input thread: connects, reads the header, waits for start(), then copies samples to the ring until st..." alt="" coords="207,56,340,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,67,194,69,189,70,149,72"/>
+<area shape="rect" id="Node000005" href="$classgnss_1_1_tcp_input.html#a73e06edb19f6ddbb172118da44ec1b24" title="Joins the thread, which closes the connection." alt="" coords="203,107,344,133"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="132,81,207,101,201,103,131,86"/>
+<area shape="rect" id="Node000004" href="$classgnss_1_1_live_input.html#abda7018c03d8425191688dfae7171746" title="Records a failure and marks the input finished: LiveEngine&#39;s pipeline then ends the run with this rea..." alt="" coords="398,56,533,83"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="340,67,385,69,380,70,341,72"/>
+</map>

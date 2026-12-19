@@ -1,0 +1,28 @@
+<map id="gnss::analysis::spectrogram" name="gnss::analysis::spectrogram">
+<area shape="rect" id="Node000001" title="Waterfall over [start, start+count): nSlices spectra, each averaging &#39;avg&#39; FFTs." alt="" coords="5,229,191,256"/>
+<area shape="poly" id="edge15_Node000001_Node000001" title=" " alt="" coords="59,229,52,221,57,211,73,205,98,203,126,205,142,214,137,215,125,210,98,208,74,210,61,215,57,220,64,228"/>
+<area shape="rect" id="Node000002" href="$namespacegnss_1_1analysis.html#a192d319d577bf25b7900d89c998afb64" title="Accumulates |FFT|^2 of &#39;avg&#39; segments starting at &#39;start&#39; (stride nfft/2)." alt="" coords="239,80,419,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,227,165,182,237,132,251,128,247,131,240,137,169,186,116,231"/>
+<area shape="rect" id="Node000008" href="$namespacegnss_1_1analysis.html#a65112df7f1d2b35008ad9f64fca00807" title="Returns the symmetric Hann window of n points, w[i] = 0.5 &#45; 0.5 cos(2 pi i / (n &#45; 1))." alt="" coords="258,171,400,197"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="152,226,261,200,257,203,154,231"/>
+<area shape="rect" id="Node000009" href="$classgnss_1_1_signal_source.html#ac35f56e9abcc9a51dda119d71757890f" title="Returns whether the samples are complex (I/Q) rather than real." alt="" coords="262,221,396,264"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="190,240,248,242,244,244,191,245"/>
+<area shape="rect" id="Node000010" href="$classgnss_1_1_signal_source.html#a6c46f4fa52ad7fc342b21af9f6b47aa6" title="Returns whether a file is mapped or a ring attached." alt="" coords="262,288,396,331"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="147,254,249,284,244,287,147,259"/>
+<area shape="rect" id="Node000011" href="$classgnss_1_1_signal_source.html#acccd03858ce87c7a9ff8ed86fe73dfdf" title="Returns one past the newest readable sample index: the samples written so far for a ring,..." alt="" coords="262,355,396,397"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="116,254,170,296,240,340,252,348,246,348,237,345,167,300,115,259"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="290,79,288,70,295,61,308,55,329,53,351,56,366,64,360,65,349,61,329,59,310,61,298,65,293,71,295,80"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_fft.html#a014a1088bfffaacc0e8c56243fa52d0e" title="Replaces data[0..N&#45;1] with its forward transform X[k] = sum x[n] exp(&#45;j 2 pi n k / N),..." alt="" coords="472,29,596,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="405,77,473,59,468,62,407,82"/>
+<area shape="rect" id="Node000006" href="$classgnss_1_1_signal_source.html#a55b753395ea92a12d3cc2efb0ea70c43" title="Reads up to &#39;count&#39; samples starting at sample index &#39;start&#39;." alt="" coords="467,80,601,123"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="419,99,454,100,449,102,420,104"/>
+<area shape="rect" id="Node000007" href="$classgnss_1_1_fft.html#a210e2d9418dc0c4fc286de887925b1ec" title="Returns the transform length N." alt="" coords="482,147,587,173"/>
+<area shape="poly" id="edge9_Node000002_Node000007" title=" " alt="" coords="405,121,473,141,468,143,406,126"/>
+<area shape="rect" id="Node000004" href="$namespacegnss.html#ab6d2e3135e585842bda9bbee785a0cdc" title="Returns the complex product a b as plain multiply&#45;adds, without the infinity and NaN recovery that a ..." alt="" coords="814,29,899,56"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="596,40,801,42,796,44,597,45"/>
+<area shape="rect" id="Node000005" href="$classgnss_1_1_fft.html#af08a02d6f0061d479583c8843d5687b7" title="In&#45;place iterative radix&#45;2 transform of m_ points, unscaled: bit&#45;reversal permutation,..." alt="" coords="649,55,766,81"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="596,49,637,57,631,58,597,54"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="830,28,826,21,829,11,839,5,856,3,874,5,885,14,880,14,873,10,856,8,841,10,833,14,831,20,835,30"/>
+<area shape="poly" id="edge7_Node000005_Node000004" title=" " alt="" coords="765,56,801,52,796,53,767,61"/>
+<area shape="poly" id="edge11_Node000008_Node000008" title=" " alt="" coords="294,170,288,162,292,152,306,146,329,144,353,147,368,155,362,156,352,152,329,149,307,151,296,156,293,161,299,171"/>
+</map>

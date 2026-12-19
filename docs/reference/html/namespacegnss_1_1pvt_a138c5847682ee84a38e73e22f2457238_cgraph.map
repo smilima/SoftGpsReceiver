@@ -1,0 +1,32 @@
+<map id="gnss::pvt::solve" name="gnss::pvt::solve">
+<area shape="rect" id="Node000001" title="Solves a whole recording: position, clock and velocity at every measurement epoch,..." alt="" coords="5,136,120,163"/>
+<area shape="poly" id="edge19_Node000001_Node000001" title=" " alt="" coords="28,136,23,127,27,118,40,111,63,109,86,112,100,120,95,122,85,117,62,115,42,117,31,121,28,127,33,135"/>
+<area shape="rect" id="Node000002" href="$structgnss_1_1_ephemeris.html#a54380323e8ebec6850c577343829f7e5" title="Returns true when subframes 1, 2 and 3 have all been received." alt="" coords="403,5,583,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,134,107,87,135,62,167,42,221,22,278,11,335,6,390,8,385,10,335,12,279,16,222,27,169,46,138,66,111,90,75,137"/>
+<area shape="rect" id="Node000003" href="$structgnss_1_1_ephemeris.html#a1211dbf7757f2306b938fe8878737af4" title="Returns true when the ephemeris is complete and its issue&#45;of&#45;data values agree: IODE of subframes 2 a..." alt="" coords="168,56,355,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="90,133,167,99,205,87,200,90,169,104,93,138"/>
+<area shape="rect" id="Node000004" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="653,120,760,147"/>
+<area shape="poly" id="edge7_Node000001_Node000004" title=" " alt="" coords="119,145,168,143,638,132,637,137,168,148,121,149"/>
+<area shape="rect" id="Node000005" href="$structgnss_1_1_receiver_settings.html#aa53156996d081134b1c3ad0ca9fe5c0e" title="Returns the Doppler sign as a number: +1 / &#45;1 (Auto &#45;&gt; +1)." alt="" coords="183,157,340,200"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="119,155,170,163,165,166,121,160"/>
+<area shape="rect" id="Node000006" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="206,248,316,275"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="86,160,169,210,222,240,217,241,166,214,86,166"/>
+<area shape="rect" id="Node000010" href="$structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" title="Creates the zero vector." alt="" coords="200,299,323,325"/>
+<area shape="poly" id="edge20_Node000001_Node000010" title=" " alt="" coords="71,161,108,221,136,256,169,284,188,297,183,296,166,289,132,259,104,224,69,166"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="325,53,416,35,412,37,327,58"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="355,72,465,82,584,99,648,115,642,116,583,104,465,87,356,77"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="670,119,664,111,668,102,683,95,707,93,732,96,747,105,742,105,730,101,706,99,684,101,672,105,669,111,675,120"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="287,245,339,219,402,193,526,161,640,142,635,143,527,166,404,199,341,224,289,250"/>
+<area shape="poly" id="edge12_Node000006_Node000006" title=" " alt="" coords="227,247,221,239,226,230,239,223,261,221,285,224,299,233,294,233,284,229,261,227,241,229,229,233,227,239,232,248"/>
+<area shape="rect" id="Node000007" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="649,283,764,309"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="317,263,635,288,631,292,317,268"/>
+<area shape="rect" id="Node000008" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="446,232,541,259"/>
+<area shape="poly" id="edge13_Node000006_Node000008" title=" " alt="" coords="317,255,432,249,427,250,317,260"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="670,281,664,274,668,264,683,258,707,256,732,259,747,268,742,267,730,264,706,261,684,263,672,268,669,273,675,283"/>
+<area shape="poly" id="edge16_Node000008_Node000004" title=" " alt="" coords="519,229,630,170,663,155,668,153,633,174,521,234"/>
+<area shape="poly" id="edge17_Node000008_Node000007" title=" " alt="" coords="542,254,636,279,631,279,541,259"/>
+<area shape="poly" id="edge18_Node000008_Node000008" title=" " alt="" coords="457,231,451,223,455,214,470,207,493,205,519,208,534,217,528,216,517,213,493,211,471,213,459,217,456,223,462,232"/>
+<area shape="rect" id="Node000009" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="631,208,782,235"/>
+<area shape="poly" id="edge14_Node000008_Node000009" title=" " alt="" coords="541,237,619,231,613,232,542,243"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="670,207,664,199,668,190,683,183,707,181,732,184,747,193,742,192,730,189,706,187,684,189,672,193,669,199,675,209"/>
+</map>

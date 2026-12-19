@@ -1,0 +1,41 @@
+<map id="gnss::pvt::anonymous_namespace{Pvt::cpp}::positionFix" name="gnss::pvt::anonymous_namespace{Pvt::cpp}::positionFix">
+<area shape="rect" id="Node000001" title="Solves the position and clock bias of one epoch by iterative least squares, then DOP and residuals." alt="" coords="5,388,158,447"/>
+<area shape="poly" id="edge24_Node000001_Node000001" title=" " alt="" coords="42,387,43,378,50,369,63,363,82,361,103,364,117,372,112,374,101,369,81,367,64,368,53,373,47,380,47,388"/>
+<area shape="rect" id="Node000002" href="$namespacegnss_1_1geo.html#af03d31b6f798bc5697d00bf7193d7846" title="Converts an ECEF position to geodetic latitude, longitude and height on WGS&#45;84." alt="" coords="652,29,830,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,387,132,307,162,256,198,202,240,149,289,99,344,57,405,26,440,15,476,8,549,5,618,11,679,24,674,26,618,17,549,10,476,13,441,20,407,30,347,62,292,103,244,152,202,205,166,258,137,309,97,389"/>
+<area shape="rect" id="Node000003" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a4eb42adb3cefc6de996872b2e16bd8ea" title="Evaluates corrections, residuals and design matrix at position x / bias b." alt="" coords="206,251,358,309"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="124,386,226,316,223,321,128,390"/>
+<area shape="rect" id="Node000006" href="$structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" title="Creates the zero vector." alt="" coords="878,229,1001,256"/>
+<area shape="poly" id="edge27_Node000001_Node000006" title=" " alt="" coords="158,440,250,463,363,482,423,486,484,485,545,479,604,465,652,447,699,424,787,369,860,312,911,269,916,266,863,316,790,373,702,429,654,452,605,471,546,484,484,491,423,491,362,487,249,469,158,445"/>
+<area shape="rect" id="Node000008" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="452,379,559,405"/>
+<area shape="poly" id="edge22_Node000001_Node000008" title=" " alt="" coords="158,410,437,394,435,398,159,415"/>
+<area shape="rect" id="Node000009" href="$structgnss_1_1_vec3.html#aa3f793f4d466077b0b3d4832e3dc9b94" title="Returns the Euclidean length." alt="" coords="444,429,567,456"/>
+<area shape="poly" id="edge23_Node000001_Node000009" title=" " alt="" coords="158,419,429,436,426,440,158,425"/>
+<area shape="rect" id="Node000012" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a31d31fbf8783869bde56b52978b08691" title="Weighted least squares on the first &#39;states&#39; columns of H." alt="" coords="206,555,358,613"/>
+<area shape="poly" id="edge25_Node000001_Node000012" title=" " alt="" coords="119,445,236,544,232,546,117,450"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="707,29,701,21,705,11,719,5,741,3,765,5,779,14,773,14,763,10,741,8,720,10,709,15,707,20,712,29"/>
+<area shape="poly" id="edge10_Node000003_Node000002" title=" " alt="" coords="288,249,303,206,326,156,360,106,381,84,405,66,432,51,462,40,523,26,585,22,645,26,640,28,585,27,524,31,463,45,434,56,407,70,384,88,364,109,331,158,308,208,293,251"/>
+<area shape="poly" id="edge11_Node000003_Node000003" title=" " alt="" coords="242,250,243,240,250,232,263,226,282,224,303,227,317,235,312,236,301,232,282,229,265,231,253,236,248,242,247,251"/>
+<area shape="rect" id="Node000004" href="$namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd" title="Computes azimuth and elevation of a satellite seen from a receiver (rad)." alt="" coords="412,104,598,131"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="300,248,343,193,372,165,405,140,418,135,414,139,407,145,376,169,347,197,304,252"/>
+<area shape="rect" id="Node000007" href="$namespacegnss_1_1geo.html#a791944647a5231761a89fbdc0f9d85ea" title="Klobuchar broadcast model (returns slant delay on L1 in m)." alt="" coords="421,179,589,205"/>
+<area shape="poly" id="edge12_Node000003_Node000007" title=" " alt="" coords="344,248,405,222,446,209,441,212,407,226,347,252"/>
+<area shape="poly" id="edge14_Node000003_Node000008" title=" " alt="" coords="341,307,407,340,465,371,460,372,405,345,341,312"/>
+<area shape="poly" id="edge16_Node000003_Node000009" title=" " alt="" coords="303,307,347,363,376,391,407,415,431,428,426,428,405,420,372,395,343,367,301,312"/>
+<area shape="rect" id="Node000010" href="$namespacegnss_1_1geo.html#a9542b137478f9632c79b0ae59d82a5a9" title="Rotates an ECEF vector about the z axis by the angle the Earth turns in travelTime (Sagnac / earth&#45;ro..." alt="" coords="666,229,816,256"/>
+<area shape="poly" id="edge17_Node000003_Node000010" title=" " alt="" coords="358,270,406,265,652,247,648,250,406,271,359,275"/>
+<area shape="rect" id="Node000011" href="$namespacegnss_1_1geo.html#a11d187c551fa0709cb95cd95fbcb5255" title="Saastamoinen model with a standard atmosphere (returns slant delay in m)." alt="" coords="406,304,604,331"/>
+<area shape="poly" id="edge20_Node000003_Node000011" title=" " alt="" coords="358,290,409,300,404,302,359,295"/>
+<area shape="poly" id="edge9_Node000004_Node000002" title=" " alt="" coords="549,101,684,60,680,63,551,106"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="467,103,461,95,465,85,481,79,505,77,532,80,547,88,542,89,530,85,505,83,482,85,469,89,466,95,472,104"/>
+<area shape="rect" id="Node000005" href="$namespacegnss_1_1geo.html#a4ff1024762b97dc5e56f04995c33b806" title="Rotates an ECEF difference vector into the local East/North/Up frame at the given place." alt="" coords="667,129,815,156"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="598,125,654,132,649,134,600,130"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="707,128,701,121,705,111,719,105,741,103,765,105,779,114,773,114,763,110,741,108,720,110,709,115,707,120,712,129"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="770,154,900,222,895,222,769,159"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="467,178,461,170,465,160,481,154,505,152,532,155,547,163,542,164,530,160,505,157,482,159,469,164,466,169,472,178"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="467,378,461,370,465,360,481,354,505,352,532,355,547,363,542,363,530,360,505,357,482,359,469,364,466,369,472,379"/>
+<area shape="poly" id="edge19_Node000010_Node000006" title=" " alt="" coords="816,240,865,242,859,243,817,245"/>
+<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="707,228,701,221,705,211,719,205,741,203,765,205,779,214,773,214,763,210,741,208,720,210,709,215,707,220,712,229"/>
+<area shape="poly" id="edge21_Node000011_Node000011" title=" " alt="" coords="467,303,461,295,465,285,481,279,505,277,532,280,547,289,542,289,530,285,505,283,482,285,469,289,466,295,472,304"/>
+<area shape="poly" id="edge26_Node000012_Node000012" title=" " alt="" coords="243,553,243,544,250,536,263,530,282,528,303,531,317,540,312,540,301,536,282,533,265,535,253,540,248,546,247,556"/>
+</map>

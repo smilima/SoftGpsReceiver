@@ -483,8 +483,9 @@ and the fields of an I/NAV word:
 
 For a reviewer, [docs/overview/overview.md](docs/overview/overview.md) shows how the program fits together, with flow
 graphs from `main()` down through the GUI, the processing stages and the live receiver's threads. The reference
-documentation is built from the comments in the code, with a call graph and a caller graph for every function:
-`cmake --build <build dir> --target docs` (needs Doxygen and Graphviz) writes it to `docs/reference/html/index.html`.
+documentation, built from the comments in the code with a call graph and a caller graph for every function, is in
+[docs/reference/html/index.html](docs/reference/html/index.html): open it in a browser. After changing the code,
+`cmake --build <build dir> --target docs` (needs Doxygen and Graphviz) rebuilds it.
 
 ```
 src/core/            GUI-independent receiver (Qt Core + Concurrent only)

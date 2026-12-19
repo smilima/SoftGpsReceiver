@@ -1,0 +1,101 @@
+<map id="gnss::LiveEngine::publish" name="gnss::LiveEngine::publish">
+<area shape="rect" id="Node000001" title="Builds a snapshot and hands it over: drops lost channels (updateChannels()), decodes the tracking win..." alt="" coords="5,809,176,836"/>
+<area shape="rect" id="Node000002" href="$structgnss_1_1_receiver_settings.html#af7e79f47014ebc055db83461241644e6" title="Returns the IF of a satellite&#39;s carrier (Hz): ifFreq for GPS and Galileo, glonassIf() of its frequenc..." alt="" coords="715,117,872,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,809,100,681,123,476,141,368,163,267,189,184,205,151,222,126,267,78,313,43,360,19,410,6,461,3,517,8,577,20,642,37,675,50,707,67,760,107,755,108,704,72,673,55,640,42,576,25,516,13,461,8,410,12,362,24,316,47,271,82,226,130,209,154,194,186,168,269,146,369,129,477,105,681,95,809"/>
+<area shape="rect" id="Node000006" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="967,652,1082,679"/>
+<area shape="poly" id="edge39_Node000001_Node000006" title=" " alt="" coords="113,807,163,781,223,757,285,742,339,734,432,729,525,726,578,720,641,707,664,697,689,688,758,676,828,668,953,664,948,666,828,673,758,681,690,693,666,702,642,712,579,725,525,732,432,735,339,739,286,747,224,762,165,786,117,810"/>
+<area shape="rect" id="Node000007" href="$namespacegnss_1_1nav.html#a0a1407b0945c769915ed9a30f2e452ff" title="Collects the constellation&#45;wide data from all decoded channels: GPS almanac, health,..." alt="" coords="234,164,396,191"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="89,809,90,718,95,650,105,571,121,486,144,399,178,315,222,237,243,214,271,196,268,201,246,218,226,240,182,317,150,401,126,487,110,572,100,650,96,718,94,809"/>
+<area shape="rect" id="Node000012" href="$structgnss_1_1_ephemeris.html#a54380323e8ebec6850c577343829f7e5" title="Returns true when subframes 1, 2 and 3 have all been received." alt="" coords="703,343,884,369"/>
+<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="91,808,100,746,123,651,140,597,162,543,189,491,222,444,273,386,322,349,379,323,453,300,505,288,547,286,589,291,642,300,699,315,751,335,746,337,697,320,641,305,588,296,547,291,506,294,455,305,381,328,325,353,277,390,226,447,193,494,166,546,145,599,128,652,106,747,96,809"/>
+<area shape="rect" id="Node000013" href="$structgnss_1_1_ephemeris.html#a1211dbf7757f2306b938fe8878737af4" title="Returns true when the ephemeris is complete and its issue&#45;of&#45;data values agree: IODE of subframes 2 a..." alt="" coords="454,671,641,697"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="101,807,151,759,185,734,223,713,276,696,332,685,387,679,441,678,436,681,387,684,333,690,277,701,225,718,188,738,154,763,106,810"/>
+<area shape="rect" id="Node000014" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="971,904,1078,931"/>
+<area shape="poly" id="edge38_Node000001_Node000014" title=" " alt="" coords="117,834,167,858,225,881,275,895,317,900,358,907,407,926,422,936,432,947,441,957,455,965,525,984,597,993,670,993,742,987,810,976,872,962,974,935,969,937,874,967,811,981,743,992,671,998,597,998,524,989,453,970,437,962,428,951,418,940,405,930,356,912,316,905,274,900,223,886,165,863,118,839"/>
+<area shape="rect" id="Node000015" href="$namespacegnss_1_1nav.html#a1adf84f954372137a8673772d39ab835" title="Decodes the navigation message of one tracked channel: bit synchronisation, preamble search,..." alt="" coords="227,481,403,508"/>
+<area shape="poly" id="edge20_Node000001_Node000015" title=" " alt="" coords="99,808,296,518,296,523,103,810"/>
+<area shape="rect" id="Node000021" href="$classgnss_1_1_live_engine.html#a65d50c6c8b7a4502b2a2fe76da37e2b8" title="Emits logMessage(t) from the calling thread." alt="" coords="474,1097,621,1124"/>
+<area shape="poly" id="edge40_Node000001_Node000021" title=" " alt="" coords="93,834,102,894,122,978,138,1022,161,1065,189,1103,225,1134,258,1150,294,1160,331,1163,369,1161,441,1147,499,1131,504,1129,443,1153,370,1167,331,1168,293,1165,256,1155,222,1138,185,1107,156,1068,134,1024,117,979,97,895,92,839"/>
+<area shape="rect" id="Node000023" href="$classgnss_1_1_live_engine.html#a7c0fc5170a1198f31b1e395cdc6af375" title="Measures the signal level over the newest 20 ms: RMS without the DC offset, dBFS, the level below whi..." alt="" coords="225,772,404,815"/>
+<area shape="poly" id="edge42_Node000001_Node000023" title=" " alt="" coords="175,809,211,805,207,809,178,814"/>
+<area shape="rect" id="Node000026" href="$namespacegnss_1_1nav.html#a23c1594d3379773314ea5904223cb3cf" title="Adds what &#39;fresh&#39; holds to &#39;total&#39;, which keeps everything older." alt="" coords="235,964,394,991"/>
+<area shape="poly" id="edge45_Node000001_Node000026" title=" " alt="" coords="109,834,225,919,279,955,274,956,222,923,109,839"/>
+<area shape="rect" id="Node000027" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="492,929,603,956"/>
+<area shape="poly" id="edge47_Node000001_Node000027" title=" " alt="" coords="176,832,287,852,407,881,458,900,507,922,501,923,456,905,405,886,286,857,177,837"/>
+<area shape="rect" id="Node000029" href="$classgnss_1_1_live_engine.html#a95387175e7dcab1ffaca282e84d4cf4f" title="Emitted on the pipeline thread each time publish() leaves a new snapshot: once per update period,..." alt="" coords="224,1081,406,1124"/>
+<area shape="poly" id="edge56_Node000001_Node000029" title=" " alt="" coords="96,834,112,880,137,942,175,1009,198,1040,225,1067,230,1072,225,1073,222,1071,194,1043,170,1012,133,944,107,882,95,839"/>
+<area shape="rect" id="Node000030" href="$classgnss_1_1pvt_1_1_live_solver.html#a50314c444655037f8497df592b3e2f4c" title="Solves the epochs from where the last call stopped up to the newest one every usable channel has reac..." alt="" coords="476,1169,620,1212"/>
+<area shape="poly" id="edge57_Node000001_Node000030" title=" " alt="" coords="92,834,100,899,118,991,135,1041,157,1089,187,1132,225,1168,252,1185,280,1196,341,1210,403,1211,463,1209,458,1209,403,1217,341,1215,278,1202,249,1189,222,1173,183,1136,153,1092,130,1043,113,993,95,900,92,839"/>
+<area shape="rect" id="Node000033" href="$classgnss_1_1_live_engine.html#a836d3e198632642455800c6bde47ab2f" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),..." alt="" coords="231,1015,399,1057"/>
+<area shape="poly" id="edge62_Node000001_Node000033" title=" " alt="" coords="98,834,118,868,146,913,182,960,225,1001,232,1006,227,1007,222,1005,178,963,141,916,114,871,99,839"/>
+<area shape="rect" id="Node000003" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="949,444,1100,471"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="872,153,899,170,927,199,950,233,986,304,1009,374,1021,429,1016,428,1004,375,981,306,946,235,923,203,896,174,873,158"/>
+<area shape="rect" id="Node000004" href="$structgnss_1_1_receiver_settings.html#a6cba72ed58442aee88eabea3dd2afe2a" title="Returns the IF of a GLONASS frequency channel (Hz)." alt="" coords="946,117,1103,160"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="872,136,932,137,928,140,874,141"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="872,151,900,170,927,209,941,246,945,281,944,317,937,392,939,435,948,482,979,568,1011,638,1006,637,974,570,943,483,934,435,932,392,939,317,940,282,935,247,922,212,896,174,873,156"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="989,443,983,435,988,425,1002,419,1024,417,1049,420,1063,428,1058,429,1047,425,1024,423,1003,425,991,429,989,435,994,444"/>
+<area shape="rect" id="Node000005" href="$structgnss_1_1_receiver_settings.html#ad9c14c4786bf175968f94c733a19915f" title="Tells whether GLONASS is searched, tracked and solved (GLONASS&#45;only)." alt="" coords="1151,117,1308,160"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="1102,136,1138,138,1133,140,1104,141"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="989,651,983,643,988,633,1002,627,1024,625,1049,628,1063,637,1058,637,1047,633,1024,631,1003,633,991,637,989,643,994,652"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="277,164,270,155,275,145,290,139,315,137,341,140,357,148,352,150,340,145,315,143,291,145,278,149,276,155,282,163"/>
+<area shape="rect" id="Node000008" href="$structgnss_1_1_subframe.html#a825fa153cc09c08cce8b1c6d0e69b63a" title="Returns true when all ten words pass the parity check." alt="" coords="455,193,640,220"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="395,185,442,192,437,194,397,190"/>
+<area shape="rect" id="Node000009" href="$namespacegnss_1_1nav.html#a2c9341c5d6d07a0069fcb574df8df695" title="Takes the Galileo system parameters from a channel&#39;s I/NAV words that pass the CRC: the ionosphere fr..." alt="" coords="466,76,630,103"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="341,162,393,137,453,112,477,106,473,109,455,117,395,142,345,165"/>
+<area shape="rect" id="Node000011" href="$structgnss_1_1_global_nav_data.html#aacd90009891152529a674c7707a5562c" title="Clears the arrays that have no member initialisers (health6, svConfig and their valid flags)." alt="" coords="474,127,621,169"/>
+<area shape="poly" id="edge14_Node000007_Node000011" title=" " alt="" coords="394,165,461,157,457,161,398,169"/>
+<area shape="poly" id="edge11_Node000009_Node000009" title=" " alt="" coords="508,76,501,67,506,57,522,51,548,49,576,52,592,60,587,62,574,57,548,55,523,57,510,61,507,67,513,75"/>
+<area shape="rect" id="Node000010" href="$structgnss_1_1_inav_word.html#a1b7585c0e827ed819c254227c0b724de" title="Returns len bits starting at 0&#45;based position start, MSB first." alt="" coords="721,184,866,211"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="617,101,643,112,659,127,668,142,676,156,691,170,710,180,705,182,688,174,672,160,663,145,655,130,640,117,619,106"/>
+<area shape="poly" id="edge17_Node000013_Node000012" title=" " alt="" coords="560,668,599,621,620,589,639,556,649,530,653,507,654,463,660,422,670,401,687,379,694,376,691,380,691,383,674,404,665,423,659,463,658,507,654,532,644,558,625,592,603,624,564,672"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="571,695,608,722,643,758,659,787,665,813,672,836,691,858,710,868,737,878,806,893,958,912,952,913,805,898,735,883,708,873,688,862,667,839,659,814,654,789,639,762,604,726,571,700"/>
+<area shape="poly" id="edge19_Node000014_Node000014" title=" " alt="" coords="989,903,983,895,988,885,1002,879,1024,877,1049,880,1063,889,1058,889,1047,885,1024,883,1003,885,991,889,989,895,994,904"/>
+<area shape="poly" id="edge37_Node000015_Node000006" title=" " alt="" coords="341,506,394,531,455,555,553,579,688,606,954,653,949,655,687,611,551,584,453,560,392,536,343,511"/>
+<area shape="poly" id="edge21_Node000015_Node000008" title=" " alt="" coords="321,480,372,396,410,341,452,288,484,255,518,228,515,232,487,259,456,291,414,344,377,398,326,482"/>
+<area shape="poly" id="edge22_Node000015_Node000012" title=" " alt="" coords="320,480,338,447,367,405,405,363,428,345,453,331,490,318,528,310,567,308,606,309,680,319,742,337,737,338,679,325,606,314,567,313,529,315,491,323,455,336,431,349,409,367,371,408,343,450,325,482"/>
+<area shape="poly" id="edge36_Node000015_Node000014" title=" " alt="" coords="330,506,384,552,418,578,455,600,482,612,507,618,552,621,596,629,619,639,643,657,655,670,663,684,669,710,674,737,681,750,691,763,732,788,809,824,977,897,972,898,806,828,730,792,688,767,676,753,669,739,664,712,658,685,651,673,640,661,616,644,595,634,552,627,506,623,481,617,453,605,415,582,380,556,331,511"/>
+<area shape="poly" id="edge35_Node000015_Node000015" title=" " alt="" coords="277,481,270,473,275,463,290,457,315,455,341,457,357,465,352,467,340,462,315,460,291,462,278,467,276,472,282,480"/>
+<area shape="rect" id="Node000016" href="$namespacegnss_1_1nav.html#a09700f6e731a7a3d679c99d286ee0929" title="Computes the six parity bits of one word, and the source data bits d1..d24 (D1..D24 inverted when D30..." alt="" coords="462,519,633,545"/>
+<area shape="poly" id="edge23_Node000015_Node000016" title=" " alt="" coords="401,506,450,515,445,517,403,511"/>
+<area shape="rect" id="Node000017" href="$namespacegnss_1_1glo.html#aaae05fbead4fdb25fefeeae907805b66" title="Decodes the navigation message of one tracked GLONASS channel: time mark search, strings,..." alt="" coords="462,444,634,471"/>
+<area shape="poly" id="edge25_Node000015_Node000017" title=" " alt="" coords="400,478,448,472,444,475,403,483"/>
+<area shape="rect" id="Node000020" href="$namespacegnss_1_1inav.html#a0372fd1f7e7ee92722e70c2252eef27b" title="Decodes the I/NAV message of one tracked Galileo channel: symbols from the E1&#45;B prompt,..." alt="" coords="458,369,637,396"/>
+<area shape="poly" id="edge31_Node000015_Node000020" title=" " alt="" coords="332,479,385,443,453,406,473,400,469,403,455,410,388,447,336,482"/>
+<area shape="poly" id="edge24_Node000016_Node000016" title=" " alt="" coords="508,518,501,510,506,500,522,494,548,492,576,495,592,503,587,504,574,500,548,497,523,499,510,504,507,509,513,518"/>
+<area shape="poly" id="edge27_Node000017_Node000003" title=" " alt="" coords="634,455,936,456,931,459,635,460"/>
+<area shape="poly" id="edge26_Node000017_Node000017" title=" " alt="" coords="508,444,501,435,506,425,522,419,548,417,576,420,592,428,587,430,574,425,548,423,523,425,510,429,507,435,513,443"/>
+<area shape="rect" id="Node000018" href="$namespacegnss_1_1glo.html#acfa8b954e56fa7e9b263a06e1c7eeada" title="True if the 8 check bits b8..b1 agree with the data Every one of the 8 check sums (each over a check ..." alt="" coords="717,519,870,545"/>
+<area shape="poly" id="edge28_Node000017_Node000018" title=" " alt="" coords="601,469,642,480,740,512,735,514,641,485,602,474"/>
+<area shape="rect" id="Node000019" href="$structgnss_1_1_nav_channel.html#adef639410c9c50f5511ce1610b0d4d43" title="Returns the satellite transmit time of the code epoch at tracking index ms, which may be fractional (..." alt="" coords="689,393,898,420"/>
+<area shape="poly" id="edge30_Node000017_Node000019" title=" " alt="" coords="615,441,713,422,708,425,617,446"/>
+<area shape="poly" id="edge29_Node000018_Node000018" title=" " alt="" coords="754,518,748,510,752,500,768,494,794,492,821,495,837,503,832,504,820,500,793,497,769,499,756,504,753,509,759,518"/>
+<area shape="poly" id="edge32_Node000020_Node000012" title=" " alt="" coords="637,371,690,366,685,369,639,375"/>
+<area shape="poly" id="edge34_Node000020_Node000019" title=" " alt="" coords="637,389,676,394,671,396,639,394"/>
+<area shape="poly" id="edge33_Node000020_Node000020" title=" " alt="" coords="508,369,501,361,506,351,522,345,548,343,576,345,592,354,587,355,574,350,548,348,523,350,510,355,507,360,513,369"/>
+<area shape="rect" id="Node000022" href="$classgnss_1_1_live_engine.html#ada40da42d639dc5dacaf6cad59f4a480" title="Progress and diagnostics for the log: channels starting and ending, search times, recording,..." alt="" coords="694,1068,893,1095"/>
+<area shape="poly" id="edge41_Node000021_Node000022" title=" " alt="" coords="621,1099,681,1094,676,1095,622,1105"/>
+<area shape="rect" id="Node000024" href="$classgnss_1_1_signal_source.html#ac352abff8388b9a65e0e71a0d2eabb88" title="First sample that can still be read (0 for a file)." alt="" coords="480,772,615,815"/>
+<area shape="poly" id="edge43_Node000023_Node000024" title=" " alt="" coords="404,791,467,792,463,794,406,796"/>
+<area shape="rect" id="Node000025" href="$classgnss_1_1_signal_source.html#a55b753395ea92a12d3cc2efb0ea70c43" title="Reads up to &#39;count&#39; samples starting at sample index &#39;start&#39;." alt="" coords="480,839,615,881"/>
+<area shape="poly" id="edge44_Node000023_Node000025" title=" " alt="" coords="391,812,468,836,463,837,392,818"/>
+<area shape="poly" id="edge46_Node000026_Node000026" title=" " alt="" coords="277,963,270,955,275,945,290,939,315,937,341,940,357,948,352,949,340,945,315,943,291,945,278,949,276,955,282,964"/>
+<area shape="poly" id="edge49_Node000027_Node000006" title=" " alt="" coords="580,926,721,861,809,815,896,763,950,724,995,690,999,687,953,728,899,768,812,819,723,866,583,931"/>
+<area shape="poly" id="edge48_Node000027_Node000014" title=" " alt="" coords="603,937,958,920,953,922,604,942"/>
+<area shape="poly" id="edge50_Node000027_Node000027" title=" " alt="" coords="508,928,501,921,506,911,522,905,548,903,576,905,592,914,587,915,574,910,548,908,523,910,510,915,507,920,513,929"/>
+<area shape="rect" id="Node000028" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="746,727,841,753"/>
+<area shape="poly" id="edge51_Node000027_Node000028" title=" " alt="" coords="587,926,615,912,639,891,650,876,657,861,661,831,667,801,674,785,688,770,707,756,733,748,728,751,710,761,691,774,679,788,672,802,666,832,662,862,655,879,643,895,618,916,590,931"/>
+<area shape="poly" id="edge52_Node000028_Node000003" title=" " alt="" coords="804,724,1001,484,1005,481,808,728"/>
+<area shape="poly" id="edge54_Node000028_Node000006" title=" " alt="" coords="836,724,969,683,964,685,838,729"/>
+<area shape="poly" id="edge53_Node000028_Node000014" title=" " alt="" coords="813,751,996,894,991,895,812,756"/>
+<area shape="poly" id="edge55_Node000028_Node000028" title=" " alt="" coords="754,726,748,718,752,708,768,702,794,700,821,703,837,712,832,712,820,708,793,705,769,707,756,712,753,717,759,727"/>
+<area shape="poly" id="edge58_Node000030_Node000012" title=" " alt="" coords="604,1166,624,1152,639,1135,653,1104,662,1067,668,976,664,868,655,753,647,639,646,533,650,486,657,444,670,408,687,380,693,377,690,381,691,383,674,411,663,446,655,487,651,534,653,639,661,753,669,868,673,976,667,1068,658,1106,644,1137,627,1156,607,1171"/>
+<area shape="poly" id="edge60_Node000030_Node000014" title=" " alt="" coords="620,1171,896,1104,936,1068,969,1024,993,981,1011,947,1015,943,998,983,973,1027,940,1072,899,1109,621,1176"/>
+<area shape="rect" id="Node000031" href="$structgnss_1_1_receiver_settings.html#aa53156996d081134b1c3ad0ca9fe5c0e" title="Returns the Doppler sign as a number: +1 / &#45;1 (Auto &#45;&gt; +1)." alt="" coords="715,1169,872,1212"/>
+<area shape="poly" id="edge59_Node000030_Node000031" title=" " alt="" coords="620,1188,702,1190,696,1191,620,1193"/>
+<area shape="rect" id="Node000032" href="$structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" title="Creates the zero vector." alt="" coords="732,1236,855,1263"/>
+<area shape="poly" id="edge61_Node000030_Node000032" title=" " alt="" coords="620,1205,722,1232,717,1232,620,1210"/>
+<area shape="poly" id="edge63_Node000033_Node000021" title=" " alt="" coords="375,1055,455,1083,481,1092,476,1093,453,1088,374,1061"/>
+<area shape="poly" id="edge64_Node000033_Node000027" title=" " alt="" coords="375,1012,405,1000,504,961,499,964,407,1005,377,1016"/>
+<area shape="rect" id="Node000034" href="$structgnss_1_1_tracking_channel.html#ab72e55f717c4322b807d4a4a52c300bd" title="Drops the oldest n entries of every array (live mode rolling window)." alt="" coords="470,1031,625,1073"/>
+<area shape="poly" id="edge65_Node000033_Node000034" title=" " alt="" coords="399,1039,457,1045,452,1046,400,1044"/>
+</map>

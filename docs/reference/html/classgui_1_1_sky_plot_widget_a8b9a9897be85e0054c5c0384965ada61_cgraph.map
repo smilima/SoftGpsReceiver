@@ -1,0 +1,51 @@
+<map id="gui::SkyPlotWidget::mousePressEvent" name="gui::SkyPlotWidget::mousePressEvent">
+<area shape="rect" id="Node000001" title="Emits satelliteClicked() for a satellite under the mouse." alt="" coords="5,440,142,483"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_sky_plot_widget.html#a21e78cf0b9b487e8d24ea8a03cc74000" title="Finds the satellite whose symbol is under a point: the last drawn (topmost) within 12 pixels." alt="" coords="553,432,687,475"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,481,190,492,283,498,376,494,463,483,535,473,540,472,464,489,377,499,283,504,189,497,138,486"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_sky_plot_widget.html#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap)." alt="" coords="190,440,323,483"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="142,467,177,470,171,471,142,473"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_sky_plot_widget.html#aba892f2d5e7d193cc4e67f3305bc6b86" title="Converts azimuth and elevation to widget pixels, with center_ and radius_ from the last paint." alt="" coords="735,432,868,475"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="687,451,722,453,717,453,687,456"/>
+<area shape="poly" id="edge24_Node000004_Node000001" title=" " alt="" coords="186,453,157,455,157,450,192,452"/>
+<area shape="poly" id="edge35_Node000004_Node000002" title=" " alt="" coords="323,457,540,455,535,456,324,463"/>
+<area shape="poly" id="edge34_Node000004_Node000003" title=" " alt="" coords="324,471,398,481,489,489,588,492,686,484,720,480,725,479,687,489,588,497,489,495,398,486,323,476"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_sky_plot_widget.html#aea6a35363d0f9f4218b57d4cc3b6d76e" title="Shows a tooltip (full name, azimuth, elevation and Sat::tip) while the mouse is over a satellite." alt="" coords="371,381,505,424"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="323,437,354,430,359,428,324,442"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_sky_plot_widget.html#a40e24075b39fc6e38860e52aa364d4c7" title="Draws the plot: background disc, mask, elevation rings, azimuth spokes and labels,..." alt="" coords="372,315,505,357"/>
+<area shape="poly" id="edge25_Node000004_Node000013" title=" " alt="" coords="280,437,320,403,370,367,375,366,380,364,372,372,324,407,283,442"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="506,419,541,431,535,430,505,424"/>
+<area shape="rect" id="Node000006" href="$namespacegui.html#ac6b849e74610d40721b602ecdcf38e71" title="Name that says which system it is: &quot;GPS PRN 3&quot;, &quot;Galileo E30&quot;, &quot;GLONASS R+1&quot;." alt="" coords="560,280,680,307"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="484,378,504,367,585,317,590,315,507,372,486,383"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="589,279,583,271,587,262,600,255,620,253,642,256,655,265,649,265,640,261,620,259,601,261,591,265,589,271,594,280"/>
+<area shape="rect" id="Node000007" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="746,155,856,181"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="640,277,765,192,770,190,642,282"/>
+<area shape="rect" id="Node000012" href="$namespacegui.html#ad8c692141c903dd88b6b16d57593b92f" title="Name of the satellite&#39;s system: &quot;GPS&quot;, &quot;Galileo&quot; or &quot;GLONASS&quot;." alt="" coords="916,229,1025,256"/>
+<area shape="poly" id="edge20_Node000006_Node000012" title=" " alt="" coords="680,282,904,252,898,253,681,287"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="772,153,767,146,771,136,782,130,801,128,822,131,834,140,829,139,820,136,801,133,784,135,775,140,772,145,777,155"/>
+<area shape="rect" id="Node000008" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="1095,29,1202,56"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="812,152,853,108,882,84,915,66,956,51,999,43,1082,39,1077,40,1000,48,957,57,917,70,885,89,857,112,815,156"/>
+<area shape="rect" id="Node000009" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="1091,229,1206,256"/>
+<area shape="poly" id="edge11_Node000007_Node000009" title=" " alt="" coords="857,167,937,175,1026,191,1068,204,1109,223,1103,223,1066,209,1025,196,937,180,857,173"/>
+<area shape="rect" id="Node000010" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="923,104,1018,131"/>
+<area shape="poly" id="edge14_Node000007_Node000010" title=" " alt="" coords="848,152,912,135,907,136,850,157"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="1118,28,1113,21,1116,11,1129,5,1149,3,1170,5,1183,14,1177,14,1168,10,1148,8,1130,10,1120,15,1118,20,1123,30"/>
+<area shape="poly" id="edge12_Node000009_Node000009" title=" " alt="" coords="1118,228,1113,221,1116,211,1129,205,1149,203,1170,205,1183,214,1177,214,1168,210,1148,208,1130,210,1120,215,1118,220,1123,230"/>
+<area shape="poly" id="edge17_Node000010_Node000008" title=" " alt="" coords="997,101,1072,66,1092,61,1087,63,1074,70,999,106"/>
+<area shape="poly" id="edge18_Node000010_Node000009" title=" " alt="" coords="997,128,1027,147,1121,220,1116,219,1024,152,996,134"/>
+<area shape="poly" id="edge19_Node000010_Node000010" title=" " alt="" coords="941,103,936,95,940,86,952,80,971,77,991,80,1003,89,998,89,989,85,971,83,953,85,944,89,942,95,946,104"/>
+<area shape="rect" id="Node000011" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="1073,104,1224,131"/>
+<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="1018,115,1060,117,1055,118,1019,120"/>
+<area shape="poly" id="edge16_Node000011_Node000011" title=" " alt="" coords="1118,103,1113,95,1116,86,1129,79,1149,77,1170,80,1183,89,1177,89,1168,85,1148,83,1130,85,1120,89,1118,95,1123,104"/>
+<area shape="poly" id="edge21_Node000012_Node000008" title=" " alt="" coords="977,227,1026,137,1053,91,1071,66,1078,64,1083,61,1075,70,1058,94,1031,139,981,231"/>
+<area shape="poly" id="edge22_Node000012_Node000009" title=" " alt="" coords="1026,240,1078,242,1073,243,1026,245"/>
+<area shape="poly" id="edge23_Node000012_Node000012" title=" " alt="" coords="941,228,936,221,940,211,952,205,971,203,991,205,1003,214,998,214,989,210,971,208,953,210,944,215,942,220,946,230"/>
+<area shape="poly" id="edge28_Node000013_Node000003" title=" " alt="" coords="506,355,723,427,717,428,505,360"/>
+<area shape="poly" id="edge26_Node000013_Node000008" title=" " alt="" coords="445,312,460,277,483,232,514,184,551,142,597,104,639,76,678,56,718,41,805,24,916,11,971,6,1026,11,1089,25,1084,25,1025,16,971,12,916,16,806,30,719,47,680,61,641,81,600,109,555,146,518,187,488,234,465,279,449,316"/>
+<area shape="poly" id="edge27_Node000013_Node000009" title=" " alt="" coords="505,331,736,315,880,299,1025,275,1088,261,1093,260,1026,280,881,304,736,320,506,336"/>
+<area shape="rect" id="Node000014" href="$namespacegui.html#a5ae82014a44991d08331f317084a95e1" title="Satellite label for tables and plots: the number for a GPS PRN, &quot;E30&quot; for Galileo,..." alt="" coords="572,180,668,207"/>
+<area shape="poly" id="edge29_Node000013_Node000014" title=" " alt="" coords="465,312,552,242,587,217,591,215,555,246,468,317"/>
+<area shape="poly" id="edge33_Node000014_Node000007" title=" " alt="" coords="668,184,733,177,728,179,669,189"/>
+<area shape="poly" id="edge30_Node000014_Node000008" title=" " alt="" coords="637,177,682,144,749,102,829,62,872,45,915,33,957,27,1000,25,1082,32,1076,33,1000,30,958,32,917,39,873,51,831,67,752,107,685,149,640,182"/>
+<area shape="poly" id="edge31_Node000014_Node000009" title=" " alt="" coords="663,205,777,238,846,254,916,265,971,269,1025,265,1080,259,1075,260,1026,271,971,275,916,271,845,259,775,243,663,210"/>
+<area shape="poly" id="edge32_Node000014_Node000014" title=" " alt="" coords="589,179,583,171,587,162,600,155,620,153,642,156,655,165,649,165,640,161,620,159,601,161,591,165,589,171,594,180"/>
+</map>

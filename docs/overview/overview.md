@@ -13,7 +13,7 @@ documentation generated from the code comments, which also draws a call graph an
 | Document | Where | What it covers |
 |---|---|---|
 | This overview | `docs/overview/overview.md`, also the main page of the reference | structure, flow graphs, threads, reading order |
-| Reference documentation | `docs/reference/html/index.html` (generated) | every file, class, function and field, with call graphs |
+| Reference documentation | `docs/reference/html/index.html` (generated, kept in git) | every file, class, function and field, with call graphs |
 | How the receiver works | `docs/help/how-it-works.html` | the signal processing and the ICD references |
 | README | `README.md` | building, drivers, radios, recordings, results |
 
@@ -145,6 +145,7 @@ file includes and is included by.
 ## 10. Rebuilding this documentation
 
 - Reference documentation: `cmake --build <build dir> --target docs`, or run `doxygen docs/Doxyfile` in the project
-  folder. Needs Doxygen and Graphviz. The result is `docs/reference/html/index.html`.
+  folder. Needs Doxygen and Graphviz. The result is `docs/reference/html/index.html`; it is kept in git, so rebuild
+  and commit it after changing the code.
 - The flow graphs on this page: edit the `.dot` files in `docs/overview/` and run `docs/overview/render.cmd`, which
   writes the `.svg` files next to them.

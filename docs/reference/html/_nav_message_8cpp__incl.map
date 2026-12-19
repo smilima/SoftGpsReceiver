@@ -1,0 +1,65 @@
+<map id="src/core/NavMessage.cpp" name="src/core/NavMessage.cpp">
+<area shape="rect" id="Node000001" title="GPS LNAV decoding, subframe field layouts and the collection of constellation&#45;wide data." alt="" coords="982,5,1156,32"/>
+<area shape="rect" id="Node000002" href="$_nav_message_8h.html" title="Navigation message decoding: data structures for all systems and the GPS LNAV decoder." alt="" coords="751,155,860,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1026,34,975,55,917,82,871,114,831,146,829,142,867,110,915,78,973,50,1031,31"/>
+<area shape="rect" id="Node000003" href="$_constants_8h.html" title="Physical constants, signal parameters and satellite&#45;id helpers shared by the whole receiver." alt="" coords="871,528,964,555"/>
+<area shape="poly" id="edge38_Node000001_Node000003" title=" " alt="" coords="1081,30,1100,54,1121,87,1137,125,1144,166,1144,394,1140,422,1127,446,1109,467,1086,485,1033,513,979,530,978,525,1031,508,1083,481,1106,464,1123,443,1135,420,1139,393,1139,167,1132,127,1116,89,1096,57,1080,35"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="1030,229,1104,256"/>
+<area shape="poly" id="edge40_Node000001_Node000016" title=" " alt="" coords="1071,31,1069,215,1065,213,1067,35"/>
+<area shape="rect" id="Node000019" href="$_glonass_nav_8h.html" title="GLONASS L1OF navigation message: time mark search, string decoding, Hamming check and the immediate d..." alt="" coords="928,80,1032,107"/>
+<area shape="poly" id="edge33_Node000001_Node000019" title=" " alt="" coords="1056,31,1009,72,1006,68,1052,34"/>
+<area shape="rect" id="Node000020" href="$_galileo_nav_8h.html" title="Galileo E1&#45;B I/NAV decoding: page synchronisation, deinterleaving, Viterbi decoding,..." alt="" coords="758,80,853,107"/>
+<area shape="poly" id="edge36_Node000001_Node000020" title=" " alt="" coords="1021,34,867,78,865,73,1026,31"/>
+<area shape="rect" id="Node000021" title=" " alt="" coords="1178,80,1240,107"/>
+<area shape="poly" id="edge39_Node000001_Node000021" title=" " alt="" coords="1094,30,1174,72,1168,72,1094,35"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="1265,80,1322,107"/>
+<area shape="poly" id="edge41_Node000001_Node000022" title=" " alt="" coords="1108,30,1253,78,1247,78,1108,35"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="833,179,865,199,894,228,908,250,916,269,920,316,920,393,919,514,915,511,915,393,915,316,911,270,903,252,890,231,862,204,832,185"/>
+<area shape="rect" id="Node000004" href="$_settings_8h.html" title="Every parameter of the receiver: input format, acquisition, tracking, navigation and live mode." alt="" coords="656,453,736,480"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="801,180,781,230,738,346,707,440,703,437,733,344,776,228,798,183"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="74,528,139,555"/>
+<area shape="poly" id="edge26_Node000002_Node000005" title=" " alt="" coords="748,175,558,194,310,224,194,244,97,266,31,291,14,304,8,317,8,393,15,430,33,464,56,493,81,517,76,519,52,496,28,467,10,432,3,394,3,315,10,300,29,286,96,261,193,239,310,219,557,189,753,172"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="712,528,781,555"/>
+<area shape="poly" id="edge27_Node000002_Node000006" title=" " alt="" coords="806,180,800,316,800,393,796,427,788,461,763,516,760,512,782,459,791,426,795,393,795,316,802,184"/>
+<area shape="rect" id="Node000007" href="$_tracking_8h.html" title="Carrier and code tracking loops for one satellite channel." alt="" coords="426,229,508,256"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="748,182,524,232,522,227,753,180"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="601,379,658,405"/>
+<area shape="poly" id="edge32_Node000002_Node000014" title=" " alt="" coords="787,181,758,205,730,231,711,257,699,279,673,332,649,368,646,364,668,329,695,277,706,254,726,228,755,201,782,183"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="598,304,658,331"/>
+<area shape="poly" id="edge30_Node000002_Node000015" title=" " alt="" coords="760,183,720,203,679,231,656,260,640,292,636,288,652,257,676,227,718,198,765,181"/>
+<area shape="poly" id="edge28_Node000002_Node000016" title=" " alt="" coords="851,179,1017,226,1012,227,851,185"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="955,229,1005,256"/>
+<area shape="poly" id="edge29_Node000002_Node000017" title=" " alt="" coords="836,179,943,225,938,225,836,185"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="834,229,880,256"/>
+<area shape="poly" id="edge31_Node000002_Node000018" title=" " alt="" coords="815,179,842,217,837,216,814,184"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="735,478,867,523,861,522,734,483"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="656,476,155,537,155,531,655,470"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="706,478,732,516,727,514,704,483"/>
+<area shape="poly" id="edge21_Node000007_Node000004" title=" " alt="" coords="483,254,587,328,611,341,632,348,651,358,671,377,687,407,695,439,691,436,682,409,667,380,648,362,630,353,609,346,584,333,482,259"/>
+<area shape="poly" id="edge22_Node000007_Node000005" title=" " alt="" coords="423,251,364,266,290,290,253,306,216,327,182,352,153,380,129,414,116,454,110,484,109,513,104,511,105,483,111,453,124,412,149,377,179,347,213,323,250,302,289,285,363,261,427,249"/>
+<area shape="rect" id="Node000008" href="$_acquisition_8h.html" title="Signal acquisition: the parallel code&#45;phase search that finds which satellites are present,..." alt="" coords="376,304,472,331"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="461,255,441,292,437,289,457,258"/>
+<area shape="rect" id="Node000009" href="$_signal_source_8h.html" title="Sample input of the receiver: a memory&#45;mapped recording, or the live sample ring of a radio." alt="" coords="163,379,272,405"/>
+<area shape="poly" id="edge20_Node000007_Node000009" title=" " alt="" coords="423,253,360,273,325,288,292,306,260,335,235,367,231,364,256,332,289,302,323,283,358,268,427,250"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="312,453,373,480"/>
+<area shape="poly" id="edge23_Node000007_Node000011" title=" " alt="" coords="426,258,395,278,379,290,366,305,351,338,343,373,342,439,337,436,338,373,346,336,362,303,375,286,392,273,431,255"/>
+<area shape="poly" id="edge25_Node000007_Node000014" title=" " alt="" coords="476,253,505,289,543,329,598,370,592,370,540,333,501,293,475,259"/>
+<area shape="poly" id="edge24_Node000007_Node000015" title=" " alt="" coords="495,254,589,297,583,298,495,259"/>
+<area shape="poly" id="edge15_Node000008_Node000004" title=" " alt="" coords="430,328,453,366,469,386,488,403,525,424,565,439,643,459,637,460,563,444,523,429,485,408,465,390,449,369,428,333"/>
+<area shape="poly" id="edge16_Node000008_Node000005" title=" " alt="" coords="427,329,428,362,424,402,412,445,401,465,387,482,370,493,347,504,285,520,155,538,154,533,284,514,345,498,368,489,384,478,397,462,407,443,419,401,423,361,424,334"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="386,333,269,376,267,371,390,330"/>
+<area shape="poly" id="edge17_Node000008_Node000011" title=" " alt="" coords="419,330,359,441,355,438,415,333"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="499,379,576,405"/>
+<area shape="poly" id="edge18_Node000008_Node000013" title=" " alt="" coords="444,329,507,370,502,370,443,334"/>
+<area shape="poly" id="edge19_Node000008_Node000014" title=" " alt="" coords="460,329,589,375,584,376,460,334"/>
+<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="272,399,642,455,639,459,272,404"/>
+<area shape="poly" id="edge12_Node000009_Node000005" title=" " alt="" coords="188,408,161,428,134,455,120,484,112,514,108,511,115,482,130,452,158,424,193,404"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="144,453,197,480"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="211,404,189,442,185,439,207,408"/>
+<area shape="poly" id="edge13_Node000009_Node000011" title=" " alt="" coords="240,403,310,445,305,446,239,409"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="220,453,289,480"/>
+<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="225,403,244,440,239,439,223,408"/>
+<area shape="poly" id="edge34_Node000019_Node000002" title=" " alt="" coords="947,108,851,151,849,146,952,106"/>
+<area shape="poly" id="edge35_Node000019_Node000017" title=" " alt="" coords="982,105,982,215,978,212,978,109"/>
+<area shape="poly" id="edge37_Node000020_Node000002" title=" " alt="" coords="807,105,808,140,803,138,804,109"/>
+</map>

@@ -1,0 +1,25 @@
+var structgnss_1_1_hack_rf_input_1_1_api =
+[
+    [ "lib", "structgnss_1_1_hack_rf_input_1_1_api.html#a15bc52d393c9c1947d34d0263dd68d5d", null ],
+    [ "init", "structgnss_1_1_hack_rf_input_1_1_api.html#a7eea0bce3282c238cbf6427dad1b1c30", null ],
+    [ "exit", "structgnss_1_1_hack_rf_input_1_1_api.html#a2c51d32b1880d1c0ed899485d63c0c02", null ],
+    [ "open_by_serial", "structgnss_1_1_hack_rf_input_1_1_api.html#a89cfab598104cc67421b58a5c0d1d0be", null ],
+    [ "close", "structgnss_1_1_hack_rf_input_1_1_api.html#a0bb6f6c6896775f539ba789008c11bac", null ],
+    [ "start_rx", "structgnss_1_1_hack_rf_input_1_1_api.html#a24a7ef01ae1443028977a0c80bc2a973", null ],
+    [ "stop_rx", "structgnss_1_1_hack_rf_input_1_1_api.html#a4b6ceb1de6d76d33215ee8fc6577be5b", null ],
+    [ "is_streaming", "structgnss_1_1_hack_rf_input_1_1_api.html#a22c976dbeac88ec031f9c5512ec1d137", null ],
+    [ "set_freq", "structgnss_1_1_hack_rf_input_1_1_api.html#a7fe7cfe7ba7e9b6b5e86cbfdb15ac0a8", null ],
+    [ "set_sample_rate", "structgnss_1_1_hack_rf_input_1_1_api.html#ab60e46b76af22d4201dd4b61ec7cbceb", null ],
+    [ "set_baseband_filter_bandwidth", "structgnss_1_1_hack_rf_input_1_1_api.html#a3f474c833b800493521dad805c62f1e4", null ],
+    [ "compute_baseband_filter_bw", "structgnss_1_1_hack_rf_input_1_1_api.html#a0701c5110707e840f0a0165b26d1e674", null ],
+    [ "set_amp_enable", "structgnss_1_1_hack_rf_input_1_1_api.html#aeaa941ef964ea9ae6674f0246cfd67a5", null ],
+    [ "set_lna_gain", "structgnss_1_1_hack_rf_input_1_1_api.html#afc73f5d306aef40b7959762da1df1cfd", null ],
+    [ "set_vga_gain", "structgnss_1_1_hack_rf_input_1_1_api.html#a6d87d567b3713159d7690e754bffd54b", null ],
+    [ "set_antenna_enable", "structgnss_1_1_hack_rf_input_1_1_api.html#a68a60f7609901fdd5fb8c9c3b528cc55", null ],
+    [ "error_name", "structgnss_1_1_hack_rf_input_1_1_api.html#ad22416609265f3656e1f15709628db48", null ],
+    [ "board_id_read", "structgnss_1_1_hack_rf_input_1_1_api.html#a479e26e39fa5cc5c1e5149781a013426", null ],
+    [ "board_id_name", "structgnss_1_1_hack_rf_input_1_1_api.html#a6b2392b783b388795bfabc4a2fc4d5ef", null ],
+    [ "version_string_read", "structgnss_1_1_hack_rf_input_1_1_api.html#a4f1fb4e680ca96ee640cf1f7e0a66fbe", null ],
+    [ "get_clkin_status", "structgnss_1_1_hack_rf_input_1_1_api.html#a00f5e5a401ceddbd9a90242ba741dcb7", null ],
+    [ "library_version", "structgnss_1_1_hack_rf_input_1_1_api.html#a9c453a7194bacb22638c886f544d223a", null ]
+];

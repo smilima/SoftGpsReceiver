@@ -1,0 +1,19 @@
+<map id="gnss::LiveInput::fail" name="gnss::LiveInput::fail">
+<area shape="rect" id="Node000001" title="Records a failure and marks the input finished: LiveEngine&#39;s pipeline then ends the run with this rea..." alt="" coords="385,81,520,108"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_sm_input.html#a2966aa8b97c0671f99dc461f3afebc1d" title="Receive thread: reads blocks of I/Q, fills lost samples with zeros, takes the band out and writes it ..." alt="" coords="201,5,334,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="405,75,336,46,308,35,307,30,338,42,410,74"/>
+<area shape="rect" id="Node000004" href="$classgnss_1_1_tcp_input.html#a31d2e05c845bd165c08c8e10cd86e25a" title="Input thread: connects, reads the header, waits for start(), then copies samples to the ring until st..." alt="" coords="201,56,334,83"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="367,84,335,81,334,76,372,83"/>
+<area shape="rect" id="Node000006" href="$classgnss_1_1_uhd_input.html#a9b7bbcbfb7081dcaeed48d0eaed5512e" title="Receive thread: reads packets into the ring until stop() or a failure, which it reports through fail(..." alt="" coords="199,107,336,133"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="367,107,336,113,335,108,372,106"/>
+<area shape="rect" id="Node000008" href="$classgnss_1_1_hack_rf_input.html#a962c8e66675f7f59be52d77ed0cdebee" title="Watchdog thread: fails the input when no samples arrive for 3 s or libhackrf no longer streams." alt="" coords="198,157,337,200"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="410,114,317,159,316,154,405,115"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_sm_input.html#acb8bbff5d0cb7ce1acc6d98d274d93e6" title="Starts the receive thread at time&#45;critical priority." alt="" coords="7,5,148,32"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="183,20,149,21,147,16,188,17"/>
+<area shape="rect" id="Node000005" href="$classgnss_1_1_tcp_input.html#a2cf963d404a29b7a37fb32841e4623a6" title="Connects and reads the rate and format from the stream (on the input&#39;s thread, which it starts; it wa..." alt="" coords="6,56,149,83"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="182,70,150,72,149,67,187,68"/>
+<area shape="rect" id="Node000007" href="$classgnss_1_1_uhd_input.html#a5786806e4f33b469229da61940e7be91" title="Issues the continuous stream command and starts the receive thread." alt="" coords="5,107,150,133"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="181,121,150,123,149,117,186,119"/>
+<area shape="rect" id="Node000009" href="$classgnss_1_1_hack_rf_input.html#a876d14056644a02dc5de79a94779cfa8" title="Starts libhackrf&#39;s receive and the watchdog thread." alt="" coords="8,157,147,200"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="180,179,148,181,147,176,185,178"/>
+</map>

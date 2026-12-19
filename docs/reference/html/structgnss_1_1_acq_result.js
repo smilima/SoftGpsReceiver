@@ -1,0 +1,26 @@
+var structgnss_1_1_acq_result =
+[
+    [ "prn", "structgnss_1_1_acq_result.html#a41bf692881762e555fff568c195c9106", null ],
+    [ "acquired", "structgnss_1_1_acq_result.html#af586ea0958f92a2eed73eade8549dddf", null ],
+    [ "metric", "structgnss_1_1_acq_result.html#aa349d7ce9d49468d3468f371fd88d1cd", null ],
+    [ "peak", "structgnss_1_1_acq_result.html#a5212e501e35664ca4d868bd39a249dd8", null ],
+    [ "secondPeak", "structgnss_1_1_acq_result.html#a5653b6b53c2beca7b67b9109235a967c", null ],
+    [ "noiseMean", "structgnss_1_1_acq_result.html#acc4362a33b1f36a56b01eaa1ffd547d0", null ],
+    [ "cn0", "structgnss_1_1_acq_result.html#aa341069a2be050baa49373e860eb12c3", null ],
+    [ "codePhase", "structgnss_1_1_acq_result.html#ae581c96662459bcee7a730a8149168dc", null ],
+    [ "startSample", "structgnss_1_1_acq_result.html#ab7b63499148d1ca0b81f98cbecc8ed27", null ],
+    [ "codePhaseChips", "structgnss_1_1_acq_result.html#abf1bedebf80599149a35664df2f4ab3b", null ],
+    [ "coarseFreq", "structgnss_1_1_acq_result.html#a7966656e64333f674515e36619c78254", null ],
+    [ "fineFreq", "structgnss_1_1_acq_result.html#ac80d72ea5748bdba244896a94ccb1b4e", null ],
+    [ "fineDelta", "structgnss_1_1_acq_result.html#a96fbda28a193260fc97e13352fe0e03b", null ],
+    [ "doppler", "structgnss_1_1_acq_result.html#a18bccdec8481a007634f07c137f04fe2", null ],
+    [ "commonDoppler", "structgnss_1_1_acq_result.html#a0ca44184bd754af91a74e41be402bbfa", null ],
+    [ "peakBin", "structgnss_1_1_acq_result.html#adac74e3d3bea08ff78323625e70e15ac", null ],
+    [ "surfaceCols", "structgnss_1_1_acq_result.html#a2ec19e67ed795b9e417b080d053b299d", null ],
+    [ "surface", "structgnss_1_1_acq_result.html#afc34cbd3cfae0bfb4ac4816a4ae5ed8a", null ],
+    [ "codeSlice", "structgnss_1_1_acq_result.html#a6bca51a9cd9c611ce21b4f21e42cce1b", null ],
+    [ "dopplerSlice", "structgnss_1_1_acq_result.html#ad31a534ad515afc7444b26e5c9c4fd4f", null ],
+    [ "binFreqs", "structgnss_1_1_acq_result.html#a26544db6ceea11aeac8d349850a6f173", null ],
+    [ "fineAxis", "structgnss_1_1_acq_result.html#a26d7ff522d8035ed345ac7c26bbef4b0", null ],
+    [ "fineSpectrum", "structgnss_1_1_acq_result.html#a48c290d281fe5cfa2478d7731c4bdaa5", null ]
+];

@@ -1,0 +1,82 @@
+<map id="gui::BitSyncPage::refresh" name="gui::BitSyncPage::refresh">
+<area shape="rect" id="Node000001" title="Refills the channel selector from Receiver::nav and redraws the selected channel." alt="" coords="5,128,176,155"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_page_base.html#a3635101c7485712fa17448c51fdd6e49" title="Tells whether the results of a stage may be read now: the receiver is attached and the stage is no la..." alt="" coords="488,53,651,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,126,474,79,471,84,177,130"/>
+<area shape="rect" id="Node000006" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="514,128,624,155"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="175,139,500,139,497,143,177,144"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_bit_sync_page.html#ab4a56c629d6eeb0fdedae9318365a101" title="Redraws every plot and table for the channel selected in the combo box." alt="" coords="224,507,433,533"/>
+<area shape="poly" id="edge18_Node000001_Node000011" title=" " alt="" coords="101,153,313,492,308,494,100,158"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_page_base.html#a77579b05096a147e73657527f8e880b7" title="Stage whose results this page shows (refreshed when that stage completes)." alt="" coords="720,41,867,68"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="650,60,707,58,702,61,652,65"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_page_base.html#a7507c7615d115d1f366353d998d36e22" title="Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels,..." alt="" coords="930,29,1125,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="866,49,916,47,911,50,868,53"/>
+<area shape="rect" id="Node000005" href="$namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43" title="Sets the range of an epoch selector to 0 ." alt="" coords="1187,29,1326,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1125,40,1174,42,1169,44,1126,45"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="1220,29,1213,21,1218,11,1233,5,1257,3,1282,5,1298,14,1292,14,1281,10,1257,8,1234,10,1222,15,1219,20,1225,29"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="531,128,525,119,529,109,544,103,569,101,596,104,611,112,606,114,594,109,569,107,546,109,533,113,530,119,536,127"/>
+<area shape="rect" id="Node000007" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="974,253,1081,280"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="624,150,659,164,674,178,683,191,692,204,707,215,770,240,837,256,902,264,961,268,956,270,901,269,836,261,768,245,704,220,688,207,679,194,670,181,656,169,625,155"/>
+<area shape="rect" id="Node000008" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="970,104,1085,131"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="624,136,956,119,952,123,626,141"/>
+<area shape="rect" id="Node000009" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="746,179,841,205"/>
+<area shape="poly" id="edge12_Node000006_Node000009" title=" " alt="" coords="624,151,733,177,728,179,625,156"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="988,253,982,245,987,235,1002,229,1027,227,1055,229,1071,238,1066,239,1054,234,1027,232,1003,234,990,239,987,244,994,253"/>
+<area shape="poly" id="edge10_Node000008_Node000008" title=" " alt="" coords="988,103,982,95,987,85,1002,79,1027,77,1055,80,1071,89,1066,90,1054,85,1027,83,1003,85,990,89,987,95,994,104"/>
+<area shape="poly" id="edge15_Node000009_Node000007" title=" " alt="" coords="837,203,971,247,966,249,838,209"/>
+<area shape="poly" id="edge16_Node000009_Node000008" title=" " alt="" coords="829,176,929,140,957,134,953,137,930,145,831,180"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="755,178,749,170,754,160,769,154,794,152,820,155,836,163,831,164,819,160,793,157,770,159,757,164,754,169,761,178"/>
+<area shape="rect" id="Node000010" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="952,179,1102,205"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="841,189,939,191,934,193,843,195"/>
+<area shape="poly" id="edge14_Node000010_Node000010" title=" " alt="" coords="988,178,982,170,987,160,1002,154,1027,152,1055,155,1071,163,1066,164,1054,160,1027,157,1003,159,990,164,987,169,994,178"/>
+<area shape="poly" id="edge38_Node000011_Node000002" title=" " alt="" coords="328,505,335,433,343,380,356,321,376,259,402,198,436,140,479,90,486,87,483,91,483,94,440,144,407,200,381,261,362,323,348,381,340,434,333,507"/>
+<area shape="poly" id="edge39_Node000011_Node000006" title=" " alt="" coords="329,505,340,444,365,352,385,302,410,252,441,205,479,165,501,153,498,157,483,169,446,209,415,255,390,304,370,354,345,445,334,507"/>
+<area shape="poly" id="edge35_Node000011_Node000007" title=" " alt="" coords="333,505,351,466,382,413,425,360,451,336,480,316,507,308,553,300,683,286,961,269,956,272,684,291,554,305,508,313,482,321,454,340,429,363,387,416,356,468,338,507"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_plot_widget.html#a84ff81d2ddecf26f6fed83029827ecef" title="Adds a horizontal marker line across the whole plot width; it does not affect the automatic scale." alt="" coords="482,557,656,584"/>
+<area shape="poly" id="edge19_Node000011_Node000012" title=" " alt="" coords="395,531,490,552,485,555,396,537"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_plot_widget.html#abba7c0659aef3ce4bf603ec6106e85a2" title="Adds a series and rescales the view to the data." alt="" coords="481,659,657,685"/>
+<area shape="poly" id="edge20_Node000011_Node000013" title=" " alt="" coords="344,531,403,582,441,612,482,638,510,652,505,653,480,642,438,616,400,587,344,537"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),..." alt="" coords="705,633,882,660"/>
+<area shape="poly" id="edge28_Node000011_Node000014" title=" " alt="" coords="351,531,410,563,482,593,588,620,693,637,688,639,587,625,480,599,408,568,352,536"/>
+<area shape="rect" id="Node000020" href="$classgui_1_1_plot_widget.html#a3666d62dcecab9948705533c9c80d667" title="Adds a vertical marker line across the whole plot height; it does not affect the automatic scale." alt="" coords="483,709,655,736"/>
+<area shape="poly" id="edge27_Node000011_Node000020" title=" " alt="" coords="338,531,361,566,393,610,434,656,483,695,493,702,487,703,479,700,430,660,389,613,356,569,337,537"/>
+<area shape="rect" id="Node000021" href="$namespacegui.html#a52ab3c2e3c087d9f0a685251eb4912fb" title="Background colour marking something bad (pale red), mostly in table cells." alt="" coords="520,784,618,811"/>
+<area shape="poly" id="edge29_Node000011_Node000021" title=" " alt="" coords="336,531,358,573,390,629,432,690,483,746,524,776,519,776,479,750,428,693,386,631,354,575,336,537"/>
+<area shape="rect" id="Node000022" href="$classgui_1_1_data_table.html#acb995a5a9ac8108e5010d04c79df6ace" title="Starts filling the table: switches sorting off (so that rows do not move while their cells are set),..." alt="" coords="488,835,650,861"/>
+<area shape="poly" id="edge31_Node000011_Node000022" title=" " alt="" coords="333,531,349,587,377,665,396,707,420,749,449,787,483,821,489,827,484,827,479,825,445,791,416,751,392,709,372,667,344,589,332,537"/>
+<area shape="rect" id="Node000023" href="$classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b" title="Ends filling: optionally fits the columns to their contents, and switches sorting back on,..." alt="" coords="494,885,645,912"/>
+<area shape="poly" id="edge32_Node000011_Node000023" title=" " alt="" coords="332,531,345,595,370,686,390,736,415,785,446,831,483,871,488,877,483,877,479,875,441,835,410,788,385,738,365,688,340,596,331,537"/>
+<area shape="rect" id="Node000024" href="$namespacegui.html#ac9e988cf6cc3bb5d6f57b4f6cfc0cf26" title="Background colour marking something good (pale green), mostly in table cells." alt="" coords="516,960,622,987"/>
+<area shape="poly" id="edge33_Node000011_Node000024" title=" " alt="" coords="332,531,346,600,371,702,391,759,416,817,446,872,483,922,500,938,520,953,515,952,496,942,479,926,442,875,411,819,386,761,366,703,340,601,331,536"/>
+<area shape="rect" id="Node000025" href="$namespacegui.html#aeb8524520398a9fac9f0145ecde3da7e" title="Returns the values i * scale + offset for i = 0 ." alt="" coords="530,1035,608,1061"/>
+<area shape="poly" id="edge36_Node000011_Node000025" title=" " alt="" coords="331,531,341,611,364,732,383,800,409,870,442,936,483,997,499,1012,519,1028,514,1027,496,1017,479,1000,437,939,404,872,378,802,359,733,336,612,330,536"/>
+<area shape="rect" id="Node000026" href="$classgui_1_1_plot_widget.html#ab92530d338973c58f38437c4306c3708" title="Returns a series added before, for changing how it is drawn." alt="" coords="492,179,646,205"/>
+<area shape="poly" id="edge40_Node000011_Node000026" title=" " alt="" coords="330,505,344,451,372,373,392,331,416,289,445,249,479,215,488,211,485,215,483,219,449,253,420,291,396,333,377,375,349,453,335,507"/>
+<area shape="rect" id="Node000027" href="$classgui_1_1_plot_widget.html#a05965e3479dcd6ef037d0cdd1f65a7bc" title="Sets the title and both axis labels at once." alt="" coords="482,229,656,256"/>
+<area shape="poly" id="edge41_Node000011_Node000027" title=" " alt="" coords="332,505,350,461,380,399,424,332,450,300,479,273,501,261,497,265,483,277,454,304,428,335,385,401,355,463,337,507"/>
+<area shape="rect" id="Node000028" href="$classgui_1_1_data_table.html#a3696f3e3b3ae3828e574207700e75a94" title="Sets a cell to a number with a fixed number of decimals (&quot;&#45;&quot; if not finite), right&#45;aligned and sorted..." alt="" coords="490,507,649,533"/>
+<area shape="poly" id="edge42_Node000011_Node000028" title=" " alt="" coords="432,518,476,519,471,521,434,522"/>
+<area shape="rect" id="Node000030" href="$classgui_1_1_data_table.html#a1beb1f06e4828093473fd39af64f45df" title="Sets the text of a cell, creating the cell if needed." alt="" coords="491,331,647,357"/>
+<area shape="poly" id="edge44_Node000011_Node000030" title=" " alt="" coords="338,504,393,439,434,400,480,367,494,362,490,365,482,372,437,404,397,442,342,508"/>
+<area shape="rect" id="Node000031" href="$classgui_1_1_plot_widget.html#ad7a05637d8e72b98a0ff04963e30d6cd" title="Sets the title drawn in bold above the plot." alt="" coords="488,381,650,408"/>
+<area shape="poly" id="edge46_Node000011_Node000031" title=" " alt="" coords="345,504,403,462,480,418,499,412,495,415,482,422,406,466,349,508"/>
+<area shape="rect" id="Node000032" href="$namespacegui.html#aa1b40b3fd0c62075a24c1997d77f4ead" title="Converts a vector of numbers to the QVector&lt;double&gt; PlotWidget takes, as v[i] * scale + offset." alt="" coords="536,456,603,483"/>
+<area shape="poly" id="edge47_Node000011_Node000032" title=" " alt="" coords="394,504,522,478,518,481,397,508"/>
+<area shape="poly" id="edge21_Node000013_Node000014" title=" " alt="" coords="657,660,692,657,687,659,658,665"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_plot_widget.html#a7ce11951be97a43ce181cc92419286c4" title="With the aspect locked, widens the x or the y range about its centre so that a data unit takes as man..." alt="" coords="932,608,1122,635"/>
+<area shape="poly" id="edge22_Node000014_Node000015" title=" " alt="" coords="882,635,919,633,914,634,883,640"/>
+<area shape="rect" id="Node000019" href="$classgui_1_1_plot_widget.html#a94e10e2eff5cc95d06fba3517b03e3c1" title="Computes the extent of the data that take part in the automatic scale: the finite points of every ser..." alt="" coords="934,659,1121,685"/>
+<area shape="poly" id="edge26_Node000014_Node000019" title=" " alt="" coords="882,654,921,660,915,661,883,659"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_plot_widget.html#a5b8bbc7fec19beae816d7d1413a122af" title="Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y labe..." alt="" coords="1173,608,1340,635"/>
+<area shape="poly" id="edge23_Node000015_Node000016" title=" " alt="" coords="1122,619,1160,621,1155,622,1123,624"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_plot_widget.html#a02e0b7e16892f05a56e6710be2b29a7a" title="Formats a tick value with just enough decimals for the step, or in &#39;g&#39; format for very large or small..." alt="" coords="1388,583,1559,609"/>
+<area shape="poly" id="edge24_Node000016_Node000017" title=" " alt="" coords="1340,609,1375,607,1370,608,1341,614"/>
+<area shape="rect" id="Node000018" href="$classgui_1_1_plot_widget.html#a121945e7dab8a2d738d9634c155ccaff" title="Chooses tick positions for a range: a step of 1, 2 or 5 times a power of ten giving about &#39;approx&#39; ti..." alt="" coords="1400,633,1547,660"/>
+<area shape="poly" id="edge25_Node000016_Node000018" title=" " alt="" coords="1341,628,1387,636,1382,637,1341,634"/>
+<area shape="poly" id="edge30_Node000021_Node000021" title=" " alt="" coords="531,783,525,775,529,765,544,759,569,757,596,760,611,769,606,769,594,765,569,763,546,765,533,769,530,775,536,784"/>
+<area shape="poly" id="edge34_Node000024_Node000024" title=" " alt="" coords="531,959,525,951,529,941,544,935,569,933,596,936,611,945,606,944,594,941,569,939,546,941,533,945,530,951,536,960"/>
+<area shape="poly" id="edge37_Node000025_Node000025" title=" " alt="" coords="531,1033,525,1026,529,1016,544,1010,569,1008,596,1011,611,1020,606,1019,594,1016,569,1013,546,1015,533,1020,530,1025,536,1035"/>
+<area shape="rect" id="Node000029" href="$classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113" title="Returns the cell at (r, c), creating it (as a cell that sorts numbers by value) if it does not exist ..." alt="" coords="721,419,866,445"/>
+<area shape="poly" id="edge43_Node000028_Node000029" title=" " alt="" coords="622,504,656,492,754,451,749,454,658,497,624,508"/>
+<area shape="poly" id="edge45_Node000030_Node000029" title=" " alt="" coords="622,355,658,367,754,411,749,412,656,372,623,360"/>
+<area shape="poly" id="edge48_Node000032_Node000032" title=" " alt="" coords="532,457,525,448,529,438,544,432,569,429,599,433,613,443,608,444,598,438,569,435,545,437,532,442,530,447,538,457"/>
+</map>
