@@ -202,12 +202,12 @@ signals:
     /// Emitted on the pipeline thread each time publish() leaves a new snapshot: once per update period, and once
     /// more as the run ends. MainWindow connects with a queued connection and calls takeSnapshot() on the GUI thread;
     /// when two emissions arrive before the first is handled, takeSnapshot() returns false for the second. The
-    /// command-line program connects a lambda directly, so it runs on the pipeline thread.
+    /// command-line program queues it to its main thread as well (the engine is the lambda's context object).
     void snapshotReady();
     /// Progress and diagnostics for the log: channels starting and ending, search times, recording, the end of a run.
     /// Emitted from whichever thread has something to report: the controlling thread in start(), the acquisition,
-    /// pipeline and recorder threads while running. MainWindow shows them in its log (queued connection); the
-    /// command-line program prints them from the emitting thread (direct connection).
+    /// pipeline and recorder threads while running. MainWindow shows them in its log, and the command-line program
+    /// prints them, both on their main thread (queued connections).
     /// @param text one message, without a line end
     void logMessage(const QString& text);
     /// Emitted once on the pipeline thread as a run ends, after the last snapshot: stop() was called ("Stopped"), the

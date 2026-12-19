@@ -107,16 +107,22 @@ static void writeCsv(const QString& csv, const PvtOutput& p)
 ///                of a replayed recording, or a failure of the source)
 /// @param csv file for the valid fixes, see writeCsv(); empty for none
 /// @return 7 if the source could not be started (the error is printed), 8 if the run kept no valid fix, otherwise 0
-/// @note The logMessage and snapshotReady lambdas are connected without a context object, so they are direct
-///       connections and run on the engine's own threads (acquisition, pipeline, recorder), not on the main thread.
-///       finished is queued to the main thread, where it ends the event loop.
+/// @note The logMessage and snapshotReady lambdas have the engine, which lives on the main thread, as their context
+///       object, so the signals the engine's threads (acquisition, pipeline, recorder) emit are queued to the main
+///       thread: only it writes the output and touches rx, while it runs the event loop. finished is queued there
+///       too, where it ends the event loop; the queued calls still pending then die with the engine.
 static int runLive(Receiver& rx, int seconds, const QString& csv)
 {
     LiveEngine live;
     LiveStatus last;                                  // status of the newest snapshot, for the summary
-    QObject::connect(&live, &LiveEngine::logMessage, [](const QString& t) { out() << t << "\n"; out().flush(); });
-    // Runs on the engine's pipeline thread, which publishes the snapshots (once per --update-ms)
-    QObject::connect(&live, &LiveEngine::snapshotReady, [&] {
+    // Both lambdas run on the main thread (the engine is their context object), whichever thread emits: one thread
+    // writes the output, and the pipeline thread never touches rx
+    QObject::connect(&live, &LiveEngine::logMessage, &live, [](const QString& t) {
+        out() << t << "\n";
+        out().flush();
+    });
+    // The pipeline thread publishes a snapshot once per --update-ms
+    QObject::connect(&live, &LiveEngine::snapshotReady, &live, [&] {
         LiveSnapshot snap;
         if (!live.takeSnapshot(snap)) return;         // already taken: nothing new
         const LiveStatus st = snap.status;
