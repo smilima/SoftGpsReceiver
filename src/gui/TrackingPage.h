@@ -44,7 +44,9 @@ public:
     /// Deletes the form.
     ~TrackingPage() override;
     /// Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists), sets the
-    /// epoch range of the correlator tab, redraws every tab and computes the correlator shape of the selected channel.
+    /// epoch range of the correlator tab and redraws the tabs in view (fillTabsInView()). The other tabs are only
+    /// marked out of date, and redrawn when chosen: drawing all four, the correlator shape included, took several
+    /// times as long, on every refresh and every live snapshot.
     void refresh() override;
     /// Returns the stage whose results the page shows.
     /// @return Receiver::StageTracked: MainWindow refreshes the page when tracking completes.
@@ -78,11 +80,22 @@ private:
     /// Returns every plot of the "Channel detail" tab.
     /// @return iqPlot followed by the plots of timePlots_.
     QVector<PlotWidget*> channelPlots() const;
+    /// Redraws one tab and marks it up to date: Channel detail (showChannel()), All channels (fillAllChannels()),
+    /// Correlator shape (emptied, then computeShape() when there is a channel) or Summary (fillSummary()).
+    /// @param tab Index of the tab in `tabs`.
+    void fillTab(int tab);
+    /// Redraws the tabs in view that are out of date since refresh(): the current tab, and any tab with a plot open
+    /// in a window of its own (PopOutWindow). Also connected to the tabs' currentChanged.
+    void fillTabsInView();
 
     Ui::TrackingPage* ui;            ///< Widgets of the Designer form, owned (deleted in the destructor).
     /// The eleven "Channel detail" plots against time since tracking start, whose x ranges are linked.
     QVector<PlotWidget*> timePlots_;
     bool syncing_ = false;           ///< True while linkPlots() passes one plot's x range on to the others.
+    QVector<bool> stale_;            ///< Per tab: refresh() has new results that the tab does not show yet.
+    /// The plots of each tab, recorded when the form is built: a plot open in a window of its own is no longer a
+    /// child of its tab.
+    QVector<QVector<PlotWidget*>> tabPlots_;
 };
 
 } // namespace gui

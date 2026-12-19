@@ -10,6 +10,7 @@
 
 #include <QColor>
 #include <QImage>
+#include <QPixmap>
 #include <QPointF>
 #include <QString>
 #include <QVector>
@@ -26,6 +27,14 @@ namespace gui {
 ///  - mouse: wheel = zoom (Ctrl: x only, Shift: y only), left drag = box zoom,
 ///    right drag = pan, right click = menu, double click = reset view
 ///  - hover read-out of the cursor position and nearest data point
+///
+/// Drawing speed: the plot is drawn once into an image (cache_) and copied for every repaint until it changes
+/// (invalidate()), so moving the mouse redraws only the hover read-out, the crosshair and the zoom box. Qt draws
+/// lines no wider than one screen pixel much faster than wider ones (its general outline filling is very slow for
+/// dense, jagged lines), so data lines up to 1.25 screen pixels wide, and lines decimated to a band of noise, are
+/// drawn one screen pixel wide, and wider lines as separate round-capped segments. Decimation works in screen pixel
+/// columns, so that a band drawn so is solid. Dots are copied from a small image drawn once, one per occupied screen
+/// pixel, which gives the same picture as drawing every one.
 ///
 /// Coordinates: everything added is in data units; the view (vx0_ .. vx1_, vy0_ .. vy1_) maps onto plotRect(), the
 /// frame inside the margins for the tick labels, axis labels, title and colour bar. The right-click menu also opens
@@ -92,10 +101,10 @@ public:
     /// @return Index of the new series, for series().
     int addSeries(const QString& name, const QVector<double>& x, const QVector<double>& y,
                   Style style = Lines, const QColor& color = QColor(), double width = 1.2);
-    /// Returns a series added before, for changing how it is drawn.
+    /// Returns a series added before, for changing how it is drawn. The plot is redrawn, as the caller may change it.
     /// @param i Index returned by addSeries(); not checked.
     /// @return The series.
-    Series& series(int i) { return series_[i]; }
+    Series& series(int i) { invalidate(); return series_[i]; }
     /// Returns the number of series.
     /// @return The count.
     int seriesCount() const { return int(series_.size()); }
@@ -161,21 +170,27 @@ public:
     /// Tells whether one data unit is as long on the x axis as on the y axis.
     bool aspectLocked() const { return aspect_; }
     /// Sets the title drawn in bold above the plot.
-    void setTitle(const QString& t) { title_ = t; update(); }
+    void setTitle(const QString& t) { title_ = t; invalidate(); }
     /// Sets the x axis label.
-    void setXLabel(const QString& t) { xLabel_ = t; update(); }
+    void setXLabel(const QString& t) { xLabel_ = t; invalidate(); }
     /// Sets the y axis label.
-    void setYLabel(const QString& t) { yLabel_ = t; update(); }
+    void setYLabel(const QString& t) { yLabel_ = t; invalidate(); }
     /// Sets the title and both axis labels at once.
     /// @param title Title above the plot.
     /// @param x X axis label.
     /// @param y Y axis label.
-    void setLabels(const QString& title, const QString& x, const QString& y) { title_ = title; xLabel_ = x; yLabel_ = y; update(); }
+    void setLabels(const QString& title, const QString& x, const QString& y)
+    {
+        title_ = title;
+        xLabel_ = x;
+        yLabel_ = y;
+        invalidate();
+    }
     /// Locks the aspect ratio (equal data units per pixel on both axes, as for the ground track on the Satellites
     /// page) and rescales.
     void setAspectLocked(bool on) { aspect_ = on; autoScale(); }
     /// Shows or hides the legend (also from the right-click menu).
-    void setLegendVisible(bool on) { legend_ = on; update(); }
+    void setLegendVisible(bool on) { legend_ = on; invalidate(); }
     /// Fixes the x range the automatic scale uses (it applies at the next rescale).
     /// @param a Left end in data units.
     /// @param b Right end in data units.
@@ -191,7 +206,7 @@ public:
     /// Text of the x ticks and hover read-out, for an axis whose numbers are not what they mean (e.g. satAxisText()
     /// for a per-satellite bar chart).
     /// @param text Function from an x value to its text; an empty function restores the numbers.
-    void setXTickText(std::function<QString(double)> text) { xTickText_ = std::move(text); update(); }
+    void setXTickText(std::function<QString(double)> text) { xTickText_ = std::move(text); invalidate(); }
     /// Sets the view directly. A range whose end is not above its start is left as it was. The view is not marked
     /// as the user's, so the next automatic rescale replaces it.
     /// @param x0 Left end in data units.
@@ -246,8 +261,8 @@ signals:
     void xViewChanged(double x0, double x1);
 
 protected:
-    /// Draws the background, the heat map, spans, series, marker lines, circles and texts (clipped to the frame),
-    /// then the axes, the legend, the zoom box while dragging and the hover read-out.
+    /// Copies the image of the plot (drawing it first with drawPlot() if it changed or the size or screen did), then
+    /// draws the zoom box while dragging and the hover read-out on top.
     void paintEvent(QPaintEvent*) override;
     /// Starts a box zoom (left button) or a pan (right or middle button).
     void mousePressEvent(QMouseEvent* e) override;
@@ -262,6 +277,10 @@ protected:
     void wheelEvent(QWheelEvent* e) override;
     /// Hides the hover read-out when the mouse leaves the widget.
     void leaveEvent(QEvent* e) override;
+    /// Frees the image of the plot while the widget is hidden (on another tab, say); the next paint draws it again.
+    void hideEvent(QHideEvent* e) override;
+    /// Redraws the plot when its palette, font or style changes.
+    void changeEvent(QEvent* e) override;
 
 private:
     /// A marker line: vertical at x = v or horizontal at y = v (data units), with colour, label and pen style.
@@ -326,9 +345,34 @@ private:
     /// With the aspect locked, widens the x or the y range about its centre so that a data unit takes as many pixels
     /// on both axes.
     void applyAspect();
+    /// Marks the image of the plot as out of date and schedules a repaint. Everything that changes what the plot
+    /// shows calls it; what only moves the hover read-out or the zoom box calls update() instead.
+    void invalidate();
+    /// Draws the plot itself, as kept in cache_: the background, the heat map, spans, series, marker lines, circles
+    /// and texts (clipped to the frame), then the axes and the legend.
+    /// @param p Painter on the image.
+    void drawPlot(QPainter& p);
     /// Draws one series into the frame r: only the points in the visible x range for a sorted series, decimated to
     /// the minimum and maximum of each pixel column when there are many.
     void drawSeries(QPainter& p, const Series& s, const QRect& r) const;
+    /// Draws a polyline in the fastest way that looks the same: one screen pixel wide (a cosmetic pen, Qt's fast line
+    /// drawing) when the line is a band of noise or at most 1.25 screen pixels wide; otherwise as segments with round
+    /// caps, or for a see-through colour as one outline (overlapping segment ends would show darker).
+    /// @param p The painter.
+    /// @param poly The points, in widget pixels.
+    /// @param c Colour.
+    /// @param width Width in pixels (device-independent).
+    /// @param dense The line is decimated to a band: most of its pixel columns span more than 6 screen pixels.
+    static void strokeLine(QPainter& p, const QPolygonF& poly, const QColor& c, double width, bool dense);
+    /// Draws a filled round dot at each point, by copying an image of the dot drawn once, and only one dot per
+    /// screen pixel (dots on the same pixel cover the same area). Points outside the frame r widened by 5 pixels are
+    /// left out.
+    /// @param p The painter.
+    /// @param pts The centres, in widget pixels.
+    /// @param c Colour.
+    /// @param radius Radius in pixels (device-independent).
+    /// @param r The frame.
+    static void drawDots(QPainter& p, const QVector<QPointF>& pts, const QColor& c, double radius, const QRect& r);
     /// Draws the visible part of the heat map, one image pixel per cell or fewer (max-pooled), and the colour bar.
     void drawHeatmap(QPainter& p, const QRect& r) const;
     /// Draws the grid, tick marks and labels, the frame, the axis labels and the title.
@@ -417,6 +461,10 @@ private:
     bool moved_ = false;            ///< The pan has moved more than 3 pixels: a right release is then no menu click.
     QPoint hover_;                  ///< Last mouse position over the widget (pixels), for the read-out.
     bool hovering_ = false;         ///< The mouse is over the widget.
+
+    // drawing
+    QPixmap cache_;                 ///< The plot as last drawn by drawPlot(), at the screen's pixel ratio.
+    bool cacheValid_ = false;       ///< cache_ shows the plot as it is now; invalidate() clears it.
 };
 
 } // namespace gui

@@ -21,6 +21,7 @@
 ///   reference finds the documentation generated from the code.
 /// - testGnssMenu(): the GNSS menu's ticks choose the systems searched for, with GLONASS on its own.
 /// - testPopOut(): every plot opens in a window of its own and goes back to the same place when it closes.
+/// - testPlotRedraw(): a plot is drawn again after every kind of change, though repaints copy a kept image.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -435,6 +436,25 @@ void testBatch(const QString& path, const QStringList& fresh)
     // Enough results to show that the pipeline ran: plots on the pages, and more than 10 rows of fixes
     const int filled = filledPlots(w);
     check(filled >= 30, QStringLiteral("%1 plots filled").arg(filled));
+    // The Tracking page draws the tab on view at once and another when it is chosen, or at once while one of its
+    // plots is open in a window of its own
+    auto* tracking = w.findChild<PageBase*>(QStringLiteral("trackingPage"));
+    auto* trackingTabs = tracking->findChild<QTabWidget*>(QStringLiteral("tabs"));
+    auto* iq = tracking->findChild<PlotWidget*>(QStringLiteral("iqPlot"));
+    auto* allCn0 = tracking->findChild<PlotWidget*>(QStringLiteral("allCn0Plot"));
+    trackingTabs->setCurrentWidget(tracking->findChild<QWidget*>(QStringLiteral("channelTab")));
+    tracking->clearContents();
+    tracking->refresh();
+    const bool onlyInView = !iq->isEmpty() && allCn0->isEmpty();
+    trackingTabs->setCurrentWidget(tracking->findChild<QWidget*>(QStringLiteral("allTab")));
+    check(onlyInView && !allCn0->isEmpty(),
+          QStringLiteral("the Tracking page draws its tab on view, another when chosen"));
+    PopOutWindow* allOut = PopOutWindow::popOut(allCn0);
+    trackingTabs->setCurrentWidget(tracking->findChild<QWidget*>(QStringLiteral("channelTab")));
+    tracking->clearContents();
+    tracking->refresh();
+    check(!allCn0->isEmpty(), QStringLiteral("and a tab whose plot is in a window of its own at once"));
+    if (allOut) allOut->close();
     const QString first = widget<DataTable>(w, "solutionsTable")->toCsv(false);
     check(first.count(QLatin1Char('\n')) > 10, QStringLiteral("%1 lines of solutions").arg(first.count(QLatin1Char('\n'))));
     const double full = privateMb();
@@ -1008,6 +1028,49 @@ void testPopOut()
     check(true, QStringLiteral("a main window deleted with a plot out goes cleanly"));
 }
 
+/// Tests that a plot is drawn again whenever what it shows changes.
+///
+/// PlotWidget keeps an image of the plot and copies it for repaints that only move the hover read-out, so every
+/// change must throw that image away. After each kind of change (a series added or changed, markers, text, a span,
+/// a circle, the title and labels, the legend, the view, a heat map, clearing) the plot as grabbed must differ from
+/// before.
+/// @note Defined outside the anonymous namespace; it needs no recording.
+void testPlotRedraw()
+{
+    note(QStringLiteral("Plots redraw when they change"));
+    PlotWidget p;
+    p.resize(420, 300);
+    p.setAttribute(Qt::WA_DontShowOnScreen);
+    p.show();
+    p.addSeries(QStringLiteral("a"), {0, 1, 2, 3}, {0, 1, 0, 1});
+    QCoreApplication::processEvents();
+    QImage last = p.grab().toImage();
+    QStringList stale;
+    const auto change = [&](const QString& what, const std::function<void()>& make) {
+        make();
+        const QImage now = p.grab().toImage();
+        if (now == last) stale << what;
+        last = now;
+    };
+    change(QStringLiteral("a series added"), [&] { p.addSeries(QStringLiteral("b"), {0, 1, 2, 3}, {1, 0, 1, 0}); });
+    change(QStringLiteral("a series changed"), [&] { p.series(0).color = Qt::magenta; });
+    change(QStringLiteral("a vertical marker"), [&] { p.addVLine(1.5, Qt::red); });
+    change(QStringLiteral("a horizontal marker"), [&] { p.addHLine(0.5, Qt::darkGreen); });
+    change(QStringLiteral("a text"), [&] { p.addText(2, 0.5, QStringLiteral("text")); });
+    change(QStringLiteral("a span"), [&] { p.addSpan(0.5, 1, QColor(255, 200, 0, 80)); });
+    change(QStringLiteral("a circle"), [&] { p.addCircle(1, 0.5, 0.3, Qt::blue); });
+    change(QStringLiteral("the title"), [&] { p.setTitle(QStringLiteral("Title")); });
+    change(QStringLiteral("the axis labels"),
+           [&] { p.setLabels(QStringLiteral("Title"), QStringLiteral("x"), QStringLiteral("y")); });
+    change(QStringLiteral("the legend"), [&] { p.setLegendVisible(false); });
+    change(QStringLiteral("the view"), [&] { p.setView(0, 1, 0, 1); });
+    change(QStringLiteral("the view rescaled"), [&] { p.autoScale(); });
+    change(QStringLiteral("a heat map"), [&] { p.setHeatmap({1, 2, 3, 4}, 2, 2, 0, 3, 0, 1); });
+    change(QStringLiteral("clearing"), [&] { p.clear(); });
+    check(stale.isEmpty(), QStringLiteral("a plot is drawn again after every kind of change%1")
+              .arg(stale.isEmpty() ? QString() : QStringLiteral(" but ") + stale.join(QStringLiteral(", "))));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -1060,6 +1123,7 @@ int main(int argc, char** argv)
     testHelpMenu();
     testGnssMenu();
     testPopOut();
+    testPlotRedraw();
     testCoreReservation();
 
     if (argc >= 2) {

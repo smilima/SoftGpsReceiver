@@ -1,0 +1,39 @@
+<map id="gui::PlotWidget::drawPlot" name="gui::PlotWidget::drawPlot">
+<area shape="rect" id="Node000001" title="Draws the plot itself, as kept in cache_: the background, the heat map, spans, series,..." alt="" coords="5,309,175,336"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),..." alt="" coords="234,107,410,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,307,221,201,295,141,291,145,224,205,108,311"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_plot_widget.html#a5b8bbc7fec19beae816d7d1413a122af" title="Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y labe..." alt="" coords="708,208,876,235"/>
+<area shape="poly" id="edge20_Node000001_Node000004" title=" " alt="" coords="107,307,157,274,188,257,222,244,283,229,347,218,474,206,593,205,695,211,690,213,593,210,475,211,348,223,285,234,223,249,191,262,159,278,111,311"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_plot_widget.html#a7ef14a0d455ba14b90dd9404234ec0c0" title="Draws the grid, tick marks and labels, the frame, the axis labels and the title." alt="" coords="234,259,410,285"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="154,306,245,287,241,291,156,311"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_plot_widget.html#a96017ed8c9cb2ba2e827a15c8c0d1f73" title="Converts data coordinates to widget pixels, clamped to +/&#45;1e6 pixels." alt="" coords="492,309,638,336"/>
+<area shape="poly" id="edge21_Node000001_Node000010" title=" " alt="" coords="175,320,478,320,476,325,176,325"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_plot_widget.html#a625732a31e6c745c285f5a44a554397e" title="Draws the visible part of the heat map, one image pixel per cell or fewer (max&#45;pooled),..." alt="" coords="223,360,422,387"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="154,334,245,355,241,357,155,339"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_plot_widget.html#a6c26991a1de77f3d5c65d8ff1016024c" title="Draws the legend box in the top right corner of the frame, for up to 16 named series." alt="" coords="228,411,416,437"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="111,334,162,365,224,396,245,405,239,406,222,401,159,370,111,339"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_plot_widget.html#a175c114e2359fc0f39259dc8f112faf8" title="Draws one series into the frame r: only the points in the visible x range for a sorted series,..." alt="" coords="231,461,414,488"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="102,334,152,390,186,421,224,447,238,456,232,455,221,452,182,425,148,393,101,339"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_plot_widget.html#a7ce11951be97a43ce181cc92419286c4" title="With the aspect locked, widens the x or the y range about its centre so that a data unit takes as man..." alt="" coords="470,157,660,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="389,131,485,153,480,155,390,137"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_plot_widget.html#a94e10e2eff5cc95d06fba3517b03e3c1" title="Computes the extent of the data that take part in the automatic scale: the finite points of every ser..." alt="" coords="472,56,659,83"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="389,104,485,85,481,88,391,108"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_plot_widget.html#a46100ceaa197b98b6ae539457f227d4f" title="Marks the image of the plot as out of date and schedules a repaint." alt="" coords="478,5,652,32"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="345,104,401,73,469,42,493,35,488,38,471,46,403,78,348,108"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="628,182,717,204,712,205,629,187"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_plot_widget.html#a02e0b7e16892f05a56e6710be2b29a7a" title="Formats a tick value with just enough decimals for the step, or in &#39;g&#39; format for very large or small..." alt="" coords="924,183,1094,209"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="876,209,911,207,906,208,877,214"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_plot_widget.html#a121945e7dab8a2d738d9634c155ccaff" title="Chooses tick positions for a range: a step of 1, 2 or 5 times a power of ten giving about &#39;approx&#39; ti..." alt="" coords="936,233,1082,260"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="876,228,923,236,917,237,876,234"/>
+<area shape="poly" id="edge9_Node000009_Node000005" title=" " alt="" coords="332,256,354,230,385,198,424,167,469,143,535,125,604,116,673,116,741,122,806,133,865,146,960,177,955,177,864,152,805,138,741,127,673,121,604,121,536,130,471,148,427,171,389,202,357,234,336,260"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="411,266,922,248,919,252,411,271"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="390,283,485,305,480,306,390,289"/>
+<area shape="poly" id="edge12_Node000010_Node000004" title=" " alt="" coords="596,306,744,242,749,240,598,311"/>
+<area shape="poly" id="edge15_Node000011_Node000010" title=" " alt="" coords="389,357,485,339,480,341,391,362"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_plot_widget.html#aff4d4ce2597937e24017d961a0ee1a32" title="Maps 0 ." alt="" coords="480,360,651,387"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="422,371,466,373,461,374,423,376"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_plot_widget.html#a07acf01832e9ece2a6b2e7243a6cf156" title="Draws a filled round dot at each point, by copying an image of the dot drawn once,..." alt="" coords="478,436,652,463"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="414,462,465,460,460,460,415,468"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_plot_widget.html#af9901bbbb67bc3acf6a6432a8187b4c5" title="Draws a polyline in the fastest way that looks the same: one screen pixel wide (a cosmetic pen,..." alt="" coords="476,487,654,513"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="415,482,463,489,458,489,414,487"/>
+</map>

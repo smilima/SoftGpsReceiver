@@ -56,7 +56,8 @@ each one is needed only for its radio.
 2. Select a Qt 6 MinGW 64-bit kit (see [What to install](#what-to-install)).
 3. Choose the **Release** build configuration and press **Run** (Ctrl+R).
    Debug builds also work: the DSP core (`gnsscore`) is optimised even in Debug
-   (option `GNSS_OPTIMIZE_CORE_IN_DEBUG`), so only the GUI is unoptimised.
+   (option `GNSS_OPTIMIZE_CORE_IN_DEBUG`), so only the GUI is unoptimised. That still shows: the Tracking page
+   takes about five times as long to fill in Debug, so use Release unless you are stepping through GUI code.
 4. On first start the program looks for a large `*.bin` file in the working directory and up to five levels above
    the executable, so `GPSdata-DiscreteComponents-fs38_192-if9_55.bin` is opened automatically. Otherwise use
    *File > Open*. After that the last file is reopened, unless you closed it.

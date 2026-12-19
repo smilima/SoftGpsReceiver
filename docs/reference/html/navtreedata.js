@@ -72,17 +72,18 @@ var NAVTREEINDEX =
 "classgnss_1_1_receiver.html#ac3ecd7058105faf38f027fcab53a64bc",
 "classgnss_1_1pvt_1_1_live_solver.html#a6901a00134ee8c71cd693aba1ba55ac3",
 "classgui_1_1_main_window.html#ad3d8d74d27978e19f95b07b98e69271c",
-"classgui_1_1_plot_widget.html#a96c064ac45eeda57c9fb4ff368a26f47",
-"classgui_1_1_sky_plot_widget.html#af6675094ac298c03693475e07f1c636f",
-"namespaceanonymous__namespace_02test__galileo_8cpp_03.html#af09a0c9a1f751816f459579563b88c0e",
-"namespacegnss_1_1nav.html#ae09b03ba81f1e54c1d56d392a0e73530",
-"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#a1056e0ff4f66a3a801ad8c800b221f7c",
-"structgnss_1_1_galileo_global.html#a36a907648763345daee981dd4ab5caa2",
-"structgnss_1_1_live_engine_1_1_channel.html#a5d69da277a3717152fa8a2e3c27d5fbe",
-"structgnss_1_1_nav_channel.html#adef639410c9c50f5511ce1610b0d4d43",
-"structgnss_1_1_receiver_settings.html#a48a9923eedab6844ce2c8a16c9626b3a",
-"structgnss_1_1_subframe.html#a361b083d860b773148380aac9e12fd9a",
-"structgnss_1_1anonymous__namespace_02_hack_rf_input_8cpp_03_1_1_transfer.html#a3e7296adee26d4fc852a2dd6afa4daa4"
+"classgui_1_1_plot_widget.html#a94e10e2eff5cc95d06fba3517b03e3c1",
+"classgui_1_1_sky_plot_widget.html#a917b5b2a221156838b6714785e9c8379",
+"namespaceanonymous__namespace_02fake__sm_8cpp_03.html#a3e3de29b691bac1f117b3328e12a82ef",
+"namespacegnss_1_1inav_1_1anonymous__namespace_02_galileo_nav_8cpp_03.html",
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_device.html#a53d09c0c5527b7202a14a5131ee699e0",
+"structgnss_1_1_ephemeris.html#ac90a7515ceff183145e0fed9edfdf0cb",
+"structgnss_1_1_live_channel_status.html#a1d84322076164a18b3f625592d68493d",
+"structgnss_1_1_nav_channel.html#aa0142def99ded6fbdc345ef26bf47922",
+"structgnss_1_1_receiver_settings.html#a02d3a1debf1a12d713deb0284dc50b7f",
+"structgnss_1_1_spectrogram.html#a0574beb5571d07ff3f02209e2bc64846",
+"structgnss_1_1_vec3.html#a86d52477079e00513d056f69b0678cc3",
+"test__galileo_8cpp_source.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

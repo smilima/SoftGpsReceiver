@@ -24,6 +24,7 @@
 #include <climits>
 #include <cmath>
 #include <limits>
+#include <vector>
 
 namespace gui {
 
@@ -80,13 +81,13 @@ void PlotWidget::clear()
     hnx_ = hny_ = 0;
     // Live updates refill the plots at every snapshot: a view the user chose stays
     if (g_keepUserView && userView_) {
-        update();
+        invalidate();
         return;
     }
     // Otherwise forget the view: the next add or paint fits it to the new data
     userView_ = false;
     hasView_ = false;
-    update();
+    invalidate();
 }
 
 bool PlotWidget::isEmpty() const
@@ -117,13 +118,13 @@ int PlotWidget::addSeries(const QString& name, const QVector<double>& x, const Q
 void PlotWidget::addVLine(double x, const QColor& c, const QString& label, Qt::PenStyle s)
 {
     lines_.push_back({true, x, c, label, s});
-    update();
+    invalidate();
 }
 
 void PlotWidget::addHLine(double y, const QColor& c, const QString& label, Qt::PenStyle s)
 {
     lines_.push_back({false, y, c, label, s});
-    update();
+    invalidate();
 }
 
 void PlotWidget::addCircle(double cx, double cy, double r, const QColor& c, const QString& label)
@@ -135,13 +136,13 @@ void PlotWidget::addCircle(double cx, double cy, double r, const QColor& c, cons
 void PlotWidget::addText(double x, double y, const QString& text, const QColor& c)
 {
     texts_.push_back({x, y, text, c.isValid() ? c : palette().color(QPalette::Text)});
-    update();
+    invalidate();
 }
 
 void PlotWidget::addSpan(double x0, double x1, const QColor& c)
 {
     spans_.push_back({x0, x1, c});
-    update();
+    invalidate();
 }
 
 void PlotWidget::setHeatmap(const QVector<float>& z, int nx, int ny, double x0, double x1, double y0, double y1,
@@ -194,7 +195,7 @@ void PlotWidget::dataBounds(double& x0, double& x1, double& y0, double& y1) cons
 void PlotWidget::autoScale()
 {
     if (g_keepUserView && userView_) {
-        update();
+        invalidate();
         return;
     }
     // During a live run a view the user chose is kept (above); otherwise fit the data
@@ -224,7 +225,7 @@ void PlotWidget::autoScale()
     vx0_ = x0; vx1_ = x1; vy0_ = y0; vy1_ = y1;
     hasView_ = true;
     applyAspect();
-    update();
+    invalidate();
 }
 
 void PlotWidget::setView(double x0, double x1, double y0, double y1)
@@ -232,7 +233,7 @@ void PlotWidget::setView(double x0, double x1, double y0, double y1)
     if (x1 > x0) { vx0_ = x0; vx1_ = x1; }
     if (y1 > y0) { vy0_ = y0; vy1_ = y1; }
     applyAspect();
-    update();
+    invalidate();
 }
 
 void PlotWidget::setXView(double x0, double x1)
@@ -241,7 +242,7 @@ void PlotWidget::setXView(double x0, double x1)
     userView_ = true;
     vx0_ = x0;
     vx1_ = x1;
-    update();
+    invalidate();
 }
 
 void PlotWidget::applyAspect()
@@ -431,14 +432,31 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
         const int count = i1 - i0;
         QPolygonF poly;
         // Decimation: with more than three points per pixel column, each column gets its first, minimum, maximum and
-        // last value, joined in that order, which draws the same envelope as all the points
-        if (s.style != Steps && s.sorted && count > 3 * r.width()) {
-            poly.reserve(4 * r.width() + 8);
+        // last value, joined in that order, which draws the same envelope as all the points. The columns are screen
+        // pixels (not device-independent ones), so that the one-pixel lines strokeLine() draws touch and fill the band.
+        const qreal dpr = p.device()->devicePixelRatioF();
+        const int columns = int(std::ceil(r.width() * dpr));
+        if (s.style != Steps && s.sorted && count > 3 * columns) {
+            poly.reserve(4 * columns + 8);
             int col = INT_MIN;
             double mn = 0, mx = 0, first = 0, last = 0, cx = 0;
+            // Columns of the line in hand, and how many of them span more than 6 screen pixels: when most do, the line
+            // is a band of noise, drawn one screen pixel wide, which looks the same; a lower band or a smooth line
+            // keeps its width, which shows
+            int cols = 0, tall = 0;
+            auto band = [&] { return tall * 2 > cols; };
             // Ends the column in hand: first, then min and max if they differ from it, then last
             auto flush = [&] {
                 if (col == INT_MIN) return;
+                ++cols;
+                const double span = std::fabs(Y(mx) - Y(mn)) * dpr;   // in screen pixels
+                if (span > 6) ++tall;
+                // A column within half a screen pixel needs only one point (the envelope is the same to the eye), which
+                // makes a smooth line far quicker to draw
+                if (span < 0.5) {
+                    poly << QPointF(cx, Y(0.5 * (mn + mx)));
+                    return;
+                }
                 poly << QPointF(cx, Y(first));
                 if (mn != first || mx != first) { poly << QPointF(cx, Y(mn)) << QPointF(cx, Y(mx)); }
                 poly << QPointF(cx, Y(last));
@@ -448,30 +466,30 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
                 // A non-finite y leaves a gap: draw the line so far and start a new one
                 if (!std::isfinite(y)) {
                     flush();
-                    if (poly.size() > 1) p.drawPolyline(poly);
+                    strokeLine(p, poly, s.color, s.width, band());
                     poly.clear();
                     col = INT_MIN;
+                    cols = tall = 0;
                     continue;
                 }
-                const double px = X(s.x[i]);
-                const int c = int(std::floor(px));
+                const int c = int(std::floor(X(s.x[i]) * dpr));
                 // A new pixel column starts, or the point joins the current one
                 if (c != col) {
                     flush();
-                    col = c; cx = c + 0.5;
+                    col = c; cx = (c + 0.5) / dpr;
                     mn = mx = first = last = y;
                 } else {
                     mn = std::min(mn, y); mx = std::max(mx, y); last = y;
                 }
             }
             flush();
-            if (poly.size() > 1) p.drawPolyline(poly);
+            strokeLine(p, poly, s.color, s.width, band());
         } else {
             // Every point: a polyline broken at non-finite values. Steps add the horizontal run to each new x first.
             poly.reserve(count * (s.style == Steps ? 2 : 1));
             for (int i = i0; i < i1; ++i) {
                 if (!std::isfinite(s.y[i]) || !std::isfinite(s.x[i])) {
-                    if (poly.size() > 1) p.drawPolyline(poly);
+                    strokeLine(p, poly, s.color, s.width, false);
                     poly.clear();
                     continue;
                 }
@@ -482,29 +500,26 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             // Steps: the last value gets a step as wide as the one before, when the end of the data is in view
             if (s.style == Steps && !poly.isEmpty() && i1 == n && n > 1)
                 poly << QPointF(X(s.x[n - 1] + (s.x[n - 1] - s.x[n - 2])), poly.last().y());
-            if (poly.size() > 1) p.drawPolyline(poly);
-            // Dots only while fewer than 5000 points are in view
+            strokeLine(p, poly, s.color, s.width, false);
+            // Dots only while fewer than 5000 points are in view: the size of a circle of radius pointSize outlined
+            // with the series' pen
             if (s.style == LinesPoints && count < 5000) {
-                p.setBrush(s.color);
+                QVector<QPointF> dots;
+                dots.reserve(count);
                 for (int i = i0; i < i1; ++i)
-                    if (std::isfinite(s.y[i])) p.drawEllipse(QPointF(X(s.x[i]), Y(s.y[i])), s.pointSize, s.pointSize);
+                    if (std::isfinite(s.y[i])) dots << QPointF(X(s.x[i]), Y(s.y[i]));
+                drawDots(p, dots, s.color, s.pointSize + s.width / 2, r);
             }
         }
         break;
     }
     case Points: {
-        // A round pen of pointSize pixels draws each point as a dot; only points within 5 px of the frame are drawn
-        QPen pp(s.color, s.pointSize, Qt::SolidLine, Qt::RoundCap);
-        p.setPen(pp);
-        QPolygonF pts;
+        // A dot pointSize pixels across at each point (drawDots() leaves out those far outside the frame)
+        QVector<QPointF> pts;
         pts.reserve(i1 - i0);
-        const QRectF lim = QRectF(r).adjusted(-5, -5, 5, 5);
-        for (int i = i0; i < i1; ++i) {
-            if (!std::isfinite(s.x[i]) || !std::isfinite(s.y[i])) continue;
-            const QPointF pt(X(s.x[i]), Y(s.y[i]));
-            if (lim.contains(pt)) pts << pt;
-        }
-        p.drawPoints(pts);
+        for (int i = i0; i < i1; ++i)
+            if (std::isfinite(s.x[i]) && std::isfinite(s.y[i])) pts << QPointF(X(s.x[i]), Y(s.y[i]));
+        drawDots(p, pts, s.color, s.pointSize / 2, r);
         break;
     }
     case Bars: {
@@ -526,18 +541,78 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
         break;
     }
     case Sticks: {
+        // All the sticks in one call; one screen pixel wide (Qt's fast lines) unless the pen is wider than 1.25
+        QVector<QLineF> sticks;
+        QVector<QPointF> tops;
+        sticks.reserve(i1 - i0);
         for (int i = i0; i < i1; ++i) {
             if (!std::isfinite(s.y[i])) continue;
-            p.drawLine(QPointF(X(s.x[i]), Y(0)), QPointF(X(s.x[i]), Y(s.y[i])));
+            sticks << QLineF(QPointF(X(s.x[i]), Y(0)), QPointF(X(s.x[i]), Y(s.y[i])));
+            tops << sticks.last().p2();
         }
-        // A dot on top of each stick while fewer than 600 are in view
-        if (i1 - i0 < 600) {
-            p.setBrush(s.color);
-            for (int i = i0; i < i1; ++i)
-                if (std::isfinite(s.y[i])) p.drawEllipse(QPointF(X(s.x[i]), Y(s.y[i])), 2.0, 2.0);
-        }
+        if (s.width * p.device()->devicePixelRatioF() <= 1.25) p.setPen(QPen(s.color, 0));
+        p.drawLines(sticks);
+        // A dot on top of each stick while fewer than 600 are in view: a circle of radius 2 outlined with the pen
+        if (i1 - i0 < 600) drawDots(p, tops, s.color, 2.0 + s.width / 2, r);
         break;
     }
+    }
+}
+
+void PlotWidget::strokeLine(QPainter& p, const QPolygonF& poly, const QColor& c, double width, bool dense)
+{
+    if (poly.size() < 2) return;
+    if (dense || width * p.device()->devicePixelRatioF() <= 1.25) {
+        // Width 0: a cosmetic pen one screen pixel wide, which Qt draws with its fast line rasteriser
+        p.setPen(QPen(c, 0));
+        p.drawPolyline(poly);
+        return;
+    }
+    // A see-through colour as one outline, as overlapping segment ends would show darker
+    if (c.alpha() < 255) {
+        QPen pen(c, width);
+        pen.setJoinStyle(Qt::RoundJoin);
+        p.setPen(pen);
+        p.drawPolyline(poly);
+        return;
+    }
+    // Wider: separate segments, each a simple shape, are far quicker to fill than one long outline that crosses
+    // itself at every zigzag. Their round caps meet like round joins.
+    QVector<QLineF> segments;
+    segments.reserve(poly.size() - 1);
+    for (int i = 1; i < poly.size(); ++i) segments << QLineF(poly[i - 1], poly[i]);
+    p.setPen(QPen(c, width, Qt::SolidLine, Qt::RoundCap));
+    p.drawLines(segments);
+}
+
+void PlotWidget::drawDots(QPainter& p, const QVector<QPointF>& pts, const QColor& c, double radius, const QRect& r)
+{
+    if (pts.isEmpty() || radius <= 0) return;
+    // The dot, drawn once at the screen's resolution with a pixel of room around it
+    const qreal dpr = p.device()->devicePixelRatioF();
+    const int side = int(std::ceil((2 * radius + 2) * dpr));
+    QPixmap dot(side, side);
+    dot.fill(Qt::transparent);
+    {
+        QPainter dp(&dot);
+        dp.setRenderHint(QPainter::Antialiasing, true);
+        dp.setPen(Qt::NoPen);
+        dp.setBrush(c);
+        dp.drawEllipse(QPointF(side / 2.0, side / 2.0), radius * dpr, radius * dpr);
+    }
+    dot.setDevicePixelRatio(dpr);
+    // One dot per screen pixel within 5 pixels of the frame, copied to whole screen pixels (the fastest copy)
+    const QRectF lim = QRectF(r).adjusted(-5, -5, 5, 5);
+    const int x0 = int(std::floor(lim.left() * dpr)), y0 = int(std::floor(lim.top() * dpr));
+    const int w = int(std::ceil(lim.width() * dpr)) + 2, h = int(std::ceil(lim.height() * dpr)) + 2;
+    std::vector<bool> taken(size_t(w) * size_t(h), false);
+    for (const QPointF& q : pts) {
+        if (!lim.contains(q)) continue;
+        const int dx = int(std::lround(q.x() * dpr)), dy = int(std::lround(q.y() * dpr));
+        const int ix = dx - x0, iy = dy - y0;
+        if (ix < 0 || iy < 0 || ix >= w || iy >= h || taken[size_t(iy) * size_t(w) + size_t(ix)]) continue;
+        taken[size_t(iy) * size_t(w) + size_t(ix)] = true;
+        p.drawPixmap(QPointF((dx - side / 2) / dpr, (dy - side / 2) / dpr), dot);
     }
 }
 
@@ -672,9 +747,29 @@ QString PlotWidget::hoverText(const QPointF& pos) const
     return t;
 }
 
-void PlotWidget::paintEvent(QPaintEvent*)
+void PlotWidget::invalidate()
 {
-    QPainter p(this);
+    cacheValid_ = false;
+    update();
+}
+
+void PlotWidget::hideEvent(QHideEvent* e)
+{
+    // A page full of plots would otherwise keep an image of each, a few megabytes apiece
+    cache_ = QPixmap();
+    cacheValid_ = false;
+    QWidget::hideEvent(e);
+}
+
+void PlotWidget::changeEvent(QEvent* e)
+{
+    if (e->type() == QEvent::PaletteChange || e->type() == QEvent::FontChange || e->type() == QEvent::StyleChange)
+        invalidate();
+    QWidget::changeEvent(e);
+}
+
+void PlotWidget::drawPlot(QPainter& p)
+{
     // Window colour around the frame, base colour inside
     p.fillRect(rect(), palette().color(QPalette::Window));
     const QRect r = plotRect();
@@ -728,6 +823,26 @@ void PlotWidget::paintEvent(QPaintEvent*)
     // Axes and legend on top, without antialiasing
     drawAxes(p, r);
     drawLegend(p, r);
+}
+
+void PlotWidget::paintEvent(QPaintEvent*)
+{
+    // The plot is drawn into its image only when it has changed (invalidate()) or the widget's size or screen has;
+    // every other repaint, such as one for the hover read-out, copies the image
+    const qreal dpr = devicePixelRatioF();
+    const QSize pixels = size() * dpr;
+    if (!cacheValid_ || cache_.size() != pixels || cache_.devicePixelRatio() != dpr) {
+        if (cache_.size() != pixels) cache_ = QPixmap(pixels);
+        cache_.setDevicePixelRatio(dpr);
+        QPainter cp(&cache_);
+        cp.setFont(font());   // a painter on a widget takes its font; one on an image does not
+        drawPlot(cp);
+        cacheValid_ = true;
+    }
+    QPainter p(this);
+    p.drawPixmap(0, 0, cache_);
+    const QRect r = plotRect();
+    const QFontMetrics fm(font());
 
     // Box zoom in progress: a translucent highlight rectangle
     if (drag_ == Zoom) {
@@ -785,9 +900,11 @@ void PlotWidget::mouseMoveEvent(QMouseEvent* e)
         lastPos_ = e->pos();
         userView_ = true;
         emit xViewChanged(vx0_, vx1_);
-    } else if (drag_ == Zoom) {
-        lastPos_ = e->pos();
+        invalidate();
+        return;
     }
+    // Only the read-out, the crosshair or the zoom box move: the image of the plot is copied again
+    if (drag_ == Zoom) lastPos_ = e->pos();
     update();
 }
 
@@ -812,7 +929,7 @@ void PlotWidget::mouseReleaseEvent(QMouseEvent* e)
             const QPointF d = toData(e->pos());
             emit clicked(d.x(), d.y());
         }
-        update();
+        invalidate();
         return;
     }
     if (drag_ == Pan) {
@@ -847,7 +964,7 @@ void PlotWidget::wheelEvent(QWheelEvent* e)
     userView_ = true;
     applyAspect();
     emit xViewChanged(vx0_, vx1_);
-    update();
+    invalidate();
     e->accept();
 }
 
@@ -863,10 +980,10 @@ void PlotWidget::showMenu(const QPoint& global)
     PopOutWindow::addMenuAction(m, this);
     m.addSeparator();
     m.addAction(tr("Reset view (double-click)"), this, [this] { userView_ = false; autoScale(); emit xViewChanged(vx0_, vx1_); });
-    QAction* lg = m.addAction(tr("Show legend"), this, [this](bool on) { legend_ = on; update(); });
+    QAction* lg = m.addAction(tr("Show legend"), this, [this](bool on) { legend_ = on; invalidate(); });
     lg->setCheckable(true);
     lg->setChecked(legend_);
-    QAction* gr = m.addAction(tr("Show grid"), this, [this](bool on) { grid_ = on; update(); });
+    QAction* gr = m.addAction(tr("Show grid"), this, [this](bool on) { grid_ = on; invalidate(); });
     gr->setCheckable(true);
     gr->setChecked(grid_);
     m.addSeparator();

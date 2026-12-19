@@ -10,6 +10,7 @@
 #include "ui_TrackingPage.h"
 #include "DataTable.h"
 #include "PlotWidget.h"
+#include "PopOutWindow.h"
 #include "core/Constants.h"
 
 #include <QApplication>
@@ -32,6 +33,11 @@ TrackingPage::TrackingPage(QWidget* parent) : PageBase(parent), ui(new Ui::Track
     timePlots_ = {ui->promptPlot, ui->eplPlot, ui->pllPlot, ui->dopplerPlot, ui->fllPlot, ui->dllPlot,
                   ui->codePlot, ui->cn0Plot, ui->pliPlot, ui->adrPlot, ui->driftPlot};
     linkPlots();
+    // Tabs are redrawn when they come into view (fillTabsInView())
+    for (int i = 0; i < ui->tabs->count(); ++i)
+        tabPlots_ << ui->tabs->widget(i)->findChildren<PlotWidget*>().toVector();
+    stale_ = QVector<bool>(ui->tabs->count(), false);
+    connect(ui->tabs, &QTabWidget::currentChanged, this, &TrackingPage::fillTabsInView);
 
     // Correlator shape values: replica offset (chips, + = early), mean |R|, and I and Q sign-normalised to the prompt
     ui->shapeTable->setColumns({tr("Offset (chips)"), tr("|R|"), tr("I"), tr("Q")});
@@ -123,15 +129,38 @@ void TrackingPage::refresh()
         if (liveMode()) ui->shapeMsSpin->setValue(std::max(0, n - 500));   // recent samples are the ones still held
         else if (ui->shapeMsSpin->value() == 0) ui->shapeMsSpin->setValue(std::min(n - 1, 5000));
     }
-    // ---- redraw every tab
-    showChannel();
-    fillAllChannels();
-    fillSummary();
-    ui->shapePlot->clear();
-    ui->shapeTable->beginFill(0);
-    ui->shapeTable->endFill();
-    ui->shapeInfoLabel->clear();
-    if (cc->count() > 0) computeShape();   // so the correlator tab is not empty after tracking
+    // ---- redraw the tabs in view now, the others when they are chosen
+    stale_.fill(true);
+    fillTabsInView();
+}
+
+void TrackingPage::fillTab(int tab)
+{
+    stale_[tab] = false;
+    QWidget* w = ui->tabs->widget(tab);
+    if (w == ui->channelTab) {
+        showChannel();
+    } else if (w == ui->allTab) {
+        fillAllChannels();
+    } else if (w == ui->shapeTab) {
+        ui->shapePlot->clear();
+        ui->shapeTable->beginFill(0);
+        ui->shapeTable->endFill();
+        ui->shapeInfoLabel->clear();
+        if (ui->shapeChannelCombo->count() > 0) computeShape();   // so the correlator tab is not empty after tracking
+    } else if (w == ui->summaryTab) {
+        fillSummary();
+    }
+}
+
+void TrackingPage::fillTabsInView()
+{
+    for (int i = 0; i < stale_.size(); ++i) {
+        if (!stale_[i]) continue;
+        bool inView = i == ui->tabs->currentIndex();
+        for (PlotWidget* p : tabPlots_[i]) inView = inView || PopOutWindow::of(p);
+        if (inView) fillTab(i);
+    }
 }
 
 void TrackingPage::selectPrn(int prn)

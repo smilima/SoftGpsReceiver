@@ -119,12 +119,13 @@ var searchData=
   ['stoplive_116',['stopLive',['../classgui_1_1_main_window.html#a400e963b7b8b66b5b9b73d25ed6a0837',1,'gui::MainWindow::stopLive()'],['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a573fdd554b7a2dd6925a0396b06e72ba',1,'anonymous_namespace{test_gui.cpp}::stopLive()']]],
   ['stoprequested_117',['stopRequested',['../classgui_1_1_live_page.html#ae7f8a2d229b36d8376cc4326422ff9bd',1,'gui::LivePage']]],
   ['stringdescription_118',['stringDescription',['../namespacegnss_1_1glo.html#a336e259d8827d666f18ea40285a4ad40',1,'gnss::glo']]],
-  ['subframe1_119',['subframe1',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#af09151d90e6132db062667e95021f4e9',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
-  ['subframe2_120',['subframe2',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#a44e83a0ad4d8d977a06f96d0ada48789',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
-  ['subframe3_121',['subframe3',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#aa3bc995500267947fd115e92cb580282',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
-  ['summarise_122',['summarise',['../structgnss_1_1_tracking_channel.html#a0dca8095fca3d1480417d0a374247b7b',1,'gnss::TrackingChannel']]],
-  ['summary_123',['summary',['../structgnss_1_1_receiver_settings.html#a3ac8dde00e5cc849ff5456889f0004cd',1,'gnss::ReceiverSettings']]],
-  ['svconfigtext_124',['svConfigText',['../namespacegnss_1_1nav.html#a55f4dd5927b3bf2fb4a2b808501b4868',1,'gnss::nav']]],
-  ['svidof_125',['svidOf',['../namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f',1,'gnss']]],
-  ['swapwidgets_126',['swapWidgets',['../namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#a60646ccd0aad9b38bad77798d4dca3ac',1,'gui::anonymous_namespace{PopOutWindow.cpp}']]]
+  ['strokeline_119',['strokeLine',['../classgui_1_1_plot_widget.html#af9901bbbb67bc3acf6a6432a8187b4c5',1,'gui::PlotWidget']]],
+  ['subframe1_120',['subframe1',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#af09151d90e6132db062667e95021f4e9',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
+  ['subframe2_121',['subframe2',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#a44e83a0ad4d8d977a06f96d0ada48789',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
+  ['subframe3_122',['subframe3',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#aa3bc995500267947fd115e92cb580282',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
+  ['summarise_123',['summarise',['../structgnss_1_1_tracking_channel.html#a0dca8095fca3d1480417d0a374247b7b',1,'gnss::TrackingChannel']]],
+  ['summary_124',['summary',['../structgnss_1_1_receiver_settings.html#a3ac8dde00e5cc849ff5456889f0004cd',1,'gnss::ReceiverSettings']]],
+  ['svconfigtext_125',['svConfigText',['../namespacegnss_1_1nav.html#a55f4dd5927b3bf2fb4a2b808501b4868',1,'gnss::nav']]],
+  ['svidof_126',['svidOf',['../namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f',1,'gnss']]],
+  ['swapwidgets_127',['swapWidgets',['../namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#a60646ccd0aad9b38bad77798d4dca3ac',1,'gui::anonymous_namespace{PopOutWindow.cpp}']]]
 ];

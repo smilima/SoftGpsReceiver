@@ -11,7 +11,11 @@ var classgui_1_1_tracking_page =
     [ "fillSummary", "classgui_1_1_tracking_page.html#a386f3d0d273b07728b846e252f4bf1bf", null ],
     [ "linkPlots", "classgui_1_1_tracking_page.html#af7bf95939956c366bf643fca9ae04f93", null ],
     [ "channelPlots", "classgui_1_1_tracking_page.html#aa60b1f5e1b5e2a2cffc5888d6a96a7a3", null ],
+    [ "fillTab", "classgui_1_1_tracking_page.html#a8d180d0061b1babf2c1266bbb326253b", null ],
+    [ "fillTabsInView", "classgui_1_1_tracking_page.html#a84bb7fdb04c7c066140337298b020830", null ],
     [ "ui", "classgui_1_1_tracking_page.html#a129e70b06d907751e520e513f216dcdc", null ],
     [ "timePlots_", "classgui_1_1_tracking_page.html#ab7df2ff31f3706062d8cdb7936f6d0aa", null ],
-    [ "syncing_", "classgui_1_1_tracking_page.html#a2949dfeb364381bc0a546527d4819a9d", null ]
+    [ "syncing_", "classgui_1_1_tracking_page.html#a2949dfeb364381bc0a546527d4819a9d", null ],
+    [ "stale_", "classgui_1_1_tracking_page.html#a5b8910a42e1679960d3b0152f54419d6", null ],
+    [ "tabPlots_", "classgui_1_1_tracking_page.html#a6d570f7bdc71bba1960e4ac5dbfb1acc", null ]
 ];

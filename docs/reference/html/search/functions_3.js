@@ -14,7 +14,9 @@ var searchData=
   ['dopplersignvalue_11',['dopplerSignValue',['../structgnss_1_1_receiver_settings.html#aa53156996d081134b1c3ad0ca9fe5c0e',1,'gnss::ReceiverSettings']]],
   ['dot_12',['dot',['../structgnss_1_1_vec3.html#a86d52477079e00513d056f69b0678cc3',1,'gnss::Vec3']]],
   ['drawaxes_13',['drawAxes',['../classgui_1_1_plot_widget.html#a7ef14a0d455ba14b90dd9404234ec0c0',1,'gui::PlotWidget']]],
-  ['drawheatmap_14',['drawHeatmap',['../classgui_1_1_plot_widget.html#a625732a31e6c745c285f5a44a554397e',1,'gui::PlotWidget']]],
-  ['drawlegend_15',['drawLegend',['../classgui_1_1_plot_widget.html#a6c26991a1de77f3d5c65d8ff1016024c',1,'gui::PlotWidget']]],
-  ['drawseries_16',['drawSeries',['../classgui_1_1_plot_widget.html#a175c114e2359fc0f39259dc8f112faf8',1,'gui::PlotWidget']]]
+  ['drawdots_14',['drawDots',['../classgui_1_1_plot_widget.html#a07acf01832e9ece2a6b2e7243a6cf156',1,'gui::PlotWidget']]],
+  ['drawheatmap_15',['drawHeatmap',['../classgui_1_1_plot_widget.html#a625732a31e6c745c285f5a44a554397e',1,'gui::PlotWidget']]],
+  ['drawlegend_16',['drawLegend',['../classgui_1_1_plot_widget.html#a6c26991a1de77f3d5c65d8ff1016024c',1,'gui::PlotWidget']]],
+  ['drawplot_17',['drawPlot',['../classgui_1_1_plot_widget.html#a850ace23d3046ba21510f3d3df168c09',1,'gui::PlotWidget']]],
+  ['drawseries_18',['drawSeries',['../classgui_1_1_plot_widget.html#a175c114e2359fc0f39259dc8f112faf8',1,'gui::PlotWidget']]]
 ];
