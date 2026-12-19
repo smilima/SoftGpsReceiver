@@ -71,18 +71,18 @@ var NAVTREEINDEX =
 "classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc",
 "classgnss_1_1_receiver.html#ac6289aba537b8af89b55aee2eb4a2189",
 "classgnss_1_1pvt_1_1_live_solver.html#a7d08f6de452522086a104a59e05fb8b4",
-"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23",
-"classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f",
-"dir_68267d1309a1af8e8297ef4c3efbcdba.html",
-"namespacegnss.html#a0bd5092a818951ad1c5f22bd3dddee3d",
-"namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a5767e5252c2166dfcf9251c3eacebd2f",
-"structgnss_1_1_acq_result.html#a5212e501e35664ca4d868bd39a249dd8",
-"structgnss_1_1_global_nav_data.html",
-"structgnss_1_1_live_settings.html#a5d42ffeac927f805be7334e98467209e",
-"structgnss_1_1_nav_solution.html#a339d4f99c450592e6e8cdddb16703234",
-"structgnss_1_1_receiver_settings.html#ab32bdc3d1c5e3c4d371b4059df795cdd",
-"structgnss_1_1_tracking_channel.html#a0e0e8130ba0947d503a0936933c24a67",
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a0e00f4b10808366853147e548c536b49"
+"classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398",
+"classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0",
+"dir_0dd01b3bf874b0acb78a5dbe6abe37ce.html",
+"namespacegnss.html#a05385f3a520c247b624b3d0c32ffd50ea06b9281e396db002010bde1de57262eb",
+"namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a29dd6a4e133d67720b0480a4030077dd",
+"structgnss_1_1_acq_result.html#a41bf692881762e555fff568c195c9106",
+"structgnss_1_1_geodetic.html#a9551611c177c80d7b7cc75a6c579891e",
+"structgnss_1_1_live_settings.html#a49f4c990f5fcd8160940d8a1b72be408",
+"structgnss_1_1_nav_solution.html#a2eb654cd1473777fa4d9e8ad75b9b423",
+"structgnss_1_1_receiver_settings.html#ab195594e42c23aec5f37f7381d818855",
+"structgnss_1_1_tracking_channel.html#a0c53d52923a7ac3cc7fe4cd56f904f27",
+"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#ae79ad554ebb2425173e53fe34da8d07b"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

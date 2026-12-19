@@ -27,6 +27,7 @@ var test__gui_8cpp =
     [ "anonymous_namespace{test_gui.cpp}::testGalileoLabels", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a8384dfbe1044a8e99b5c59c82a3c2ce7", null ],
     [ "testWindowFits", "test__gui_8cpp.html#aee6966498f387fd3e4d6fc11da23739b", null ],
     [ "testHelpMenu", "test__gui_8cpp.html#a7188c28ae7e24211cfe3de151e68ccf2", null ],
+    [ "testGnssMenu", "test__gui_8cpp.html#a0b5f6ef01a7ae52761e527651431dab6", null ],
     [ "testCoreReservation", "test__gui_8cpp.html#ab7c9ac95c281f00874c15c4873ecb792", null ],
     [ "main_test_gui", "test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116", null ],
     [ "anonymous_namespace{test_gui.cpp}::failures", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a6f2a68190116bc8a00a7c2dfa2f6973d", null ]

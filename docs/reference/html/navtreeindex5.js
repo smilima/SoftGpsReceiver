@@ -1,13 +1,17 @@
 var NAVTREEINDEX5 =
 {
-"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23":[1,0,8,11,29],
-"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23":[2,0,5,7,29],
+"classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398":[1,0,8,11,26],
+"classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398":[2,0,5,7,26],
+"classgui_1_1_main_window.html#adf8aa70ed7e40fa92440cd5bda4ff5ab":[1,0,8,11,20],
+"classgui_1_1_main_window.html#adf8aa70ed7e40fa92440cd5bda4ff5ab":[2,0,5,7,20],
+"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23":[1,0,8,11,31],
+"classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23":[2,0,5,7,31],
 "classgui_1_1_main_window.html#aeda9a5dbb0b1515f58e585cdeb05a605":[1,0,8,11,13],
 "classgui_1_1_main_window.html#aeda9a5dbb0b1515f58e585cdeb05a605":[2,0,5,7,13],
 "classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488":[1,0,8,11,22],
 "classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488":[2,0,5,7,22],
-"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[1,0,8,11,34],
-"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[2,0,5,7,34],
+"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[1,0,8,11,36],
+"classgui_1_1_main_window.html#afd2e547357b553508779941b98b47591":[2,0,5,7,36],
 "classgui_1_1_measurements_page.html":[1,0,8,12],
 "classgui_1_1_measurements_page.html":[2,0,5,8],
 "classgui_1_1_measurements_page.html#a3197f3011e37a786cdeb41bfa28f53f7":[1,0,8,12,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX5 =
 "classgui_1_1_plot_widget.html#a99048bcae37e90b870e9f48c73666741":[1,0,8,16,89],
 "classgui_1_1_plot_widget.html#a99048bcae37e90b870e9f48c73666741":[2,0,5,12,89],
 "classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e":[1,0,8,16,8],
-"classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e":[2,0,5,12,8],
-"classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0":[1,0,8,16,7],
-"classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0":[2,0,5,12,7],
-"classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[1,0,8,16,12],
-"classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[2,0,5,12,12]
+"classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e":[2,0,5,12,8]
 };

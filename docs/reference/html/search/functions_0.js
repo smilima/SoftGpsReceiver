@@ -24,10 +24,11 @@ var searchData=
   ['analysespectrogram_21',['analyseSpectrogram',['../classgui_1_1_raw_signal_page.html#a9c3f5c4645b8b274266e69be99eebc8d',1,'gui::RawSignalPage']]],
   ['applyaspect_22',['applyAspect',['../classgui_1_1_plot_widget.html#a7ce11951be97a43ce181cc92419286c4',1,'gui::PlotWidget']]],
   ['applylivesnapshot_23',['applyLiveSnapshot',['../classgnss_1_1_receiver.html#aef82b3f889fbf857b9329e898d16460f',1,'gnss::Receiver']]],
-  ['aspectlocked_24',['aspectLocked',['../classgui_1_1_plot_widget.html#a5e53a6143dced0e5840fef2f167055e7',1,'gui::PlotWidget']]],
-  ['assembleephemeris_25',['assembleEphemeris',['../namespacegnss_1_1inav_1_1anonymous__namespace_02_galileo_nav_8cpp_03.html#ab9266645ecd1c9aec84543cf86cbec8b',1,'gnss::inav::anonymous_namespace{GalileoNav.cpp}::assembleEphemeris()'],['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#ac820305ea9bd8fef79fbe4f0c1aba1f0',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}::assembleEphemeris()']]],
-  ['attachring_26',['attachRing',['../classgnss_1_1_signal_source.html#a041663dfbbb30b22c9c2fd93a8d70827',1,'gnss::SignalSource']]],
-  ['autoscale_27',['autoScale',['../classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c',1,'gui::PlotWidget']]],
-  ['available_28',['available',['../classgnss_1_1_live_ring.html#acfbb1b6f037716136108aa6ebe5753d9',1,'gnss::LiveRing']]],
-  ['azimuthelevation_29',['azimuthElevation',['../namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd',1,'gnss::geo']]]
+  ['applysettings_24',['applySettings',['../classgui_1_1_main_window.html#a726aa46c2031b30497584ec7ac87d83e',1,'gui::MainWindow']]],
+  ['aspectlocked_25',['aspectLocked',['../classgui_1_1_plot_widget.html#a5e53a6143dced0e5840fef2f167055e7',1,'gui::PlotWidget']]],
+  ['assembleephemeris_26',['assembleEphemeris',['../namespacegnss_1_1inav_1_1anonymous__namespace_02_galileo_nav_8cpp_03.html#ab9266645ecd1c9aec84543cf86cbec8b',1,'gnss::inav::anonymous_namespace{GalileoNav.cpp}::assembleEphemeris()'],['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#ac820305ea9bd8fef79fbe4f0c1aba1f0',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}::assembleEphemeris()']]],
+  ['attachring_27',['attachRing',['../classgnss_1_1_signal_source.html#a041663dfbbb30b22c9c2fd93a8d70827',1,'gnss::SignalSource']]],
+  ['autoscale_28',['autoScale',['../classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c',1,'gui::PlotWidget']]],
+  ['available_29',['available',['../classgnss_1_1_live_ring.html#acfbb1b6f037716136108aa6ebe5753d9',1,'gnss::LiveRing']]],
+  ['azimuthelevation_30',['azimuthElevation',['../namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd',1,'gnss::geo']]]
 ];

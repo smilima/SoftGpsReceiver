@@ -1,109 +1,115 @@
 <map id="gnss::ReceiverSettings::useGlonass" name="gnss::ReceiverSettings::useGlonass">
-<area shape="rect" id="Node000001" title="Tells whether GLONASS is searched, tracked and solved (GLONASS&#45;only)." alt="" coords="2306,270,2463,312"/>
-<area shape="rect" id="Node000002" href="$classgnss_1_1_live_engine.html#ac478d8ef434b087c885545253cf1fdcc" title="Acquisition thread: once 0.2 s of samples are there, runs the GPS, Galileo and GLONASS searches the s..." alt="" coords="1574,59,1793,86"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2344,259,2290,217,2216,166,2131,119,2085,99,2039,84,1977,72,1913,65,1794,65,1793,60,1913,60,1977,67,2040,79,2087,94,2133,114,2219,162,2293,213,2350,260"/>
-<area shape="rect" id="Node000005" href="$classgnss_1_1_live_engine.html#a6d56f281f8dc683e3bbaedd665e89d2b" title="Starts a live run: opens the input chosen in settings.live.source, creates the sample ring for it,..." alt="" coords="848,144,1003,171"/>
-<area shape="poly" id="edge73_Node000001_Node000005" title=" " alt="" coords="2366,325,2319,402,2247,496,2203,544,2153,589,2099,627,2040,657,1974,681,1915,695,1862,699,1812,697,1706,680,1573,658,1497,650,1437,642,1379,625,1312,591,1242,542,1177,485,1117,423,1064,361,980,247,934,174,935,169,984,244,1068,357,1121,419,1180,481,1245,537,1315,586,1381,620,1438,637,1498,644,1574,652,1707,674,1812,692,1862,694,1914,689,1972,676,2038,653,2096,623,2150,584,2199,540,2243,493,2315,399,2362,328"/>
-<area shape="rect" id="Node000008" href="$classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493" title="Returns the number of GPS, Galileo and GLONASS channels the tracking stage will have." alt="" coords="2087,718,2258,760"/>
-<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="2383,326,2376,404,2356,502,2340,554,2319,606,2292,656,2260,701,2236,720,2234,715,2256,697,2288,653,2314,604,2335,553,2351,500,2371,403,2380,330"/>
-<area shape="rect" id="Node000018" href="$structgnss_1_1_receiver_settings.html#a6cba72ed58442aee88eabea3dd2afe2a" title="Returns the IF of a GLONASS frequency channel (Hz)." alt="" coords="2094,382,2251,424"/>
-<area shape="poly" id="edge39_Node000001_Node000018" title=" " alt="" coords="2332,319,2216,384,2214,379,2327,321"/>
-<area shape="rect" id="Node000031" href="$classgnss_1_1_receiver.html#a1b814d8b32c3cc131b390daee40ea602" title="Opens a recording: clears all results, takes the sampling rate, IF and format from the file name when..." alt="" coords="373,468,539,495"/>
-<area shape="poly" id="edge61_Node000001_Node000031" title=" " alt="" coords="2362,255,2319,191,2290,157,2256,126,2177,70,2110,34,2075,22,2037,14,1941,8,924,8,821,9,779,12,740,19,703,31,667,49,629,75,589,110,553,153,524,202,502,255,486,308,467,404,461,469,456,467,461,403,480,306,497,253,519,200,548,150,585,106,626,71,664,44,701,26,739,14,778,7,821,4,924,3,1942,3,2038,9,2077,17,2112,29,2180,66,2259,122,2294,153,2323,188,2367,257"/>
-<area shape="rect" id="Node000032" href="$classgnss_1_1_acquisition.html#a1f30afc5a4bb4f9e84b414d7ad990bbf" title="Parallel code&#45;phase search: for every Doppler bin the carrier&#45;wiped signal is circularly correlated w..." alt="" coords="2099,211,2246,238"/>
-<area shape="poly" id="edge64_Node000001_Node000032" title=" " alt="" coords="2297,265,2217,241,2218,236,2303,265"/>
-<area shape="rect" id="Node000003" href="$classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc" title="Emitted once on the pipeline thread as a run ends, after the last snapshot: stop() was called (&quot;Stopp..." alt="" coords="1332,144,1507,171"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1613,92,1575,107,1527,128,1472,146,1470,141,1525,123,1573,102,1618,90"/>
-<area shape="poly" id="edge11_Node000002_Node000005" title=" " alt="" coords="1555,82,1329,104,1066,135,998,146,996,141,1066,130,1329,99,1560,80"/>
-<area shape="rect" id="Node000004" href="$classgnss_1_1_live_engine.html#a647953254ecebf145c34b0da30347551" title="Pipeline thread: adopts new acquisitions and advances the channels in a loop, publishing a snapshot o..." alt="" coords="1079,144,1252,171"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1314,167,1253,169,1252,164,1319,166"/>
-<area shape="rect" id="Node000006" href="$main__cli_8cpp.html#abed99ed43235c9521be23a01d1779cd0" title="Runs the receiver live, printing one status line per update, until the source ends or seconds have pa..." alt="" coords="654,144,718,171"/>
-<area shape="poly" id="edge10_Node000003_Node000006" title=" " alt="" coords="1331,142,1265,135,1144,126,1049,123,954,126,833,135,772,143,720,153,717,148,771,138,832,130,954,120,1049,118,1144,121,1266,130,1336,141"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="1267,146,1334,148,1329,150,1269,151"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="1061,159,1004,160,1003,155,1066,157"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="830,159,719,160,717,155,834,157"/>
-<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="726,135,725,131,719,127,686,123,660,125,648,131,646,137,656,146,651,147,641,138,644,127,659,120,686,118,720,122,729,128,732,136"/>
-<area shape="rect" id="Node000007" href="$main__cli_8cpp.html#a218fa132e859c930c4106c56d2fcf3e4" title="Entry point of gnss_cli: reads the command line, then processes a recording as a batch or runs the re..." alt="" coords="198,620,302,647"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="682,184,670,253,645,339,626,384,603,429,575,472,541,509,520,526,500,537,462,546,422,552,374,567,276,622,273,618,372,562,420,547,461,541,498,532,517,521,538,505,571,468,598,427,621,382,640,337,665,251,679,189"/>
-<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="280,606,270,601,250,599,231,601,220,606,218,611,223,620,218,620,213,612,217,602,229,596,250,594,272,596,285,605"/>
-<area shape="rect" id="Node000009" href="$classgnss_1_1_receiver.html#a18a501e4e842fe48b96770094a53a8e5" title="Returns how long a stage should take (s), used until it has run long enough to measure; negative: no ..." alt="" coords="1856,772,2024,815"/>
-<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="2075,762,2025,777,2024,771,2070,763"/>
-<area shape="rect" id="Node000017" href="$classgnss_1_1_receiver.html#afd36af85c8869f300651be48258d98ce" title="A stage has finished and its results may be read: stage() now equals the stage." alt="" coords="1313,722,1526,748"/>
-<area shape="poly" id="edge38_Node000008_Node000017" title=" " alt="" coords="2069,739,1526,738,1526,733,2075,738"/>
-<area shape="rect" id="Node000010" href="$classgnss_1_1_receiver.html#ac6289aba537b8af89b55aee2eb4a2189" title="Starts the progress of a stage: its timer, its time estimate and the estimate of the stages after it." alt="" coords="1592,823,1774,850"/>
-<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="1844,810,1768,825,1768,820,1838,810"/>
-<area shape="poly" id="edge37_Node000009_Node000017" title=" " alt="" coords="1838,783,1573,756,1526,751,1526,745,1574,751,1844,783"/>
-<area shape="rect" id="Node000011" href="$classgnss_1_1_receiver.html#aa92f01a0734fb8ffd53eece6eec8f57c" title="Runs acquisition on the open recording." alt="" coords="1066,620,1265,647"/>
-<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="1656,811,1600,761,1564,735,1525,712,1460,686,1392,667,1326,654,1266,645,1266,639,1327,648,1393,662,1462,681,1527,707,1566,730,1603,757,1661,812"/>
-<area shape="rect" id="Node000014" href="$classgnss_1_1_receiver.html#ac7eaef27ec129aabded2bf17e0a98961" title="Runs tracking, after acquisition if that is not complete." alt="" coords="833,722,1018,748"/>
-<area shape="poly" id="edge31_Node000010_Node000014" title=" " alt="" coords="1574,823,1018,750,1018,745,1579,822"/>
-<area shape="rect" id="Node000015" href="$classgnss_1_1_receiver.html#a4dae508215af1fe508486c797063cee1" title="Runs the navigation stage: bit sync, decoding, ephemeris; after the earlier stages if needed." alt="" coords="587,722,785,748"/>
-<area shape="poly" id="edge29_Node000010_Node000015" title=" " alt="" coords="1574,834,1450,832,1313,823,1072,798,832,763,763,752,763,746,833,758,1073,793,1314,818,1451,827,1579,834"/>
-<area shape="rect" id="Node000016" href="$classgnss_1_1_receiver.html#a729cf904f1d02b0a9554dd57e86d523a" title="Runs the position solution, after the earlier stages if needed." alt="" coords="378,823,534,850"/>
-<area shape="poly" id="edge30_Node000010_Node000016" title=" " alt="" coords="1629,854,1540,883,1426,910,1298,931,1232,938,1167,940,924,940,862,938,799,931,677,907,571,878,495,853,495,848,573,873,678,902,800,925,862,932,924,935,1167,935,1232,933,1297,926,1425,905,1538,877,1624,855"/>
-<area shape="poly" id="edge32_Node000010_Node000017" title=" " alt="" coords="1612,818,1573,807,1505,778,1448,752,1449,746,1507,774,1575,802,1618,818"/>
-<area shape="poly" id="edge16_Node000011_Node000007" title=" " alt="" coords="1051,618,1018,618,837,607,695,603,554,606,373,618,304,627,302,622,373,612,554,601,695,597,837,602,1018,612,1056,618"/>
-<area shape="rect" id="Node000012" href="$classgnss_1_1_receiver.html#a9dc1b53ef69cf2f76931980e1bd250a7" title="Runs every stage from acquisition, discarding all earlier results." alt="" coords="175,772,325,799"/>
-<area shape="poly" id="edge17_Node000011_Node000012" title=" " alt="" coords="1048,643,913,658,743,679,558,708,374,747,288,774,286,769,372,742,557,703,742,673,912,653,1053,642"/>
-<area shape="poly" id="edge20_Node000011_Node000014" title=" " alt="" coords="1121,653,960,724,958,719,1116,654"/>
-<area shape="rect" id="Node000013" href="$add__galileo_8cpp.html#a20241edd99996a1ed174cac45bed677b" title="Writes the recording with Galileo satellites added (see the file header for the options and the metho..." alt="" coords="5,684,127,711"/>
-<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="204,767,96,714,96,709,208,764"/>
-<area shape="poly" id="edge19_Node000013_Node000013" title=" " alt="" coords="96,670,86,665,66,663,47,665,37,670,34,675,39,683,34,685,29,676,33,666,45,660,66,658,88,660,101,668"/>
-<area shape="poly" id="edge21_Node000014_Node000007" title=" " alt="" coords="833,719,784,712,513,672,303,643,302,638,513,666,785,707,838,718"/>
-<area shape="poly" id="edge22_Node000014_Node000012" title=" " alt="" coords="882,754,732,814,637,843,540,864,456,876,418,875,372,864,340,852,311,835,266,802,267,797,314,831,343,847,374,859,419,869,455,871,539,859,636,838,730,809,877,755"/>
-<area shape="poly" id="edge23_Node000014_Node000015" title=" " alt="" coords="814,735,785,738,785,732,820,735"/>
-<area shape="poly" id="edge24_Node000015_Node000007" title=" " alt="" coords="569,735,473,728,422,719,372,706,314,679,270,650,270,645,317,674,374,701,423,714,474,723,574,734"/>
-<area shape="poly" id="edge25_Node000015_Node000012" title=" " alt="" coords="569,750,540,756,326,780,325,775,539,751,575,749"/>
-<area shape="poly" id="edge26_Node000015_Node000016" title=" " alt="" coords="619,753,589,769,565,788,541,807,501,825,499,820,538,802,562,783,586,765,614,755"/>
-<area shape="poly" id="edge27_Node000016_Node000007" title=" " alt="" coords="428,813,264,650,266,645,433,811"/>
-<area shape="poly" id="edge28_Node000016_Node000012" title=" " alt="" coords="381,819,307,802,307,797,386,818"/>
-<area shape="poly" id="edge33_Node000017_Node000011" title=" " alt="" coords="1354,716,1312,700,1288,684,1264,668,1218,650,1219,645,1267,663,1291,679,1315,695,1360,716"/>
-<area shape="poly" id="edge36_Node000017_Node000014" title=" " alt="" coords="1295,735,1018,738,1018,732,1300,735"/>
-<area shape="poly" id="edge34_Node000017_Node000015" title=" " alt="" coords="1297,720,1265,719,1049,704,954,704,833,712,754,724,753,718,832,707,954,699,1049,699,1266,714,1302,719"/>
-<area shape="poly" id="edge35_Node000017_Node000016" title=" " alt="" coords="1298,750,535,831,534,826,1298,745"/>
-<area shape="rect" id="Node000019" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#ab914d2c8cd1cf2c40e85a0fd8e89998a" title="GLONASS L1OF search: one code, so each frequency channel is searched for it around its own IF." alt="" coords="1841,427,2039,470"/>
-<area shape="poly" id="edge40_Node000018_Node000019" title=" " alt="" coords="2076,422,2041,432,2039,426,2081,421"/>
-<area shape="rect" id="Node000020" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a602aa7fcc2ecde26c2c4e03dddbe3608" title="Builds the measurements of one epoch (everything that does not depend on the receiver position)." alt="" coords="1864,518,2016,576"/>
-<area shape="poly" id="edge42_Node000018_Node000020" title=" " alt="" coords="2126,432,1990,520,1988,515,2121,434"/>
-<area shape="rect" id="Node000021" href="$structgnss_1_1_receiver_settings.html#af7e79f47014ebc055db83461241644e6" title="Returns the IF of a satellite&#39;s carrier (Hz): ifFreq for GPS and Galileo, glonassIf() of its frequenc..." alt="" coords="1862,600,2019,643"/>
-<area shape="poly" id="edge44_Node000018_Node000021" title=" " alt="" coords="2157,437,2111,515,2079,556,2041,591,2020,603,2018,598,2038,586,2075,552,2107,512,2153,440"/>
-<area shape="rect" id="Node000028" href="$classgnss_1_1_channel_tracker.html#ad6dfb7dd51414d449725bb1f7f33085d" title="Sets up the loops for the satellite found by acquisition and writes the channel&#39;s constant fields (pr..." alt="" coords="1866,336,2015,379"/>
-<area shape="poly" id="edge56_Node000018_Node000028" title=" " alt="" coords="2076,385,2015,375,2015,370,2081,385"/>
-<area shape="rect" id="Node000029" href="$test__glonass_8cpp.html#a7646d944cc5b32150349cc5cf4a7ea3c" title="Acquires and tracks a simulated GLONASS satellite." alt="" coords="1870,286,2010,312"/>
-<area shape="poly" id="edge57_Node000018_Node000029" title=" " alt="" coords="2125,373,2085,350,2038,327,2006,316,2006,310,2040,322,2087,345,2131,373"/>
-<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="1976,411,1964,408,1940,406,1918,408,1905,412,1900,418,1901,428,1896,425,1894,417,1902,408,1917,402,1940,400,1965,403,1982,412"/>
-<area shape="poly" id="edge43_Node000020_Node000020" title=" " alt="" coords="1976,503,1963,499,1940,496,1920,498,1907,503,1900,509,1899,519,1895,516,1895,507,1904,499,1919,493,1940,491,1965,494,1981,504"/>
-<area shape="rect" id="Node000022" href="$classgui_1_1_tracking_page.html#a69e741936e11e729c806e2e87c2d13c6" title="Draws the &quot;All channels&quot; plots: C/N0, Doppler, PLI and the DLL discriminator averaged over 100 entrie..." alt="" coords="1616,600,1750,643"/>
-<area shape="poly" id="edge45_Node000021_Node000022" title=" " alt="" coords="1843,622,1751,624,1751,619,1848,621"/>
-<area shape="rect" id="Node000024" href="$classgui_1_1_tracking_page.html#a386f3d0d273b07728b846e252f4bf1bf" title="Fills the channel summary (statistics from ReceiverSettings::bitSyncStartMs on, after the pull&#45;in) an..." alt="" coords="1616,534,1750,576"/>
-<area shape="poly" id="edge47_Node000021_Node000024" title=" " alt="" coords="1843,597,1751,575,1751,570,1849,597"/>
-<area shape="rect" id="Node000025" href="$classgnss_1_1_live_engine.html#adba0c7b770712ef6275e77a2250c11e9" title="Builds a snapshot and hands it over: drops lost channels (updateChannels()), decodes the tracking win..." alt="" coords="1598,336,1768,363"/>
-<area shape="poly" id="edge49_Node000021_Node000025" title=" " alt="" coords="1846,594,1839,590,1825,574,1817,557,1810,525,1806,493,1801,475,1791,456,1770,429,1746,404,1703,366,1704,361,1750,400,1774,425,1795,454,1805,473,1811,491,1816,525,1822,555,1830,571,1843,586,1851,596"/>
-<area shape="rect" id="Node000026" href="$classgui_1_1_tracking_page.html#ad209c95f0bfa63960b17dee33f9bc231" title="Redraws the &quot;Channel detail&quot; plots for the channel in the channel selector." alt="" coords="1616,467,1750,510"/>
-<area shape="poly" id="edge52_Node000021_Node000026" title=" " alt="" coords="1846,593,1839,590,1823,573,1815,556,1807,540,1791,524,1751,504,1751,499,1795,520,1811,537,1820,554,1827,570,1843,586,1851,594"/>
-<area shape="rect" id="Node000023" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists)..." alt="" coords="1352,534,1487,576"/>
-<area shape="poly" id="edge46_Node000022_Node000023" title=" " alt="" coords="1598,601,1487,575,1487,569,1604,601"/>
-<area shape="poly" id="edge48_Node000024_Node000023" title=" " alt="" coords="1598,555,1487,558,1487,552,1603,555"/>
-<area shape="poly" id="edge50_Node000025_Node000003" title=" " alt="" coords="1582,332,1572,326,1558,310,1550,292,1546,258,1543,224,1537,208,1524,192,1497,174,1497,169,1527,188,1541,205,1548,223,1552,257,1555,291,1562,307,1575,322,1587,333"/>
-<area shape="poly" id="edge51_Node000025_Node000004" title=" " alt="" coords="1598,332,1573,327,1462,288,1354,245,1196,174,1197,169,1357,240,1464,283,1574,322,1603,332"/>
-<area shape="poly" id="edge53_Node000026_Node000023" title=" " alt="" coords="1598,510,1488,541,1486,536,1604,508"/>
-<area shape="rect" id="Node000027" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="1352,467,1487,510"/>
-<area shape="poly" id="edge54_Node000026_Node000027" title=" " alt="" coords="1598,489,1487,491,1487,486,1603,488"/>
-<area shape="poly" id="edge55_Node000027_Node000027" title=" " alt="" coords="1459,451,1445,448,1419,446,1395,448,1381,452,1375,458,1377,468,1372,465,1370,457,1378,448,1394,442,1420,440,1447,443,1464,451"/>
-<area shape="poly" id="edge60_Node000029_Node000029" title=" " alt="" coords="1979,271,1967,267,1940,264,1916,266,1902,271,1899,276,1906,286,1901,284,1894,277,1899,267,1915,261,1940,259,1968,262,1984,271"/>
-<area shape="rect" id="Node000030" href="$test__glonass_8cpp.html#ab1d8c6797299365bb33d2f6a70ed687f" title="Runs the GLONASS tests (see the file header), then checks the code and the satellite id scheme." alt="" coords="1618,286,1748,312"/>
-<area shape="poly" id="edge58_Node000029_Node000030" title=" " alt="" coords="1852,300,1749,302,1748,296,1857,299"/>
-<area shape="poly" id="edge59_Node000030_Node000030" title=" " alt="" coords="1727,271,1713,267,1683,264,1656,266,1641,271,1638,276,1645,286,1640,285,1633,277,1638,267,1655,261,1683,259,1714,262,1732,271"/>
-<area shape="poly" id="edge63_Node000031_Node000007" title=" " alt="" coords="393,503,374,516,340,542,309,571,264,622,260,618,305,567,337,538,372,511,398,500"/>
-<area shape="poly" id="edge62_Node000031_Node000013" title=" " alt="" coords="376,501,279,535,226,558,176,587,146,610,118,638,79,685,75,682,114,634,142,606,173,582,223,554,277,530,380,498"/>
-<area shape="poly" id="edge65_Node000032_Node000011" title=" " alt="" coords="2081,214,1978,208,1849,208,1780,212,1710,220,1641,233,1575,252,1492,286,1433,322,1379,369,1315,433,1270,484,1230,538,1176,622,1173,618,1225,535,1266,480,1311,429,1376,365,1430,318,1490,281,1573,247,1640,228,1709,215,1779,207,1849,202,1978,203,2086,213"/>
-<area shape="poly" id="edge72_Node000032_Node000029" title=" " alt="" coords="2112,244,1985,288,1983,283,2117,242"/>
-<area shape="rect" id="Node000033" href="$classgnss_1_1_live_engine.html#ae203f46925e24180226abf965caa9db4" title="Searches the samples from 0.2 s before the newest for the GPS or Galileo satellites that have no chan..." alt="" coords="1846,160,2034,187"/>
-<area shape="poly" id="edge66_Node000032_Node000033" title=" " alt="" coords="2090,207,2005,190,2005,185,2096,207"/>
-<area shape="rect" id="Node000034" href="$classgnss_1_1_live_engine.html#a3b89a9cae3dfb93769062c632d1ad1c5" title="Searches the samples from 0.2 s before the newest for GLONASS satellites, and queues those found that..." alt="" coords="1856,94,2024,136"/>
-<area shape="poly" id="edge69_Node000032_Node000034" title=" " alt="" coords="2134,202,2090,177,2038,151,2011,140,2011,134,2040,146,2093,173,2140,202"/>
-<area shape="poly" id="edge67_Node000033_Node000002" title=" " alt="" coords="1860,156,1840,151,1767,119,1709,89,1710,84,1770,115,1842,146,1866,156"/>
-<area shape="poly" id="edge68_Node000033_Node000003" title=" " alt="" coords="1829,171,1507,163,1507,158,1834,170"/>
-<area shape="poly" id="edge70_Node000034_Node000002" title=" " alt="" coords="1838,99,1768,89,1767,84,1843,98"/>
-<area shape="poly" id="edge71_Node000034_Node000003" title=" " alt="" coords="1838,124,1508,153,1507,148,1843,122"/>
+<area shape="rect" id="Node000001" title="Tells whether GLONASS is searched, tracked and solved (GLONASS&#45;only)." alt="" coords="2306,248,2463,291"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_live_engine.html#ac478d8ef434b087c885545253cf1fdcc" title="Acquisition thread: once 0.2 s of samples are there, runs the GPS, Galileo and GLONASS searches the s..." alt="" coords="1574,93,1793,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2325,241,2197,186,2119,157,2039,135,1976,123,1912,115,1794,108,1793,103,1913,110,1977,118,2040,129,2120,152,2199,181,2330,241"/>
+<area shape="rect" id="Node000005" href="$classgnss_1_1_live_engine.html#a6d56f281f8dc683e3bbaedd665e89d2b" title="Starts a live run: opens the input chosen in settings.live.source, creates the sample ring for it,..." alt="" coords="848,131,1003,157"/>
+<area shape="poly" id="edge73_Node000001_Node000005" title=" " alt="" coords="2351,236,2309,197,2256,160,2174,113,2106,82,2072,71,2035,64,1941,59,1418,59,1291,67,1166,86,1056,111,974,132,972,128,1055,105,1165,81,1290,61,1418,53,1942,53,2035,59,2073,66,2108,77,2176,108,2259,155,2312,193,2356,237"/>
+<area shape="rect" id="Node000008" href="$classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493" title="Returns the number of GPS, Galileo and GLONASS channels the tracking stage will have." alt="" coords="2087,717,2258,760"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="2370,303,2185,719,2182,715,2365,306"/>
+<area shape="rect" id="Node000018" href="$structgnss_1_1_receiver_settings.html#a6cba72ed58442aee88eabea3dd2afe2a" title="Returns the IF of a GLONASS frequency channel (Hz)." alt="" coords="2094,365,2251,408"/>
+<area shape="poly" id="edge39_Node000001_Node000018" title=" " alt="" coords="2334,297,2214,367,2212,362,2329,299"/>
+<area shape="rect" id="Node000031" href="$classgnss_1_1_receiver.html#a1b814d8b32c3cc131b390daee40ea602" title="Opens a recording: clears all results, takes the sampling rate, IF and format from the file name when..." alt="" coords="373,368,539,395"/>
+<area shape="poly" id="edge61_Node000001_Node000031" title=" " alt="" coords="2364,234,2321,166,2291,130,2256,99,2177,50,2143,34,2109,22,2036,11,1941,8,924,8,866,11,818,20,777,34,741,54,706,79,671,110,589,186,546,233,510,285,466,369,461,366,506,283,542,230,585,182,667,106,703,75,738,50,775,29,817,15,866,6,924,3,1942,3,2036,5,2110,17,2145,29,2180,45,2259,95,2295,126,2326,163,2369,235"/>
+<area shape="rect" id="Node000032" href="$classgnss_1_1_acquisition.html#a1f30afc5a4bb4f9e84b414d7ad990bbf" title="Parallel code&#45;phase search: for every Doppler bin the carrier&#45;wiped signal is circularly correlated w..." alt="" coords="2099,256,2246,283"/>
+<area shape="poly" id="edge64_Node000001_Node000032" title=" " alt="" coords="2287,270,2247,272,2246,267,2293,269"/>
+<area shape="rect" id="Node000035" href="$test__gui_8cpp.html#a0b5f6ef01a7ae52761e527651431dab6" title="Tests the GNSS menu, whose ticks choose the systems searched for." alt="" coords="2119,833,2226,860"/>
+<area shape="poly" id="edge74_Node000001_Node000035" title=" " alt="" coords="2383,304,2375,394,2355,514,2339,580,2318,647,2292,712,2260,773,2230,809,2197,835,2195,830,2226,805,2255,771,2287,710,2313,645,2334,579,2350,513,2370,394,2379,308"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc" title="Emitted once on the pipeline thread as a run ends, after the last snapshot: stop() was called (&quot;Stopp..." alt="" coords="1332,169,1507,196"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1617,126,1470,171,1468,166,1622,124"/>
+<area shape="poly" id="edge11_Node000002_Node000005" title=" " alt="" coords="1556,114,1004,143,1003,138,1561,111"/>
+<area shape="rect" id="Node000004" href="$classgnss_1_1_live_engine.html#a647953254ecebf145c34b0da30347551" title="Pipeline thread: adopts new acquisitions and advances the channels in a loop, publishing a snapshot o..." alt="" coords="1079,169,1252,196"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1314,192,1253,194,1252,189,1319,191"/>
+<area shape="rect" id="Node000006" href="$main__cli_8cpp.html#abed99ed43235c9521be23a01d1779cd0" title="Runs the receiver live, printing one status line per update, until the source ends or seconds have pa..." alt="" coords="654,220,718,247"/>
+<area shape="poly" id="edge10_Node000003_Node000006" title=" " alt="" coords="1327,200,1266,211,1104,224,946,231,719,236,717,231,946,226,1104,218,1265,205,1332,198"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="1267,171,1334,173,1329,175,1269,176"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="1061,167,1004,159,1003,154,1066,166"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="871,165,719,224,717,219,875,162"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="726,211,725,207,719,203,686,199,660,201,648,206,646,212,656,222,651,222,641,214,644,203,659,196,686,193,720,198,729,204,732,212"/>
+<area shape="rect" id="Node000007" href="$main__cli_8cpp.html#a218fa132e859c930c4106c56d2fcf3e4" title="Entry point of gnss_cli: reads the command line, then processes a recording as a batch or runs the re..." alt="" coords="198,495,302,521"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="671,258,619,334,583,374,541,409,498,433,460,445,422,453,374,467,290,496,288,492,372,461,420,448,459,440,495,428,538,404,579,370,615,331,667,262"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="280,480,270,476,250,473,231,475,220,480,218,485,223,494,218,494,213,486,217,476,229,470,250,468,272,471,285,479"/>
+<area shape="rect" id="Node000009" href="$classgnss_1_1_receiver.html#a18a501e4e842fe48b96770094a53a8e5" title="Returns how long a stage should take (s), used until it has run long enough to measure; negative: no ..." alt="" coords="1856,717,2024,760"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="2069,739,2024,741,2024,736,2075,739"/>
+<area shape="rect" id="Node000017" href="$classgnss_1_1_receiver.html#afd36af85c8869f300651be48258d98ce" title="A stage has finished and its results may be read: stage() now equals the stage." alt="" coords="1313,723,1526,749"/>
+<area shape="poly" id="edge38_Node000008_Node000017" title=" " alt="" coords="2086,764,2040,775,1966,781,1891,784,1742,780,1608,767,1501,753,1501,747,1608,762,1743,774,1891,779,1966,776,2039,769,2080,764"/>
+<area shape="rect" id="Node000010" href="$classgnss_1_1_receiver.html#ac6289aba537b8af89b55aee2eb4a2189" title="Starts the progress of a stage: its timer, its time estimate and the estimate of the stages after it." alt="" coords="1592,672,1774,699"/>
+<area shape="poly" id="edge14_Node000009_Node000010" title=" " alt="" coords="1838,718,1751,702,1752,697,1844,718"/>
+<area shape="poly" id="edge37_Node000009_Node000017" title=" " alt="" coords="1838,738,1526,739,1526,734,1844,738"/>
+<area shape="rect" id="Node000011" href="$classgnss_1_1_receiver.html#aa92f01a0734fb8ffd53eece6eec8f57c" title="Runs acquisition on the open recording." alt="" coords="1066,621,1265,648"/>
+<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="1574,678,1313,656,1266,650,1266,645,1314,651,1580,677"/>
+<area shape="rect" id="Node000014" href="$classgnss_1_1_receiver.html#ac7eaef27ec129aabded2bf17e0a98961" title="Runs tracking, after acquisition if that is not complete." alt="" coords="833,621,1018,648"/>
+<area shape="poly" id="edge31_Node000010_Node000014" title=" " alt="" coords="1599,668,1525,656,1397,631,1297,613,1196,606,1066,612,990,623,989,618,1066,607,1196,600,1297,608,1398,625,1526,651,1604,668"/>
+<area shape="rect" id="Node000015" href="$classgnss_1_1_receiver.html#a4dae508215af1fe508486c797063cee1" title="Runs the navigation stage: bit sync, decoding, ephemeris; after the earlier stages if needed." alt="" coords="587,621,785,648"/>
+<area shape="poly" id="edge29_Node000010_Node000015" title=" " alt="" coords="1642,664,1589,640,1525,617,1418,595,1307,583,1196,579,1089,582,987,589,895,600,754,623,752,618,895,595,987,584,1088,576,1196,574,1308,577,1419,590,1526,612,1591,635,1648,665"/>
+<area shape="rect" id="Node000016" href="$classgnss_1_1_receiver.html#a729cf904f1d02b0a9554dd57e86d523a" title="Runs the position solution, after the earlier stages if needed." alt="" coords="378,672,534,699"/>
+<area shape="poly" id="edge30_Node000010_Node000016" title=" " alt="" coords="1651,706,1594,740,1561,754,1526,764,1476,770,1403,771,1210,763,833,739,709,735,656,732,587,723,501,702,501,697,588,717,656,726,710,730,833,733,1211,758,1403,765,1476,764,1525,759,1559,749,1591,735,1646,708"/>
+<area shape="poly" id="edge32_Node000010_Node000017" title=" " alt="" coords="1598,702,1493,725,1492,719,1592,703"/>
+<area shape="poly" id="edge16_Node000011_Node000007" title=" " alt="" coords="1083,618,842,573,691,547,539,527,411,516,303,512,302,506,412,511,540,521,692,542,843,567,1089,617"/>
+<area shape="rect" id="Node000012" href="$classgnss_1_1_receiver.html#a9dc1b53ef69cf2f76931980e1bd250a7" title="Runs every stage from acquisition, discarding all earlier results." alt="" coords="175,672,325,699"/>
+<area shape="poly" id="edge17_Node000011_Node000012" title=" " alt="" coords="1098,652,954,687,785,715,716,721,662,723,539,723,456,727,419,727,373,723,329,714,290,702,289,697,330,708,373,717,420,722,456,722,539,717,662,717,716,716,784,709,953,682,1093,653"/>
+<area shape="poly" id="edge20_Node000011_Node000014" title=" " alt="" coords="1048,635,1019,637,1018,632,1053,634"/>
+<area shape="rect" id="Node000013" href="$add__galileo_8cpp.html#a20241edd99996a1ed174cac45bed677b" title="Writes the recording with Galileo satellites added (see the file header for the options and the metho..." alt="" coords="5,559,127,585"/>
+<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="211,665,89,588,89,583,216,662"/>
+<area shape="poly" id="edge19_Node000013_Node000013" title=" " alt="" coords="96,545,86,540,66,537,47,539,37,544,34,549,39,558,34,559,29,550,33,540,45,534,66,532,88,535,101,542"/>
+<area shape="poly" id="edge21_Node000014_Node000007" title=" " alt="" coords="842,619,539,559,303,519,302,513,540,553,847,616"/>
+<area shape="poly" id="edge22_Node000014_Node000012" title=" " alt="" coords="860,653,769,679,647,702,511,716,441,717,373,713,306,702,306,697,373,708,441,712,510,711,647,696,768,674,866,652"/>
+<area shape="poly" id="edge23_Node000014_Node000015" title=" " alt="" coords="815,635,785,637,785,632,820,634"/>
+<area shape="poly" id="edge24_Node000015_Node000007" title=" " alt="" coords="609,618,498,591,372,555,287,525,287,519,374,549,500,586,614,617"/>
+<area shape="poly" id="edge25_Node000015_Node000012" title=" " alt="" coords="569,641,475,651,373,663,312,674,310,669,373,657,474,646,574,640"/>
+<area shape="poly" id="edge26_Node000015_Node000016" title=" " alt="" coords="605,653,521,674,519,669,610,651"/>
+<area shape="poly" id="edge27_Node000016_Node000007" title=" " alt="" coords="425,662,266,524,268,519,430,660"/>
+<area shape="poly" id="edge28_Node000016_Node000012" title=" " alt="" coords="360,686,326,688,325,683,365,685"/>
+<area shape="poly" id="edge33_Node000017_Node000011" title=" " alt="" coords="1342,717,1312,706,1288,688,1264,669,1221,651,1221,646,1267,664,1291,683,1315,702,1347,718"/>
+<area shape="poly" id="edge36_Node000017_Node000014" title=" " alt="" coords="1333,719,994,651,994,646,1338,719"/>
+<area shape="poly" id="edge34_Node000017_Node000015" title=" " alt="" coords="1295,730,1185,724,1066,711,892,681,748,651,748,646,893,676,1066,705,1185,719,1301,730"/>
+<area shape="poly" id="edge35_Node000017_Node000016" title=" " alt="" coords="1295,737,1066,736,771,717,534,696,534,690,772,712,1066,731,1300,737"/>
+<area shape="rect" id="Node000019" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#ab914d2c8cd1cf2c40e85a0fd8e89998a" title="GLONASS L1OF search: one code, so each frequency channel is searched for it around its own IF." alt="" coords="1841,544,2039,587"/>
+<area shape="poly" id="edge40_Node000018_Node000019" title=" " alt="" coords="2142,418,2096,465,2041,510,1984,546,1982,541,2038,506,2092,461,2138,420"/>
+<area shape="rect" id="Node000020" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a602aa7fcc2ecde26c2c4e03dddbe3608" title="Builds the measurements of one epoch (everything that does not depend on the receiver position)." alt="" coords="1864,635,2016,693"/>
+<area shape="poly" id="edge42_Node000018_Node000020" title=" " alt="" coords="2157,420,2111,508,2079,556,2041,601,1996,637,1994,632,2037,597,2074,553,2106,505,2153,423"/>
+<area shape="rect" id="Node000021" href="$structgnss_1_1_receiver_settings.html#af7e79f47014ebc055db83461241644e6" title="Returns the IF of a satellite&#39;s carrier (Hz): ifFreq for GPS and Galileo, glonassIf() of its frequenc..." alt="" coords="1862,336,2019,379"/>
+<area shape="poly" id="edge44_Node000018_Node000021" title=" " alt="" coords="2076,375,2019,370,2019,365,2081,375"/>
+<area shape="rect" id="Node000028" href="$classgnss_1_1_channel_tracker.html#ad6dfb7dd51414d449725bb1f7f33085d" title="Sets up the loops for the satellite found by acquisition and writes the channel&#39;s constant fields (pr..." alt="" coords="1866,453,2015,496"/>
+<area shape="poly" id="edge56_Node000018_Node000028" title=" " alt="" coords="2102,413,1999,455,1998,450,2097,415"/>
+<area shape="rect" id="Node000029" href="$test__glonass_8cpp.html#a7646d944cc5b32150349cc5cf4a7ea3c" title="Acquires and tracks a simulated GLONASS satellite." alt="" coords="1870,285,2010,312"/>
+<area shape="poly" id="edge57_Node000018_Node000029" title=" " alt="" coords="2115,358,2038,326,2003,315,2003,310,2040,322,2120,358"/>
+<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="1976,528,1964,525,1940,523,1918,525,1905,529,1900,535,1901,545,1896,542,1894,534,1902,525,1917,519,1940,517,1965,520,1982,529"/>
+<area shape="poly" id="edge43_Node000020_Node000020" title=" " alt="" coords="1976,620,1963,616,1940,613,1920,615,1907,620,1900,626,1899,636,1895,633,1895,624,1904,615,1919,610,1940,608,1965,611,1981,621"/>
+<area shape="rect" id="Node000022" href="$classgui_1_1_tracking_page.html#a69e741936e11e729c806e2e87c2d13c6" title="Draws the &quot;All channels&quot; plots: C/N0, Doppler, PLI and the DLL discriminator averaged over 100 entrie..." alt="" coords="1616,504,1750,547"/>
+<area shape="poly" id="edge45_Node000021_Node000022" title=" " alt="" coords="1857,386,1843,399,1826,422,1820,446,1813,470,1795,494,1774,507,1752,517,1750,512,1772,503,1791,490,1808,468,1815,445,1822,420,1839,395,1852,388"/>
+<area shape="rect" id="Node000024" href="$classgui_1_1_tracking_page.html#a386f3d0d273b07728b846e252f4bf1bf" title="Fills the channel summary (statistics from ReceiverSettings::bitSyncStartMs on, after the pull&#45;in) an..." alt="" coords="1616,437,1750,480"/>
+<area shape="poly" id="edge47_Node000021_Node000024" title=" " alt="" coords="1870,384,1842,400,1819,414,1794,428,1752,443,1750,438,1792,423,1816,409,1840,395,1865,386"/>
+<area shape="rect" id="Node000025" href="$classgnss_1_1_live_engine.html#adba0c7b770712ef6275e77a2250c11e9" title="Builds a snapshot and hands it over: drops lost channels (updateChannels()), decodes the tracking win..." alt="" coords="1598,320,1768,347"/>
+<area shape="poly" id="edge49_Node000021_Node000025" title=" " alt="" coords="1843,349,1769,344,1769,339,1849,348"/>
+<area shape="rect" id="Node000026" href="$classgui_1_1_tracking_page.html#ad209c95f0bfa63960b17dee33f9bc231" title="Redraws the &quot;Channel detail&quot; plots for the channel in the channel selector." alt="" coords="1616,371,1750,413"/>
+<area shape="poly" id="edge52_Node000021_Node000026" title=" " alt="" coords="1843,371,1751,386,1750,380,1848,369"/>
+<area shape="rect" id="Node000023" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists)..." alt="" coords="1352,437,1487,480"/>
+<area shape="poly" id="edge46_Node000022_Node000023" title=" " alt="" coords="1598,505,1487,478,1487,473,1604,505"/>
+<area shape="poly" id="edge48_Node000024_Node000023" title=" " alt="" coords="1598,459,1487,461,1487,456,1603,458"/>
+<area shape="poly" id="edge50_Node000025_Node000003" title=" " alt="" coords="1585,314,1572,310,1547,291,1524,267,1438,199,1439,194,1527,263,1550,287,1575,306,1590,314"/>
+<area shape="poly" id="edge51_Node000025_Node000004" title=" " alt="" coords="1602,316,1573,311,1368,250,1209,199,1209,194,1369,245,1574,305,1607,316"/>
+<area shape="poly" id="edge53_Node000026_Node000023" title=" " alt="" coords="1598,413,1488,444,1486,439,1604,412"/>
+<area shape="rect" id="Node000027" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="1352,371,1487,413"/>
+<area shape="poly" id="edge54_Node000026_Node000027" title=" " alt="" coords="1598,392,1487,395,1487,389,1603,392"/>
+<area shape="poly" id="edge55_Node000027_Node000027" title=" " alt="" coords="1459,355,1445,352,1419,349,1395,351,1381,356,1375,362,1377,371,1372,369,1370,361,1378,352,1394,346,1420,344,1447,346,1464,355"/>
+<area shape="poly" id="edge60_Node000029_Node000029" title=" " alt="" coords="1979,270,1967,266,1940,264,1916,266,1902,271,1899,276,1906,286,1901,284,1894,277,1899,267,1915,261,1940,259,1968,261,1984,271"/>
+<area shape="rect" id="Node000030" href="$test__glonass_8cpp.html#ab1d8c6797299365bb33d2f6a70ed687f" title="Runs the GLONASS tests (see the file header), then checks the code and the satellite id scheme." alt="" coords="1618,269,1748,296"/>
+<area shape="poly" id="edge58_Node000029_Node000030" title=" " alt="" coords="1852,294,1749,289,1749,284,1857,293"/>
+<area shape="poly" id="edge59_Node000030_Node000030" title=" " alt="" coords="1727,254,1713,250,1683,248,1656,250,1641,255,1638,260,1645,270,1640,268,1633,261,1638,251,1655,245,1683,243,1714,245,1732,255"/>
+<area shape="poly" id="edge63_Node000031_Node000007" title=" " alt="" coords="397,402,374,416,314,457,268,496,264,492,310,453,372,411,401,399"/>
+<area shape="poly" id="edge62_Node000031_Node000013" title=" " alt="" coords="356,396,267,421,220,438,176,461,145,484,117,511,79,559,74,557,113,508,141,480,173,456,218,434,265,416,360,393"/>
+<area shape="poly" id="edge65_Node000032_Node000011" title=" " alt="" coords="2150,293,2093,351,2041,393,2011,405,1985,411,1936,413,1890,417,1867,426,1843,443,1831,457,1824,471,1821,501,1816,532,1808,547,1795,561,1755,582,1699,599,1632,612,1557,622,1402,633,1266,637,1265,632,1402,628,1557,616,1631,607,1698,594,1753,577,1791,557,1804,544,1811,530,1815,501,1819,470,1826,454,1839,439,1865,421,1889,412,1936,407,1984,406,2010,400,2038,388,2089,347,2145,295"/>
+<area shape="poly" id="edge72_Node000032_Node000029" title=" " alt="" coords="2081,281,2011,292,2010,287,2086,280"/>
+<area shape="rect" id="Node000033" href="$classgnss_1_1_live_engine.html#ae203f46925e24180226abf965caa9db4" title="Searches the samples from 0.2 s before the newest for the GPS or Galileo satellites that have no chan..." alt="" coords="1846,144,2034,171"/>
+<area shape="poly" id="edge66_Node000032_Node000033" title=" " alt="" coords="2140,246,2094,216,2038,185,2008,174,2008,169,2040,180,2097,211,2145,247"/>
+<area shape="rect" id="Node000034" href="$classgnss_1_1_live_engine.html#a3b89a9cae3dfb93769062c632d1ad1c5" title="Searches the samples from 0.2 s before the newest for GLONASS satellites, and queues those found that..." alt="" coords="1856,195,2024,237"/>
+<area shape="poly" id="edge69_Node000032_Node000034" title=" " alt="" coords="2094,252,2025,238,2025,233,2099,252"/>
+<area shape="poly" id="edge67_Node000033_Node000002" title=" " alt="" coords="1851,141,1755,123,1754,118,1856,140"/>
+<area shape="poly" id="edge68_Node000033_Node000003" title=" " alt="" coords="1829,163,1508,181,1507,176,1834,162"/>
+<area shape="poly" id="edge70_Node000034_Node000002" title=" " alt="" coords="1854,189,1840,185,1769,153,1711,123,1711,118,1771,148,1842,180,1859,189"/>
+<area shape="poly" id="edge71_Node000034_Node000003" title=" " alt="" coords="1838,210,1508,191,1507,186,1843,209"/>
+<area shape="poly" id="edge77_Node000035_Node000035" title=" " alt="" coords="2207,818,2196,814,2172,812,2150,814,2138,819,2136,824,2141,834,2136,832,2130,825,2135,815,2149,809,2173,807,2198,809,2213,819"/>
+<area shape="rect" id="Node000036" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="1889,859,1991,885"/>
+<area shape="poly" id="edge75_Node000035_Node000036" title=" " alt="" coords="2107,854,1992,869,1992,864,2102,854"/>
+<area shape="poly" id="edge76_Node000036_Node000036" title=" " alt="" coords="1979,843,1967,840,1940,837,1916,839,1902,844,1899,849,1906,859,1901,857,1894,850,1899,840,1915,834,1940,832,1968,835,1984,844"/>
 </map>

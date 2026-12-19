@@ -151,6 +151,12 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
     <addaction name="separator"/>
     <addaction name="actionStop"/>
    </widget>
+   <widget class="QMenu" name="menuGnss">
+    <property name="title"><string>&amp;GNSS</string></property>
+    <addaction name="actionUseGps"/>
+    <addaction name="actionUseGalileo"/>
+    <addaction name="actionUseGlonass"/>
+   </widget>
    <widget class="QMenu" name="menuView">
     <property name="title"><string>&amp;View</string></property>
    </widget>
@@ -171,6 +177,7 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuRun"/>
+   <addaction name="menuGnss"/>
    <addaction name="menuView"/>
    <addaction name="menuHelp"/>
   </widget>
@@ -272,6 +279,21 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
    <property name="enabled"><bool>false</bool></property>
    <property name="text"><string>Stop</string></property>
    <property name="shortcut"><string>Ctrl+.</string></property>
+  </action>
+  <action name="actionUseGps">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>&amp;GPS L1 C/A</string></property>
+   <property name="statusTip"><string>Search for, track and solve with GPS satellites</string></property>
+  </action>
+  <action name="actionUseGalileo">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>G&amp;alileo E1</string></property>
+   <property name="statusTip"><string>Search for, track and solve with Galileo satellites (needs about 4 MS/s or more)</string></property>
+  </action>
+  <action name="actionUseGlonass">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>GL&amp;ONASS L1OF (1602 MHz, on its own)</string></property>
+   <property name="statusTip"><string>For a recording centred on the GLONASS band near 1602 MHz, which holds no GPS or Galileo signals</string></property>
   </action>
   <action name="actionAlgorithms">
    <property name="text"><string>How it works (algorithms)</string></property>

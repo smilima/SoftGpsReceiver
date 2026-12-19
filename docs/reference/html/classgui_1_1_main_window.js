@@ -28,6 +28,8 @@ var classgui_1_1_main_window =
     [ "leaveLive", "classgui_1_1_main_window.html#a656e05a8e237e04d8b073a6fd271f487", null ],
     [ "updatePageAccess", "classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398", null ],
     [ "openHelp", "classgui_1_1_main_window.html#aa32090a3457deda044cf2e36d1dad32a", null ],
+    [ "applySettings", "classgui_1_1_main_window.html#a726aa46c2031b30497584ec7ac87d83e", null ],
+    [ "onSystemChosen", "classgui_1_1_main_window.html#ab2b10cbfcf2d5bc38f9f0fb50f5e71a8", null ],
     [ "pageAt", "classgui_1_1_main_window.html#ad96636a01474946368b80a477bd1feaa", null ],
     [ "showPage", "classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23", null ],
     [ "ui", "classgui_1_1_main_window.html#a8682deb203079f8f3f5d5df705e60703", null ],

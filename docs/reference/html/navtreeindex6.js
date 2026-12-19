@@ -1,5 +1,9 @@
 var NAVTREEINDEX6 =
 {
+"classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0":[1,0,8,16,7],
+"classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0":[2,0,5,12,7],
+"classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[1,0,8,16,12],
+"classgui_1_1_plot_widget.html#a9d4988b58e3c4865058a8dfe28bcf3ce":[2,0,5,12,12],
 "classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f":[1,0,8,16,37],
 "classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f":[2,0,5,12,37],
 "classgui_1_1_plot_widget.html#a9e97311e8611b7146b393fd086bedc80":[1,0,8,16,32],
@@ -245,9 +249,5 @@ var NAVTREEINDEX6 =
 "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html":[1,0,8,0,0],
 "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html":[2,0,5,0,0],
 "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html#ada58604e30882b8bac636c75aa30e0e7":[1,0,8,0,0,0],
-"classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html#ada58604e30882b8bac636c75aa30e0e7":[2,0,5,0,0,0],
-"dir_0dd01b3bf874b0acb78a5dbe6abe37ce.html":[3,0,2,0],
-"dir_41274267adb041e5b0e799fbb7320b93.html":[3,0,2,1],
-"dir_49e56c817e5e54854c35e136979f97ca.html":[3,0,0],
-"dir_59425e443f801f1f2fd8bbe4959a3ccf.html":[3,0,2]
+"classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html#ada58604e30882b8bac636c75aa30e0e7":[2,0,5,0,0,0]
 };

@@ -1,5 +1,9 @@
 var NAVTREEINDEX15 =
 {
+"structgnss_1_1_tracking_channel.html#a0c53d52923a7ac3cc7fe4cd56f904f27":[2,0,4,60,12],
+"structgnss_1_1_tracking_channel.html#a0dca8095fca3d1480417d0a374247b7b":[1,0,7,70,2],
+"structgnss_1_1_tracking_channel.html#a0dca8095fca3d1480417d0a374247b7b":[2,0,4,60,2],
+"structgnss_1_1_tracking_channel.html#a0e0e8130ba0947d503a0936933c24a67":[1,0,7,70,45],
 "structgnss_1_1_tracking_channel.html#a0e0e8130ba0947d503a0936933c24a67":[2,0,4,60,45],
 "structgnss_1_1_tracking_channel.html#a0edbf427b6c97a4c15a701ad0d5ea746":[1,0,7,70,31],
 "structgnss_1_1_tracking_channel.html#a0edbf427b6c97a4c15a701ad0d5ea746":[2,0,4,60,31],
@@ -245,9 +249,5 @@ var NAVTREEINDEX15 =
 "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#a5ff0f8114ad4e6c414a5b39b4dd8b3a8":[2,0,4,3,1,0],
 "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#a909cdb3e90925bee8fbb5a7bb14000ed":[1,0,7,9,1,1],
 "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#a909cdb3e90925bee8fbb5a7bb14000ed":[2,0,4,3,1,1],
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#ae79ad554ebb2425173e53fe34da8d07b":[1,0,7,9,1,4],
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#ae79ad554ebb2425173e53fe34da8d07b":[2,0,4,3,1,4],
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html":[1,0,7,9,2],
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html":[2,0,4,3,2],
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a0e00f4b10808366853147e548c536b49":[1,0,7,9,2,1]
+"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html#ae79ad554ebb2425173e53fe34da8d07b":[1,0,7,9,1,4]
 };

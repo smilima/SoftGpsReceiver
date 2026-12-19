@@ -77,8 +77,12 @@ The sampling frequency, IF and sample format come from the file name (`fs38_192`
 contains `2bit`). You can
 change them in *File > Settings*, along with every acquisition, tracking-loop and navigation parameter.
 
-*File > Settings* also selects **GPS + Galileo**, **GPS only** or **Galileo only**. Searching for Galileo adds several
-seconds to acquisition, so choose GPS only for a recording made before Galileo was operating.
+The **GNSS** menu ticks the systems searched for: *GPS L1 C/A*, *Galileo E1* or both (the same choice as
+*Constellations* in *File > Settings*). Untick Galileo for a recording that holds only GPS, such as one from a GPS
+simulator or one made before Galileo was operating: searching for Galileo adds several seconds to acquisition.
+*GLONASS L1OF* goes on its own, as its recordings are centred on another frequency (see [GLONASS](#glonass)), so
+ticking it unticks the others, and the last system ticked cannot be unticked. The choice is saved, and changing it
+clears the results. The menu is disabled while a run goes on.
 
 Galileo satellites are named E and a number, such as E24, while GPS satellites go by their PRN. The Overview, Live and
 Acquisition tables have a *System* column, and the bar charts continue from the GPS PRNs into E01 to E36. On the sky plots
@@ -86,8 +90,9 @@ GPS satellites are circles, Galileo satellites squares and GLONASS satellites tr
 
 ### GLONASS
 
-GLONASS L1OF is supported for recordings on its own band, near 1602 MHz, as *GLONASS only*: a file with `glonass` in its
-name selects this by itself, and its IF is that of frequency channel 0. Satellites are named by channel, such as R-3.
+GLONASS L1OF is supported for recordings on its own band, near 1602 MHz, as *GLONASS only* (*GNSS > GLONASS L1OF*): a
+file with `glonass` in its name selects this by itself, and its IF is that of frequency channel 0. Satellites are
+named by channel, such as R-3.
 `tests/gen_glonass.cpp` (built with `-DGNSS_BUILD_TESTS=ON`) writes a simulated recording of made-up satellites.
 This has only been tested on simulated signals, and the code and message layout still need checking against a real
 recording. Times in a GLONASS solution are GLONASS seconds of the day, and GLONASS cannot yet be combined with GPS in one fix.

@@ -219,6 +219,9 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     connect(ui->actionExportKml, &QAction::triggered, ui->positionPage, &PositionPage::exportKml);
     connect(ui->actionAbout, &QAction::triggered, this, &MainWindow::onAbout);
     connect(ui->actionCodeReference, &QAction::triggered, this, &MainWindow::onCodeReference);
+    // GNSS menu: triggered comes only from the user, not from updateActions() setting the ticks
+    for (QAction* a : {ui->actionUseGps, ui->actionUseGalileo, ui->actionUseGlonass})
+        connect(a, &QAction::triggered, this, [this, a] { onSystemChosen(a); });
     // Every page of the help file has an item in the Help menu, which opens it there. The page is kept as the
     // action's data, where test_gui checks that none of the help file's contents is missing from the menu.
     const std::pair<QAction*, const char*> helpPages[] = {
@@ -348,7 +351,52 @@ void MainWindow::onSettings()
     if (worker_ || liveMode()) return;
     SettingsDialog dlg(rx_.settings, this);
     if (dlg.exec() != QDialog::Accepted) return;
-    const ReceiverSettings ns = dlg.settings();
+    applySettings(dlg.settings(), tr("Settings changed: %1").arg(dlg.settings().summary()));
+}
+
+void MainWindow::onSystemChosen(QAction* item)
+{
+    if (worker_ || liveMode()) return;
+    bool gps = ui->actionUseGps->isChecked();
+    bool galileo = ui->actionUseGalileo->isChecked();
+    bool glonass = ui->actionUseGlonass->isChecked();
+    // A GLONASS recording is centred on its own band, near 1602 MHz, so GLONASS is searched for alone: ticking it
+    // clears GPS and Galileo, and ticking either of those clears GLONASS
+    if (item->isChecked()) {
+        if (item == ui->actionUseGlonass) gps = galileo = false;
+        else glonass = false;
+    }
+    Constellations chosen;
+    QString name;
+    if (glonass) {
+        chosen = Constellations::GlonassOnly;
+        name = tr("GLONASS only");
+    } else if (gps && galileo) {
+        chosen = Constellations::GpsGalileo;
+        name = tr("GPS and Galileo");
+    } else if (gps) {
+        chosen = Constellations::GpsOnly;
+        name = tr("GPS only");
+    } else if (galileo) {
+        chosen = Constellations::GalileoOnly;
+        name = tr("Galileo only");
+    } else {
+        // The last system was unticked: one must stay, so updateActions() ticks it again
+        onLog(tr("At least one system must be searched for: %1 stays on").arg(item->text().remove(QLatin1Char('&'))));
+        updateActions();
+        return;
+    }
+    if (chosen == rx_.settings.constellations) {
+        updateActions();
+        return;
+    }
+    ReceiverSettings ns = rx_.settings;
+    ns.constellations = chosen;
+    applySettings(ns, tr("Searching for %1").arg(name));
+}
+
+void MainWindow::applySettings(const ReceiverSettings& ns, const QString& change)
+{
     // The sample format and the bytes skipped at the start change how the recording is read, so it is opened again.
     // A live stream left open by a radio run is not a file and is never reopened.
     const bool reopen = rx_.source.isOpen() && !rx_.source.isLive() && (ns.format != rx_.settings.format || ns.skipBytes != rx_.settings.skipBytes);
@@ -363,7 +411,7 @@ void MainWindow::onSettings()
         rx_.resetResults();
     }
     setReadableStage(Receiver::StageNone);
-    onLog(tr("Settings changed: %1 - results cleared").arg(rx_.settings.summary()));
+    onLog(tr("%1 - results cleared").arg(change));
     refreshPages(-1);
     updateActions();
 }
@@ -590,6 +638,13 @@ void MainWindow::updateActions()
     ui->actionDecode->setEnabled(!busy && open);
     ui->actionSolve->setEnabled(!busy && open);
     ui->actionStop->setEnabled(busy);
+    // The GNSS menu ticks the systems the settings search for, which may change only while nothing runs. Opening a
+    // recording can change them (Receiver::openFile() gives one named "glonass" GLONASS only), so they are read back
+    // here every time.
+    ui->actionUseGps->setChecked(rx_.settings.useGps());
+    ui->actionUseGalileo->setChecked(rx_.settings.useGalileo());
+    ui->actionUseGlonass->setChecked(rx_.settings.useGlonass());
+    for (QAction* a : {ui->actionUseGps, ui->actionUseGalileo, ui->actionUseGlonass}) a->setEnabled(!busy);
     // The Position page exports the solutions; only when they are complete and nothing replaces them
     const bool solved = !busy && readableStage() >= Receiver::StageSolved;
     ui->actionExportCsv->setEnabled(solved);

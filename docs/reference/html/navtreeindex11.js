@@ -1,5 +1,9 @@
 var NAVTREEINDEX11 =
 {
+"structgnss_1_1_geodetic.html#a9551611c177c80d7b7cc75a6c579891e":[2,0,4,21,1],
+"structgnss_1_1_geodetic.html#aefde4c004ef2accde95f19c576ac4ffd":[1,0,7,31,2],
+"structgnss_1_1_geodetic.html#aefde4c004ef2accde95f19c576ac4ffd":[2,0,4,21,2],
+"structgnss_1_1_global_nav_data.html":[1,0,7,32],
 "structgnss_1_1_global_nav_data.html":[2,0,4,22],
 "structgnss_1_1_global_nav_data.html#a288c1d441cc66463f3c5b2302ac000af":[1,0,7,32,9],
 "structgnss_1_1_global_nav_data.html#a288c1d441cc66463f3c5b2302ac000af":[2,0,4,22,9],
@@ -245,9 +249,5 @@ var NAVTREEINDEX11 =
 "structgnss_1_1_live_settings.html#a35258b7a03883c9fad4ab00a1b65ae00":[2,0,4,35,21],
 "structgnss_1_1_live_settings.html#a3a95625be47041135681d4fcf4662b10":[1,0,7,45,20],
 "structgnss_1_1_live_settings.html#a3a95625be47041135681d4fcf4662b10":[2,0,4,35,20],
-"structgnss_1_1_live_settings.html#a49f4c990f5fcd8160940d8a1b72be408":[1,0,7,45,26],
-"structgnss_1_1_live_settings.html#a49f4c990f5fcd8160940d8a1b72be408":[2,0,4,35,26],
-"structgnss_1_1_live_settings.html#a50bc449ae5cf5eda1dd776b41efca6e3":[1,0,7,45,7],
-"structgnss_1_1_live_settings.html#a50bc449ae5cf5eda1dd776b41efca6e3":[2,0,4,35,7],
-"structgnss_1_1_live_settings.html#a5d42ffeac927f805be7334e98467209e":[1,0,7,45,25]
+"structgnss_1_1_live_settings.html#a49f4c990f5fcd8160940d8a1b72be408":[1,0,7,45,26]
 };

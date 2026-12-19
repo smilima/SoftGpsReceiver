@@ -19,6 +19,7 @@
 /// - testWindowFits(): the main window can shrink to a 1280 x 720 screen, and every page scrolls inside its tab.
 /// - testHelpMenu(): every page of the help file has an item in the Help menu, and every item opens one; Help > Code
 ///   reference finds the documentation generated from the code.
+/// - testGnssMenu(): the GNSS menu's ticks choose the systems searched for, with GLONASS on its own.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -26,8 +27,8 @@
 /// - testBatch(): processes the recording, closes it, and checks that the window is as fresh, the memory and the file
 ///   are released, a second run gives identical fixes, and settings changed with nothing open bring nothing back.
 /// - testNextStart(): a program started after a close opens nothing, while a first start still finds a recording.
-/// - testReplay(): replays the recording live until a fix; checks the read-only pages, Freeze Pages, Stop Live, the
-///   reserved processor, and closing after the run.
+/// - testReplay(): replays the recording live until a fix; checks the read-only pages, the disabled GNSS menu, Freeze
+///   Pages, Stop Live, the reserved processor, and closing after the run.
 /// - testStream(): with uhd.dll (the fake_uhd build) and iq.bin, streams from the stand-in USRP and closes after it.
 ///
 /// Inputs: `<file.bin>` a recording whose name gives its sampling frequency and IF (ReceiverSettings::parseFileName())
@@ -500,6 +501,8 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(w.openFile(path), QStringLiteral("opened the recording"));
     action(w, "actionStartLive")->trigger();
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off while live"));
+    check(!action(w, "actionUseGps")->isEnabled() && !action(w, "actionUseGlonass")->isEnabled(),
+          QStringLiteral("the GNSS menu is off while live"));
     // The Freeze Pages button sits in the window's freeze panel; the channel table and Stop button on the Live page
     auto* freeze = w.findChild<QPushButton*>(QStringLiteral("freezeButton"));
     QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
@@ -802,6 +805,50 @@ void testHelpMenu()
           QStringLiteral("the code reference is found (%1)").arg(index.isEmpty() ? QStringLiteral("nowhere") : index));
 }
 
+/// Tests the GNSS menu, whose ticks choose the systems searched for.
+///
+/// Starts from the default, GPS and Galileo. Unticking Galileo must leave GPS only; ticking GLONASS must untick GPS
+/// (GLONASS goes alone, its recordings being centred on its own band); ticking Galileo must untick GLONASS; unticking
+/// the last system must be refused; and ticking GPS must give GPS and Galileo again. After each click the ticks must
+/// match the saved settings, which a window reads at its start. Ends at the default, which the later tests expect.
+/// @note Defined outside the anonymous namespace; it needs no recording.
+void testGnssMenu()
+{
+    note(QStringLiteral("The GNSS menu"));
+    MainWindow w;
+    QAction* gps = action(w, "actionUseGps");
+    QAction* galileo = action(w, "actionUseGalileo");
+    QAction* glonass = action(w, "actionUseGlonass");
+    if (!gps || !galileo || !glonass) {
+        check(false, QStringLiteral("the GNSS menu has GPS, Galileo and GLONASS"));
+        return;
+    }
+    // Systems as three letters, "GE-" for GPS and Galileo: as ticked, and as the saved settings search for them
+    const auto code = [](bool g, bool e, bool r) {
+        return QString(QLatin1Char(g ? 'G' : '-')) + QLatin1Char(e ? 'E' : '-') + QLatin1Char(r ? 'R' : '-');
+    };
+    const auto ticked = [&] { return code(gps->isChecked(), galileo->isChecked(), glonass->isChecked()); };
+    const auto saved = [&] {
+        QSettings qs;
+        ReceiverSettings s;
+        s.load(qs);
+        return code(s.useGps(), s.useGalileo(), s.useGlonass());
+    };
+    // Clicks an item; then the ticks and the saved settings must both be as expected
+    const auto click = [&](QAction* item, const QString& what, const QString& expected) {
+        item->trigger();
+        check(ticked() == expected && saved() == expected,
+              QStringLiteral("%1 (ticked %2, saved %3)").arg(what, ticked(), saved()));
+    };
+    check(ticked() == QLatin1String("GE-") && gps->isEnabled(),
+          QStringLiteral("GPS and Galileo are ticked at first (ticked %1)").arg(ticked()));
+    click(galileo, QStringLiteral("unticking Galileo leaves GPS only"), QStringLiteral("G--"));
+    click(glonass, QStringLiteral("ticking GLONASS unticks GPS"), QStringLiteral("--R"));
+    click(galileo, QStringLiteral("ticking Galileo unticks GLONASS"), QStringLiteral("-E-"));
+    click(galileo, QStringLiteral("unticking the last system is refused"), QStringLiteral("-E-"));
+    click(gps, QStringLiteral("ticking GPS gives GPS and Galileo"), QStringLiteral("GE-"));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -852,6 +899,7 @@ int main(int argc, char** argv)
     testGalileoLabels();
     testWindowFits();
     testHelpMenu();
+    testGnssMenu();
     testCoreReservation();
 
     if (argc >= 2) {

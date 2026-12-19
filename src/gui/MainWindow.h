@@ -17,6 +17,7 @@
 #include <QList>
 #include <QMainWindow>
 
+class QAction;
 class QLabel;
 class QProgressBar;
 class QThread;
@@ -33,7 +34,8 @@ class PageBase;
 ///
 /// The widgets come from MainWindow.ui: the menus and the toolbar (Open, Close, Settings, Run all, 1 Acquire, 2 Track,
 /// 3 Decode, 4 Solve, Live, Stop), the tab widget `pages` with one page per tab, the Freeze Pages panel above it
-/// (shown only in live mode), the processing log in the dock `logDock` and the status bar.
+/// (shown only in live mode), the processing log in the dock `logDock` and the status bar. The GNSS menu's ticks
+/// choose the systems searched for (onSystemChosen()).
 ///
 /// **Batch run** (a whole recording, stage by stage). A Run action calls startRun(), which invalidates the stages to
 /// compute and starts a worker QThread that calls Receiver::runAcquisition(), runTracking(), runNavigation() or
@@ -120,11 +122,8 @@ private slots:
     /// results, empties every page and saves an empty `lastFile`, so the next start opens nothing.
     /// Triggered by File > Close. Ignored while a batch or live run goes on.
     void closeRecording();
-    /// Shows the settings dialog (File > Settings, or Settings on the Live page) and applies the result.
-    ///
-    /// On OK the settings are taken and saved at once. If the sample format or the bytes to skip changed for an open
-    /// recording, the file is opened again (they change how it is read); otherwise the results, which no longer match
-    /// the settings, are cleared. Ignored while a batch or live run goes on.
+    /// Shows the settings dialog (File > Settings, or Settings on the Live page) and, on OK, applies the result with
+    /// applySettings(). Ignored while a batch or live run goes on.
     void onSettings();
     /// Shows the About box (Help > About).
     void onAbout();
@@ -194,7 +193,8 @@ private:
     void refreshPages(int stage);
     /// Enables the menu and toolbar actions to suit the state: nothing that changes the receiver while a batch or live
     /// run goes on, the batch stages only with a recording open (not a live stream), Stop only while something runs
-    /// and the exports only with a position solution. Also updates the page access (updatePageAccess()).
+    /// and the exports only with a position solution. Ticks the GNSS menu's items to match the settings and enables
+    /// them only while nothing runs. Also updates the page access (updatePageAccess()).
     void updateActions();
     /// Refreshes only the page on the current tab and shows how long that took in the status bar. In live mode only
     /// the page on view follows the snapshots; another page is refreshed when its tab is chosen.
@@ -212,6 +212,23 @@ private:
     /// data.
     /// @param topic Page inside the help file, e.g. "index.html".
     void openHelp(const QString& topic);
+    /// Takes new receiver settings: saves them at once and clears the results, which no longer match them.
+    ///
+    /// If the sample format or the bytes to skip changed for an open recording, the file is opened again (they change
+    /// how it is read). Logs the change, refreshes every page and updates the actions (and so the GNSS menu).
+    /// Called by onSettings() and onSystemChosen(), never while a batch or live run goes on.
+    /// @param ns The new settings.
+    /// @param change What changed, for the log, which adds " - results cleared".
+    void applySettings(const gnss::ReceiverSettings& ns, const QString& change);
+    /// Applies a click on an item of the GNSS menu (GPS L1 C/A, Galileo E1, GLONASS L1OF), which ticks or unticks it.
+    ///
+    /// The ticks map onto ReceiverSettings::constellations: GPS, Galileo or both, or GLONASS alone, since a GLONASS
+    /// recording is centred on its own band. So ticking GLONASS unticks GPS and Galileo, and ticking either of those
+    /// unticks GLONASS. Unticking the last system is refused (it is ticked again and the log says why). A choice that
+    /// differs from the settings goes through applySettings(). Ignored while a batch or live run goes on, when the
+    /// items are disabled anyway.
+    /// @param item The item clicked, already ticked or unticked by the click.
+    void onSystemChosen(QAction* item);
     /// Returns the page on a tab. Each page sits in a scroll area of its own (see the constructor), so the tab's
     /// widget is the scroll area and the page is inside it.
     /// @param tab Index of the tab in `pages`.
