@@ -331,6 +331,14 @@ void TrackingPage::computeShape()
     if (!readable(Receiver::StageTracked) || ci < 0 || ci >= int(rx_->trk.size())) return;
     // ---- the epoch (ms) and the averaging (ms) converted to tracking entries of periodMs each
     const TrackingChannel& t = rx_->trk[size_t(ci)];
+    // A channel without entries (a live channel just adopted, or one whose tracking failed) has no epoch to show;
+    // clamping to 0 .. numMs - 1 would then be undefined and the reads below would run off the arrays
+    if (t.numMs <= 0) {
+        ui->shapePlot->clear();
+        ui->shapeTable->beginFill(0);
+        ui->shapeTable->endFill();
+        return;
+    }
     const int ms = std::clamp(ui->shapeMsSpin->value() / t.periodMs, 0, t.numMs - 1);   // tracking index
     const int avg = std::max(1, ui->avgSpin->value() / t.periodMs);
     // ---- re-correlate the samples of those entries with "Correlators" replicas spread over +/- span chips; this
