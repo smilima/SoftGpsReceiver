@@ -1,0 +1,55 @@
+// Flow of the GUI program's main() (src/main.cpp) and the MainWindow constructor it runs.
+// Rendered to gui_main.svg by docs/overview/render.cmd (Graphviz dot).
+digraph gui_main {
+    graph [fontname="Helvetica,Arial,sans-serif", fontsize=12, rankdir=TB, nodesep=0.3, ranksep=0.32, newrank=true,
+           label="SoftGpsReceiver: main() and MainWindow construction", labelloc=t];
+    node  [fontname="Helvetica,Arial,sans-serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#e8f0fe",
+           color="#4a6fa5", penwidth=1];
+    edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
+
+    start   [label="main(argc, argv)", shape=oval, fillcolor="#d2e3fc"];
+    app     [label="QApplication app\nset organisation, application name and version\nFusion style, window icon"];
+    args    [label="Parse the arguments\n[recording.bin] [--screenshots dir] [--live seconds] [--usrp]"];
+    shots1  [label="--screenshots given?", shape=diamond, style=filled, fillcolor="#fff8c5", color="#a08a00"];
+    font    [label="app.setFont(Segoe UI, 9)\n(the same font on every machine)"];
+    ctor    [label="MainWindow w\n(constructor, right)", fillcolor="#d2e3fc"];
+    shots2  [label="screenshot mode?", shape=diamond, style=filled, fillcolor="#fff8c5", color="#a08a00"];
+    sresize [label="w.resize(1700, 1050)\nw.show()"];
+    usrp    [label="--usrp?", shape=diamond, style=filled, fillcolor="#fff8c5", color="#a08a00"];
+    sopen   [label="w.openInitialFile(recording)"];
+    capture [label="w.captureScreenshots(dir, liveSeconds, usrp)\nrun all stages (or a live run), grab every page\nand sub-tab to PNG"];
+    ret0    [label="return 0", shape=oval, fillcolor="#d2e3fc"];
+    show    [label="w.show()"];
+    open    [label="w.openInitialFile(recording)\ncommand-line file, else the last file,\nelse a large *.bin near the program"];
+    exec    [label="app.exec()\nGUI event loop: menu and toolbar actions,\nworker and live signals\n(see the MainWindow event graph)", fillcolor="#d2e3fc"];
+    close   [label="MainWindow::closeEvent\nLiveEngine::stop, cancel and wait for the worker,\nsave geometry, dock state and settings"];
+    ret     [label="return exit code", shape=oval, fillcolor="#d2e3fc"];
+
+    start -> app -> args -> shots1;
+    shots1 -> font [label="yes"];
+    shots1 -> ctor [label="no"];
+    font -> ctor -> shots2;
+    shots2 -> sresize [label="yes"];
+    sresize -> usrp;
+    usrp -> sopen [label="no"];
+    usrp -> capture [label="yes"];
+    sopen -> capture -> ret0;
+    shots2 -> show [label="no"];
+    show -> open -> exec;
+    exec -> close [label="window closed"];
+    close -> ret;
+
+    subgraph cluster_ctor {
+        label="MainWindow::MainWindow()"; fontsize=11; style="rounded,dashed"; color="#4a6fa5";
+        c1 [label="ui->setupUi(this)\nforms from MainWindow.ui and every page's .ui"];
+        c2 [label="Put every tab page in its own QScrollArea\n(the window can shrink below a page's size)"];
+        c3 [label="PageBase::setReceiver(&rx_) on each page"];
+        c4 [label="Toolbar icons, status-bar progress panel\n(Overall and stage bars)"];
+        c5 [label="Connect actions: Open, Close, Settings, Run all,\n1 Acquire .. 4 Solve, Live, Stop, Freeze Pages, Refresh every"];
+        c6 [label="Connect Receiver signals (logMessage, progressChanged,\nstageCompleted) and LiveEngine signals (logMessage,\nsnapshotReady, finished), all queued to this thread"];
+        c7 [label="Load ReceiverSettings from QSettings\nrestoreGeometry / restoreState (first start: fit the screen)"];
+        c8 [label="updateActions(), refreshPages(-1)"];
+        c1 -> c2 -> c3 -> c4 -> c5 -> c6 -> c7 -> c8;
+    }
+    ctor -> c1 [style=dashed, arrowhead=none, color="#4a6fa5"];
+}

@@ -1,3 +1,11 @@
+/// @file CaCode.cpp
+/// @brief Implements CaCode: the G1 and G2 shift registers of IS-GPS-200, the C/A code by both the tap and the delay
+/// method, and the Table 3-Ia code phase assignments.
+///
+/// Registers are modelled as arrays indexed 1..10 like the stages of the ICD's figure (index 0 is unused). Each clock
+/// outputs stage 10, shifts every stage one place up and feeds the exclusive-or of the polynomial's stages into
+/// stage 1.
+
 #include "CaCode.h"
 #include "Constants.h"
 
@@ -5,6 +13,8 @@
 
 namespace gnss {
 
+/// IS-GPS-200 Table 3-Ia for PRN 1..32: PRN, G2 phase-selector taps, G2 delay (chips), and the first ten chips.
+/// The last column is written as C++ octal literals (leading 0), so the digits read exactly as in the ICD.
 static const CaCodeInfo kTable[CaCode::kMaxPrn] = {
     { 1, 2, 6,   5, 01440}, { 2, 3, 7,   6, 01620}, { 3, 4, 8,   7, 01710}, { 4, 5, 9,   8, 01744},
     { 5, 1, 9,  17, 01133}, { 6, 2,10,  18, 01455}, { 7, 1, 8, 139, 01131}, { 8, 2, 9, 140, 01454},
@@ -55,11 +65,14 @@ std::vector<uint8_t> CaCode::g2Sequence()
 std::vector<uint8_t> CaCode::bits(int prn)
 {
     const CaCodeInfo& ci = info(prn);
+    // Both registers start from all ones at the first chip of the code period
     uint8_t g1[11], g2[11];
     for (int i = 1; i <= 10; ++i) { g1[i] = 1; g2[i] = 1; }
     std::vector<uint8_t> out(kCaCodeLength);
     for (int i = 0; i < kCaCodeLength; ++i) {
+        // C/A = G1 output xor G2i, where G2i is the xor of the PRN's two selected G2 stages
         out[i] = g1[10] ^ (g2[ci.tap1] ^ g2[ci.tap2]);
+        // Clock both registers with their own feedback polynomials (as in g1Sequence and g2Sequence)
         const uint8_t f1 = g1[3] ^ g1[10];
         const uint8_t f2 = g2[2] ^ g2[3] ^ g2[6] ^ g2[8] ^ g2[9] ^ g2[10];
         for (int j = 10; j > 1; --j) { g1[j] = g1[j - 1]; g2[j] = g2[j - 1]; }
@@ -75,6 +88,7 @@ std::vector<uint8_t> CaCode::bitsByDelay(int prn)
     const auto g1 = g1Sequence();
     const auto g2 = g2Sequence();
     std::vector<uint8_t> out(kCaCodeLength);
+    // C/A(i) = G1(i) xor G2(i - delay), indices modulo 1023; adding 2 x 1023 keeps the index positive
     for (int i = 0; i < kCaCodeLength; ++i)
         out[i] = g1[i] ^ g2[(i - ci.g2Delay + 1023 * 2) % kCaCodeLength];
     return out;
@@ -97,6 +111,7 @@ int CaCode::firstTenChipsOctal(const std::vector<uint8_t>& b)
 
 std::vector<int> CaCode::circularCorrelation(const std::vector<int8_t>& a, const std::vector<int8_t>& b)
 {
+    // Direct O(n^2) sum: about a million multiply-adds for n = 1023
     const int n = int(a.size());
     std::vector<int> r(n, 0);
     for (int lag = 0; lag < n; ++lag) {

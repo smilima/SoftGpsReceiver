@@ -1,0 +1,35 @@
+<map id="gui::LivePage::LivePage" name="gui::LivePage::LivePage">
+<area shape="rect" id="Node000001" title="Builds the form, sets the table columns and plot axes and connects the buttons and the channel table." alt="" coords="5,131,168,157"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="46,131,39,122,44,112,60,106,87,104,115,107,132,115,126,117,114,112,86,109,61,111,48,116,45,121,51,130"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_page_base.html#aba361a76825159f5ea78598bdd104362" title="Creates the page; the subclass builds its form (setupUi) in its own constructor." alt="" coords="237,5,412,32"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="100,128,148,85,180,62,214,42,234,36,229,39,217,46,183,66,151,89,103,132"/>
+<area shape="rect" id="Node000003" href="$namespacegui.html#a3fba99ab6e81361189ffb23d7cd5c1a8" title="Tick text of such a chart: the PRN for GPS, &quot;E05&quot; for Galileo, &quot;R&#45;3&quot; for GLONASS, nothing in the gaps..." alt="" coords="267,80,382,107"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="152,128,253,107,249,110,154,133"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_live_page.html#a457cfd95869ac167ebdc6f57cb8d2c10" title="Emitted in the GUI thread when the user clicks &quot;Live settings...&quot;; MainWindow opens the settings dial..." alt="" coords="216,131,433,157"/>
+<area shape="poly" id="edge19_Node000001_Node000010" title=" " alt="" coords="167,141,202,143,197,145,169,147"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_live_page.html#a1eb0e8e1d80fe288174ac48cebe47a53" title="Emitted in the GUI thread when the user clicks &quot;Start live&quot;; MainWindow::startLive() starts the LiveE..." alt="" coords="226,181,423,208"/>
+<area shape="poly" id="edge20_Node000001_Node000011" title=" " alt="" coords="153,155,246,176,241,179,153,161"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_live_page.html#ae7f8a2d229b36d8376cc4326422ff9bd" title="Emitted in the GUI thread when the user clicks &quot;Stop&quot;; MainWindow::stopLive() stops the LiveEngine." alt="" coords="226,232,422,259"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="107,155,156,187,217,218,239,227,233,227,215,222,154,191,106,160"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="288,79,282,71,286,62,301,55,324,53,350,56,365,65,359,65,348,61,324,59,302,61,290,65,287,71,293,80"/>
+<area shape="rect" id="Node000004" href="$namespacegnss.html#af309fe427aa46c3b66f96ad0d8c26ba9" title="Returns the satellite id of a GLONASS frequency channel (&#45;7..+6 gives 201..214)." alt="" coords="481,43,594,69"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="381,81,468,68,463,69,383,86"/>
+<area shape="rect" id="Node000005" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="482,117,593,144"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="382,101,470,118,464,119,382,106"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="511,41,506,34,510,24,520,18,538,16,556,19,567,28,562,27,554,24,538,21,522,23,514,28,512,33,516,43"/>
+<area shape="poly" id="edge12_Node000005_Node000005" title=" " alt="" coords="511,116,506,109,510,99,520,93,538,91,556,93,567,102,562,102,554,98,538,96,522,98,514,102,512,108,516,118"/>
+<area shape="rect" id="Node000006" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="807,43,914,69"/>
+<area shape="poly" id="edge8_Node000005_Node000006" title=" " alt="" coords="561,114,598,95,642,79,718,63,794,58,789,59,719,68,643,84,600,100,563,119"/>
+<area shape="rect" id="Node000007" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="803,192,918,219"/>
+<area shape="poly" id="edge10_Node000005_Node000007" title=" " alt="" coords="593,141,643,153,791,189,786,190,642,159,593,147"/>
+<area shape="rect" id="Node000008" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="642,117,738,144"/>
+<area shape="poly" id="edge13_Node000005_Node000008" title=" " alt="" coords="593,128,629,130,624,131,594,133"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="831,41,826,34,830,24,842,18,861,16,881,19,894,28,888,27,880,24,861,21,843,23,834,28,832,33,836,43"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="831,190,826,183,830,174,842,168,861,165,881,168,894,177,888,176,880,173,861,171,843,173,834,177,832,183,836,193"/>
+<area shape="poly" id="edge16_Node000008_Node000006" title=" " alt="" coords="714,114,785,79,799,76,804,74,787,84,716,119"/>
+<area shape="poly" id="edge17_Node000008_Node000007" title=" " alt="" coords="723,142,817,186,812,185,722,147"/>
+<area shape="poly" id="edge18_Node000008_Node000008" title=" " alt="" coords="663,116,659,109,662,99,673,93,690,91,709,93,720,103,714,102,707,98,690,96,674,98,666,102,664,108,668,118"/>
+<area shape="rect" id="Node000009" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="786,117,936,144"/>
+<area shape="poly" id="edge14_Node000008_Node000009" title=" " alt="" coords="738,128,773,130,767,131,738,133"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="831,116,826,109,830,99,842,93,861,91,881,93,894,103,888,102,880,98,861,96,843,98,834,103,832,108,836,118"/>
+</map>

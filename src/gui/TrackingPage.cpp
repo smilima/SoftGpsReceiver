@@ -1,3 +1,11 @@
+/// @file TrackingPage.cpp
+/// @brief Implementation of the Tracking tab.
+///
+/// The page only draws what the tracking loops recorded in each TrackingChannel, one entry per code period, except
+/// the "Correlator shape" tab: computeShape() calls Tracking::correlationShape(), which reads the samples of the chosen
+/// epochs again and correlates them with replicas at many offsets around the prompt, using the NCO state stored during
+/// tracking. The summary statistics leave out the pull-in, i.e. the entries before ReceiverSettings::bitSyncStartMs.
+
 #include "TrackingPage.h"
 #include "ui_TrackingPage.h"
 #include "DataTable.h"
@@ -14,21 +22,30 @@ namespace gui {
 TrackingPage::TrackingPage(QWidget* parent) : PageBase(parent), ui(new Ui::TrackingPage)
 {
     ui->setupUi(this);
+    // The phase lock indicator lies within -1..1: fixed axes just beyond that
     ui->pliPlot->setFixedYRange(-1.05, 1.1);
     ui->allPliPlot->setFixedYRange(-1.05, 1.1);
+    // Correlator tab: the plot gets four times the width of its table
     ui->shapeSplitter->setStretchFactor(0, 4);
     ui->shapeSplitter->setStretchFactor(1, 1);
+    // The "Channel detail" plots against time since tracking start (all but the I/Q scatter)
     timePlots_ = {ui->promptPlot, ui->eplPlot, ui->pllPlot, ui->dopplerPlot, ui->fllPlot, ui->dllPlot,
                   ui->codePlot, ui->cn0Plot, ui->pliPlot, ui->adrPlot, ui->driftPlot};
     linkPlots();
 
+    // Correlator shape values: replica offset (chips, + = early), mean |R|, and I and Q sign-normalised to the prompt
     ui->shapeTable->setColumns({tr("Offset (chips)"), tr("|R|"), tr("I"), tr("Q")});
+    // Channel summary: start sample = first sample tracked; initial freq = carrier NCO frequency at the start (Hz),
+    // the Doppler columns that minus the IF; Doppler rate = mean slope after pull-in; C/N0 in dB-Hz; RMS errors from
+    // the PLL and DLL discriminators
     ui->summaryTable->setColumns({tr("Channel"), tr("PRN"), tr("Status"), tr("Start sample"), tr("ms tracked"),
                                   tr("Initial freq (Hz)"), tr("Initial Doppler (Hz)"), tr("Final Doppler (Hz)"),
                                   tr("Doppler rate (Hz/s)"), tr("Mean C/N0"), tr("Min C/N0"), tr("Phase lock %"),
                                   tr("RMS PLL error (deg)"), tr("RMS DLL error (chips)"), tr("Processing time (s)")});
     ui->loopTable->setColumns({tr("Loop"), tr("Parameter"), tr("Value"), tr("Comment")});
 
+    // ---- correlator tab: compute when asked, when the epoch slider is let go and when an epoch has been typed (the
+    // form ties slider and spin box together). A new channel limits the epoch to its length in ms
     connect(ui->computeButton, &QPushButton::clicked, this, &TrackingPage::computeShape);
     connect(ui->shapeMsSlider, &QSlider::sliderReleased, this, &TrackingPage::computeShape);
     connect(ui->shapeMsSpin, &QSpinBox::editingFinished, this, &TrackingPage::computeShape);
@@ -38,6 +55,7 @@ TrackingPage::TrackingPage(QWidget* parent) : PageBase(parent), ui(new Ui::Track
         ui->shapeMsSlider->setRange(0, std::max(0, n - 1));
         ui->shapeMsSpin->setRange(0, std::max(0, n - 1));
     });
+    // ---- a double-click on a summary row (its key is the channel index) shows that channel in "Channel detail"
     connect(ui->summaryTable, &QTableWidget::cellDoubleClicked, this, [this](int r, int) {
         const QVariant k = ui->summaryTable->keyOfRow(r);
         if (!k.isValid()) return;
@@ -64,6 +82,7 @@ void TrackingPage::linkPlots()
 {
     for (PlotWidget* p : timePlots_) {
         connect(p, &PlotWidget::xViewChanged, this, [this, p](double a, double b) {
+            // syncing_ keeps the other plots' changes from being passed on again
             if (!ui->linkCheck->isChecked() || syncing_) return;
             syncing_ = true;
             for (PlotWidget* q : timePlots_)
@@ -75,6 +94,7 @@ void TrackingPage::linkPlots()
 
 void TrackingPage::refresh()
 {
+    // ---- refill both channel selectors without triggering their slots, then select the same channel again
     QComboBox* cc = ui->channelCombo;
     QComboBox* sc = ui->shapeChannelCombo;
     const int keep = cc->currentIndex();
@@ -94,6 +114,8 @@ void TrackingPage::refresh()
         const int same = cc->findText(keepName);          // channels come and go on a live stream
         cc->setCurrentIndex(same >= 0 ? same : std::clamp(keep, 0, cc->count() - 1));
         sc->setCurrentIndex(cc->currentIndex());
+        // Epoch range of the correlator tab: the channel's length in ms. The default epoch is 5 s in (past the
+        // pull-in), or during a live run 500 ms before the end, whose samples the sample buffer still holds
         const TrackingChannel& shapeCh = rx_->trk[size_t(sc->currentIndex())];
         const int n = shapeCh.numMs * shapeCh.periodMs;
         ui->shapeMsSlider->setRange(0, std::max(0, n - 1));
@@ -101,6 +123,7 @@ void TrackingPage::refresh()
         if (liveMode()) ui->shapeMsSpin->setValue(std::max(0, n - 500));   // recent samples are the ones still held
         else if (ui->shapeMsSpin->value() == 0) ui->shapeMsSpin->setValue(std::min(n - 1, 5000));
     }
+    // ---- redraw every tab
     showChannel();
     fillAllChannels();
     fillSummary();
@@ -130,10 +153,12 @@ void TrackingPage::showChannel()
     if (!t.valid) return;
     const ReceiverSettings& s = rx_->settings;
     const int n = t.numMs;
+    // Time axis: entry k at k code periods since tracking start, in seconds
     const QVector<double> x = range(n, t.periodMs * 1e-3);
     const QColor cI(31, 119, 180), cQ(214, 39, 40), cG(44, 160, 44), cP(148, 103, 189), cO(255, 127, 14);
 
-    // constellation
+    // ---- constellation: prompt I against Q per entry, leaving out the first "skip" entries (the pull-in). Locked to
+    // the carrier, the points form two clusters on the I axis, one per data bit sign
     const int skip = std::min(n, ui->skipSpin->value());
     QVector<double> ix, qy;
     ix.reserve(n - skip);
@@ -146,9 +171,11 @@ void TrackingPage::showChannel()
     iq->setTitle(tr("Prompt (I, Q) scatter, %1 (%2 points)").arg(satName(t.prn)).arg(ix.size()));
     iq->autoScale();
 
+    // ---- prompt correlator outputs: once the PLL is locked the navigation bits show in I and Q stays near zero
     ui->promptPlot->addSeries(tr("I_P"), x, toQ(t.IP), PlotWidget::Lines, cI, 1.0);
     ui->promptPlot->addSeries(tr("Q_P"), x, toQ(t.QP), PlotWidget::Lines, cQ, 1.0);
 
+    // ---- early, prompt and late envelopes sqrt(I^2 + Q^2): balanced E and L mean the code is aligned
     QVector<double> e(n), p(n), l(n);
     for (int k = 0; k < n; ++k) {
         e[k] = std::hypot(t.IE[size_t(k)], t.QE[size_t(k)]);
@@ -159,6 +186,8 @@ void TrackingPage::showChannel()
     ui->eplPlot->addSeries(tr("|E|"), x, e, PlotWidget::Lines, cI, 1.0);
     ui->eplPlot->addSeries(tr("|L|"), x, l, PlotWidget::Lines, cQ, 1.0);
 
+    // ---- carrier loop: Costas discriminator (rad), Doppler = carrier NCO frequency minus the satellite's carrier IF
+    // (Hz), FLL discriminator (Hz); a vertical line where the FLL assist of the pull-in ends (fllAssistMs)
     const double fllOff = s.fllAssistMs * 1e-3;
     ui->pllPlot->addSeries(tr("raw"), x, toQ(t.pllDisc), PlotWidget::Lines, cP, 1.0);
     ui->pllPlot->addVLine(fllOff, cO, tr("FLL assist off"));
@@ -166,18 +195,25 @@ void TrackingPage::showChannel()
     ui->dopplerPlot->addVLine(fllOff, cO, tr("FLL off"));
     ui->fllPlot->addSeries(tr("FLL error"), x, toQ(t.fllDisc), PlotWidget::Lines, cO, 1.0);
     ui->fllPlot->addVLine(fllOff, cP, tr("assist off"));
+    // ---- code loop: DLL discriminator (chips), code NCO frequency minus the nominal 1.023 Mchip/s and the DLL loop
+    // filter output (both chips/s)
     ui->dllPlot->addSeries(tr("raw"), x, toQ(t.dllDisc), PlotWidget::Lines, cG, 1.0);
     ui->codePlot->addSeries(tr("code freq - 1.023 MHz"), x, toQ(t.codeFreq, 1.0, -kCaChipRate), PlotWidget::Lines, cI, 1.2);
     ui->codePlot->addSeries(tr("DLL filter output"), x, toQ(t.codeNco), PlotWidget::Lines, cO, 1.0);
+    // ---- C/N0 (dB-Hz) with the minimum a channel needs to be used in a fix (ReceiverSettings::minCn0)
     ui->cn0Plot->addSeries(tr("C/N0"), x, toQ(t.cn0), PlotWidget::Lines, cG, 1.2);
     ui->cn0Plot->addHLine(s.minCn0, cQ, tr("min for navigation"));
+    // ---- phase lock indicator and the 0/1 lock flag; the tracker sets the flag when the PLI exceeds 0.6
     ui->pliPlot->addSeries(tr("PLI"), x, toQ(t.pli), PlotWidget::Lines, cP, 1.0);
     ui->pliPlot->addSeries(tr("lock flag"), x, toQ(t.lock), PlotWidget::Steps, cO, 1.0);
     ui->pliPlot->addHLine(0.6, cQ, tr("lock threshold"));
     ui->pliPlot->autoScale();
+    // ---- accumulated Doppler: carrier phase relative to the IF (cycles)
     ui->adrPlot->addSeries(tr("ADR"), x, toQ(t.adr), PlotWidget::Lines, cI, 1.2);
+    // ---- code epoch drift: where each prompt code epoch fell, against a clock that counts exactly one code period
+    // of samples per entry, converted to chips (samples / samples per chip). This is the integrated code Doppler
     QVector<double> dr(n);
-    const double spms = s.samplingFreq / 1000.0, spc = s.samplingFreq / kCaChipRate;
+    const double spms = s.samplingFreq / 1000.0, spc = s.samplingFreq / kCaChipRate;   // samples per ms, per chip
     for (int k = 0; k < n; ++k) dr[k] = (t.codeEpochSample[size_t(k)] - t.codeEpochSample[0] - k * t.periodMs * spms) / spc;
     ui->driftPlot->addSeries(tr("code epoch drift"), x, dr, PlotWidget::Lines, cG, 1.2);
 }
@@ -186,6 +222,7 @@ void TrackingPage::fillAllChannels()
 {
     for (PlotWidget* p : {ui->allCn0Plot, ui->allDopplerPlot, ui->allPliPlot, ui->allDllPlot}) p->clear();
     if (!readable(Receiver::StageTracked)) return;
+    // One line per valid channel, coloured by channel index and named after its satellite
     for (size_t i = 0; i < rx_->trk.size(); ++i) {
         const TrackingChannel& t = rx_->trk[i];
         if (!t.valid) continue;
@@ -195,6 +232,7 @@ void TrackingPage::fillAllChannels()
         ui->allCn0Plot->addSeries(name, x, toQ(t.cn0), PlotWidget::Lines, c, 1.2);
         ui->allDopplerPlot->addSeries(name, x, toQ(t.carrFreq, 1.0, -rx_->settings.carrierIf(t.prn)), PlotWidget::Lines, c, 1.2);
         ui->allPliPlot->addSeries(name, x, toQ(t.pli), PlotWidget::Lines, c, 1.0);
+        // DLL discriminator averaged over consecutive blocks of 100 entries, plotted at each block's centre
         QVector<double> bx, by;
         for (int k = 0; k + 100 <= t.numMs; k += 100) {
             double a = 0;
@@ -217,6 +255,7 @@ void TrackingPage::fillSummary()
     loop->endFill();
     if (!readable(Receiver::StageTracked) || rx_->trk.empty()) return;
     const ReceiverSettings& s = rx_->settings;
+    // ---- channel summary, one row per channel; the key is the channel's index in Receiver::trk
     sum->beginFill(int(rx_->trk.size()));
     for (int i = 0; i < int(rx_->trk.size()); ++i) {
         const TrackingChannel& t = rx_->trk[size_t(i)];
@@ -229,6 +268,8 @@ void TrackingPage::fillSummary()
         sum->setNum(i, 5, t.initCarrFreq, 2);
         sum->setNum(i, 6, t.initCarrFreq - s.carrierIf(t.prn), 2);
         sum->setNum(i, 7, t.finalDoppler, 2);
+        // Statistics over the entries from bitSyncStartMs on (the pull-in left out). The Doppler rate is the slope
+        // of the carrier frequency from there to the end, given at least one second of it
         const int from = std::min(t.numMs - 1, std::max(0, s.bitSyncStartMs / t.periodMs));
         double rate = 0, mn = 1e9, ep = 0, ed = 0;
         int cnt = 0;
@@ -241,14 +282,18 @@ void TrackingPage::fillSummary()
         }
         sum->setNum(i, 8, rate, 3);
         sum->setNum(i, 9, t.meanCn0, 1);
-        sum->setNum(i, 10, cnt ? mn : NAN, 1);
+        sum->setNum(i, 10, cnt ? mn : NAN, 1);   // NAN shows as an empty cell
         sum->setNum(i, 11, t.lockFraction * 100, 1, t.lockFraction > 0.9 ? goodColor() : badColor());
+        // RMS of the discriminator outputs: PLL phase error converted from rad to degrees, DLL error in chips
         sum->setNum(i, 12, cnt ? std::sqrt(ep / cnt) * 180 / kPi : NAN, 2);
         sum->setNum(i, 13, cnt ? std::sqrt(ed / cnt) : NAN, 4);
         sum->setNum(i, 14, t.elapsedSec, 2);
     }
     sum->endFill();
 
+    // ---- loop filter design: the settings and the coefficients ChannelTracker derived from them, which are the
+    // same for every channel, so the first channel's are shown. T, Bn * T and the early/late offset are the GPS C/A
+    // values (Galileo E1 integrates 4 ms and uses its own early/late offset, ReceiverSettings::galDllSpacing)
     const TrackingChannel& t0 = rx_->trk.front();
     loop->beginFill(0);
     auto row = [&](const QString& a, const QString& b, double v, const QString& c) {
@@ -284,9 +329,20 @@ void TrackingPage::computeShape()
 {
     const int ci = ui->shapeChannelCombo->currentIndex();
     if (!readable(Receiver::StageTracked) || ci < 0 || ci >= int(rx_->trk.size())) return;
+    // ---- the epoch (ms) and the averaging (ms) converted to tracking entries of periodMs each
     const TrackingChannel& t = rx_->trk[size_t(ci)];
+    // A channel without entries (a live channel just adopted, or one whose tracking failed) has no epoch to show;
+    // clamping to 0 .. numMs - 1 would then be undefined and the reads below would run off the arrays
+    if (t.numMs <= 0) {
+        ui->shapePlot->clear();
+        ui->shapeTable->beginFill(0);
+        ui->shapeTable->endFill();
+        return;
+    }
     const int ms = std::clamp(ui->shapeMsSpin->value() / t.periodMs, 0, t.numMs - 1);   // tracking index
     const int avg = std::max(1, ui->avgSpin->value() / t.periodMs);
+    // ---- re-correlate the samples of those entries with "Correlators" replicas spread over +/- span chips; this
+    // reads the input synchronously (no busy cursor during a live run, where it runs on every refresh)
     if (!liveMode()) QApplication::setOverrideCursor(Qt::WaitCursor);
     const auto pts = Tracking::correlationShape(rx_->source, rx_->settings, t, ms, ui->spanSpin->value(), ui->tapsSpin->value(), avg);
     if (!liveMode()) QApplication::restoreOverrideCursor();
@@ -307,6 +363,8 @@ void TrackingPage::computeShape()
     sp->addSeries(tr("|R| (non-coherent mean)"), x, m, PlotWidget::LinesPoints, QColor(31, 119, 180), 1.5);
     sp->addSeries(tr("I (sign-normalised)"), x, ii, PlotWidget::Lines, QColor(44, 160, 44), 1.0);
     sp->addSeries(tr("Q"), x, qq, PlotWidget::Lines, QColor(214, 39, 40), 1.0);
+    // ---- the tracking loop's own early, prompt and late magnitudes over the same entries, drawn at -d (late), 0 and
+    // +d (early), d being the early/late offset of that system
     const int last = std::min(t.numMs, ms + avg);
     double e = 0, p = 0, l = 0;
     for (int k = ms; k < last; ++k) {
@@ -321,6 +379,7 @@ void TrackingPage::computeShape()
     sp->addVLine(0, QColor(127, 127, 127), tr("prompt"), Qt::DotLine);
     sp->setTitle(tr("%1 correlation function at t = %2 s (averaged over %3 ms)").arg(satName(t.prn))
                      .arg(ms * t.periodMs * 1e-3, 0, 'f', 3).arg(cnt * t.periodMs));
+    // ---- the NCO state of the first entry used, as stored during tracking
     ui->shapeInfoLabel->setText(tr("Carrier %1 Hz, code %2 chips/s, code phase at block start %3 chips, carrier phase %4 cycles, "
                                    "block of %5 samples starting at sample %6. The asymmetry |E| - |L| drives the DLL; "
                                    "the rounded peak reflects the front-end bandwidth.")

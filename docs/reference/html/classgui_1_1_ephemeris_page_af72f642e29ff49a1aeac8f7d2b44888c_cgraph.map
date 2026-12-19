@@ -1,0 +1,36 @@
+<map id="gui::EphemerisPage::fillHealth" name="gui::EphemerisPage::fillHealth">
+<area shape="rect" id="Node000001" title="Fills healthTable with the health of every GPS PRN 1..32 from all sources that have been received." alt="" coords="5,272,144,315"/>
+<area shape="rect" id="Node000002" href="$namespacegui.html#a52ab3c2e3c087d9f0a685251eb4912fb" title="Background colour marking something bad (pale red), mostly in table cells." alt="" coords="224,29,322,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,271,91,228,114,173,146,116,166,89,190,66,212,54,208,59,193,70,170,93,150,118,118,175,96,230,84,272"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_data_table.html#acb995a5a9ac8108e5010d04c79df6ace" title="Starts filling the table: switches sorting off (so that rows do not move while their cells are set),..." alt="" coords="193,80,354,107"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="82,271,98,237,121,195,152,153,190,117,200,112,197,116,193,121,156,156,126,198,103,239,87,273"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b" title="Ends filling: optionally fits the columns to their contents, and switches sorting back on,..." alt="" coords="198,131,349,157"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="88,270,130,219,159,191,190,167,203,162,199,166,193,172,162,195,134,222,93,273"/>
+<area shape="rect" id="Node000005" href="$namespacegui.html#ac9e988cf6cc3bb5d6f57b4f6cfc0cf26" title="Background colour marking something good (pale green), mostly in table cells." alt="" coords="221,205,326,232"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="123,269,191,242,213,236,209,239,193,246,126,273"/>
+<area shape="rect" id="Node000006" href="$namespacegnss_1_1nav.html#aff21b6db3cddbfd59de84bcd48f43eee" title="Returns the meaning of a 6&#45;bit SV health word (subframe 1, subframe 4/5 page 25): the MSB summarises ..." alt="" coords="197,280,350,307"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="143,291,183,292,179,295,145,296"/>
+<area shape="rect" id="Node000008" href="$namespacegnss_1_1nav.html#a567dd1a1c3990e533753f6b01c9ed864" title="Returns the meaning of an 8&#45;bit almanac SV health word: 3 bits NAV data health, 5 bits signal compone..." alt="" coords="197,355,350,381"/>
+<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="133,313,224,347,219,350,134,318"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_data_table.html#a3696f3e3b3ae3828e574207700e75a94" title="Sets a cell to a number with a fixed number of decimals (&quot;&#45;&quot; if not finite), right&#45;aligned and sorted..." alt="" coords="194,405,353,432"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="96,312,139,353,193,391,206,399,201,400,190,396,136,357,96,318"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_data_table.html#a1beb1f06e4828093473fd39af64f45df" title="Sets the text of a cell, creating the cell if needed." alt="" coords="195,456,352,483"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="87,313,130,377,159,412,193,442,202,449,197,449,190,446,155,416,125,381,86,318"/>
+<area shape="rect" id="Node000013" href="$namespacegnss_1_1nav.html#a55f4dd5927b3bf2fb4a2b808501b4868" title="Returns the meaning of a 4&#45;bit A&#45;S flag and SV configuration code (subframe 4 page 25): A&#45;S on or off..." alt="" coords="192,531,355,557"/>
+<area shape="poly" id="edge20_Node000001_Node000013" title=" " alt="" coords="85,312,126,398,157,447,194,493,232,523,226,523,190,497,152,450,121,400,83,318"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="239,29,233,21,238,11,251,5,273,3,297,5,311,13,306,15,296,10,273,8,253,10,241,15,239,20,244,29"/>
+<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="239,205,233,197,238,187,251,181,273,179,297,181,311,189,306,191,296,186,273,184,253,186,241,191,239,196,244,205"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="239,279,233,271,238,262,251,255,273,253,297,256,311,264,306,265,296,261,273,259,253,261,241,265,239,271,244,280"/>
+<area shape="rect" id="Node000007" href="$namespacegnss_1_1nav.html#a479e6d7fe95624d6079dce24ebfadeb8" title="Returns the meaning of a 5&#45;bit signal component health code (IS&#45;GPS&#45;200 Table 20&#45;VIII)." alt="" coords="410,280,594,307"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="350,291,398,292,393,294,351,296"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="463,279,457,271,461,261,477,255,502,253,530,256,546,265,540,265,528,261,502,259,478,261,465,265,462,271,468,280"/>
+<area shape="poly" id="edge15_Node000008_Node000007" title=" " alt="" coords="306,352,402,316,431,310,426,312,404,321,309,357"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="239,354,233,346,238,336,251,330,273,328,297,331,311,339,306,340,296,336,273,333,253,335,241,340,239,345,244,355"/>
+<area shape="rect" id="Node000009" href="$namespacegnss_1_1nav.html#a30ee729499dcaed901caced3970c389a" title="Returns the meaning of a 3&#45;bit NAV data health indication (IS&#45;GPS&#45;200 Table 20&#45;VII)." alt="" coords="403,355,601,381"/>
+<area shape="poly" id="edge13_Node000008_Node000009" title=" " alt="" coords="350,365,390,367,385,369,351,371"/>
+<area shape="poly" id="edge14_Node000009_Node000009" title=" " alt="" coords="463,354,457,346,461,336,477,330,502,328,530,331,546,340,540,340,528,336,502,333,478,335,465,340,462,345,468,355"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113" title="Returns the cell at (r, c), creating it (as a cell that sorts numbers by value) if it does not exist ..." alt="" coords="430,431,575,457"/>
+<area shape="poly" id="edge17_Node000010_Node000011" title=" " alt="" coords="353,425,417,434,411,435,353,430"/>
+<area shape="poly" id="edge19_Node000012_Node000011" title=" " alt="" coords="351,458,417,453,412,454,352,463"/>
+<area shape="poly" id="edge21_Node000013_Node000013" title=" " alt="" coords="239,529,233,522,238,512,251,506,273,504,297,507,311,516,306,515,296,512,273,509,253,511,241,516,239,521,244,531"/>
+</map>

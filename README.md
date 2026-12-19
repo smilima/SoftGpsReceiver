@@ -132,8 +132,11 @@ tab: tick a group's title to show them. The group of the chosen live source open
   samples stay at the right time and the loops coast across it. Adding `recv_buff_size=50000000` to the device address
   can help, and so can using a lower sample rate.
 * **Examining a page:** while a live run updates the pages, their tables, plots and other controls are switched off so
-  that nothing changes under the mouse. Tick *Freeze pages*, above the tabs, to stop the display and use them; the
-  receiver keeps running. A plot you zoom keeps its zoom after you untick it; double-click it while frozen to release it.
+  that nothing changes under the mouse. Press the green *Freeze Pages* button, above the tabs during a live run, to
+  stop the display and use them: it turns red and reads *Pages Freezed*, and the receiver keeps running. Press it again
+  to let the pages follow. A plot you zoom keeps its zoom after that; double-click it while frozen to release it.
+  *Stop Live*, beside it, ends the run like *Stop*. *Refresh every* sets how often the pages and the position update,
+  at once; it is the same setting as *Update every* in *Settings > Live*.
 * **Recording:** tick *Record the samples to disk* in *Settings > Live* (20 MB/s at 5 MS/s). The file name starts
   with the radio and carries the rate, IF and format, such as `hackrf-20261105-102314-fs2_500000-if0_000000-int16iq.bin`,
   so *File > Open* processes it later like any recording.
@@ -478,6 +481,12 @@ and the fields of an I/NAV word:
 
 ## Code structure
 
+For a reviewer, [docs/overview/overview.md](docs/overview/overview.md) shows how the program fits together, with flow
+graphs from `main()` down through the GUI, the processing stages and the live receiver's threads. The reference
+documentation, built from the comments in the code with a call graph and a caller graph for every function, is in
+[docs/reference/html/index.html](docs/reference/html/index.html): open it in a browser. After changing the code,
+`cmake --build <build dir> --target docs` (needs Doxygen and Graphviz) rebuilds it.
+
 ```
 src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   Settings           parameters, file-name parsing, persistence
@@ -496,12 +505,15 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   LiveInput          sample sources for it: UhdInput (USRP through the UHD C API), HackRfInput (HackRF One through
                      libhackrf), SmInput (SM200), TcpInput (GPSSim's stream), ReplayInput (a file at its real rate)
   LiveRing           sample ring buffer between the radio thread and everything that reads samples
+  CoreReservation    keeps live mode's threads off one processor, so the window stays responsive (Windows)
   GalileoCodes       E1-B and E1-C primary codes (memory codes, from a table)
   GalileoNav         I/NAV: page sync, deinterleaver, Viterbi decoder, CRC-24Q, word fields, ephemeris
 src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, DataTable)
 src/cli/             command-line front end
 tests/               decoder test against the worked example in the Galileo ICD (option GNSS_BUILD_TESTS)
 docs/help/          the help file, including how the receiver works
+docs/overview/       software overview and its flow graphs (Graphviz .dot sources, rendered .svg)
+docs/Doxyfile        settings for the reference documentation (target docs)
 resources/           application icon (make_icon.py regenerates the .ico)
 ```
 

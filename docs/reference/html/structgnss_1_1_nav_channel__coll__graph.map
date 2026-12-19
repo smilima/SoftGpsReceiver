@@ -1,0 +1,37 @@
+<map id="gnss::NavChannel" name="gnss::NavChannel">
+<area shape="rect" id="Node000001" title="The navigation data decoded from one tracking channel, for any system." alt="" coords="815,305,945,331"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="504,22,641,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="656,26,691,28,727,34,762,46,793,65,819,92,839,124,854,158,865,193,878,258,881,306,876,303,872,259,860,194,849,160,834,126,815,96,790,70,760,51,726,39,691,33,657,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="506,77,639,103"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="654,91,735,101,769,109,793,120,814,140,832,164,858,216,873,267,879,306,875,303,868,268,853,218,828,167,810,144,790,124,768,114,734,106,655,97"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="500,131,646,158"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="661,147,738,156,770,164,793,173,825,203,850,239,867,275,877,305,872,303,862,277,845,242,821,207,790,178,768,169,737,162,662,152"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="512,234,633,261"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="649,259,792,290,836,304,830,304,791,295,649,264"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="507,285,638,327"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="653,312,680,314,817,319,812,320,680,319,654,318"/>
+<area shape="rect" id="Node000007" href="$structgnss_1_1_subframe.html" title="One GPS LNAV subframe: 300 bits (6 s) of ten words, starting with the TLM preamble." alt="" coords="254,285,367,311"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="382,298,509,303,504,305,383,303"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="5,207,137,250"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="151,247,217,265,271,283,266,285,216,270,152,252"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="12,274,130,317"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="144,294,255,296,251,299,146,299"/>
+<area shape="rect" id="Node000010" href="$structgnss_1_1_nav_word.html" title="One 30&#45;bit word of a GPS LNAV subframe: 24 data bits and 6 parity bits (IS&#45;GPS&#45;200 Table 20&#45;XIV)." alt="" coords="15,341,127,367"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="141,340,216,324,269,311,264,314,217,329,143,345"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="507,351,638,394"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="653,366,721,359,791,346,842,333,847,331,792,351,722,364,654,371"/>
+<area shape="rect" id="Node000012" href="$structgnss_1_1_inav_word.html" title="One Galileo I/NAV word: the payload of an even and odd page part." alt="" coords="254,387,366,414"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="381,391,509,379,504,381,382,396"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="5,391,137,434"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="151,408,217,405,256,404,251,406,217,410,153,413"/>
+<area shape="rect" id="Node000014" href="$structgnss_1_1_ephemeris.html" title="The broadcast ephemeris and clock of one satellite: Keplerian elements with harmonic corrections (IS&#45;..." alt="" coords="513,418,632,445"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="647,426,718,415,755,405,790,392,813,378,834,362,865,333,870,331,837,366,816,383,793,397,757,410,720,421,648,431"/>
+<area shape="rect" id="Node000015" href="$structgnss_1_1_glonass_ephemeris.html" title="GLONASS immediate data: a state vector instead of Keplerian elements, in the PZ&#45;90 frame (metres and ..." alt="" coords="489,469,656,495"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="671,484,733,475,762,466,790,452,821,425,844,391,861,358,872,333,876,330,866,360,849,394,825,428,793,456,764,471,734,481,672,490"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="507,519,638,562"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="654,547,688,546,724,541,759,531,790,513,811,494,828,471,853,419,868,369,875,334,879,330,873,370,858,421,833,474,815,498,793,518,761,536,725,546,689,551,654,552"/>
+<area shape="rect" id="Node000017" href="$structgnss_1_1_glonass_string.html" title="One received GLONASS string, whether or not it passed its check. bits is indexed by ICD bit number,..." alt="" coords="241,527,380,554"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="396,538,509,541,504,541,396,543"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="5,519,137,562"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="152,538,243,540,238,541,152,543"/>
+</map>

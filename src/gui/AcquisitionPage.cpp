@@ -1,3 +1,11 @@
+/// @file AcquisitionPage.cpp
+/// @brief Implementation of the Acquisition tab.
+///
+/// refresh() draws the overview of the search from AcquisitionOutput: metric and C/N0 bars per satellite, the results
+/// table (one row per AcqResult) and the search parameters. showPrn() draws the diagnostics kept in one AcqResult: the
+/// max-pooled correlation surface, the full-resolution code-phase slice at the peak Doppler bin, the Doppler slice at
+/// the peak code phase, and the spectrum of the fine frequency search.
+
 #include "AcquisitionPage.h"
 #include "ui_AcquisitionPage.h"
 #include "DataTable.h"
@@ -14,22 +22,31 @@ namespace gui {
 AcquisitionPage::AcquisitionPage(QWidget* parent) : PageBase(parent), ui(new Ui::AcquisitionPage)
 {
     ui->setupUi(this);
+    // Top: bar charts 2 : results table 3 in width. Overall: top part 2 : satellite diagnostics 5 in height
     ui->topSplitter->setStretchFactor(0, 2);
     ui->topSplitter->setStretchFactor(1, 3);
     ui->mainSplitter->setStretchFactor(0, 2);
     ui->mainSplitter->setStretchFactor(1, 5);
+    // Results: metric = peak / second peak; peak, second peak and noise mean are correlation powers (arbitrary
+    // units); code phase = where the code starts within its period; coarse freq = IF + Doppler bin; fine correction =
+    // fine - coarse; carrier freq = fine frequency; Doppler = carrier - nominal IF; code Doppler = Doppler / 1540
     ui->resultsTable->setColumns({tr("PRN"), tr("System"), tr("Acquired"), tr("Metric"), tr("Peak"), tr("2nd peak"), tr("Noise mean"),
                                   tr("C/N0 (dB-Hz)"), tr("Code phase (samples)"), tr("Code phase (chips)"), tr("Coarse freq (Hz)"),
                                   tr("Fine correction (Hz)"), tr("Carrier freq (Hz)"), tr("Doppler (Hz)"), tr("Code Doppler (chips/s)")});
     ui->paramsTable->setColumns({tr("Parameter"), tr("Value")});
+    // Bars sit at satAxis() positions; the ticks name the satellites
     ui->metricPlot->setXTickText(satAxisText);
     ui->cn0Plot->setXTickText(satAxisText);
+    // A click on a bar chart passes the x position, rounded, on as the satellite id. That is the PRN for GPS; Galileo
+    // and GLONASS bars sit at other positions (see satAxis())
     connect(ui->metricPlot, &PlotWidget::clicked, this, [this](double x, double) { selectPrn(int(std::lround(x))); });
     connect(ui->cn0Plot, &PlotWidget::clicked, this, [this](double x, double) { selectPrn(int(std::lround(x))); });
+    // A click on a results row shows that satellite (its id is the row's key)
     connect(ui->resultsTable, &QTableWidget::cellClicked, this, [this](int r, int) {
         const QVariant k = ui->resultsTable->keyOfRow(r);
         if (k.isValid()) showPrn(k.toInt());
     });
+    // Switching the code-phase axis between chips and samples redraws the selected satellite
     connect(ui->chipsAxisCheck, &QCheckBox::toggled, this, [this] { showPrn(prn_); });
 }
 
@@ -47,6 +64,7 @@ void AcquisitionPage::refresh()
     PlotWidget* fine_ = ui->finePlot;
     DataTable* table_ = ui->resultsTable;
     DataTable* params_ = ui->paramsTable;
+    // ---- start empty, and stay so until acquisition results are readable
     metric_->clear();
     cn0_->clear();
     table_->beginFill(0);
@@ -58,12 +76,15 @@ void AcquisitionPage::refresh()
     const AcquisitionOutput& a = rx_->acq;
     const ReceiverSettings& s = rx_->settings;
 
+    // ---- bar charts: metric and C/N0 of every satellite searched, acquired (p, c) and not acquired (n, u) apart
     QVector<double> px, py, nx, ny, cx, cy, ux, uy;
     for (const auto& r : a.results) {
         const double sx = satAxis(r.prn);
         if (r.acquired) { px << sx; py << r.metric; cx << sx; cy << r.cn0; }
         else { nx << sx; ny << r.metric; ux << sx; uy << r.cn0; }
     }
+    // Metric (peak / second peak) with the detection threshold; GPS PRNs 1..32 left of the dotted line at 34,
+    // Galileo E01.. from 36 on
     metric_->addSeries(tr("acquired"), px, py, PlotWidget::Bars, QColor(44, 160, 44));
     metric_->addSeries(tr("not acquired"), nx, ny, PlotWidget::Bars, QColor(160, 160, 160));
     metric_->series(0).barWidth = metric_->series(1).barWidth = 0.7;
@@ -72,12 +93,15 @@ void AcquisitionPage::refresh()
         for (PlotWidget* p : {metric_, cn0_}) p->addVLine(34, QColor(127, 127, 127), tr("Galileo from here"), Qt::DotLine);
     metric_->setYIncludesZero(true);
     metric_->autoScale();
+    // C/N0 (dB-Hz) estimated from the correlation peak, on a fixed 25..60 dB-Hz scale. For a satellite not acquired
+    // it only measures the noise
     cn0_->addSeries(tr("acquired"), cx, cy, PlotWidget::Bars, QColor(31, 119, 180));
     cn0_->addSeries(tr("not acquired (noise)"), ux, uy, PlotWidget::Bars, QColor(190, 190, 190));
     cn0_->series(0).barWidth = cn0_->series(1).barWidth = 0.7;
     cn0_->setFixedYRange(25, 60);
     cn0_->autoScale();
 
+    // ---- results table, one row per satellite searched; the first four columns are green for an acquired one
     table_->beginFill(int(a.results.size()));
     for (int i = 0; i < int(a.results.size()); ++i) {
         const AcqResult& r = a.results[size_t(i)];
@@ -97,10 +121,12 @@ void AcquisitionPage::refresh()
         table_->setNum(i, 11, r.fineDelta, 2);
         table_->setNum(i, 12, r.fineFreq, 2);
         table_->setNum(i, 13, r.doppler, 2);
+        // Code Doppler from the carrier Doppler: 1540 L1 carrier cycles per chip (GPS C/A and Galileo E1)
         table_->setNum(i, 14, r.doppler / kCarrierToCode, 4);
     }
     table_->endFill();
 
+    // ---- search parameters, one row() per line; the GPS rows describe the C/A search, the Galileo row the E1 search
     params_->beginFill(0);
     auto row = [&](const QString& k, const QString& v) {
         const int r = params_->rowCount();
@@ -113,7 +139,9 @@ void AcquisitionPage::refresh()
     if (s.useGps()) {
         row(tr("Coherent integration"), tr("1 ms (%1 samples)").arg(a.samplesPerCode));
         row(tr("Non-coherent blocks"), QString::number(a.nonCoherent));
+        // The transform length is one code period; other than a power of two it runs on a larger internal FFT
         row(tr("FFT length / internal"), tr("%1 / %2 (Bluestein for non-power-of-2)").arg(a.fftSize).arg(a.fftInternalSize));
+        // Doppler of the first and last bin centres, relative to the nominal IF
         row(tr("Doppler bins"), tr("%1 bins of %2 Hz, %3 .. %4 Hz").arg(a.binFreqs.size()).arg(s.acqStep)
                                     .arg(a.binFreqs.empty() ? 0 : a.binFreqs.front() - s.ifFreq)
                                     .arg(a.binFreqs.empty() ? 0 : a.binFreqs.back() - s.ifFreq));
@@ -125,6 +153,7 @@ void AcquisitionPage::refresh()
     row(tr("Processing time"), tr("%1 s").arg(a.elapsedSec, 0, 'f', 2));
     params_->endFill();
 
+    // ---- diagnostics: the satellite shown before, else the one with the highest metric
     int best = 0;
     double bm = -1;
     for (const auto& r : a.results)
@@ -152,10 +181,16 @@ void AcquisitionPage::showPrn(int prn)
     for (const auto& x : a.results)
         if (x.prn == prn) r = &x;
     if (!r) return;
+    // A Galileo search has Doppler bins of its own, centred on the Doppler common to the GPS satellites found (or the
+    // Doppler hint, else the IF); GPS PRNs share the output's list. Without two bins there is no surface to draw
+    // (GLONASS results keep none)
     const bool gal = isGalileo(prn);
     const std::vector<double>& binFreqs = gal ? r->binFreqs : a.binFreqs;
     if (binFreqs.size() < 2) return;
     prn_ = prn;
+    // ---- axes. N: points in the code-phase slice; period: samples per code period; xmax: the axis end, in chips
+    // (1023 or 4092) or samples. Doppler runs from the lower edge of the first bin to the upper edge of the last,
+    // relative to the nominal IF (Hz)
     const ReceiverSettings& s = rx_->settings;
     const int N = gal ? int(r->codeSlice.size()) : a.samplesPerCode;      // the E1 slice is decimated
     const double period = gal ? kE1CodeMs * s.samplingFreq / 1000.0 : N;  // samples per code period
@@ -165,12 +200,16 @@ void AcquisitionPage::showPrn(int prn)
     const double binStep = gal ? binFreqs[1] - binFreqs[0] : s.acqStep;
     const double d0 = binFreqs.front() - s.ifFreq - binStep / 2, d1 = binFreqs.back() - s.ifFreq + binStep / 2;
 
+    // ---- correlation surface: x code phase, y Doppler, colour log10 of the correlation power. Each column is the
+    // maximum over a group of code phases (surfaceCols columns over the period), one row per Doppler bin
     surface_->clear();
     surface_->setLabels(tr("%1 correlation surface |R(tau, fd)|^2 (%2 x %3 cells, max-pooled)")
                             .arg(satName(prn)).arg(r->surfaceCols).arg(int(nb)),
                         chips ? tr("Code phase (chips)") : tr("Code phase (samples)"), tr("Doppler (Hz)"));
     surface_->setHeatmap(QVector<float>(r->surface.begin(), r->surface.end()), r->surfaceCols, int(nb), 0, xmax, d0, d1, tr("log10 power"), true);
 
+    // ---- code-phase slice: correlation power at the peak Doppler bin over the whole period, with the second peak
+    // and the noise mean (which define the metric and the C/N0 estimate) and the peak position
     const double scale = xmax / N;
     codeSlice_->clear();
     codeSlice_->setLabels(tr("Code-phase slice at Doppler %1 Hz (zoom in to see the correlation triangle)")
@@ -182,6 +221,7 @@ void AcquisitionPage::showPrn(int prn)
     const double peakX = r->codePhase * xmax / period;
     codeSlice_->addVLine(peakX, QColor(214, 39, 40), tr("peak %1").arg(peakX, 0, 'f', 2));
 
+    // ---- Doppler slice: correlation power at the peak code phase in every Doppler bin, with the fine Doppler marked
     QVector<double> dx, dy;
     for (size_t b = 0; b < binFreqs.size(); ++b) { dx << binFreqs[b] - s.ifFreq; dy << r->dopplerSlice[b]; }
     dopSlice_->clear();
@@ -190,6 +230,9 @@ void AcquisitionPage::showPrn(int prn)
     dopSlice_->addSeries(tr("|R|^2"), dx, dy, PlotWidget::LinesPoints, QColor(44, 160, 44), 1.2);
     dopSlice_->addVLine(r->doppler, QColor(214, 39, 40), tr("fine %1 Hz").arg(r->doppler, 0, 'f', 1));
 
+    // ---- fine frequency search: magnitude of the DFT of the squared code-wiped correlations P against the offset
+    // from the coarse bin (Hz). Squaring removes the data (and E1 secondary code) signs; the peak gives the fine
+    // correction. The green band is the width of the coarse bin
     fine_->clear();
     fine_->setLabels(gal ? tr("Fine frequency search: spectrum of squared 2-ms pilot correlations")
                          : tr("Fine frequency search: spectrum of squared 0.5-ms correlations"),

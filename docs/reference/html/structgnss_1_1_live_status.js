@@ -1,0 +1,28 @@
+var structgnss_1_1_live_status =
+[
+    [ "running", "structgnss_1_1_live_status.html#a19e5bced24ee01f890cd07f2d3ed1318", null ],
+    [ "source", "structgnss_1_1_live_status.html#a831979b4c3d77b4f3f84024248905e40", null ],
+    [ "message", "structgnss_1_1_live_status.html#ae7aa6ea9cf05d99d1ae4e96fac0725b9", null ],
+    [ "sampleRate", "structgnss_1_1_live_status.html#a5328619c7821fda92e22d3b7a6123dc9", null ],
+    [ "centerFreq", "structgnss_1_1_live_status.html#a8b7a127aea36b975429f7591341397c6", null ],
+    [ "gainDb", "structgnss_1_1_live_status.html#aa5ce2c9bf9d9c2b169b8b4ad6ebcf933", null ],
+    [ "streamSec", "structgnss_1_1_live_status.html#afaac53de84f8b530fb954d3b9d270f40", null ],
+    [ "measuredRate", "structgnss_1_1_live_status.html#ac17257c3ccb007ebe3833562f2a55068", null ],
+    [ "samples", "structgnss_1_1_live_status.html#aa4b0111102378f19bea1f7efca3e62f6", null ],
+    [ "overflows", "structgnss_1_1_live_status.html#a9119ffada79f1446b4482da2f2996af2", null ],
+    [ "lostSamples", "structgnss_1_1_live_status.html#aeded210230277cb3857dc8a3c53a3353", null ],
+    [ "lagMs", "structgnss_1_1_live_status.html#adec71f503ba27f1529fccb9397fa869c", null ],
+    [ "bufferUsed", "structgnss_1_1_live_status.html#af7a38b1169ca4d7ba2c64868f831d842", null ],
+    [ "levelRms", "structgnss_1_1_live_status.html#a7860c4353ad681055bfdb1a2f6b3ae3e", null ],
+    [ "levelDbfs", "structgnss_1_1_live_status.html#aa9908c7ef1e1d1e69dfb95a595a44f69", null ],
+    [ "lowDbfs", "structgnss_1_1_live_status.html#a36a72775b4a12acac9356def6783c2de", null ],
+    [ "clipPercent", "structgnss_1_1_live_status.html#a7ac22bf5d800a94c50695bea75c86841", null ],
+    [ "acqCycles", "structgnss_1_1_live_status.html#aab509a7ec41dfb86b886f50344044121", null ],
+    [ "lastAcqSec", "structgnss_1_1_live_status.html#af2a29541ec138e0b15e1584105abd232", null ],
+    [ "channels", "structgnss_1_1_live_status.html#ad907749a4ce7166b3ccd247c75425b77", null ],
+    [ "usable", "structgnss_1_1_live_status.html#a8d17fe0e2676c69197f0ec3db6c48b18", null ],
+    [ "haveFix", "structgnss_1_1_live_status.html#a6caebb8033304d9a60be00b9374847e7", null ],
+    [ "ttffSec", "structgnss_1_1_live_status.html#acaad5a32644965c09273bf6b941abd91", null ],
+    [ "recordFile", "structgnss_1_1_live_status.html#a37c8c4d6ff8a2326be54cbabd73c1c90", null ],
+    [ "recordedBytes", "structgnss_1_1_live_status.html#a7ed7edef6f278f5168d73f2ab41d7858", null ]
+];

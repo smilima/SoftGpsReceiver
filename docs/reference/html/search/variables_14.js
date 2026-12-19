@@ -1,0 +1,21 @@
+var searchData=
+[
+  ['v_0',['v',['../structgnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03_1_1_l_b.html#a0e58207d74af854cc91de3ef4d8281b0',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}::LB::v'],['../structgui_1_1_plot_widget_1_1_line.html#a6274a7d0614009d34466763ec23e297c',1,'gui::PlotWidget::Line::v']]],
+  ['valid_1',['valid',['../structgnss_1_1_almanac_entry.html#a58bae96aa3045092c0636f76faef329f',1,'gnss::AlmanacEntry::valid'],['../structgnss_1_1_iono_utc.html#abff72c48957aa18859719d28231ae03a',1,'gnss::IonoUtc::valid'],['../structgnss_1_1_glonass_ephemeris.html#ad88ad5fbd764e185154067c1ea0ae4f9',1,'gnss::GlonassEphemeris::valid'],['../structgnss_1_1_nav_solution.html#af0e90b7884f1537038c8295202706a63',1,'gnss::NavSolution::valid'],['../structgnss_1_1_tracking_channel.html#a761827da9ea2dd63d79f38c9fcd2ea28',1,'gnss::TrackingChannel::valid']]],
+  ['valid_5flength_2',['valid_length',['../structgnss_1_1anonymous__namespace_02_hack_rf_input_8cpp_03_1_1_transfer.html#aeefcfc471a1d4a9bdad62b897c6e429b',1,'gnss::anonymous_namespace{HackRfInput.cpp}::Transfer']]],
+  ['value_3',['value',['../structgnss_1_1_kepler_step.html#a404ed2f71cd9e847bc7c155436cd87e2',1,'gnss::KeplerStep::value'],['../structgnss_1_1_decoded_field.html#a389147105e0111a814ef117f8dd531f9',1,'gnss::DecodedField::value']]],
+  ['valuetext_4',['valueText',['../structgnss_1_1_decoded_field.html#ac6b1b6c1eee60edc493ba1c21781d355',1,'gnss::DecodedField']]],
+  ['vdop_5',['vdop',['../structgnss_1_1_nav_solution.html#a96cd0d4160b6272fe6c1e6ff951e298e',1,'gnss::NavSolution']]],
+  ['vel_6',['vel',['../structgnss_1_1_sat_state.html#aa9474d0670e983ee846366d665614a12',1,'gnss::SatState::vel'],['../structgnss_1_1_glonass_ephemeris.html#aef9f0b1f32aca7618eb74ca16199278a',1,'gnss::GlonassEphemeris::vel'],['../structgnss_1_1_nav_solution.html#a60ab0032143de202f21afa204161011a',1,'gnss::NavSolution::vel']]],
+  ['velenu_7',['velEnu',['../structgnss_1_1_nav_solution.html#a75f1f0dffc16cc6a54a523fc432e8e2c',1,'gnss::NavSolution']]],
+  ['velrms_8',['velRms',['../structgnss_1_1_nav_solution.html#ad88fc9c4ef87aa1f2a0a57675a227a26',1,'gnss::NavSolution']]],
+  ['velvalid_9',['velValid',['../structgnss_1_1_nav_solution.html#a339d4f99c450592e6e8cdddb16703234',1,'gnss::NavSolution']]],
+  ['verifiedms_10',['verifiedMs',['../structgnss_1_1_nav_channel.html#a3785c8c8c42446b1fec1adfe0b4929e2',1,'gnss::NavChannel']]],
+  ['verifyspan_11',['verifySpan',['../structgnss_1_1_nav_channel.html#ac0d0a076a90ec60c9aa31e7ee85d0ae4',1,'gnss::NavChannel']]],
+  ['version_5fstring_5fread_12',['version_string_read',['../structgnss_1_1_hack_rf_input_1_1_api.html#a4f1fb4e680ca96ee640cf1f7e0a66fbe',1,'gnss::HackRfInput::Api']]],
+  ['vertical_13',['vertical',['../structgui_1_1_plot_widget_1_1_line.html#a2e1cd9aaed93acb888b14bd6749d6121',1,'gui::PlotWidget::Line']]],
+  ['vx0_5f_14',['vx0_',['../classgui_1_1_plot_widget.html#a99048bcae37e90b870e9f48c73666741',1,'gui::PlotWidget']]],
+  ['vx1_5f_15',['vx1_',['../classgui_1_1_plot_widget.html#ac4e1964d8b8dc96f019bc60b84857c22',1,'gui::PlotWidget']]],
+  ['vy0_5f_16',['vy0_',['../classgui_1_1_plot_widget.html#a674f8a9ba2bd22cc2c51e5d794612c5a',1,'gui::PlotWidget']]],
+  ['vy1_5f_17',['vy1_',['../classgui_1_1_plot_widget.html#ad67cd4e3b8f10f6d31a1795f191632fd',1,'gui::PlotWidget']]]
+];

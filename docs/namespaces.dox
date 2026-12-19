@@ -1,0 +1,42 @@
+/// @file namespaces.dox
+/// @brief Descriptions of the project's namespaces, for the reference documentation (read by docs/Doxyfile only).
+
+/// @namespace gnss
+/// @brief The receiver itself: the `gnsscore` library in `src/core`, which needs no window.
+///
+/// It holds the sample input (recordings and live radios), the spreading codes, acquisition, tracking, navigation
+/// message decoding, satellite orbits, geodesy and the position solution, together with the two drivers that run them:
+/// gnss::Receiver processes a recording stage by stage, and gnss::LiveEngine runs the same algorithms in real time on a
+/// stream. Both the GUI (namespace gui) and the command-line program use it.
+
+/// @namespace gnss::analysis
+/// @brief Statistics, power spectral density and spectrogram of the raw samples, for the Raw signal page.
+
+/// @namespace gnss::geo
+/// @brief Geodesy and time: ECEF, geodetic, ENU and UTM coordinates, azimuth and elevation, earth rotation during the
+/// signal's travel time, tropospheric (Saastamoinen) and ionospheric (Klobuchar) delays, and GPS time.
+
+/// @namespace gnss::glo
+/// @brief GLONASS L1OF navigation data: the strings of a frame, their Hamming check, decoding into an ephemeris, and the
+/// encoder the tests use to simulate a satellite.
+
+/// @namespace gnss::inav
+/// @brief Galileo E1-B I/NAV navigation data: page synchronisation, deinterleaving, Viterbi decoding, the CRC-24Q check
+/// and the word fields.
+
+/// @namespace gnss::nav
+/// @brief GPS L1 C/A LNAV navigation data: bit synchronisation, subframe search and parity, the IS-GPS-200 field layouts,
+/// the ephemeris, almanac, health and ionosphere/UTC data, and the merging of what all channels decoded. Its
+/// decodeChannel() also dispatches Galileo and GLONASS channels to gnss::inav and gnss::glo.
+
+/// @namespace gnss::orbit
+/// @brief Satellite position, velocity and clock from broadcast ephemerides (GPS and Galileo Keplerian orbits, GLONASS
+/// numerical integration) and from almanacs.
+
+/// @namespace gnss::pvt
+/// @brief Position, velocity and time: pseudoranges and their corrections, the iterative least-squares solution, DOP,
+/// Doppler velocity and accuracy statistics, for a whole recording (solve()) or incrementally in live mode (LiveSolver).
+
+/// @namespace gui
+/// @brief The Qt Widgets front end in `src/gui`: the main window, one page per tab, and the plot, sky plot and table
+/// widgets they are built from.

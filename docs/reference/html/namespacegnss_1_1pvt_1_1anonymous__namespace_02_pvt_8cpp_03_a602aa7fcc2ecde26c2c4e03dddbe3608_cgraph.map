@@ -1,0 +1,52 @@
+<map id="gnss::pvt::anonymous_namespace{Pvt::cpp}::buildObservations" name="gnss::pvt::anonymous_namespace{Pvt::cpp}::buildObservations">
+<area shape="rect" id="Node000001" title="Builds the measurements of one epoch (everything that does not depend on the receiver position)." alt="" coords="5,355,158,413"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="35,354,36,344,45,335,60,330,82,328,107,331,123,339,118,342,105,336,81,333,61,335,47,340,41,346,40,355"/>
+<area shape="rect" id="Node000002" href="$namespacegnss_1_1orbit.html#af752180bb8fb06157f9d28376a41caf0" title="Satellite clock correction for a satellite&#45;time tag t_sv; returns the corrected GPS time." alt="" coords="206,29,430,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="83,354,94,295,115,219,131,179,150,140,175,104,204,73,224,61,221,65,207,77,179,108,155,143,135,181,120,221,99,296,89,354"/>
+<area shape="rect" id="Node000003" href="$namespacegnss_1_1orbit.html#a1f6c6fb01ead081a9eb713838831371c" title="Computes the satellite position, velocity and clock from the broadcast ephemeris at GPS time t (s of ..." alt="" coords="487,80,626,107"/>
+<area shape="poly" id="edge30_Node000001_Node000003" title=" " alt="" coords="84,354,95,301,117,235,133,202,152,170,176,141,204,116,235,99,269,85,340,71,410,69,476,76,471,79,410,74,341,77,271,91,238,103,207,121,180,144,156,173,137,204,122,237,100,302,89,355"/>
+<area shape="rect" id="Node000008" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="243,155,393,181"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="91,353,108,316,132,272,164,228,204,191,230,180,226,184,207,196,168,231,136,275,112,318,96,355"/>
+<area shape="rect" id="Node000009" href="$namespacegnss.html#ad28c90bf581ab93db79d6ee6d5424cc2" title="Returns the L1 carrier frequency (Hz) of a GLONASS frequency channel: 1602 MHz + channel x 562...." alt="" coords="254,229,382,256"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="104,353,148,307,175,285,204,266,241,253,237,257,207,270,178,289,151,311,109,356"/>
+<area shape="rect" id="Node000010" href="$structgnss_1_1_receiver_settings.html#a6cba72ed58442aee88eabea3dd2afe2a" title="Returns the IF of a GLONASS frequency channel (Hz)." alt="" coords="239,280,396,323"/>
+<area shape="poly" id="edge16_Node000001_Node000010" title=" " alt="" coords="152,352,205,332,228,326,224,330,207,337,156,356"/>
+<area shape="rect" id="Node000012" href="$namespacegnss_1_1orbit.html#ab4936fa2c5ce46da5a363d102fef85d7" title="Computes a GLONASS satellite state at system time t (s of day) by integrating the broadcast state vec..." alt="" coords="235,371,401,397"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="157,382,221,382,217,386,159,386"/>
+<area shape="rect" id="Node000014" href="$namespacegnss_1_1orbit.html#a003576af3dfff2536444f50a61eb90ae" title="Returns GLONASS system time from a satellite&#45;time tag; *clockBias is tsv minus that time." alt="" coords="236,445,400,472"/>
+<area shape="poly" id="edge23_Node000001_Node000014" title=" " alt="" coords="158,405,261,439,256,442,159,411"/>
+<area shape="rect" id="Node000015" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="260,520,376,547"/>
+<area shape="poly" id="edge26_Node000001_Node000015" title=" " alt="" coords="114,411,158,447,207,482,267,513,262,515,204,486,155,451,115,416"/>
+<area shape="rect" id="Node000016" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a29dd6a4e133d67720b0480a4030077dd" title="Finds the code period of a channel in which receiver sample R lies." alt="" coords="242,595,394,653"/>
+<area shape="poly" id="edge28_Node000001_Node000016" title=" " alt="" coords="99,411,144,482,174,521,207,557,245,586,240,587,204,561,170,525,140,485,98,416"/>
+<area shape="rect" id="Node000017" href="$structgnss_1_1_nav_channel.html#adef639410c9c50f5511ce1610b0d4d43" title="Returns the satellite transmit time of the code epoch at tracking index ms, which may be fractional (..." alt="" coords="214,677,422,704"/>
+<area shape="poly" id="edge31_Node000001_Node000017" title=" " alt="" coords="87,411,101,468,123,536,138,571,157,605,180,636,207,663,214,670,208,669,204,667,176,640,153,608,133,573,118,538,96,469,87,417"/>
+<area shape="rect" id="Node000018" href="$structgnss_1_1_nav_channel.html#ac014b829c1b0dd858659a5f482fa47f2" title="Returns true when a verified tracking index lies within verifySpan of ms." alt="" coords="222,728,414,755"/>
+<area shape="poly" id="edge32_Node000001_Node000018" title=" " alt="" coords="85,411,96,476,115,558,131,601,151,642,176,681,207,714,213,720,208,719,204,718,172,684,146,645,126,603,110,560,90,477,84,416"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="278,29,271,21,276,11,292,5,318,3,346,5,363,14,358,15,345,10,318,8,293,10,279,15,276,20,283,28"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="383,54,478,75,473,77,385,59"/>
+<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="523,79,517,71,521,62,535,55,557,53,580,56,594,64,589,65,579,61,557,59,536,61,525,65,522,71,528,80"/>
+<area shape="rect" id="Node000004" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="701,29,808,56"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="611,77,688,59,683,62,613,82"/>
+<area shape="rect" id="Node000005" href="$structgnss_1_1_vec3.html#aa3f793f4d466077b0b3d4832e3dc9b94" title="Returns the Euclidean length." alt="" coords="693,80,816,107"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="626,91,680,92,675,94,628,96"/>
+<area shape="rect" id="Node000006" href="$structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" title="Creates the zero vector." alt="" coords="693,279,816,305"/>
+<area shape="poly" id="edge9_Node000003_Node000006" title=" " alt="" coords="572,104,732,267,727,268,571,110"/>
+<area shape="rect" id="Node000007" href="$namespacegnss.html#a54a30529b69d1dfdc644bfe453664575" title="Wraps a time difference into &#45;302400..+302400 s (half a GPS week), as IS&#45;GPS&#45;200 requires for tk and ..." alt="" coords="683,155,826,181"/>
+<area shape="poly" id="edge10_Node000003_Node000007" title=" " alt="" coords="594,105,706,148,701,150,595,110"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="720,29,715,21,719,11,733,5,755,3,778,5,792,14,787,14,777,10,754,8,734,10,723,15,720,20,726,29"/>
+<area shape="poly" id="edge11_Node000007_Node000007" title=" " alt="" coords="720,154,715,146,719,136,733,130,755,128,778,131,792,139,787,140,777,136,754,133,734,135,723,140,720,145,726,155"/>
+<area shape="poly" id="edge13_Node000008_Node000008" title=" " alt="" coords="278,155,271,146,276,136,292,130,318,128,346,131,363,139,358,141,345,136,318,133,293,135,279,140,276,145,283,154"/>
+<area shape="poly" id="edge15_Node000009_Node000009" title=" " alt="" coords="278,229,271,221,276,211,292,205,318,203,346,205,363,214,357,215,345,210,318,208,293,210,279,215,276,220,283,229"/>
+<area shape="rect" id="Node000011" href="$structgnss_1_1_receiver_settings.html#ad9c14c4786bf175968f94c733a19915f" title="Tells whether GLONASS is searched, tracked and solved (GLONASS&#45;only)." alt="" coords="478,280,635,323"/>
+<area shape="poly" id="edge17_Node000010_Node000011" title=" " alt="" coords="396,299,465,300,460,303,398,304"/>
+<area shape="poly" id="edge20_Node000012_Node000006" title=" " alt="" coords="400,373,513,357,635,332,709,310,704,313,636,337,514,362,402,378"/>
+<area shape="poly" id="edge19_Node000012_Node000012" title=" " alt="" coords="278,370,271,362,276,352,292,346,318,344,346,347,363,355,357,356,345,352,318,349,293,351,279,356,276,361,283,370"/>
+<area shape="rect" id="Node000013" href="$namespacegnss.html#a466341abdb05793e82f6ab1724c7ee0c" title="Wraps a time difference into &#45;43200..+43200 s (half a day), for GLONASS times, which count seconds of..." alt="" coords="490,433,623,460"/>
+<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="383,395,431,407,500,428,495,429,429,412,384,401"/>
+<area shape="poly" id="edge22_Node000013_Node000013" title=" " alt="" coords="523,432,517,425,521,415,535,409,557,407,580,409,594,418,589,418,579,414,557,412,536,414,525,419,522,424,528,433"/>
+<area shape="poly" id="edge25_Node000014_Node000013" title=" " alt="" coords="400,452,477,450,472,452,401,457"/>
+<area shape="poly" id="edge24_Node000014_Node000014" title=" " alt="" coords="278,445,271,437,276,427,292,421,318,419,346,421,363,430,357,431,345,426,318,424,293,426,279,431,276,436,283,445"/>
+<area shape="poly" id="edge27_Node000015_Node000015" title=" " alt="" coords="278,519,271,511,276,501,292,495,318,493,346,496,363,505,357,506,345,501,318,499,293,501,279,505,276,511,283,520"/>
+<area shape="poly" id="edge29_Node000016_Node000016" title=" " alt="" coords="272,593,272,584,281,575,296,570,318,568,343,571,360,580,354,580,341,576,318,573,297,575,284,580,277,586,276,596"/>
+</map>

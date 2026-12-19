@@ -71,6 +71,7 @@ add_library(gnsscore STATIC
     src/core/SmInput.cpp           src/core/TcpInput.cpp          src/core/HackRfInput.cpp
     src/core/BandSplitter.h        src/core/BandSplitter.cpp
     src/core/LiveEngine.h          src/core/LiveEngine.cpp
+    src/core/CoreReservation.h     src/core/CoreReservation.cpp
 )
 target_include_directories(gnsscore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(gnsscore PUBLIC Qt6::Core Qt6::Concurrent Qt6::Network)
@@ -201,4 +202,39 @@ if(GNSS_BUILD_TESTS)
         set_target_properties(fake_uhd PROPERTIES OUTPUT_NAME uhd PREFIX "" RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/fake_uhd
                               AUTOMOC OFF AUTOUIC OFF AUTORCC OFF)
     endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# Reference documentation from the comments in the code (docs/Doxyfile), with call graphs:
+#   cmake --build <build dir> --target docs   ->   docs/reference/html/index.html
+# Needs Doxygen, and Graphviz's dot for the graphs; without Doxygen the target is not made.
+# ---------------------------------------------------------------------------
+find_package(Doxygen QUIET OPTIONAL_COMPONENTS dot)
+if(DOXYGEN_FOUND)
+    # Doxyfile.docs reads docs/Doxyfile and adds where dot is, which only CMake knows
+    set(dot_dir "")
+    set(have_dot NO)
+    if(DOXYGEN_DOT_EXECUTABLE)
+        get_filename_component(dot_dir "${DOXYGEN_DOT_EXECUTABLE}" DIRECTORY)
+        set(have_dot YES)
+    endif()
+    # The input filter that names each program's main() (docs/doxygen_filter.py) runs with the Python CMake finds
+    find_package(Python3 QUIET COMPONENTS Interpreter)
+    set(filter "")
+    # Doxygen runs the filter through the shell, which on Windows does not accept a quoted program path there: a path
+    # with spaces falls back to the python on the PATH
+    if(Python3_Interpreter_FOUND)
+        file(TO_NATIVE_PATH "${Python3_EXECUTABLE}" python)
+        if(python MATCHES " ")
+            set(python python)
+        endif()
+        set(filter "FILTER_PATTERNS = \"*.cpp=${python} docs/doxygen_filter.py\"\n")
+    endif()
+    file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile.docs
+         "@INCLUDE = \"${CMAKE_CURRENT_SOURCE_DIR}/docs/Doxyfile\"\nHAVE_DOT = ${have_dot}\nDOT_PATH = \"${dot_dir}\"\n${filter}")
+    add_custom_target(docs
+        COMMAND Doxygen::doxygen ${CMAKE_CURRENT_BINARY_DIR}/Doxyfile.docs
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMENT "Building the reference documentation in docs/reference/html"
+        VERBATIM)
 endif()

@@ -1,0 +1,33 @@
+<map id="gnss::ReceiverSettings::carrierIf" name="gnss::ReceiverSettings::carrierIf">
+<area shape="rect" id="Node000001" title="Returns the IF of a satellite&#39;s carrier (Hz): ifFreq for GPS and Galileo, glonassIf() of its frequenc..." alt="" coords="1134,105,1292,148"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_tracking_page.html#a69e741936e11e729c806e2e87c2d13c6" title="Draws the &quot;All channels&quot; plots: C/N0, Doppler, PLI and the DLL discriminator averaged over 100 entrie..." alt="" coords="934,5,1068,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1157,97,1085,62,1060,51,1060,46,1087,58,1163,98"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_tracking_page.html#a386f3d0d273b07728b846e252f4bf1bf" title="Fills the channel summary (statistics from ReceiverSettings::bitSyncStartMs on, after the pull&#45;in) an..." alt="" coords="934,72,1068,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1116,112,1069,107,1069,101,1122,112"/>
+<area shape="rect" id="Node000005" href="$classgnss_1_1_live_engine.html#adba0c7b770712ef6275e77a2250c11e9" title="Builds a snapshot and hands it over: drops lost channels (updateChannels()), decodes the tracking win..." alt="" coords="916,205,1086,232"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="1165,155,1087,196,1055,207,1054,202,1085,191,1160,156"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_tracking_page.html#ad209c95f0bfa63960b17dee33f9bc231" title="Redraws the &quot;Channel detail&quot; plots for the channel in the channel selector." alt="" coords="934,139,1068,181"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="1122,141,1069,152,1068,147,1116,142"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists)..." alt="" coords="714,48,848,91"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="916,43,849,59,848,54,921,42"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="916,85,849,79,849,74,921,84"/>
+<area shape="rect" id="Node000006" href="$classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc" title="Emitted once on the pipeline thread as a run ends, after the last snapshot: stop() was called (&quot;Stopp..." alt="" coords="694,256,868,283"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="928,236,842,258,842,253,922,236"/>
+<area shape="rect" id="Node000007" href="$classgnss_1_1_live_engine.html#a647953254ecebf145c34b0da30347551" title="Pipeline thread: adopts new acquisitions and advances the channels in a loop, publishing a snapshot o..." alt="" coords="472,231,646,257"/>
+<area shape="poly" id="edge15_Node000005_Node000007" title=" " alt="" coords="898,225,646,242,646,236,903,224"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="676,267,613,261,613,255,681,267"/>
+<area shape="rect" id="Node000009" href="$main__cli_8cpp.html#abed99ed43235c9521be23a01d1779cd0" title="Runs the receiver live, printing one status line per update, until the source ends or seconds have pa..." alt="" coords="158,256,221,283"/>
+<area shape="poly" id="edge14_Node000006_Node000009" title=" " alt="" coords="678,272,221,272,221,267,678,267"/>
+<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="661,244,729,255,724,255,661,249"/>
+<area shape="rect" id="Node000008" href="$classgnss_1_1_live_engine.html#a6d56f281f8dc683e3bbaedd665e89d2b" title="Starts a live run: opens the input chosen in settings.live.source, creates the sample ring for it,..." alt="" coords="269,231,424,257"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="454,244,425,247,425,241,459,244"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="256,259,222,267,221,262,251,259"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="210,240,203,237,189,235,176,237,169,241,167,247,171,257,166,254,162,247,165,238,174,232,189,229,206,232,215,241"/>
+<area shape="rect" id="Node000010" href="$main__cli_8cpp.html#a218fa132e859c930c4106c56d2fcf3e4" title="Entry point of gnss_cli: reads the command line, then processes a recording as a batch or runs the re..." alt="" coords="5,256,110,283"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="140,270,110,272,110,267,145,269"/>
+<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="78,241,72,237,57,235,44,237,37,241,35,247,39,256,34,255,30,247,33,238,42,232,58,229,74,232,83,241"/>
+<area shape="poly" id="edge17_Node000011_Node000003" title=" " alt="" coords="926,132,915,129,867,105,840,94,841,89,869,100,917,124,931,133"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="714,139,848,181"/>
+<area shape="poly" id="edge18_Node000011_Node000012" title=" " alt="" coords="916,160,849,163,848,157,921,160"/>
+<area shape="poly" id="edge19_Node000012_Node000012" title=" " alt="" coords="815,123,803,120,781,117,760,119,747,124,742,130,744,140,739,137,737,129,744,120,759,114,781,112,804,114,820,123"/>
+</map>

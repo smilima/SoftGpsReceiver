@@ -1,0 +1,6 @@
+/* Added to Doxygen's style sheet (docs/Doxyfile, HTML_EXTRA_STYLESHEET): the overview's flow graphs shrink to the page
+   width instead of running off it. */
+div.image img {
+    max-width: 100%;
+    height: auto;
+}

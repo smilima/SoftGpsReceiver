@@ -1,0 +1,28 @@
+var add__galileo_8cpp =
+[
+    [ "anonymous_namespace{add_galileo.cpp}::RxClock", "classanonymous__namespace_02add__galileo_8cpp_03_1_1_rx_clock.html", "classanonymous__namespace_02add__galileo_8cpp_03_1_1_rx_clock" ],
+    [ "anonymous_namespace{add_galileo.cpp}::Scene", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene" ],
+    [ "anonymous_namespace{add_galileo.cpp}::Satellite", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite" ],
+    [ "anonymous_namespace{add_galileo.cpp}::Word", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_word.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_word" ],
+    [ "anonymous_namespace{add_galileo.cpp}::Emission", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_emission.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_emission" ],
+    [ "anonymous_namespace{add_galileo.cpp}::Chunk", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk" ],
+    [ "anonymous_namespace{add_galileo.cpp}::p2", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aaffb437e6853464370e3c92f17390df9", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::quant", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a296b33b265c2f39b62b8f0ecd8ae7d0a", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::wrapPi", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a89a1eb7c2c55ec92152fa6a3babf5d8a", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::broadcastEphemeris", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a130d647b55968cdfd80f937977a9f8d0", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::makeWord", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a9a47aa93d158aa7828851f6778293b31", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::wordType", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#ad1553969e3a11a4fdbc55f2728db07b2", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::parity", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a5e836637df339797e71bf9301e3370e8", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::encodePart", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a6965af8a3fe5a85913a4f851cb1c1f4f", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::encodePage", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a68f93070012ccf6eef253bad84090552", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::emission", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aeac86a73a736550f48b0c5f88799d038", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::addSatellite", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#af61d5cf14b8b239762c4936c4616fcf2", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::noiseDensity", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a0c63cde82d74d35357c8642989d30dc3", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::largestSample", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#abc3021df25fefb38701a2cb03efced2f", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::usage", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a03e9baaf384153c6a25516b1328f54bd", null ],
+    [ "main_add_galileo", "add__galileo_8cpp.html#a20241edd99996a1ed174cac45bed677b", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::kHalfChipsPerSec", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a394c5066e351cc766cfe6e9976d6d4dd", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::kHalfChipsPerCode", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aad93d99c58819753c575bb7dea98d95a", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::kOrbitRadius", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#ac95358a62afe1ca9a650e806eb46c28a", null ],
+    [ "anonymous_namespace{add_galileo.cpp}::kCs25", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a374f10d172997045addf4f6a1f40964e", null ]
+];

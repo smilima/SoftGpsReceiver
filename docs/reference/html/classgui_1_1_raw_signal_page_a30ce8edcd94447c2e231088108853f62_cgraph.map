@@ -1,0 +1,85 @@
+<map id="gui::RawSignalPage::analyse" name="gui::RawSignalPage::analyse">
+<area shape="rect" id="Node000001" title="Analyses one block of samples and redraws all four plots and the statistics table." alt="" coords="5,495,145,537"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_plot_widget.html#abba7c0659aef3ce4bf603ec6106e85a2" title="Adds a series and rescales the view to the data." alt="" coords="202,25,378,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,494,90,401,114,272,129,206,147,145,168,96,191,62,197,59,194,63,195,66,173,98,153,147,135,207,119,273,95,402,82,495"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_plot_widget.html#a3666d62dcecab9948705533c9c80d667" title="Adds a vertical marker line across the whole plot height; it does not affect the automatic scale." alt="" coords="204,76,376,103"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="73,494,76,421,90,319,105,263,125,209,154,158,191,113,197,109,195,114,195,117,158,161,130,211,110,265,95,320,81,422,78,494"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_data_table.html#acb995a5a9ac8108e5010d04c79df6ace" title="Starts filling the table: switches sorting off (so that rows do not move while their cells are set),..." alt="" coords="209,127,370,153"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="74,494,80,429,96,341,111,293,131,246,158,202,191,163,198,160,195,164,195,167,162,205,136,248,116,294,102,342,85,430,79,494"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e" title="Removes every series, marker and the heat map, and lets the next paint rescale to the data,..." alt="" coords="217,177,363,204"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="76,494,86,439,105,366,120,327,139,289,163,253,191,221,209,209,207,214,194,225,167,256,144,291,125,329,110,368,91,440,81,495"/>
+<area shape="rect" id="Node000012" href="$namespacegnss_1_1analysis.html#a7a34c5daa14436235a284180a6854891" title="Computes statistics of the samples [start, start + count) of the I (or real) channel,..." alt="" coords="193,503,387,529"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="144,514,179,514,175,518,147,518"/>
+<area shape="rect" id="Node000013" href="$classgnss_1_1_signal_source.html#ac35f56e9abcc9a51dda119d71757890f" title="Returns whether the samples are complex (I/Q) rather than real." alt="" coords="458,353,592,396"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="76,494,86,444,105,380,120,347,139,315,163,287,191,264,242,239,266,233,289,231,336,240,388,264,407,281,415,301,422,321,437,339,447,348,442,349,433,343,417,323,410,303,403,284,386,269,334,245,289,236,267,238,244,244,194,269,167,291,144,319,125,349,110,382,91,445,81,495"/>
+<area shape="rect" id="Node000014" href="$classgnss_1_1_signal_source.html#a6c46f4fa52ad7fc342b21af9f6b47aa6" title="Returns whether a file is mapped or a ring attached." alt="" coords="458,420,592,463"/>
+<area shape="poly" id="edge19_Node000001_Node000014" title=" " alt="" coords="117,492,153,476,192,464,257,451,323,444,444,439,440,442,324,449,258,457,193,469,155,481,121,496"/>
+<area shape="rect" id="Node000015" href="$classgnss_1_1_signal_source.html#acccd03858ce87c7a9ff8ed86fe73dfdf" title="Returns one past the newest readable sample index: the samples written so far for a ring,..." alt="" coords="458,487,592,529"/>
+<area shape="poly" id="edge22_Node000001_Node000015" title=" " alt="" coords="144,531,193,539,290,546,387,539,445,530,441,532,387,544,290,551,192,544,146,536"/>
+<area shape="rect" id="Node000016" href="$classgnss_1_1_signal_source.html#a55b753395ea92a12d3cc2efb0ea70c43" title="Reads up to &#39;count&#39; samples starting at sample index &#39;start&#39;." alt="" coords="691,545,826,588"/>
+<area shape="poly" id="edge24_Node000001_Node000016" title=" " alt="" coords="133,535,193,551,324,567,456,574,577,574,678,572,673,574,577,579,456,579,324,573,192,556,135,540"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b" title="Ends filling: optionally fits the columns to their contents, and switches sorting back on,..." alt="" coords="214,655,366,681"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="92,535,136,585,164,611,194,634,220,648,215,650,191,638,160,615,132,589,92,540"/>
+<area shape="rect" id="Node000018" href="$namespacegui.html#a8c67a87eec72d4963feb580d9727e6b1" title="True while the receiver runs on a live stream and the pages show its latest snapshot." alt="" coords="241,729,339,756"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="86,535,129,610,159,653,194,691,216,707,240,722,235,723,213,712,191,695,155,656,124,613,86,540"/>
+<area shape="rect" id="Node000019" href="$classgnss_1_1_signal_source.html#ac352abff8388b9a65e0e71a0d2eabb88" title="First sample that can still be read (0 for a file)." alt="" coords="223,780,357,823"/>
+<area shape="poly" id="edge23_Node000001_Node000019" title=" " alt="" coords="80,535,95,585,116,646,149,710,170,740,194,766,211,779,206,780,191,770,166,743,144,713,111,648,90,586,80,541"/>
+<area shape="rect" id="Node000020" href="$classgui_1_1_plot_widget.html#ab92530d338973c58f38437c4306c3708" title="Returns a series added before, for changing how it is drawn." alt="" coords="213,847,366,873"/>
+<area shape="poly" id="edge25_Node000001_Node000020" title=" " alt="" coords="78,535,88,597,106,676,120,719,140,761,164,799,194,833,202,840,197,840,191,837,160,802,135,763,116,721,101,678,82,598,77,541"/>
+<area shape="rect" id="Node000021" href="$classgui_1_1_data_table.html#a1beb1f06e4828093473fd39af64f45df" title="Sets the text of a cell, creating the cell if needed." alt="" coords="212,897,368,924"/>
+<area shape="poly" id="edge26_Node000001_Node000021" title=" " alt="" coords="77,535,83,605,99,698,114,748,134,798,161,843,195,883,201,891,196,890,191,887,156,846,129,800,109,750,94,699,78,605,76,540"/>
+<area shape="rect" id="Node000023" href="$namespacegnss_1_1analysis.html#a710a04a5486e934ee72c9058417c636f" title="Waterfall over [start, start+count): nSlices spectra, each averaging &#39;avg&#39; FFTs." alt="" coords="197,303,382,329"/>
+<area shape="poly" id="edge28_Node000001_Node000023" title=" " alt="" coords="82,493,98,459,121,417,153,375,191,339,202,334,199,339,194,343,156,379,126,420,103,461,87,495"/>
+<area shape="rect" id="Node000030" href="$namespacegui.html#aa1b40b3fd0c62075a24c1997d77f4ead" title="Converts a vector of numbers to the QVector&lt;double&gt; PlotWidget takes, as v[i] * scale + offset." alt="" coords="256,972,324,999"/>
+<area shape="poly" id="edge44_Node000001_Node000030" title=" " alt="" coords="77,535,84,611,100,715,114,772,135,830,161,885,195,934,217,954,245,971,239,970,214,958,191,938,156,887,130,832,109,774,95,716,78,611,76,541"/>
+<area shape="rect" id="Node000031" href="$namespacegnss_1_1analysis.html#a86b151d21d8a92ae78d905bc2281ad0a" title="Welch averaged periodogram with a Hann window and 50 % overlap." alt="" coords="205,377,375,404"/>
+<area shape="poly" id="edge46_Node000001_Node000031" title=" " alt="" coords="96,493,139,456,191,420,223,408,220,412,194,425,142,460,101,496"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c" title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),..." alt="" coords="437,25,613,52"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,36,423,37,419,40,380,41"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_plot_widget.html#a7ce11951be97a43ce181cc92419286c4" title="With the aspect locked, widens the x or the y range about its centre so that a data unit takes as man..." alt="" coords="663,56,854,83"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="613,48,650,54,646,56,615,53"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_plot_widget.html#a94e10e2eff5cc95d06fba3517b03e3c1" title="Computes the extent of the data that take part in the automatic scale: the finite points of every ser..." alt="" coords="665,5,852,32"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="612,29,652,27,647,29,615,33"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_plot_widget.html#a5b8bbc7fec19beae816d7d1413a122af" title="Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y labe..." alt="" coords="902,56,1069,83"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="853,67,888,68,883,70,855,72"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_plot_widget.html#a02e0b7e16892f05a56e6710be2b29a7a" title="Formats a tick value with just enough decimals for the step, or in &#39;g&#39; format for very large or small..." alt="" coords="1117,99,1287,125"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1056,81,1119,94,1114,96,1057,86"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_plot_widget.html#a121945e7dab8a2d738d9634c155ccaff" title="Chooses tick positions for a range: a step of 1, 2 or 5 times a power of ten giving about &#39;approx&#39; ti..." alt="" coords="1129,48,1275,75"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="1069,64,1116,64,1111,66,1070,69"/>
+<area shape="poly" id="edge12_Node000012_Node000012" title=" " alt="" coords="253,502,247,494,251,484,266,478,290,476,315,479,330,487,325,488,314,484,290,481,267,483,255,488,252,493,258,502"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="305,500,360,455,434,406,447,401,443,405,436,410,363,459,308,504"/>
+<area shape="poly" id="edge14_Node000012_Node000014" title=" " alt="" coords="333,500,445,465,441,469,336,504"/>
+<area shape="poly" id="edge15_Node000012_Node000015" title=" " alt="" coords="386,510,445,510,440,512,389,515"/>
+<area shape="poly" id="edge16_Node000012_Node000016" title=" " alt="" coords="362,527,435,539,562,552,678,561,673,563,561,557,435,544,363,533"/>
+<area shape="poly" id="edge21_Node000018_Node000018" title=" " alt="" coords="253,729,247,721,251,711,266,705,290,703,315,705,330,714,325,715,314,710,290,708,267,710,255,715,252,720,258,729"/>
+<area shape="rect" id="Node000022" href="$classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113" title="Returns the cell at (r, c), creating it (as a cell that sorts numbers by value) if it does not exist ..." alt="" coords="452,897,598,924"/>
+<area shape="poly" id="edge27_Node000021_Node000022" title=" " alt="" coords="368,908,440,910,434,911,369,913"/>
+<area shape="poly" id="edge40_Node000023_Node000013" title=" " alt="" coords="346,327,445,353,440,355,347,332"/>
+<area shape="poly" id="edge41_Node000023_Node000014" title=" " alt="" coords="364,327,389,339,405,356,414,373,422,390,437,406,447,414,441,415,433,410,417,393,409,375,401,359,385,343,366,332"/>
+<area shape="poly" id="edge42_Node000023_Node000015" title=" " alt="" coords="370,327,389,339,403,356,410,373,414,407,418,440,424,456,437,473,448,483,442,483,433,477,420,459,413,442,409,407,405,375,398,359,385,343,371,333"/>
+<area shape="poly" id="edge43_Node000023_Node000023" title=" " alt="" coords="253,303,247,294,251,284,266,278,290,276,315,279,330,286,325,288,314,284,290,281,267,283,255,288,252,293,258,302"/>
+<area shape="rect" id="Node000024" href="$namespacegnss_1_1analysis.html#a192d319d577bf25b7900d89c998afb64" title="Accumulates |FFT|^2 of &#39;avg&#39; segments starting at &#39;start&#39; (stride nfft/2)." alt="" coords="435,212,615,255"/>
+<area shape="poly" id="edge29_Node000023_Node000024" title=" " alt="" coords="329,300,450,258,446,262,332,304"/>
+<area shape="rect" id="Node000029" href="$namespacegnss_1_1analysis.html#a65112df7f1d2b35008ad9f64fca00807" title="Returns the symmetric Hann window of n points, w[i] = 0.5 &#45; 0.5 cos(2 pi i / (n &#45; 1))." alt="" coords="454,303,596,329"/>
+<area shape="poly" id="edge38_Node000023_Node000029" title=" " alt="" coords="382,314,441,315,437,317,384,318"/>
+<area shape="poly" id="edge36_Node000024_Node000016" title=" " alt="" coords="599,253,617,265,645,295,670,329,709,401,736,472,752,531,747,529,731,474,704,404,666,331,641,298,614,269,600,258"/>
+<area shape="poly" id="edge30_Node000024_Node000024" title=" " alt="" coords="481,211,479,202,487,193,502,187,525,185,550,188,567,196,562,197,549,193,525,191,503,193,490,197,484,203,486,212"/>
+<area shape="rect" id="Node000025" href="$classgnss_1_1_fft.html#a014a1088bfffaacc0e8c56243fa52d0e" title="Replaces data[0..N&#45;1] with its forward transform X[k] = sum x[n] exp(&#45;j 2 pi n k / N),..." alt="" coords="696,209,821,236"/>
+<area shape="poly" id="edge31_Node000024_Node000025" title=" " alt="" coords="615,227,683,225,679,227,617,232"/>
+<area shape="rect" id="Node000028" href="$classgnss_1_1_fft.html#a210e2d9418dc0c4fc286de887925b1ec" title="Returns the transform length N." alt="" coords="706,260,811,287"/>
+<area shape="poly" id="edge37_Node000024_Node000028" title=" " alt="" coords="615,246,693,261,688,263,616,251"/>
+<area shape="rect" id="Node000026" href="$namespacegnss.html#ab6d2e3135e585842bda9bbee785a0cdc" title="Returns the complex product a b as plain multiply&#45;adds, without the infinity and NaN recovery that a ..." alt="" coords="1160,195,1245,221"/>
+<area shape="poly" id="edge32_Node000025_Node000026" title=" " alt="" coords="820,215,902,211,1146,207,1142,209,902,216,822,220"/>
+<area shape="rect" id="Node000027" href="$classgnss_1_1_fft.html#af08a02d6f0061d479583c8843d5687b7" title="In&#45;place iterative radix&#45;2 transform of m_ points, unscaled: bit&#45;reversal permutation,..." alt="" coords="927,225,1044,252"/>
+<area shape="poly" id="edge34_Node000025_Node000027" title=" " alt="" coords="820,224,914,233,909,234,822,230"/>
+<area shape="poly" id="edge33_Node000026_Node000026" title=" " alt="" coords="1165,194,1159,186,1163,176,1178,170,1202,168,1228,171,1243,179,1238,180,1226,176,1202,173,1179,175,1167,180,1164,185,1170,195"/>
+<area shape="poly" id="edge35_Node000027_Node000026" title=" " alt="" coords="1043,228,1146,215,1142,217,1045,233"/>
+<area shape="poly" id="edge39_Node000029_Node000029" title=" " alt="" coords="485,302,479,294,484,284,499,278,525,276,553,279,569,287,564,289,552,284,525,281,501,283,487,288,484,293,491,302"/>
+<area shape="poly" id="edge45_Node000030_Node000030" title=" " alt="" coords="253,971,247,963,251,954,266,947,290,945,315,948,330,957,325,956,314,953,290,951,267,953,255,957,252,963,258,973"/>
+<area shape="poly" id="edge49_Node000031_Node000013" title=" " alt="" coords="374,383,445,379,440,382,376,387"/>
+<area shape="poly" id="edge50_Node000031_Node000014" title=" " alt="" coords="355,402,445,422,440,425,356,407"/>
+<area shape="poly" id="edge51_Node000031_Node000015" title=" " alt="" coords="312,402,368,436,436,472,450,480,444,481,434,477,366,441,313,407"/>
+<area shape="poly" id="edge47_Node000031_Node000024" title=" " alt="" coords="327,375,357,359,385,339,400,321,408,302,416,284,433,265,441,261,438,265,437,269,421,287,413,304,405,323,389,343,360,364,331,379"/>
+<area shape="poly" id="edge48_Node000031_Node000029" title=" " alt="" coords="329,375,434,339,461,332,457,336,436,344,332,379"/>
+<area shape="poly" id="edge52_Node000031_Node000031" title=" " alt="" coords="253,377,247,369,251,359,266,353,290,351,315,353,330,361,325,363,314,358,290,356,267,358,255,363,252,368,258,377"/>
+</map>

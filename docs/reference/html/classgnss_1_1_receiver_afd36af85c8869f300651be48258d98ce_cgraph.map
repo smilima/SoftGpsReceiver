@@ -1,0 +1,38 @@
+<map id="gnss::Receiver::stageCompleted" name="gnss::Receiver::stageCompleted">
+<area shape="rect" id="Node000001" title="A stage has finished and its results may be read: stage() now equals the stage." alt="" coords="5,299,218,325"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_receiver.html#ac6289aba537b8af89b55aee2eb4a2189" title="Starts the progress of a stage: its timer, its time estimate and the estimate of the stages after it." alt="" coords="266,273,448,300"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="217,299,252,296,248,299,219,303"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_receiver.html#a18a501e4e842fe48b96770094a53a8e5" title="Returns how long a stage should take (s), used until it has run long enough to measure; negative: no ..." alt="" coords="506,207,673,249"/>
+<area shape="poly" id="edge16_Node000001_Node000003" title=" " alt="" coords="146,296,202,276,265,259,381,240,493,231,488,234,382,245,266,264,203,281,149,300"/>
+<area shape="rect" id="Node000004" href="$classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493" title="Returns the number of GPS, Galileo and GLONASS channels the tracking stage will have." alt="" coords="749,105,920,148"/>
+<area shape="poly" id="edge17_Node000001_Node000004" title=" " alt="" coords="132,296,190,262,265,228,389,192,516,164,634,145,736,135,731,137,635,150,517,170,390,197,267,233,193,266,135,300"/>
+<area shape="rect" id="Node000010" href="$classgnss_1_1_receiver.html#a1c34298ffc66b020d87a3055245c758f" title="Returns the last stage whose results are complete." alt="" coords="990,324,1139,351"/>
+<area shape="poly" id="edge21_Node000001_Node000010" title=" " alt="" coords="150,323,250,358,392,402,559,445,646,464,732,477,837,496,883,495,937,478,973,455,1004,424,1029,392,1047,365,1051,363,1033,395,1008,428,976,459,939,482,883,500,837,501,731,483,645,469,558,451,391,407,248,363,150,329"/>
+<area shape="rect" id="Node000011" href="$classgnss_1_1_receiver.html#a1f9ac03d2b48cd7bda17fc1cf4081309" title="Reports progress of a stage: builds a RunProgress with the time left and emits progressChanged()." alt="" coords="514,324,665,351"/>
+<area shape="poly" id="edge20_Node000001_Node000011" title=" " alt="" coords="217,315,501,331,497,335,218,320"/>
+<area shape="rect" id="Node000014" href="$classgnss_1_1_receiver.html#a343261b41a957b857bd6b41b54b7918d" title="Emits logMessage()." alt="" coords="290,543,424,569"/>
+<area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="119,323,141,363,173,416,215,473,240,499,267,522,289,537,283,536,264,526,237,503,211,476,168,419,136,366,119,328"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="412,270,493,252,488,254,414,275"/>
+<area shape="poly" id="edge15_Node000002_Node000010" title=" " alt="" coords="448,284,671,289,805,297,938,309,992,320,987,321,937,315,804,302,671,294,449,289"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="421,298,513,319,508,321,422,303"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="631,204,730,158,750,152,746,155,732,162,633,209"/>
+<area shape="rect" id="Node000008" href="$classgnss_1_1_receiver.html#aff76b22ad48031550cb6bc719dbfa138" title="Returns the length of the open recording (s), 0 when the sampling rate is not set." alt="" coords="731,172,938,199"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="673,211,742,201,737,203,674,216"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="673,226,800,236,870,248,939,265,989,287,1034,315,1028,315,987,292,937,271,869,253,799,241,674,231"/>
+<area shape="rect" id="Node000005" href="$structgnss_1_1_receiver_settings.html#ab740b8068c7c125303deb4df21f0714a" title="Tells whether Galileo is searched, tracked and solved." alt="" coords="986,139,1143,181"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="919,136,973,146,967,147,920,142"/>
+<area shape="rect" id="Node000006" href="$structgnss_1_1_receiver_settings.html#ad9c14c4786bf175968f94c733a19915f" title="Tells whether GLONASS is searched, tracked and solved (GLONASS&#45;only)." alt="" coords="986,5,1143,48"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="884,102,985,58,1000,54,995,56,987,62,886,107"/>
+<area shape="rect" id="Node000007" href="$structgnss_1_1_receiver_settings.html#af50a217c5b16d27380eb68d81e644efb" title="Tells whether GPS is searched, tracked and solved." alt="" coords="986,72,1143,115"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="919,112,973,106,967,108,921,117"/>
+<area shape="rect" id="Node000009" href="$classgnss_1_1_signal_source.html#acccd03858ce87c7a9ff8ed86fe73dfdf" title="Returns one past the newest readable sample index: the samples written so far for a ring,..." alt="" coords="997,205,1132,248"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="913,197,985,212,980,212,913,202"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="654,349,732,360,835,366,937,360,994,354,989,355,938,365,835,372,731,365,655,354"/>
+<area shape="rect" id="Node000012" href="$classgnss_1_1_receiver.html#a9d6424a2b0c05e423e5efbe07e606852" title="Progress of the current run." alt="" coords="751,425,918,468"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="618,349,732,404,764,419,758,419,730,409,617,354"/>
+<area shape="rect" id="Node000013" href="$classgnss_1_1_receiver.html#ab91ceef87b6ca88e2e8572c3e8359338" title="Returns the display name of a stage (&quot;Acquisition&quot;, &quot;Tracking&quot;, ...); empty for StageNone." alt="" coords="742,324,927,351"/>
+<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="665,335,729,337,724,338,665,340"/>
+<area shape="poly" id="edge14_Node000013_Node000010" title=" " alt="" coords="927,335,977,337,971,338,927,340"/>
+<area shape="rect" id="Node000015" href="$classgnss_1_1_receiver.html#aa7364673e43f99bf89a0ea6b344196d8" title="One line for the log window." alt="" coords="496,543,683,569"/>
+<area shape="poly" id="edge19_Node000014_Node000015" title=" " alt="" coords="424,553,483,556,477,556,424,559"/>
+</map>

@@ -1,0 +1,60 @@
+<map id="gnss::Fft::radix2" name="gnss::Fft::radix2">
+<area shape="rect" id="Node000001" title="In&#45;place iterative radix&#45;2 transform of m_ points, unscaled: bit&#45;reversal permutation,..." alt="" coords="1093,337,1209,364"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_fft.html#a7cae6f89b44c8b31a1de613887a42cc3" title="Prepares transforms of n points." alt="" coords="934,312,1032,339"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1075,340,1032,335,1032,330,1080,339"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_fft.html#a014a1088bfffaacc0e8c56243fa52d0e" title="Replaces data[0..N&#45;1] with its forward transform X[k] = sum x[n] exp(&#45;j 2 pi n k / N),..." alt="" coords="921,363,1045,389"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1075,362,1046,369,1045,364,1080,361"/>
+<area shape="rect" id="Node000004" href="$namespacegnss_1_1analysis.html#a192d319d577bf25b7900d89c998afb64" title="Accumulates |FFT|^2 of &#39;avg&#39; segments starting at &#39;start&#39; (stride nfft/2)." alt="" coords="682,137,862,180"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="921,353,919,352,899,324,892,297,886,270,871,240,840,208,808,183,809,178,843,204,875,237,891,268,897,296,904,322,923,349,926,354"/>
+<area shape="rect" id="Node000014" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#aa2efd327085d6a00c5119587df793b93" title="GPS C/A search." alt="" coords="419,220,617,263"/>
+<area shape="poly" id="edge21_Node000003_Node000014" title=" " alt="" coords="930,356,919,353,896,339,872,326,807,304,740,286,618,259,618,254,742,281,809,299,874,322,898,334,922,348,935,356"/>
+<area shape="rect" id="Node000015" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#a8d5fa5a65f84edfa6e3cb29c313ef9ec" title="Galileo E1 search." alt="" coords="419,311,617,353"/>
+<area shape="poly" id="edge23_Node000003_Node000015" title=" " alt="" coords="912,359,872,353,740,340,618,335,617,330,740,335,873,348,918,358"/>
+<area shape="rect" id="Node000016" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#ab914d2c8cd1cf2c40e85a0fd8e89998a" title="GLONASS L1OF search: one code, so each frequency channel is searched for it around its own IF." alt="" coords="419,401,617,444"/>
+<area shape="poly" id="edge25_Node000003_Node000016" title=" " alt="" coords="912,394,873,404,740,418,618,424,617,419,740,412,872,399,918,393"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b" title="Fills the table of all 32 PRNs: G2 taps and delay, first ten chips in octal against IS&#45;GPS&#45;200 Table ..." alt="" coords="423,468,613,495"/>
+<area shape="poly" id="edge27_Node000003_Node000017" title=" " alt="" coords="944,396,873,427,807,444,739,457,614,475,613,470,738,452,806,439,872,421,939,397"/>
+<area shape="rect" id="Node000019" href="$classgnss_1_1_fft.html#a816940f0625e051c8640269c8f056bb6" title="Replaces data[0..N&#45;1] with its inverse transform, including the 1/N scaling, so inverse(forward(x)) =..." alt="" coords="710,363,834,389"/>
+<area shape="poly" id="edge29_Node000003_Node000019" title=" " alt="" coords="902,376,835,379,834,373,907,376"/>
+<area shape="rect" id="Node000020" href="$classgui_1_1_ca_code_page.html#a340f962df6cd8141d39c92b295726a4a" title="Redraws the five plots for the PRNs and chip count in the spin boxes." alt="" coords="671,519,873,545"/>
+<area shape="poly" id="edge34_Node000003_Node000020" title=" " alt="" coords="967,401,928,452,902,477,874,500,830,521,828,516,871,495,899,473,924,449,962,403"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="804,122,793,118,772,116,752,118,740,123,735,129,737,138,732,136,730,127,737,118,751,113,772,111,795,113,810,122"/>
+<area shape="rect" id="Node000005" href="$namespacegnss_1_1analysis.html#a710a04a5486e934ee72c9058417c636f" title="Waterfall over [start, start+count): nSlices spectra, each averaging &#39;avg&#39; FFTs." alt="" coords="426,71,611,97"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="693,133,623,112,581,101,580,95,624,107,698,131"/>
+<area shape="rect" id="Node000011" href="$namespacegnss_1_1analysis.html#a86b151d21d8a92ae78d905bc2281ad0a" title="Welch averaged periodogram with a Hann window and 50 % overlap." alt="" coords="433,145,603,172"/>
+<area shape="poly" id="edge14_Node000004_Node000011" title=" " alt="" coords="664,160,605,161,603,156,669,158"/>
+<area shape="poly" id="edge13_Node000005_Node000005" title=" " alt="" coords="558,56,546,52,518,49,493,51,479,56,476,61,483,70,477,70,471,62,476,52,492,46,518,44,547,47,564,55"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_raw_signal_page.html#a30ce8edcd94447c2e231088108853f62" title="Analyses one block of samples and redraws all four plots and the statistics table." alt="" coords="209,96,348,139"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="408,101,350,110,348,105,412,98"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_raw_signal_page.html#a9c3f5c4645b8b274266e69be99eebc8d" title="Redraws only the spectrogram, over the whole recording (or all the samples a live stream still holds)..." alt="" coords="205,29,353,72"/>
+<area shape="poly" id="edge11_Node000005_Node000010" title=" " alt="" coords="407,70,355,64,353,59,412,68"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_raw_signal_page.html#aeb4ce2a2951fc15e224625a16965cf65" title="Builds the form, sets the statistics table columns and connects the two buttons." alt="" coords="5,29,145,72"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="195,92,144,75,142,70,200,89"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_raw_signal_page.html#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the length of the input and, while the page is visible,..." alt="" coords="5,96,145,139"/>
+<area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="192,119,146,120,144,115,196,116"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_raw_signal_page.html#a1af72e37efa99cbbd7abf90a9c007d37" title="Analyses the open input the first time the page becomes visible after a file was opened." alt="" coords="5,163,145,205"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="196,146,144,164,141,160,199,142"/>
+<area shape="poly" id="edge8_Node000007_Node000007" title=" " alt="" coords="107,15,95,10,75,8,56,10,44,15,40,21,41,29,36,29,34,19,41,10,55,5,75,3,97,5,111,12"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="187,52,147,53,144,48,191,49"/>
+<area shape="poly" id="edge15_Node000011_Node000006" title=" " alt="" coords="419,143,350,132,348,127,424,141"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="558,131,546,126,518,124,493,126,479,131,476,136,483,145,477,145,471,137,476,127,492,121,518,119,547,121,564,130"/>
+<area shape="rect" id="Node000012" href="$namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a0c63cde82d74d35357c8642989d30dc3" title="Noise density of the recording around the IF (counts^2/Hz), which sets the signal levels." alt="" coords="198,212,360,271"/>
+<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="436,178,414,187,345,214,342,209,412,181,441,175"/>
+<area shape="poly" id="edge19_Node000012_Node000012" title=" " alt="" coords="310,198,299,193,279,191,261,192,250,197,244,204,244,212,239,211,239,202,247,193,260,187,279,185,300,188,315,197"/>
+<area shape="rect" id="Node000013" href="$add__galileo_8cpp.html#a20241edd99996a1ed174cac45bed677b" title="Writes the recording with Galileo satellites added (see the file header for the options and the metho..." alt="" coords="14,253,136,280"/>
+<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="180,255,138,261,135,257,184,252"/>
+<area shape="poly" id="edge18_Node000013_Node000013" title=" " alt="" coords="109,239,98,234,75,232,54,234,42,239,40,244,45,252,40,254,34,245,38,235,52,229,75,227,99,229,113,237"/>
+<area shape="poly" id="edge22_Node000014_Node000014" title=" " alt="" coords="555,205,542,201,518,199,496,201,482,205,476,211,478,220,473,219,471,210,479,201,494,195,518,193,544,196,561,204"/>
+<area shape="poly" id="edge24_Node000015_Node000015" title=" " alt="" coords="555,295,542,292,518,289,496,291,482,296,476,302,478,311,473,309,471,301,479,292,494,286,518,284,544,286,561,295"/>
+<area shape="poly" id="edge26_Node000016_Node000016" title=" " alt="" coords="555,386,542,382,518,380,496,382,482,387,476,393,478,402,473,400,471,391,479,382,494,377,518,375,544,377,561,386"/>
+<area shape="rect" id="Node000018" href="$classgui_1_1_ca_code_page.html#adfe7076293137e47c8e739b1e75f21de" title="Builds the code table the first time, then redraws the plots (the sampled correlation peak and spectr..." alt="" coords="193,493,365,520"/>
+<area shape="poly" id="edge28_Node000017_Node000018" title=" " alt="" coords="405,494,366,500,365,495,410,492"/>
+<area shape="poly" id="edge30_Node000019_Node000014" title=" " alt="" coords="739,352,687,316,622,277,597,266,596,261,625,272,690,311,745,353"/>
+<area shape="poly" id="edge31_Node000019_Node000015" title=" " alt="" coords="692,363,618,352,618,347,697,362"/>
+<area shape="poly" id="edge32_Node000019_Node000016" title=" " alt="" coords="692,391,619,407,617,402,697,389"/>
+<area shape="poly" id="edge33_Node000019_Node000017" title=" " alt="" coords="739,397,686,430,624,458,588,470,587,465,622,454,683,425,734,399"/>
+<area shape="poly" id="edge37_Node000020_Node000018" title=" " alt="" coords="653,527,366,514,366,508,658,525"/>
+<area shape="rect" id="Node000021" href="$classgui_1_1_ca_code_page.html#a6c76d945d2e8514fe0ee9050d63c22e4" title="Builds the form, sets the table columns and connects the table and the spin boxes." alt="" coords="413,593,623,620"/>
+<area shape="poly" id="edge35_Node000020_Node000021" title=" " alt="" coords="712,550,567,595,566,590,707,550"/>
+<area shape="poly" id="edge36_Node000021_Node000021" title=" " alt="" coords="558,578,546,574,518,572,493,574,479,579,476,584,483,594,478,592,471,585,476,575,492,569,518,567,547,569,564,579"/>
+</map>

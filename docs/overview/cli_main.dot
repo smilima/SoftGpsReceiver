@@ -1,0 +1,39 @@
+// Flow of the command-line program's main() (src/cli/main_cli.cpp).
+// Rendered to cli_main.svg by docs/overview/render.cmd (Graphviz dot).
+digraph cli_main {
+    graph [fontname="Helvetica,Arial,sans-serif", fontsize=12, rankdir=TB, nodesep=0.3, ranksep=0.32, newrank=true,
+           label="gnss_cli: main()", labelloc=t];
+    node  [fontname="Helvetica,Arial,sans-serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#e6f4ea",
+           color="#3c8d5a", penwidth=1];
+    edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
+
+    start  [label="main(argc, argv)\nQCoreApplication app", shape=oval];
+    usage  [label="print usage, return 1"];
+    rx     [label="Receiver rx (log messages to stdout)\nradio = --usrp, --hackrf, --sm or --tcp given"];
+    isRad  [label="radio?", shape=diamond, style=filled, fillcolor="#fff8c5", color="#a08a00"];
+    open   [label="rx.openFile(recording)\n(also reads fs / IF from the file name)\nfails: return 2"];
+    parse  [label="Parse the options into rx.settings\n(--ms, --channels, --fs, --if, --gnss, --csv, --live, --seconds,\n--speed, radio and live options)"];
+    radio  [label="radio or --live?", shape=diamond, style=filled, fillcolor="#fff8c5", color="#a08a00"];
+    live   [label="runLive(rx, seconds, csv)"];
+    lstart [label="LiveEngine::start(rx.settings, &rx.source)\nfails: return 7", fillcolor="#fef3e0", color="#c77700"];
+    lsnap  [label="on snapshotReady: takeSnapshot(),\nrx.applyLiveSnapshot(), print one status line\n(lag, rate, overflows, fix)", fillcolor="#fef3e0", color="#c77700"];
+    lexec  [label="QCoreApplication::exec()\nuntil finished, or --seconds elapses -> stop()", fillcolor="#fef3e0", color="#c77700"];
+    lsum   [label="stop(); final snapshot;\nprint the live summary, writeCsv()"];
+    acq    [label="rx.runAcquisition() (fails: return 3)\nprint PRN, metric, code phase, Doppler, C/N0"];
+    trk    [label="rx.runTracking() (fails: return 4)"];
+    nav    [label="rx.runNavigation() (fails: return 5)\nprint subframes / I/NAV words, ephemeris"];
+    pvt    [label="rx.runPvt() (fails: return 6)\nprint every epoch's fix, mean position, UTM,\naccuracy, clock drift, effective IF"];
+    csv    [label="writeCsv(csv, pvt)"];
+    ret    [label="return 0", shape=oval];
+
+    start -> usage [label="no arguments"];
+    start -> rx -> isRad;
+    isRad -> open [label="no"];
+    isRad -> parse [label="yes"];
+    open -> parse -> radio;
+    radio -> live [label="yes"];
+    radio -> acq [label="no: batch"];
+    live -> lstart -> lsnap -> lexec -> lsum -> ret;
+    lsnap -> lsnap [label="each update"];
+    acq -> trk -> nav -> pvt -> csv -> ret;
+}

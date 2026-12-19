@@ -1,3 +1,9 @@
+/// @file SettingsDialog.cpp
+/// @brief Implementation of SettingsDialog: copying the settings to and from the widgets, the collapsible groups.
+///
+/// Values are shown in the units of the form (MHz for frequencies) and converted back to the units of
+/// gnss::ReceiverSettings (Hz) in settings().
+
 #include "SettingsDialog.h"
 #include "ui_SettingsDialog.h"
 
@@ -19,6 +25,8 @@ SettingsDialog::SettingsDialog(const ReceiverSettings& s, QWidget* parent)
     : QDialog(parent), ui(new Ui::SettingsDialog), base_(s)
 {
     ui->setupUi(this);
+    // "Re-read fs / IF / format from file name": parse the recording's name. A frequency the name does not give
+    // keeps what the dialog shows; the format always comes from the name (8-bit real when it names none).
     connect(ui->parseButton, &QPushButton::clicked, this, [this] {
         double fs = ui->fsSpin->value() * 1e6, fif = ui->ifSpin->value() * 1e6;
         SampleFormat fmt = SampleFormat(ui->formatCombo->currentIndex());
@@ -27,8 +35,10 @@ SettingsDialog::SettingsDialog(const ReceiverSettings& s, QWidget* parent)
         ui->ifSpin->setValue(fif / 1e6);
         ui->formatCombo->setCurrentIndex(int(fmt));
     });
+    // The derived values follow the sampling and IF frequencies
     connect(ui->fsSpin, &QDoubleSpinBox::valueChanged, this, &SettingsDialog::updateDerived);
     connect(ui->ifSpin, &QDoubleSpinBox::valueChanged, this, &SettingsDialog::updateDerived);
+    // Restore Defaults: the default settings, except the file and the sampling frequency, IF and format now shown
     connect(ui->buttonBox->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this, [this] {
         ReceiverSettings d;
         d.fileName = base_.fileName;
@@ -51,6 +61,7 @@ SettingsDialog::SettingsDialog(const ReceiverSettings& s, QWidget* parent)
             group->setFlat(!on);
             group->layout()->setContentsMargins(on ? margins : QMargins());
         };
+        // Start as the form has it; load() below then opens the live source's group
         show(group->isChecked());
         connect(group, &QGroupBox::toggled, this, [this, show](bool on) {
             show(on);
@@ -62,12 +73,14 @@ SettingsDialog::SettingsDialog(const ReceiverSettings& s, QWidget* parent)
             });
         });
     }
+    // Choosing a live source opens its group (others stay as they are)
     connect(ui->liveSourceCombo, &QComboBox::currentIndexChanged, this, &SettingsDialog::openSourceGroup);
     load(s);
 }
 
 void SettingsDialog::openSourceGroup()
 {
+    // Checking a group emits toggled, which shows its widgets (see the constructor)
     switch (LiveSourceKind(ui->liveSourceCombo->currentIndex())) {
     case LiveSourceKind::Usrp: ui->usrpGroup->setChecked(true); break;
     case LiveSourceKind::HackRf: ui->hackrfGroup->setChecked(true); break;
@@ -85,6 +98,8 @@ SettingsDialog::~SettingsDialog()
 void SettingsDialog::updateDerived()
 {
     const double fs = ui->fsSpin->value() * 1e6, fif = ui->ifSpin->value() * 1e6;
+    // Samples per chip at the GPS C/A chip rate of 1.023 MHz. IF/fs and fs/4 show where the IF falls relative to the
+    // sampling frequency.
     ui->derivedLabel->setText(tr("%1 samples per ms, %2 samples per chip, IF/fs = %3, fs/4 = %4 MHz")
                                   .arg(fs / 1000.0, 0, 'f', 2).arg(fs / 1.023e6, 0, 'f', 3)
                                   .arg(fif / fs, 0, 'f', 5).arg(fs / 4e6, 0, 'f', 6));
@@ -93,12 +108,14 @@ void SettingsDialog::updateDerived()
 void SettingsDialog::load(const ReceiverSettings& s)
 {
     ui->formatCombo->setCurrentIndex(int(s.format));
+    // Hz in the settings, MHz in the form
     ui->fsSpin->setValue(s.samplingFreq / 1e6);
     ui->ifSpin->setValue(s.ifFreq / 1e6);
     ui->skipSpin->setValue(int(s.skipBytes));
     ui->msProcessSpin->setValue(s.msToProcess);
     QStringList p;
     for (int v : s.prnList()) p << QString::number(v);
+    // All 32 PRNs are shown as the range "1-32", any other list as numbers separated by commas
     ui->prnsEdit->setText(p.size() == 32 ? QStringLiteral("1-32") : p.join(','));
     ui->constellationCombo->setCurrentIndex(int(s.constellations));
     ui->galNonCohSpin->setValue(s.galNonCoherent);
@@ -132,6 +149,7 @@ void SettingsDialog::load(const ReceiverSettings& s)
     ui->liveSourceCombo->setCurrentIndex(int(l.source));
     openSourceGroup();      // also when the index did not change
     ui->deviceArgsEdit->setText(l.deviceArgs);
+    // Live tab: radio frequencies and rates in MHz, gains in dB
     ui->centerSpin->setValue(l.centerFreq / 1e6);
     ui->rateSpin->setValue(l.sampleRate / 1e6);
     ui->gainSpin->setValue(l.gainDb);
@@ -161,17 +179,22 @@ void SettingsDialog::load(const ReceiverSettings& s)
     ui->tcpPortSpin->setValue(l.tcpPort);
     ui->recordCheck->setChecked(l.record);
     ui->recordDirEdit->setText(l.recordDir);
+    // The spin boxes may not have changed value (no signal), so update the derived line here
     updateDerived();
 }
 
 ReceiverSettings SettingsDialog::settings() const
 {
+    // Start from the settings given to the constructor: fields the dialog does not show
+    // (file name, Galileo SVIDs to search, Doppler hint) keep their values
     ReceiverSettings s = base_;
     s.format = SampleFormat(ui->formatCombo->currentIndex());
     s.samplingFreq = ui->fsSpin->value() * 1e6;
     s.ifFreq = ui->ifSpin->value() * 1e6;
     s.skipBytes = ui->skipSpin->value();
     s.msToProcess = ui->msProcessSpin->value();
+    // GPS PRN list: comma-separated numbers and ranges "a-b", limited to 1 .. 32, each PRN once;
+    // nothing valid means all 32
     s.acqPrns.clear();
     for (const QString& part : ui->prnsEdit->text().split(',', Qt::SkipEmptyParts)) {
         const QStringList ab = part.trimmed().split('-');
@@ -210,6 +233,7 @@ ReceiverSettings SettingsDialog::settings() const
     s.useEarthRotation = ui->earthRotCheck->isChecked();
     s.elevationWeighting = ui->elWeightCheck->isChecked();
     s.dopplerSign = DopplerSign(ui->dopSignCombo->currentIndex());
+    // Live tab; text fields lose leading and trailing blanks, except the GPSSim host
     LiveSettings& l = s.live;
     l.source = LiveSourceKind(ui->liveSourceCombo->currentIndex());
     l.deviceArgs = ui->deviceArgsEdit->text().trimmed();

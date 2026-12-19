@@ -1,3 +1,9 @@
+/// @file Settings.cpp
+/// @brief Settings helpers: names of formats and satellites, file-name parsing and QSettings persistence.
+///
+/// parseFileName() uses two regular expressions for the sampling rate and the IF and a few keywords for the sample
+/// format. save() and load() write and read one QSettings key per field, named after the field, in the groups
+/// "receiver" and "live"; load() falls back to the default of each missing key.
 #include "Settings.h"
 #include "Constants.h"
 
@@ -18,11 +24,12 @@ QString sampleFormatName(SampleFormat f)
     case SampleFormat::Int16IQ:   return QStringLiteral("int16 complex I/Q interleaved");
     case SampleFormat::Packed2Real: return QStringLiteral("2-bit real, packed");
     }
-    return QStringLiteral("?");
+    return QStringLiteral("?");   // a value outside the enum, e.g. from a corrupt setting
 }
 
 QString satName(int id)
 {
+    // GLONASS: R with the signed frequency channel; Galileo: E with the two-digit SVID; GPS: the PRN
     if (isGlonass(id)) return QStringLiteral("R%1%2").arg(svidOf(id) < 0 ? '-' : '+').arg(std::abs(svidOf(id)));
     if (isGalileo(id)) return QStringLiteral("E%1").arg(svidOf(id), 2, 10, QLatin1Char('0'));
     return QStringLiteral("PRN %1").arg(id);
@@ -69,6 +76,13 @@ double ReceiverSettings::dopplerSignValue() const
     return dopplerSign == DopplerSign::Inverted ? -1.0 : 1.0;
 }
 
+/// Turns the captures of a frequency in a file name into Hz.
+///
+/// The integer and fraction parts are joined with a decimal point; a value below 10 000 has no unit and is in MHz,
+/// a larger one is already in Hz.
+/// @param a Digits before the decimal point.
+/// @param b Digits after it; empty when there are none.
+/// @return The frequency (Hz).
 static double numberFromCaptures(const QString& a, const QString& b)
 {
     QString s = a;
@@ -81,6 +95,8 @@ static double numberFromCaptures(const QString& a, const QString& b)
 bool ReceiverSettings::parseFileName(const QString& path, double* fs, double* fif, SampleFormat* fmt)
 {
     const QString base = QFileInfo(path).fileName();
+    // "fs" at the start or after a non-letter, an optional separator, the integer part, and an optional fraction after
+    // "_", "." or "p"
     static const QRegularExpression reFs(QStringLiteral("(?:^|[^A-Za-z])fs[_\\-=]?(\\d+)(?:[_.p](\\d+))?"),
                                          QRegularExpression::CaseInsensitiveOption);
     // A minus after the separator is a sign: "if_-0_25" or "if=-0.25" is -0.25 MHz, while "if-0_25" stays +0.25 MHz
@@ -92,6 +108,7 @@ bool ReceiverSettings::parseFileName(const QString& path, double* fs, double* fi
     if (mIf.hasMatch() && fif)
         *fif = (mIf.captured(1).isEmpty() ? 1.0 : -1.0) * numberFromCaptures(mIf.captured(2), mIf.captured(3));
 
+    // Sample format from keywords in the name; int8 when none is found
     if (fmt) {
         const QString lower = base.toLower();
         const bool iq = lower.contains(QLatin1String("iq")) || lower.contains(QLatin1String("complex"));
@@ -119,6 +136,7 @@ QString ReceiverSettings::summary() const
 
 void ReceiverSettings::save(QSettings& s) const
 {
+    // Processing parameters; the enums are stored as their numbers
     s.beginGroup(QStringLiteral("receiver"));
     s.setValue("constellations", int(constellations));
     s.setValue("galNonCoherent", galNonCoherent);
@@ -150,6 +168,7 @@ void ReceiverSettings::save(QSettings& s) const
     s.setValue("dopplerSign", int(dopplerSign));
     s.endGroup();
 
+    // Live mode parameters
     s.beginGroup(QStringLiteral("live"));
     s.setValue("source", int(live.source));
     s.setValue("deviceArgs", live.deviceArgs);
@@ -187,6 +206,7 @@ void ReceiverSettings::save(QSettings& s) const
 
 void ReceiverSettings::load(QSettings& s)
 {
+    // A default-constructed copy supplies the value of every key that is not stored yet
     ReceiverSettings d;
     s.beginGroup(QStringLiteral("receiver"));
     constellations = Constellations(s.value("constellations", int(d.constellations)).toInt());

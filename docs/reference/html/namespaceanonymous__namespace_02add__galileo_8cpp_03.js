@@ -1,0 +1,27 @@
+var namespaceanonymous__namespace_02add__galileo_8cpp_03 =
+[
+    [ "RxClock", "classanonymous__namespace_02add__galileo_8cpp_03_1_1_rx_clock.html", "classanonymous__namespace_02add__galileo_8cpp_03_1_1_rx_clock" ],
+    [ "Scene", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene" ],
+    [ "Satellite", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite" ],
+    [ "Word", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_word.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_word" ],
+    [ "Emission", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_emission.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_emission" ],
+    [ "Chunk", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk.html", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk" ],
+    [ "p2", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aaffb437e6853464370e3c92f17390df9", null ],
+    [ "quant", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a296b33b265c2f39b62b8f0ecd8ae7d0a", null ],
+    [ "wrapPi", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a89a1eb7c2c55ec92152fa6a3babf5d8a", null ],
+    [ "broadcastEphemeris", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a130d647b55968cdfd80f937977a9f8d0", null ],
+    [ "makeWord", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a9a47aa93d158aa7828851f6778293b31", null ],
+    [ "wordType", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#ad1553969e3a11a4fdbc55f2728db07b2", null ],
+    [ "parity", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a5e836637df339797e71bf9301e3370e8", null ],
+    [ "encodePart", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a6965af8a3fe5a85913a4f851cb1c1f4f", null ],
+    [ "encodePage", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a68f93070012ccf6eef253bad84090552", null ],
+    [ "emission", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aeac86a73a736550f48b0c5f88799d038", null ],
+    [ "addSatellite", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#af61d5cf14b8b239762c4936c4616fcf2", null ],
+    [ "noiseDensity", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a0c63cde82d74d35357c8642989d30dc3", null ],
+    [ "largestSample", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#abc3021df25fefb38701a2cb03efced2f", null ],
+    [ "usage", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a03e9baaf384153c6a25516b1328f54bd", null ],
+    [ "kHalfChipsPerSec", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a394c5066e351cc766cfe6e9976d6d4dd", null ],
+    [ "kHalfChipsPerCode", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aad93d99c58819753c575bb7dea98d95a", null ],
+    [ "kOrbitRadius", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#ac95358a62afe1ca9a650e806eb46c28a", null ],
+    [ "kCs25", "namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a374f10d172997045addf4f6a1f40964e", null ]
+];

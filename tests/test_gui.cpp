@@ -1,12 +1,47 @@
-// Tests that drive the real widgets. With QT_QPA_PLATFORM=offscreen they need no display.
-//
-//   test_gui                                   how Galileo satellites are shown, from made-up results
-//   test_gui <file.bin>                        also File > Close recording: after processing a recording and after
-//                                              replaying it live, the window must match a freshly started one. The file
-//                                              needs a fix within 800 MB, so about 16 MS/s of int8 samples at most
-//   test_gui <file.bin> <uhd.dll> <iq.bin>     also the same after a stream, with tests/fake_uhd and a file for it
-//
-// Set TEST_GUI_SHOTS to a directory to save pictures of the Galileo pages.
+/// @file test_gui.cpp
+/// @brief test_gui: tests that drive the real widgets of the GUI (MainWindow, its pages and LivePage).
+///
+/// Tests that drive the real widgets. With QT_QPA_PLATFORM=offscreen they need no display. The program is built from
+/// this file and the GUI sources when CMake runs with -DGNSS_BUILD_TESTS=ON (and the GUI on); CTest runs it without
+/// arguments, with QT_QPA_PLATFORM=offscreen.
+///
+///     test_gui                                   how Galileo satellites are shown, from made-up results; that the
+///                                                window fits a small screen; that live mode keeps a processor free
+///     test_gui <file.bin>                        also File > Close recording: after processing a recording and after
+///                                                replaying it live, the window must match a freshly started one. The
+///                                                file needs a fix within 800 MB, so about 16 MS/s of int8 samples at
+///                                                most
+///     test_gui <file.bin> <uhd.dll> <iq.bin>     also the same after a stream, with tests/fake_uhd and a file for it
+///
+/// Tests that always run:
+/// - testGalileoLabels(): Galileo and GPS satellites with the same number are told apart in names, chart axes, the
+///   Live and Acquisition tables, the sky plot and the Navigation page's wording (no recording needed).
+/// - testWindowFits(): the main window can shrink to a 1280 x 720 screen, and every page scrolls inside its tab.
+/// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
+///
+/// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
+/// file about):
+/// - testBatch(): processes the recording, closes it, and checks that the window is as fresh, the memory and the file
+///   are released, a second run gives identical fixes, and settings changed with nothing open bring nothing back.
+/// - testNextStart(): a program started after a close opens nothing, while a first start still finds a recording.
+/// - testReplay(): replays the recording live until a fix; checks the read-only pages, Freeze Pages, Stop Live, the
+///   reserved processor, and closing after the run.
+/// - testStream(): with uhd.dll (the fake_uhd build) and iq.bin, streams from the stand-in USRP and closes after it.
+///
+/// Inputs: `<file.bin>` a recording whose name gives its sampling frequency and IF (ReceiverSettings::parseFileName())
+/// and which gives a fix within its first 800 MiB, also when replayed in real time (within 90 s); `<uhd.dll>` the
+/// stand-in driver built from tests/fake_uhd (a real uhd.dll would look for a radio); `<iq.bin>` interleaved int16
+/// I/Q, which the stand-in streams as 4.774 MS/s: it needs more than 8 s of samples (about 153 MB).
+///
+/// Environment: QT_QPA_PLATFORM=offscreen to run without a display. Set TEST_GUI_SHOTS to a directory to save
+/// pictures: galileo_live.png and galileo_acquisition.png of the Galileo pages, and `closed_<page>.png` of five tabs
+/// after a recording is closed. The tests keep their QSettings in a temporary directory, away from the installed
+/// program's settings.
+///
+/// Output and passing: one line per check, "ok" or "FAILED" and what was checked, then the number of failures. The
+/// tests pass when no check fails: the exit code is then 0; it is 1 if any check failed and 2 if the recording could
+/// not be copied. The memory and processor checks use Win32 calls (psapi, CPU Sets): elsewhere privateMb() and the
+/// CPU Set counts read 0.
 
 #include "AcquisitionPage.h"
 #include "DataTable.h"
@@ -17,10 +52,10 @@
 #include "PlotWidget.h"
 #include "SkyPlotWidget.h"
 #include "core/Constants.h"
+#include "core/CoreReservation.h"
 
 #include <QAction>
 #include <QApplication>
-#include <QCheckBox>
 #include <QComboBox>
 #include <QDialog>
 #include <QDir>
@@ -30,6 +65,7 @@
 #include <QGroupBox>
 #include <QLabel>
 #include <QPushButton>
+#include <QScrollArea>
 #include <QSet>
 #include <QSettings>
 #include <QSlider>
@@ -52,8 +88,12 @@ using namespace gui;
 
 namespace {
 
+/// Number of checks that failed so far; main() returns 1 if it is not 0.
 int failures = 0;
 
+/// Prints the outcome of one check and counts a failure.
+/// @param ok whether the check passed
+/// @param what what was checked, printed after "ok" or "FAILED"
 void check(bool ok, const QString& what)
 {
     std::printf("%s  %s\n", ok ? "ok    " : "FAILED", qPrintable(what));
@@ -61,12 +101,18 @@ void check(bool ok, const QString& what)
     failures += ok ? 0 : 1;
 }
 
+/// Prints a heading for the group of checks that follows.
+/// @param text the heading
 void note(const QString& text)
 {
     std::printf("\n%s\n", qPrintable(text));
     std::fflush(stdout);
 }
 
+/// Returns the private memory of this process (its commit charge, PROCESS_MEMORY_COUNTERS_EX::PrivateUsage), in MiB.
+///
+/// Used to check that closing a recording or a stream gives back what processing took.
+/// @return the private bytes / 1048576 on Windows; 0 elsewhere
 double privateMb()
 {
 #ifdef Q_OS_WIN
@@ -78,6 +124,62 @@ double privateMb()
 #endif
 }
 
+/// Processors the threads of the process keep to unless they chose their own (0: all of them).
+///
+/// Counts the process's default CPU Sets, which CoreReservation::reserve() narrows to all processors but one.
+/// @return the number of CPU Sets in the process default; 0 when there is none (or not on Windows)
+int defaultCpuSets()
+{
+#ifdef Q_OS_WIN
+    // With no buffer the call only reports the number of entries it would return
+    ULONG n = 0;
+    GetProcessDefaultCpuSets(GetCurrentProcess(), nullptr, 0, &n);
+    return int(n);
+#else
+    return 0;
+#endif
+}
+
+/// Processors the calling thread chose for itself (0: none, it follows the process).
+///
+/// CoreReservation::reserve() gives the reserving thread every processor, which overrides the process default.
+/// @return the number of CPU Sets selected for the calling thread; 0 when it has none (or not on Windows)
+int ownCpuSets()
+{
+#ifdef Q_OS_WIN
+    ULONG n = 0;
+    GetThreadSelectedCpuSets(GetCurrentThread(), nullptr, 0, &n);
+    return int(n);
+#else
+    return 0;
+#endif
+}
+
+/// Whether a processor is reserved for the calling thread.
+///
+/// Every thread but this one (the GUI's) keeps off one processor, which this one may still use.
+/// @return true if the process default holds all processors but one and the calling thread selected all of them
+/// @note Takes QThread::idealThreadCount() as the number of processors.
+bool guiCoreReserved()
+{
+    const int n = QThread::idealThreadCount();
+    return defaultCpuSets() == n - 1 && ownCpuSets() == n;
+}
+
+/// Whether no processor is reserved: neither the process nor the calling thread restricts where threads run.
+/// @return true if both CPU Set counts are 0 (always true when not on Windows)
+bool noCoreReserved()
+{
+    return defaultCpuSets() == 0 && ownCpuSets() == 0;
+}
+
+/// Runs the event loop until a condition holds or a time runs out.
+///
+/// Events are processed in slices of up to 50 ms with 10 ms sleeps between them, so queued signals from worker
+/// threads reach the widgets while the test waits.
+/// @param done the condition, polled between slices
+/// @param ms the longest wait, in milliseconds
+/// @return the condition's value at the end (false if the time ran out)
 bool waitFor(const std::function<bool()>& done, int ms)
 {
     QElapsedTimer t;
@@ -89,18 +191,29 @@ bool waitFor(const std::function<bool()>& done, int ms)
     return done();
 }
 
+/// Finds a menu or toolbar action of the window by object name (as in MainWindow.ui, such as "actionClose").
+/// @param w the window
+/// @param name the action's object name
+/// @return the action, or nullptr if there is none of that name
 QAction* action(QMainWindow& w, const char* name)
 {
     return w.findChild<QAction*>(QLatin1String(name));
 }
 
+/// Finds a child widget of a type by object name.
+/// @tparam T the widget type
+/// @param w the widget to search below
+/// @param name the object name, as in the .ui form
+/// @return the widget, or nullptr if there is none of that name and type
 template <typename T>
 T* widget(QWidget& w, const char* name)
 {
     return w.findChild<T*>(QLatin1String(name));
 }
 
-// Page and name of a widget, to say where a difference is
+/// Page and name of a widget, to say where a difference is.
+/// @param w the widget
+/// @return "page/widget" for a widget on a page (a PageBase), else the widget's own object name
 QString where(const QWidget* w)
 {
     for (const QWidget* p = w; p; p = p->parentWidget())
@@ -108,14 +221,26 @@ QString where(const QWidget* w)
     return w->objectName();
 }
 
-// The C/A codes are reference data, which closing a recording leaves alone
+/// Whether a widget is on the C/A code page.
+///
+/// The C/A codes are reference data, which closing a recording leaves alone, so that page is left out of the
+/// comparisons.
+/// @param w the widget
+/// @return true if it lies on the page named caCodePage
 bool onCodePage(const QWidget* w)
 {
     return where(w).startsWith(QLatin1String("caCodePage"));
 }
 
-// Everything that could show something of a recording. The spin boxes are left out: start times and lengths are the
-// user's settings, and the epoch selectors are checked on their own.
+/// Describes everything in the window that could show something of a recording, one string per item.
+///
+/// Everything that could show something of a recording: the window title, every named action's enabled state, every
+/// plot (empty or not, title and axis labels), table (rows and column headers), sky plot (number of satellites), named
+/// label (text), group box (title), combo box (items and current text) and push button (enabled), on every page but
+/// the C/A code page. The spin boxes are left out: start times and lengths are the user's settings, and the epoch
+/// selectors are checked on their own (compareWithFresh()).
+/// @param w the main window
+/// @return the descriptions; compared with those of a freshly started window
 QStringList fingerprint(QMainWindow& w)
 {
     QStringList out{QStringLiteral("window title: %1").arg(w.windowTitle())};
@@ -142,6 +267,14 @@ QStringList fingerprint(QMainWindow& w)
     return out;
 }
 
+/// Checks that the window shows nothing more than a freshly started one.
+///
+/// Compares fingerprint() with that of a fresh window and prints every item that differs ("left over" in this window,
+/// "fresh" in the new one). Then checks that the epoch selectors (spin box and slider) of the Satellites,
+/// Measurements and Position pages are back at 0 with a maximum of 0.
+/// @param w the main window under test
+/// @param fresh fingerprint() of a window just started, taken by main()
+/// @param what when the comparison is made, for the printed check
 void compareWithFresh(QMainWindow& w, const QStringList& fresh, const QString& what)
 {
     // As sets: raising a tab reorders the widgets
@@ -150,6 +283,7 @@ void compareWithFresh(QMainWindow& w, const QStringList& fresh, const QString& w
     for (const QString& s : a - b) std::printf("         left over: %s\n", qPrintable(s));
     for (const QString& s : b - a) std::printf("         fresh:     %s\n", qPrintable(s));
     check(a == b, QStringLiteral("%1: %2 items match a fresh window, %3 differ").arg(what).arg((a & b).size()).arg((a - b).size()));
+    // The spin boxes are not in the fingerprint, so these are checked here
     for (const char* page : {"satellitesPage", "measurementsPage", "positionPage"}) {
         QWidget* p = w.findChild<QWidget*>(QLatin1String(page));
         auto* spin = p->findChild<QSpinBox*>(QStringLiteral("epochSpin"));
@@ -158,23 +292,35 @@ void compareWithFresh(QMainWindow& w, const QStringList& fresh, const QString& w
     }
 }
 
-// Pictures of some pages, if asked for
+/// Pictures of some pages, if asked for.
+///
+/// When TEST_GUI_SHOTS names a directory (created if needed), raises the tabs Overview, Live, Raw signal, Tracking
+/// and Position in turn and saves a picture of the whole window for each, named `<prefix>_<page>.png` after the
+/// page's object name. Leaves the first tab raised.
+/// @param w the main window
+/// @param prefix start of the file names, such as "closed"
 void savePictures(QMainWindow& w, const QString& prefix)
 {
     const QString shots = qEnvironmentVariable("TEST_GUI_SHOTS");
     if (shots.isEmpty()) return;
     QDir().mkpath(shots);
     auto* pages = widget<QTabWidget>(w, "pages");
+    // Tab indices in MainWindow.ui order: 0 Overview, 1 Live, 2 Raw signal, 5 Tracking, 11 Position. Each tab holds a
+    // scroll area with the page inside, hence findChild() for the page's name.
     for (int i : {0, 1, 2, 5, 11}) {
         pages->setCurrentIndex(i);
         QCoreApplication::processEvents();
-        w.grab().save(QDir(shots).filePath(QStringLiteral("%1_%2.png").arg(prefix).arg(pages->widget(i)->objectName())));
+        w.grab().save(QDir(shots).filePath(QStringLiteral("%1_%2.png").arg(prefix).arg(pages->widget(i)->findChild<PageBase*>()->objectName())));
     }
     pages->setCurrentIndex(0);
     QCoreApplication::processEvents();
 }
 
-// Pages fill some things only once they are seen
+/// Raises every tab, and every tab of a page's first inner tab widget, processing events after each.
+///
+/// Pages fill some things only once they are seen, so a comparison or a count of filled plots needs every page to have
+/// been shown. Ends with the first tab raised.
+/// @param w the main window
 void visitPages(QMainWindow& w)
 {
     auto* pages = widget<QTabWidget>(w, "pages");
@@ -191,6 +337,9 @@ void visitPages(QMainWindow& w)
     QCoreApplication::processEvents();
 }
 
+/// Counts the plots that show data, on every page but the C/A code page.
+/// @param w the main window
+/// @return the number of PlotWidget objects that are not empty
 int filledPlots(QMainWindow& w)
 {
     int n = 0;
@@ -198,15 +347,33 @@ int filledPlots(QMainWindow& w)
     return n;
 }
 
+/// Processes the open recording with Run > Run all and waits for the end, then visits every page.
+///
+/// Checks on the way that Close recording is off while processing, that no processor is reserved (a recording may
+/// use them all; only live mode keeps one free), and that processing ends within 5 minutes (the Run all action is
+/// enabled again).
+/// @param w the main window, with a recording open
 void runAll(MainWindow& w)
 {
     QAction* run = action(w, "actionRunAll");
     run->trigger();
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off while processing"));
+    check(noCoreReserved(), QStringLiteral("processing a recording may use every processor"));
     check(waitFor([run] { return run->isEnabled(); }, 300000), QStringLiteral("processing finished"));
     visitPages(w);
 }
 
+/// Tests File > Close recording after processing a recording.
+///
+/// Processes the recording, then closes it and checks that: the window matches a fresh one (also after every page has
+/// been looked at), the private memory falls back to within a quarter of what processing added, the file is released
+/// (Windows holds an open file, so it can be renamed only once closed), and an empty "lastFile" is remembered, so the
+/// next start opens nothing. It then opens and processes the file again, which must give the very same solutions
+/// table, and closes it again. Last, it changes the sample format in the settings dialog with nothing open, which
+/// must neither reopen the file nor show a warning.
+/// @param path the copy of the recording, in the temporary directory
+/// @param fresh fingerprint() of a freshly started window
+/// @note Removes the "receiver" group from the settings at the end, so the changed format does not reach later tests.
 void testBatch(const QString& path, const QStringList& fresh)
 {
     note(QStringLiteral("Closing a processed recording"));
@@ -217,22 +384,26 @@ void testBatch(const QString& path, const QStringList& fresh)
     check(w.openFile(path), QStringLiteral("opened the recording"));
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on with a file open"));
     runAll(w);
+    // Enough results to show that the pipeline ran: plots on the pages, and more than 10 rows of fixes
     const int filled = filledPlots(w);
     check(filled >= 30, QStringLiteral("%1 plots filled").arg(filled));
     const QString first = widget<DataTable>(w, "solutionsTable")->toCsv(false);
     check(first.count(QLatin1Char('\n')) > 10, QStringLiteral("%1 lines of solutions").arg(first.count(QLatin1Char('\n'))));
     const double full = privateMb();
 #ifdef Q_OS_WIN
+    // Windows refuses to rename a file that is open, which shows whether the program still holds it
     check(!QFile::rename(path, path + QStringLiteral(".moved")), QStringLiteral("Windows holds the file while it is open"));
 #endif
 
     action(w, "actionClose")->trigger();
     const double closed = privateMb();
     compareWithFresh(w, fresh, QStringLiteral("after closing"));
+    // At most a quarter of what processing took may stay allocated
     check(closed < start + 0.25 * (full - start), QStringLiteral("private memory %1 MB at start, %2 MB processed, %3 MB closed")
               .arg(start, 0, 'f', 0).arg(full, 0, 'f', 0).arg(closed, 0, 'f', 0));
     check(QFile::rename(path, path + QStringLiteral(".moved")), QStringLiteral("the file is released: it can be moved"));
     QFile::rename(path + QStringLiteral(".moved"), path);
+    // Closing stores an empty last file, which tells the next start to open nothing (see testNextStart())
     check(QSettings().contains("lastFile") && QSettings().value("lastFile").toString().isEmpty(), QStringLiteral("no last file remembered"));
     savePictures(w, QStringLiteral("closed"));
     visitPages(w);
@@ -246,6 +417,8 @@ void testBatch(const QString& path, const QStringList& fresh)
     compareWithFresh(w, fresh, QStringLiteral("after closing again"));
 
     // With the file closed, changing the sample format must not bring it back. It used to, or show an empty warning.
+    // The settings dialog is modal, so timers act on it: the first, run once its event loop starts, picks the next
+    // format and accepts; the second, 3 s later, records and dismisses any modal box that is then open (a warning).
     bool warned = false;
     QTimer::singleShot(0, &w, [] {
         auto* dlg = qobject_cast<QDialog*>(QApplication::activeModalWidget());
@@ -259,6 +432,8 @@ void testBatch(const QString& path, const QStringList& fresh)
             box->reject();
         }
     });
+    // trigger() returns once the dialog has closed, and any warning after it: such a warning stays open until the
+    // second timer dismisses it. Without one the second timer has not fired yet, and never does, as 'w' goes first.
     action(w, "actionSettings")->trigger();
     check(!warned, QStringLiteral("changing the format with nothing open shows no warning"));
     compareWithFresh(w, fresh, QStringLiteral("after changing settings"));
@@ -266,6 +441,14 @@ void testBatch(const QString& path, const QStringList& fresh)
     qs.remove(QStringLiteral("receiver"));
 }
 
+/// Tests what a new start of the program opens after the user closed a recording.
+///
+/// MainWindow::openInitialFile() with no command-line file opens the last file, or else searches the working
+/// directory and the program's directories for a recording. After a close (an empty "lastFile" setting, left by
+/// testBatch()) it must open nothing, although a recording lies in the working directory. With no "lastFile" setting
+/// at all, as at the very first start, the search must still find one.
+/// @param path the copy of the recording; its directory becomes the working directory
+/// @note Leaves the working directory there, and removes "lastFile" at the end.
 void testNextStart(const QString& path)
 {
     note(QStringLiteral("Starting again after a close"));
@@ -284,12 +467,26 @@ void testNextStart(const QString& path)
     QSettings().remove(QStringLiteral("lastFile"));
 }
 
+/// Stops a live run with Run > Stop and waits up to 30 s for it to end (the Live action is enabled again).
+/// @param w the main window, in a live run
 void stopLive(MainWindow& w)
 {
     action(w, "actionStop")->trigger();
     check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("live run stopped"));
 }
 
+/// Tests a live run that replays the recording in real time, and closing it afterwards.
+///
+/// Checks that while live: Close recording is off; the pages are read-only (disabled) while the Stop button and
+/// Freeze Pages stay usable; freezing makes the pages usable and unfreezing read-only again; a fix arrives within
+/// 90 s (the Live page's fix reads "Current"); every thread but the GUI's keeps off one processor (Windows, more than
+/// one processor); Stop Live and the refresh period show. Stopping with Stop Live while frozen must end the run,
+/// release the processor, unfreeze and hide Freeze Pages, leave at least 4 plots filled and enable Close
+/// recording, after which closing must leave a fresh window.
+/// @param path the copy of the recording
+/// @param fresh fingerprint() of a freshly started window
+/// @note Selects the replay source through the "live/source" setting, read when the window is made, and removes
+///       the "live" settings group at the end.
 void testReplay(const QString& path, const QStringList& fresh)
 {
     note(QStringLiteral("Closing after a real-time replay"));
@@ -299,22 +496,38 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(w.openFile(path), QStringLiteral("opened the recording"));
     action(w, "actionStartLive")->trigger();
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off while live"));
-    auto* freeze = w.findChild<QCheckBox*>(QStringLiteral("freezeCheck"));
+    // The Freeze Pages button sits in the window's freeze panel; the channel table and Stop button on the Live page
+    auto* freeze = w.findChild<QPushButton*>(QStringLiteral("freezeButton"));
     QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
     QWidget* channels = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QWidget*>(QStringLiteral("channelsTable"));
     QWidget* stop = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QPushButton*>(QStringLiteral("stopButton"));
-    check(freeze->isEnabled() && !tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
-          QStringLiteral("pages are read-only while live, Stop and Freeze pages are not"));
-    freeze->setChecked(true);
-    check(tracking->isEnabled() && channels->isEnabled(), QStringLiteral("freezing the pages makes them usable"));
-    freeze->setChecked(false);
-    check(!tracking->isEnabled() && !channels->isEnabled(), QStringLiteral("unfreezing makes them read-only again"));
+    check(freeze->isVisibleTo(&w) && !tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
+          QStringLiteral("pages are read-only while live, Stop and Freeze Pages are not"));
+    freeze->click();
+    check(tracking->isEnabled() && channels->isEnabled() && freeze->text() == QLatin1String("Pages Freezed"),
+          QStringLiteral("freezing the pages makes them usable"));
+    freeze->click();
+    check(!tracking->isEnabled() && !channels->isEnabled() && freeze->text() == QLatin1String("Freeze Pages"),
+          QStringLiteral("unfreezing makes them read-only again"));
+    // The Live page reads "Current" while the newest fix is under 3 s old
     QLabel* fix = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("fixValue"));
     check(waitFor([fix] { return fix->text() == QLatin1String("Current"); }, 90000), QStringLiteral("live fix reached"));
+#ifdef Q_OS_WIN
+    // Seen from this thread, the GUI thread that started the run
+    if (QThread::idealThreadCount() > 1)
+        check(guiCoreReserved(), QStringLiteral("live, every thread but the GUI's keeps off one processor"));
+#endif
+    auto* stopLiveButton = w.findChild<QPushButton*>(QStringLiteral("stopLiveButton"));
+    check(stopLiveButton->isVisibleTo(&w), QStringLiteral("Stop Live shows beside Freeze Pages"));
+    auto* refresh = w.findChild<QSpinBox*>(QStringLiteral("refreshSpin"));
+    check(refresh->isVisibleTo(&w) && refresh->isEnabled(), QStringLiteral("Refresh every shows during a live run"));
+    // Stops while frozen, to check that the end of the run undoes the freeze
     freeze->setChecked(true);
-    stopLive(w);
-    check(!freeze->isChecked() && !freeze->isEnabled() && tracking->isEnabled() && channels->isEnabled(),
-          QStringLiteral("stopping unfreezes the pages and makes them usable"));
+    stopLiveButton->click();
+    check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop Live stops the run"));
+    check(noCoreReserved(), QStringLiteral("stopping gives every thread every processor again"));
+    check(!freeze->isChecked() && !freeze->isVisibleTo(&w) && tracking->isEnabled() && channels->isEnabled(),
+          QStringLiteral("stopping unfreezes the pages, hides Freeze Pages and makes the pages usable"));
     check(filledPlots(w) >= 4, QStringLiteral("%1 plots filled").arg(filledPlots(w)));
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on after stopping"));
     action(w, "actionClose")->trigger();
@@ -322,11 +535,23 @@ void testReplay(const QString& path, const QStringList& fresh)
     QSettings().remove(QStringLiteral("live"));
 }
 
+/// Tests a live run from the stand-in USRP (tests/fake_uhd), and closing it afterwards.
+///
+/// Points the stand-in at @p iq through FAKE_UHD_FILE and FAKE_UHD_RATE (4.774 MS/s), and selects the USRP source,
+/// @p dll as uhd.dll and the same sample rate in the settings. With no recording open it starts live, waits until the
+/// Live page shows 8.x s of stream received (at most 30 s), and stops. Close recording must then be on; closing must
+/// bring the private memory back to within a quarter of what the stream added and leave a fresh window.
+/// @param dll path of the stand-in uhd.dll
+/// @param iq file of interleaved int16 I/Q for the stand-in to stream; more than 8 s of it at 4.774 MS/s
+/// @param fresh fingerprint() of a freshly started window
+/// @note Removes the "live" settings group at the end; the FAKE_UHD_* variables stay set.
 void testStream(const QString& dll, const QString& iq, const QStringList& fresh)
 {
     note(QStringLiteral("Closing after a stream from the stand-in radio"));
+    // Read by fake_uhd when the receiver opens the device
     qputenv("FAKE_UHD_FILE", QFile::encodeName(iq));
     qputenv("FAKE_UHD_RATE", "4774000");
+    // Read by the window when it is made
     QSettings qs;
     qs.setValue("live/source", int(LiveSourceKind::Usrp));
     qs.setValue("live/uhdLibrary", dll);
@@ -336,6 +561,7 @@ void testStream(const QString& dll, const QString& iq, const QStringList& fresh)
     MainWindow w;
     w.show();
     action(w, "actionStartLive")->trigger();
+    // The label reads "<seconds> s received, <rate> MS/s"; it is refreshed once per update period (1 s by default)
     auto* stream = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("streamValue"));
     check(waitFor([stream] { return stream->text().startsWith(QLatin1String("8.")); }, 30000), QStringLiteral("stream running"));
     stopLive(w);
@@ -349,6 +575,12 @@ void testStream(const QString& dll, const QString& iq, const QStringList& fresh)
     qs.remove(QStringLiteral("live"));
 }
 
+/// Makes up the observation of one satellite in a fix, used in the solution, for the pages to show.
+/// @param prn satellite id (a GPS PRN, or kGalileoIdBase + SVID for Galileo)
+/// @param azDeg azimuth in degrees
+/// @param elDeg elevation in degrees
+/// @param cn0 C/N0 in dB-Hz
+/// @return the observation; its geometric range (2.2e7 m) is only there to mark the satellite's position as known
 SatObservation observation(int prn, double azDeg, double elDeg, double cn0)
 {
     SatObservation o;
@@ -361,9 +593,20 @@ SatObservation observation(int prn, double azDeg, double elDeg, double cn0)
     return o;
 }
 
+/// Tests that Galileo satellites are told apart from GPS satellites of the same number, from made-up results.
+///
+/// Needs no recording. Checks the helpers of GuiUtil (chart axis text, full names), then fills a Receiver by hand
+/// with one fix of GPS PRN 3 and 24 and Galileo E05 and E24, and checks: the Live page's channel table (system
+/// column, and that later columns line up), its sky plot (E24 and PRN 24 both present) and state line (counts per
+/// system); the Acquisition page's results table; and that the Navigation page's wording for a Galileo channel goes
+/// back to its own when the page is cleared. Saves pictures of the Live and Acquisition pages if TEST_GUI_SHOTS is
+/// set.
+/// @note Pages read results only up to readableStage(), so the test sets that stage by hand, and resets it to
+///       StageNone at the end.
 void testGalileoLabels()
 {
     note(QStringLiteral("Telling Galileo from GPS"));
+    // Per-satellite bar charts: GPS at its PRN (1 to 32), Galileo after a gap (E01 at 36 to E36 at 71)
     check(satAxisText(5) == QLatin1String("5") && satAxisText(32) == QLatin1String("32"), QStringLiteral("chart axis: GPS keeps its PRN"));
     check(satAxisText(36) == QLatin1String("E01") && satAxisText(40) == QLatin1String("E05") && satAxisText(71) == QLatin1String("E36"),
           QStringLiteral("chart axis: Galileo is named E01 to E36"));
@@ -371,6 +614,7 @@ void testGalileoLabels()
     const int e24 = kGalileoIdBase + 24, e05 = kGalileoIdBase + 5;
     check(satFullName(24) == QLatin1String("GPS PRN 24") && satFullName(e24) == QLatin1String("Galileo E24"), QStringLiteral("tool tip names"));
 
+    // ---- A receiver with one made-up fix: PRN 24 and E24 share a number, PRN 3 and E05 fill it up to four
     Receiver rx;
     setReadableStage(Receiver::StageSolved);
     NavSolution fix;
@@ -379,6 +623,7 @@ void testGalileoLabels()
     fix.obs = {observation(24, 40, 60, 47), observation(e24, 150, 45, 44), observation(3, 250, 30, 42), observation(e05, 320, 20, 38)};
     rx.pvt.sols.push_back(fix);
 
+    // ---- Live page: a running status with one channel per satellite
     LiveStatus st;
     st.running = true;
     st.sampleRate = 5e6;
@@ -399,6 +644,8 @@ void testGalileoLabels()
     live.show();
     live.setStatus(st, channels);
     live.refresh();
+    // Columns 1 Satellite, 2 System, 3 State, 12 Used (filled from the fix): a System column put in the wrong place
+    // would shift the later ones
     auto* table = live.findChild<DataTable*>(QStringLiteral("channelsTable"));
     for (int r = 0; r < table->rowCount(); ++r) {
         const int prn = table->keyOfRow(r).toInt();
@@ -410,6 +657,8 @@ void testGalileoLabels()
     check(ids.contains(24) && ids.contains(e24), QStringLiteral("Live sky plot keeps E24 and PRN 24 apart"));
     check(live.findChild<QLabel*>(QStringLiteral("stateLabel"))->text().contains(QLatin1String("2 GPS, 2 Galileo and 0 GLONASS")), QStringLiteral("Live state line counts each system"));
 
+    // ---- Acquisition page: the same four satellites acquired, at 5000 samples per 1 ms code period (5 MS/s).
+    // Columns 1 System and 2 Acquired.
     rx.acq.samplesPerCode = 5000;
     for (int prn : {3, 24, e05, e24}) {
         AcqResult r;
@@ -432,7 +681,8 @@ void testGalileoLabels()
     check(systems, QStringLiteral("Acquisition table has the system, and later columns line up"));
     QCoreApplication::processEvents();
 
-    // A Galileo channel rewrites this page's wording, which must not outlive it
+    // A Galileo channel rewrites this page's wording, which must not outlive it. The title of the subframes group is
+    // taken with nothing readable, then with one decoded Galileo channel, then after clearContents().
     NavMessagePage message;
     message.setReceiver(&rx);
     setReadableStage(Receiver::StageNone);
@@ -451,6 +701,7 @@ void testGalileoLabels()
     check(group->title() == before, QStringLiteral("clearing returns the page to its own wording"));
     setReadableStage(Receiver::StageSolved);
 
+    // The pictures are taken with every stage readable, so the pages show the made-up results
     const QString shots = qEnvironmentVariable("TEST_GUI_SHOTS");
     if (!shots.isEmpty()) {
         QDir().mkpath(shots);
@@ -462,26 +713,101 @@ void testGalileoLabels()
 
 } // namespace
 
+/// Tests that the main window fits a small screen.
+///
+/// The window must fit a small screen: the pages scroll inside their tabs rather than make it as tall as the tallest.
+/// Checks that the window's minimum size hint fits 1280 x 680, without and with the freeze panel shown (as during a
+/// live run), and that every tab holds a QScrollArea with a page (PageBase) inside.
+/// @note Defined outside the anonymous namespace, unlike the other tests; it needs no recording.
+void testWindowFits()
+{
+    note(QStringLiteral("Fitting a small screen"));
+    MainWindow w;
+    w.setAttribute(Qt::WA_DontShowOnScreen);  // laid out as if shown, but never put on a screen
+    w.show();
+    const QSize room(1280, 680);              // a 1280 x 720 screen, less the title bar
+    // The smallest size the layouts allow must fit the room
+    const auto fits = [&](const QString& what) {
+        QCoreApplication::processEvents();
+        const QSize need = w.minimumSizeHint();
+        check(need.width() <= room.width() && need.height() <= room.height(),
+              QStringLiteral("%1 can shrink to %2 x %3 (needs %4 x %5)").arg(what).arg(room.width()).arg(room.height())
+                  .arg(need.width()).arg(need.height()));
+    };
+    fits(QStringLiteral("the window"));
+    w.findChild<QWidget*>(QStringLiteral("freezePanel"))->setVisible(true);   // as during a live run
+    fits(QStringLiteral("the window with Freeze Pages"));
+    // MainWindow wraps each page in a scroll area of its own when it is made
+    auto* pages = widget<QTabWidget>(w, "pages");
+    bool scrolled = true;
+    for (int i = 0; i < pages->count(); ++i) {
+        auto* area = qobject_cast<QScrollArea*>(pages->widget(i));
+        scrolled = scrolled && area && qobject_cast<PageBase*>(area->widget());
+    }
+    check(scrolled, QStringLiteral("every page scrolls in its tab"));
+}
+
+/// Tests CoreReservation on its own, from the GUI thread.
+///
+/// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
+/// processor nothing may be reserved. Otherwise: reserve() must leave the other threads n - 1 processors and give
+/// the calling thread all n; a second reserve() must change nothing; release() must remove both restrictions; and a
+/// reservation still held must end when its CoreReservation is destroyed.
+/// @note Windows only (CPU Sets); elsewhere it does nothing. Defined outside the anonymous namespace.
+void testCoreReservation()
+{
+#ifdef Q_OS_WIN
+    note(QStringLiteral("Keeping a processor for the GUI thread"));
+    const int n = QThread::idealThreadCount();
+    if (n < 2) {
+        CoreReservation r;
+        check(!r.reserve() && noCoreReserved(), QStringLiteral("a single processor is not reserved"));
+        return;
+    }
+    {
+        CoreReservation r;
+        check(noCoreReserved() && r.reserve() && r.isActive(), QStringLiteral("reserved a processor"));
+        check(defaultCpuSets() == n - 1, QStringLiteral("other threads keep to %1 of %2 processors").arg(defaultCpuSets()).arg(n));
+        check(ownCpuSets() == n, QStringLiteral("the reserving thread may use all %1").arg(ownCpuSets()));
+        check(r.reserve() && guiCoreReserved(), QStringLiteral("reserving again changes nothing"));
+        r.release();
+        check(!r.isActive() && noCoreReserved(), QStringLiteral("releasing gives every thread every processor again"));
+        // Reserved again and left to the destructor
+        r.reserve();
+    }
+    check(noCoreReserved(), QStringLiteral("a reservation ends with its owner"));
+#endif
+}
+
+/// Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the file header).
+/// @param argc number of arguments: 1 for the basic tests, 2 with a recording, 4 with the stand-in radio as well
+/// @param argv [1] the recording, [2] the stand-in uhd.dll, [3] the int16 I/Q file it streams
+/// @return 0 if every check passed, 1 if any failed, 2 if the recording could not be copied
 int main(int argc, char** argv)
 {
     QApplication app(argc, argv);
     QTemporaryDir temp;
-    // Keeps the tests away from the settings of the installed program
+    // Keeps the tests away from the settings of the installed program: INI files in the temporary directory, under
+    // an organisation name of their own
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temp.path());
     QCoreApplication::setOrganizationName(QStringLiteral("SoftGpsReceiverTest"));
     QCoreApplication::setApplicationName(QStringLiteral("test_gui"));
 
     testGalileoLabels();
+    testWindowFits();
+    testCoreReservation();
 
     if (argc >= 2) {
+        // What a window shows before anything was opened, to compare with after each close
         QStringList fresh;
         {
             MainWindow w;
             w.show();
             fresh = fingerprint(w);
         }
-        // Closing is tested on a copy, as it moves the file about
+        // Closing is tested on a copy, as it moves the file about. Only the first 800 MiB are copied, in blocks of
+        // 64 MiB; the copy goes into the temporary directory, beside the settings.
         const QString copy = QDir(temp.path()).filePath(QFileInfo(QString::fromLocal8Bit(argv[1])).fileName());
         QFile in(QString::fromLocal8Bit(argv[1])), out(copy);
         if (!in.open(QIODevice::ReadOnly) || !out.open(QIODevice::WriteOnly)) {
@@ -495,9 +821,11 @@ int main(int argc, char** argv)
             left -= block.size();
         }
         out.close();
+        // In this order: testNextStart() relies on the empty "lastFile" that closing in testBatch() leaves
         testBatch(copy, fresh);
         testNextStart(copy);
         testReplay(copy, fresh);
+        // The stream test needs both the stand-in driver and a file for it
         if (argc >= 4) testStream(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]), fresh);
     }
 
