@@ -32,6 +32,8 @@
 #include <QMessageBox>
 #include <QProcess>
 #include <QProgressBar>
+#include <QScreen>
+#include <QScrollArea>
 #include <QSettings>
 #include <QStyle>
 #include <QThread>
@@ -57,6 +59,25 @@ QString formatDuration(double sec)
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    // Each page scrolls inside its tab. Otherwise the window could get no smaller than the tallest page, with the
+    // toolbar, the log and the status bar around it: more than a laptop screen has. The scroll bars stay usable while a
+    // live run switches the page itself off.
+    const int firstTab = ui->pages->currentIndex();
+    for (int i = 0; i < ui->pages->count(); ++i) {
+        QWidget* page = ui->pages->widget(i);
+        const QString title = ui->pages->tabText(i);
+        ui->pages->removeTab(i);
+        auto* area = new QScrollArea;
+        area->setObjectName(page->objectName() + QStringLiteral("Area"));
+        area->setFrameShape(QFrame::NoFrame);
+        area->setWidgetResizable(true);
+        area->setWidget(page);
+        page->setAutoFillBackground(false);              // setWidget() turns it on: the tab draws the background
+        area->viewport()->setAutoFillBackground(false);
+        page->show();                                    // the tabs had hidden every page but the first
+        ui->pages->insertTab(i, area, title);
+    }
+    ui->pages->setCurrentIndex(firstTab);
     pages_ = {ui->overviewPage, ui->livePage, ui->rawSignalPage, ui->caCodePage, ui->acquisitionPage, ui->trackingPage,
               ui->bitSyncPage, ui->navMessagePage, ui->ephemerisPage, ui->satellitesPage, ui->measurementsPage,
               ui->positionPage};
@@ -168,8 +189,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     QSettings qs;
     rx_.settings.load(qs);
-    restoreGeometry(qs.value("window/geometry").toByteArray());
-    restoreState(qs.value("window/state").toByteArray());
+    if (!restoreGeometry(qs.value("window/geometry").toByteArray()))
+        resize(size().boundedTo(screen()->availableGeometry().size() * 0.9));   // first start: the form's size, if it fits
+    if (!restoreState(qs.value("window/state").toByteArray()))
+        resizeDocks({ui->logDock}, {fontMetrics().lineSpacing() * 6}, Qt::Vertical);   // the pages get the room
     updateActions();
     refreshPages(-1);
 }
@@ -364,7 +387,7 @@ void MainWindow::startLive()
                                                                            : QString();
     ui->livePage->setRunning(true);
     ui->livePage->setMessage(tr("Starting..."));
-    ui->pages->setCurrentWidget(ui->livePage);
+    showPage(ui->livePage);
     stageLabel_->setText(tr("Live"));
     refreshPages(-1);
     updateActions();
@@ -405,7 +428,7 @@ void MainWindow::refreshVisiblePage()
 {
     QElapsedTimer t;
     t.start();
-    if (auto* p = qobject_cast<PageBase*>(ui->pages->currentWidget())) p->refresh();
+    if (auto* p = qobject_cast<PageBase*>(pageAt(ui->pages->currentIndex()))) p->refresh();
     stageLabel_->setText(tr("Live - display refresh %1 ms").arg(t.elapsed()));
 }
 
@@ -496,8 +519,20 @@ void MainWindow::selectPrnEverywhere(int prn)
     ui->bitSyncPage->selectPrn(prn);
     ui->navMessagePage->selectPrn(prn);
     ui->satellitesPage->selectPrn(prn);
-    ui->pages->setCurrentWidget(readableStage() >= Receiver::StageTracked ? static_cast<QWidget*>(ui->trackingPage)
-                                                                           : static_cast<QWidget*>(ui->acquisitionPage));
+    showPage(readableStage() >= Receiver::StageTracked ? static_cast<QWidget*>(ui->trackingPage)
+                                                        : static_cast<QWidget*>(ui->acquisitionPage));
+}
+
+QWidget* MainWindow::pageAt(int tab) const
+{
+    auto* area = qobject_cast<QScrollArea*>(ui->pages->widget(tab));
+    return area ? area->widget() : nullptr;
+}
+
+void MainWindow::showPage(QWidget* page)
+{
+    for (int i = 0; i < ui->pages->count(); ++i)
+        if (pageAt(i) == page) ui->pages->setCurrentIndex(i);
 }
 
 void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool usrp)
@@ -525,7 +560,7 @@ void MainWindow::captureScreenshots(const QString& dir, int liveSeconds, bool us
     for (int i = 0; i < ui->pages->count(); ++i) {
         ui->pages->setCurrentIndex(i);
         QCoreApplication::processEvents();
-        QWidget* page = ui->pages->widget(i);
+        QWidget* page = pageAt(i);
         QTabWidget* sub = page->findChild<QTabWidget*>();
         const int nSub = sub ? sub->count() : 1;
         for (int k = 0; k < nSub; ++k) {

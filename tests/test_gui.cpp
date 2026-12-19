@@ -30,6 +30,7 @@
 #include <QGroupBox>
 #include <QLabel>
 #include <QPushButton>
+#include <QScrollArea>
 #include <QSet>
 #include <QSettings>
 #include <QSlider>
@@ -204,7 +205,7 @@ void savePictures(QMainWindow& w, const QString& prefix)
     for (int i : {0, 1, 2, 5, 11}) {
         pages->setCurrentIndex(i);
         QCoreApplication::processEvents();
-        w.grab().save(QDir(shots).filePath(QStringLiteral("%1_%2.png").arg(prefix).arg(pages->widget(i)->objectName())));
+        w.grab().save(QDir(shots).filePath(QStringLiteral("%1_%2.png").arg(prefix).arg(pages->widget(i)->findChild<PageBase*>()->objectName())));
     }
     pages->setCurrentIndex(0);
     QCoreApplication::processEvents();
@@ -511,6 +512,33 @@ void testGalileoLabels()
 
 } // namespace
 
+// The window must fit a small screen: the pages scroll inside their tabs rather than make it as tall as the tallest
+void testWindowFits()
+{
+    note(QStringLiteral("Fitting a small screen"));
+    MainWindow w;
+    w.setAttribute(Qt::WA_DontShowOnScreen);
+    w.show();
+    const QSize room(1280, 680);              // a 1280 x 720 screen, less the title bar
+    const auto fits = [&](const QString& what) {
+        QCoreApplication::processEvents();
+        const QSize need = w.minimumSizeHint();
+        check(need.width() <= room.width() && need.height() <= room.height(),
+              QStringLiteral("%1 can shrink to %2 x %3 (needs %4 x %5)").arg(what).arg(room.width()).arg(room.height())
+                  .arg(need.width()).arg(need.height()));
+    };
+    fits(QStringLiteral("the window"));
+    w.findChild<QWidget*>(QStringLiteral("freezePanel"))->setVisible(true);   // as during a live run
+    fits(QStringLiteral("the window with Freeze Pages"));
+    auto* pages = widget<QTabWidget>(w, "pages");
+    bool scrolled = true;
+    for (int i = 0; i < pages->count(); ++i) {
+        auto* area = qobject_cast<QScrollArea*>(pages->widget(i));
+        scrolled = scrolled && area && qobject_cast<PageBase*>(area->widget());
+    }
+    check(scrolled, QStringLiteral("every page scrolls in its tab"));
+}
+
 // Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive
 void testCoreReservation()
 {
@@ -547,6 +575,7 @@ int main(int argc, char** argv)
     QCoreApplication::setApplicationName(QStringLiteral("test_gui"));
 
     testGalileoLabels();
+    testWindowFits();
     testCoreReservation();
 
     if (argc >= 2) {

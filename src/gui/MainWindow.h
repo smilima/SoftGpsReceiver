@@ -60,6 +60,9 @@ private:
     void leaveLive();
     void updatePageAccess();
     void openHelp(const QString& topic);
+    // The page on a tab (each sits in a scroll area of its own, see the constructor), and the tab to show for a page
+    QWidget* pageAt(int tab) const;
+    void showPage(QWidget* page);
 
     Ui::MainWindow* ui;
     gnss::Receiver rx_;
