@@ -1,0 +1,117 @@
+# Doxygen configuration for the reference documentation, built from the comments in the code.
+#
+# Run from the project folder:   doxygen docs/Doxyfile
+# or through CMake:               cmake --build <build dir> --target docs   (finds Doxygen and Graphviz itself)
+# The result is docs/reference/html/index.html, whose main page is docs/overview/overview.md.
+# Settings not listed here keep Doxygen's defaults. Graphviz's dot must be on the PATH for the graphs, unless CMake
+# runs it (the docs target passes DOT_PATH).
+
+#---------------------------------------------------------------------------
+# Project
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "SoftGpsReceiver"
+PROJECT_BRIEF          = "Software GNSS receiver for GPS L1 C/A, Galileo E1 and GLONASS L1OF"
+OUTPUT_DIRECTORY       = docs/reference
+FULL_PATH_NAMES        = YES
+STRIP_FROM_PATH        = .
+STRIP_FROM_INC_PATH    = src
+TAB_SIZE               = 4
+MARKDOWN_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+# The first sentence of a /// comment is the brief description
+JAVADOC_AUTOBRIEF      = YES
+NUM_PROC_THREADS       = 0
+# Fields declared together on one line, between ///@{ and ///@}, share one comment
+DISTRIBUTE_GROUP_DOC   = YES
+
+#---------------------------------------------------------------------------
+# What to document: everything, including private members, file-local helpers and anonymous namespaces, as the
+# reader is reviewing the implementation, not only using it
+#---------------------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_PRIV_VIRTUAL   = YES
+EXTRACT_PACKAGE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_ANON_NSPACES   = YES
+SORT_MEMBER_DOCS       = NO
+SHOW_INCLUDE_FILES     = YES
+INTERNAL_DOCS          = YES
+
+#---------------------------------------------------------------------------
+# Warnings: docs/reference/warnings.txt lists what is still undocumented
+#---------------------------------------------------------------------------
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_LOGFILE           = docs/reference/warnings.txt
+
+#---------------------------------------------------------------------------
+# Input
+#---------------------------------------------------------------------------
+INPUT                  = docs/overview/overview.md \
+                         docs/namespaces.dox \
+                         src \
+                         tests
+FILE_PATTERNS          = *.h *.cpp
+RECURSIVE              = YES
+INPUT_ENCODING         = UTF-8
+USE_MDFILE_AS_MAINPAGE = docs/overview/overview.md
+IMAGE_PATH             = docs/overview
+# Each program's main() gets a name of its own (main_gnss_cli, main_test_gui, ...), or Doxygen would merge all their
+# call graphs into one; see docs/doxygen_filter.py. Needs Python on the PATH; the CMake target passes the Python it finds.
+FILTER_PATTERNS        = "*.cpp=python docs/doxygen_filter.py"
+# Classes that Qt's uic generates from the .ui forms are not part of the source
+EXCLUDE_SYMBOLS        = Ui Ui::*
+
+#---------------------------------------------------------------------------
+# Source browsing: every function links to its code and to what calls it and what it calls
+#---------------------------------------------------------------------------
+SOURCE_BROWSER         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+VERBATIM_HEADERS       = YES
+
+#---------------------------------------------------------------------------
+# Preprocessor: Qt's macros mean nothing to Doxygen
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = Q_OBJECT= \
+                         Q_GADGET= \
+                         "Q_DECLARE_METATYPE(x)=" \
+                         Q_OS_WIN
+
+#---------------------------------------------------------------------------
+# Output
+#---------------------------------------------------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+# Lets the overview's flow graphs shrink to the page width
+HTML_EXTRA_STYLESHEET  = docs/overview/doxygen-extra.css
+SEARCHENGINE           = YES
+GENERATE_LATEX         = NO
+
+#---------------------------------------------------------------------------
+# Graphs (Graphviz): call and caller graphs for every function, include graphs for every file, class diagrams
+#---------------------------------------------------------------------------
+HAVE_DOT               = YES
+DOT_NUM_THREADS        = 0
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+DIRECTORY_GRAPH        = YES
+GRAPHICAL_HIERARCHY    = YES
+DOT_GRAPH_MAX_NODES    = 60

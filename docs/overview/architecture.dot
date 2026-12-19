@@ -1,0 +1,57 @@
+// The programs, libraries and modules of SoftGpsReceiver and which uses which.
+// Rendered to architecture.svg by docs/overview/render.cmd (Graphviz dot).
+digraph architecture {
+    graph [fontname="Helvetica,Arial,sans-serif", fontsize=12, rankdir=TB, nodesep=0.25, ranksep=0.45, newrank=true,
+           compound=true, label="SoftGpsReceiver: programs and modules", labelloc=t];
+    node  [fontname="Helvetica,Arial,sans-serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#ffffff",
+           color="#5f6b7a", penwidth=1];
+    edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
+
+    subgraph cluster_programs {
+        label="Programs"; style="rounded"; color="#9aa0a6"; fontsize=11;
+        guiExe [label="SoftGpsReceiver\nsrc/main.cpp", fillcolor="#d2e3fc", color="#4a6fa5"];
+        cliExe [label="gnss_cli\nsrc/cli/main_cli.cpp", fillcolor="#e6f4ea", color="#3c8d5a"];
+        tests  [label="test_tracking, test_galileo, test_glonass,\ntest_gui, gen_glonass, add_galileo\nfake_uhd / fake_sm (driver stand-ins)", fillcolor="#f1f3f4"];
+    }
+
+    subgraph cluster_gui {
+        label="src/gui  (Qt Widgets)"; style="rounded,filled"; fillcolor="#f8fbff"; color="#4a6fa5"; fontsize=11;
+        node [fillcolor="#e8f0fe", color="#4a6fa5"];
+        mw    [label="MainWindow\nactions, worker thread, live snapshots"];
+        pages [label="12 tab pages (PageBase)\nOverview, Live, Raw signal, C/A codes, Acquisition,\nTracking, Bit sync, Navigation message, Ephemeris,\nSatellites, Pseudoranges, Position"];
+        widgets [label="PlotWidget, SkyPlotWidget,\nDataTable, SettingsDialog, GuiUtil"];
+        mw -> pages -> widgets;
+    }
+
+    subgraph cluster_core {
+        label="src/core  (gnsscore library: Qt Core, Concurrent, Network)"; style="rounded,filled"; fillcolor="#f7fbf8"; color="#3c8d5a"; fontsize=11;
+        node [fillcolor="#e6f4ea", color="#3c8d5a"];
+        receiver [label="Receiver\nbatch pipeline, results"];
+        liveEng  [label="LiveEngine\nreal-time receiver\n(+ CoreReservation)"];
+        settings [label="Settings\nReceiverSettings, file-name parsing"];
+        input    [label="Input\nSignalSource, LiveRing,\nLiveInput: Uhd / HackRf / Sm / Tcp / Replay,\nBandSplitter"];
+        signal   [label="Signal\nFft, CaCode, GalileoCodes,\nGlonassCode, SignalAnalysis"];
+        acq      [label="Acquisition"];
+        trk      [label="Tracking\nChannelTracker"];
+        nav      [label="Navigation\nNavMessage (GPS LNAV),\nGalileoNav (I/NAV), GlonassNav"];
+        pos      [label="Position\nEphemeris (orbit), Geodesy (geo),\nPvt (solve, LiveSolver)"];
+        receiver -> acq -> trk -> nav -> pos;
+        liveEng -> acq;
+        liveEng -> trk;
+        liveEng -> nav;
+        liveEng -> pos;
+        liveEng -> input;
+        receiver -> input;
+        acq -> signal;
+        trk -> signal;
+        receiver -> settings [style=dashed];
+    }
+
+    guiExe -> mw;
+    cliExe -> receiver;
+    cliExe -> liveEng;
+    mw -> receiver;
+    mw -> liveEng;
+    pages -> receiver [label="read results", style=dashed];
+    tests -> receiver [lhead=cluster_core];
+}

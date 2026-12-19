@@ -1,0 +1,90 @@
+// How MainWindow (src/gui/MainWindow.cpp) answers the user, the batch worker thread and the live receiver.
+// Columns, left to right: user action, GUI-thread handler, the thread doing the work, the GUI-thread slot that
+// receives its queued signals, and the page refresh. Colours: blue GUI thread, green worker thread, orange LiveEngine.
+// Rendered to mainwindow_events.svg by docs/overview/render.cmd (Graphviz dot).
+digraph mainwindow_events {
+    graph [fontname="Helvetica,Arial,sans-serif", fontsize=12, rankdir=LR, nodesep=0.18, ranksep=0.55, newrank=true,
+           label="MainWindow: actions, worker thread and live snapshots\n(blue: GUI thread, green: worker thread, orange: LiveEngine threads)",
+           labelloc=t];
+    node  [fontname="Helvetica,Arial,sans-serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#e8f0fe",
+           color="#4a6fa5", penwidth=1];
+    edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
+
+    // Column 1: what the user does
+    node [shape=plaintext, style="", fontsize=10];
+    aOpen   [label="File > Open"];
+    aClose  [label="File > Close recording"];
+    aSet    [label="Settings"];
+    aRun    [label="Run all (F5), 1 Acquire,\n2 Track, 3 Decode, 4 Solve"];
+    aStop   [label="Stop"];
+    aLive   [label="Live, or Start on the Live tab"];
+    aStopL  [label="Stop Live, or Stop on the Live tab"];
+    aPrn    [label="Click a satellite on a page"];
+    aFreeze [label="Freeze Pages"];
+
+    // Column 2: GUI-thread handlers
+    node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", color="#4a6fa5"];
+    onOpen     [label="onOpen()\nfile dialog, then openFile(path)\n-> Receiver::openFile"];
+    closeRec   [label="closeRecording()\nLiveEngine::release, Receiver::closeFile,\nPageBase::clearContents on every page"];
+    onSettings [label="onSettings()\nSettingsDialog; save the settings;\nReceiver::reopen or resetResults"];
+    startRun   [label="startRun(target, fromScratch)\ninvalidate the stages to redo,\nshow the progress panel"];
+    stopBatch  [label="Receiver::cancel()\n(Stop during a batch run)"];
+    startLive  [label="startLive()\nLiveEngine::start, show the Live tab,\nFreeze Pages bar"];
+    stopLive   [label="stopLive()\nLiveEngine::stop"];
+    selPrn     [label="selectPrnEverywhere(prn)\nselectPrn on the pages, showPage"];
+    access     [label="updatePageAccess()\nPageBase::setInteractive on every page"];
+
+    // Column 3: the threads doing the work
+    run [label="Worker QThread\nReceiver::runAcquisition / runTracking /\nrunNavigation / runPvt\n(each runs the earlier stages it lacks)",
+         fillcolor="#e6f4ea", color="#3c8d5a"];
+    engine [label="LiveEngine threads\ninput, acquisition, pipeline\n(see the live receiver graph)", fillcolor="#fef3e0", color="#c77700"];
+
+    // Column 4: GUI-thread slots receiving queued signals
+    onProgress [label="onProgress(RunProgress)\nOverall and stage bars"];
+    onStage    [label="onStageCompleted(stage)\nsetReadableStage(stage)"];
+    onFinished [label="onRunFinished()\ndelete the worker, status text"];
+    onLog      [label="onLog(text)\nProcessing log dock"];
+    onSnap     [label="onLiveSnapshot()\nLiveEngine::takeSnapshot,\nReceiver::applyLiveSnapshot"];
+    onLiveEnd  [label="onLiveFinished(reason)\nleaveLive()"];
+
+    // Column 5: redrawing pages
+    refresh [label="refreshPages(stage)\nPageBase::refresh on every page (-1)\nor on the pages showing that stage", fillcolor="#d2e3fc"];
+    visible [label="refreshVisiblePage()\nPageBase::refresh on the page\non screen only", fillcolor="#d2e3fc"];
+
+    { rank=same; aOpen; aClose; aSet; aRun; aStop; aLive; aStopL; aPrn; aFreeze; }
+    { rank=same; onOpen; closeRec; onSettings; startRun; stopBatch; startLive; stopLive; selPrn; access; }
+    { rank=same; run; engine; }
+    { rank=same; onProgress; onStage; onFinished; onLog; onSnap; onLiveEnd; }
+    { rank=same; refresh; visible; }
+
+    aOpen -> onOpen;
+    aClose -> closeRec;
+    aSet -> onSettings;
+    aRun -> startRun;
+    aStop -> stopBatch;
+    aLive -> startLive;
+    aStopL -> stopLive;
+    aPrn -> selPrn;
+    aFreeze -> access;
+
+    startRun -> run [label="QThread::create,\nworker_->start()"];
+    stopBatch -> run [style=dashed, label="cancel flag"];
+    startLive -> engine [label="LiveEngine::start"];
+    stopLive -> engine [style=dashed, label="stop flag"];
+
+    run -> onProgress [label="progressChanged"];
+    run -> onStage [label="stageCompleted"];
+    run -> onFinished [label="QThread::finished"];
+    run -> onLog [label="logMessage"];
+    engine -> onLog [label="logMessage"];
+    engine -> onSnap [label="snapshotReady"];
+    engine -> onLiveEnd [label="finished(reason)"];
+
+    onOpen -> refresh [constraint=false];
+    closeRec -> refresh [constraint=false];
+    onSettings -> refresh [constraint=false];
+    onStage -> refresh;
+    onFinished -> refresh;
+    onSnap -> visible [label="unless the pages\nare frozen"];
+    onLiveEnd -> visible;
+}

@@ -1,0 +1,71 @@
+// The batch processing pipeline (src/core/Receiver.cpp) and the functions each stage calls.
+// Rendered to batch_pipeline.svg by docs/overview/render.cmd (Graphviz dot).
+digraph batch_pipeline {
+    graph [fontname="Helvetica,Arial,sans-serif", fontsize=12, rankdir=TB, nodesep=0.25, ranksep=0.35, newrank=true, compound=true,
+           label="Receiver: the four stages of processing a recording (worker thread)", labelloc=t];
+    node  [fontname="Helvetica,Arial,sans-serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#e6f4ea",
+           color="#3c8d5a", penwidth=1];
+    edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
+
+    src [label="SignalSource\nmemory-mapped recording (int8 / uint8 / int16, real or I/Q)", fillcolor="#f1f3f4", color="#80868b"];
+
+    subgraph cluster_acq {
+        label="1  Receiver::runAcquisition()  ->  acq (AcquisitionOutput)"; style="rounded"; color="#3c8d5a"; fontsize=11;
+        acqRun [label="Acquisition::run(source, settings, cancel, progress)"];
+        ca     [label="acquireCa()\nGPS C/A: FFT code-phase search per PRN\nover Doppler bins (QtConcurrent)"];
+        e1     [label="acquireE1()\nGalileo E1: 4 ms BOC(1,1) memory codes,\nnon-coherent sum over several code periods"];
+        g1     [label="acquireG1()\nGLONASS L1OF: one 511-chip code\nat each FDMA channel frequency"];
+        fine   [label="fineFrequency() / fineFrequencyE1()\nrefine the Doppler of each acquired signal"];
+        acqRun -> ca;
+        acqRun -> e1;
+        acqRun -> g1;
+        ca -> fine;
+        e1 -> fine;
+    }
+
+    subgraph cluster_trk {
+        label="2  Receiver::runTracking()  ->  trk (one TrackingChannel per satellite)"; style="rounded"; color="#3c8d5a"; fontsize=11;
+        trkMap [label="QtConcurrent::map over the acquired satellites\n(one channel per pool thread)"];
+        trkCh  [label="Tracking::trackChannel(source, settings, acq result, ...)"];
+        step   [label="ChannelTracker::step()\none code period: FLL-assisted Costas PLL,\nearly/late DLL, C/N0, lock indicator"];
+        corr   [label="correlate()\nearly / prompt / late (and E1-B data) correlators"];
+        trkMap -> trkCh -> step -> corr;
+        step -> step [label="every code period"];
+    }
+
+    subgraph cluster_nav {
+        label="3  Receiver::runNavigation()  ->  nav (NavChannel per satellite), gnav (GlobalNavData)"; style="rounded"; color="#3c8d5a"; fontsize=11;
+        navMap [label="nav::decodeChannel(trk[i], settings)\n(QtConcurrent over channels)"];
+        lnav   [label="GPS LNAV: bit sync (20 ms histogram), preamble,\nparity, decodeSubframe(), assembleEphemeris()"];
+        inav   [label="inav::decodeChannel()\nGalileo I/NAV: page sync, deinterleave(),\nviterbi(), crc24q(), word fields"];
+        glo    [label="glo::decodeChannel()\nGLONASS strings: time mark, Hamming check,\nrelative decoding"];
+        glob   [label="nav::collectGlobal(nav, gnav)\nalmanacs, health, ionosphere/UTC from all channels"];
+        navMap -> lnav  [label="GPS PRN"];
+        navMap -> inav  [label="Galileo"];
+        navMap -> glo   [label="GLONASS"];
+        lnav -> glob;
+        inav -> glob;
+        glo -> glob;
+    }
+
+    subgraph cluster_pvt {
+        label="4  Receiver::runPvt()  ->  pvt (PvtOutput)"; style="rounded"; color="#3c8d5a"; fontsize=11;
+        solve  [label="pvt::solve(trk, nav, gnav, settings, progress)\nchoose channels with ephemeris and timing"];
+        obs    [label="buildObservations()\ntransmit times, pseudoranges per epoch"];
+        orbit  [label="orbit::satState() / correctedTransmitTime()\norbit::glonassState() / glonassTime()\nsatellite position, velocity, clock"];
+        corrn  [label="geo::rotateEarth(), azimuthElevation(),\ntropoSaastamoinen(), ionoKlobuchar()"];
+        fix    [label="positionFix() -> solveLsq()\niterative least squares: x, y, z, clock (and\nGPS-Galileo offset), DOP"];
+        vel    [label="velocityFix()\nDoppler velocity and clock drift"];
+        stats  [label="statistics()\nmean position, ENU scatter, CEP50, 2DRMS, UTM"];
+        solve -> obs -> orbit -> corrn -> fix -> vel -> stats;
+    }
+
+    out [label="emit stageCompleted(stage) after each stage\n-> MainWindow::onStageCompleted -> refreshPages", fillcolor="#e8f0fe", color="#4a6fa5"];
+
+    src -> acqRun;
+    fine -> trkMap [label="acq.results", lhead=cluster_trk];
+    src -> trkCh [style=dashed, label="samples"];
+    corr -> navMap [label="prompt I/Q, code epochs"];
+    glob -> solve [label="ephemerides, timing"];
+    stats -> out;
+}

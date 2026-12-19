@@ -1,0 +1,60 @@
+// The real-time receiver (src/core/LiveEngine.cpp): its threads, what they share and how results reach the window.
+// Rendered to live_threads.svg by docs/overview/render.cmd (Graphviz dot).
+digraph live_threads {
+    graph [fontname="Helvetica,Arial,sans-serif", fontsize=12, rankdir=TB, nodesep=0.35, ranksep=0.45, newrank=true,
+           compound=true, label="LiveEngine: threads and the snapshot hand-off", labelloc=t];
+    node  [fontname="Helvetica,Arial,sans-serif", fontsize=10, shape=box, style="rounded,filled", fillcolor="#fef3e0",
+           color="#c77700", penwidth=1];
+    edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
+
+    start [label="LiveEngine::start(settings, source)\n(GUI thread)\nopen the input, size the ring,\nCoreReservation::reserve(),\nstart the threads", fillcolor="#e8f0fe", color="#4a6fa5"];
+
+    subgraph cluster_input {
+        label="Input thread(s) (LiveInput)"; style="rounded"; color="#c77700"; fontsize=11;
+        input [label="UhdInput (USRP, UHD C API)\nHackRfInput (libhackrf)\nSmInput (SM200, BandSplitter)\nTcpInput (GPSSim stream)\nReplayInput (a file at its real rate)"];
+    }
+    ring [label="LiveRing\nsample ring buffer, indexed by\nabsolute sample number;\nread through SignalSource", shape=cylinder, fillcolor="#f1f3f4", color="#80868b"];
+
+    subgraph cluster_acq {
+        label="Acquisition thread (low priority)"; style="rounded"; color="#c77700"; fontsize=11;
+        acqLoop [label="acquisitionLoop()\nevery acqIntervalSec, or at once on request"];
+        search  [label="searchFor(GPS), searchFor(Galileo),\nsearchGlonass()\nsatellites without a channel"];
+        acqRun  [label="Acquisition::run()\n(Qt's global thread pool)"];
+        acqLoop -> search -> acqRun;
+    }
+    found [label="newlyAcquired_, acqBySat_\n(guarded by acqMutex_)", shape=note, fillcolor="#f1f3f4", color="#80868b"];
+
+    subgraph cluster_pipe {
+        label="Pipeline thread (high priority)"; style="rounded"; color="#c77700"; fontsize=11;
+        loop    [label="pipeline()\nloop until stop or end of input"];
+        adopt   [label="adoptAcquisitions()\nnew channel + ChannelTracker"];
+        advance [label="advanceChannels(head)\nChannelTracker::step() for every channel\n(own thread pool pool_)"];
+        publish [label="publish(head) once per update period:\nnav::decodeChannel on the rolling window,\nnav::collectGlobal / mergeGlobal,\nupdateChannels() (drop lost / false locks),\npvt::LiveSolver::update(), measureLevel()"];
+        loop -> adopt -> advance -> publish;
+        publish -> loop [label="next pass"];
+    }
+    snap [label="latest_ LiveSnapshot\n(guarded by snapMutex_)", shape=note, fillcolor="#f1f3f4", color="#80868b"];
+
+    subgraph cluster_rec {
+        label="Recorder thread (optional)"; style="rounded"; color="#c77700"; fontsize=11;
+        rec [label="recorderLoop()\nwrites the ring to an int16 I/Q file"];
+    }
+
+    gui [label="GUI thread\nMainWindow::onLiveSnapshot()\nLiveEngine::takeSnapshot()\nReceiver::applyLiveSnapshot()\nrefreshVisiblePage()", fillcolor="#e8f0fe", color="#4a6fa5"];
+    stop [label="LiveEngine::stop()\nset stop_, join the threads,\nstop the input,\nCoreReservation::release()", fillcolor="#e8f0fe", color="#4a6fa5"];
+
+    start -> input [lhead=cluster_input];
+    start -> acqLoop [lhead=cluster_acq];
+    start -> loop [lhead=cluster_pipe];
+    input -> ring [label="samples"];
+    ring -> acqRun [label="newest samples"];
+    ring -> advance [label="samples"];
+    ring -> rec;
+    acqRun -> found;
+    found -> adopt;
+    publish -> snap;
+    snap -> gui [label="snapshotReady\n(queued signal)"];
+    loop -> gui [label="finished(reason)", style=dashed];
+    gui -> stop [label="Stop, Stop Live\nor window closed"];
+    stop -> loop [lhead=cluster_pipe, style=dashed, label="stop_ flag"];
+}

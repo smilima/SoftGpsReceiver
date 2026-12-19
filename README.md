@@ -481,6 +481,11 @@ and the fields of an I/NAV word:
 
 ## Code structure
 
+For a reviewer, [docs/overview/overview.md](docs/overview/overview.md) shows how the program fits together, with flow
+graphs from `main()` down through the GUI, the processing stages and the live receiver's threads. The reference
+documentation is built from the comments in the code, with a call graph and a caller graph for every function:
+`cmake --build <build dir> --target docs` (needs Doxygen and Graphviz) writes it to `docs/reference/html/index.html`.
+
 ```
 src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   Settings           parameters, file-name parsing, persistence
@@ -506,6 +511,8 @@ src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget,
 src/cli/             command-line front end
 tests/               decoder test against the worked example in the Galileo ICD (option GNSS_BUILD_TESTS)
 docs/help/          the help file, including how the receiver works
+docs/overview/       software overview and its flow graphs (Graphviz .dot sources, rendered .svg)
+docs/Doxyfile        settings for the reference documentation (target docs)
 resources/           application icon (make_icon.py regenerates the .ico)
 ```
 

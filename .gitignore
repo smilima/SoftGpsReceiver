@@ -79,3 +79,6 @@ third_party/signal_hound/
 # The HackRF driver and its libusb are open source, so git keeps them: every copy of the project has them
 # (see third_party/hackrf/README.md)
 !third_party/hackrf/**/*.dll
+
+# The reference documentation is generated from the code comments: cmake --build <build dir> --target docs
+docs/reference/
