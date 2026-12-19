@@ -4,7 +4,8 @@
 /// Vec3 carries ECEF positions (m) and velocities (m/s) through Ephemeris, Geodesy and Pvt. Matrix is the dense
 /// row-major matrix of the weighted least-squares position solution (Pvt.cpp): it holds the normal equations, and
 /// their inverse gives both the correction and the covariance from which the DOP values come. wrapHalfWeek() handles
-/// the week crossover in the ephemeris and clock time differences (Ephemeris.cpp).
+/// the week crossover in the ephemeris and clock time differences (Ephemeris.cpp), and wrapHalfDay() the day crossover
+/// of GLONASS times.
 ///
 /// Header only. Every function is inline and touches only its own operands, so all of them are safe on any thread.
 
@@ -174,6 +175,17 @@ inline double wrapHalfWeek(double dt)
 {
     if (dt > 302400.0) dt -= 604800.0;
     else if (dt < -302400.0) dt += 604800.0;
+    return dt;
+}
+
+/// Wraps a time difference into -43200..+43200 s (half a day), for GLONASS times, which count seconds of the day:
+/// near midnight a time just after it and a reference t_b just before it lie a few minutes apart, not a day.
+/// @param dt Time difference (s), within one day of the truth.
+/// @return dt with one day (86400 s) added or subtracted if it lay beyond half a day.
+inline double wrapHalfDay(double dt)
+{
+    if (dt > 43200.0) dt -= 86400.0;
+    else if (dt < -43200.0) dt += 86400.0;
     return dt;
 }
 

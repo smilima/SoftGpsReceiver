@@ -87,7 +87,8 @@ double correctedTransmitTime(const Ephemeris& e, double tsv, double* clockBias =
 /// @param e Immediate data of the satellite: position (m), velocity (m/s) and acceleration (m/s^2) at t_b.
 /// @param t GLONASS time (s of the day) at which the state is wanted.
 /// @return Position, velocity and clock offset; tk holds t - t_b (s).
-/// @note t - t_b is not wrapped at the day boundary, so t and t_b must lie on the same GLONASS day.
+/// @note t - t_b is wrapped into +/-12 h (wrapHalfDay()), so a t just after midnight and a t_b just before it lie
+///       minutes apart.
 SatState glonassState(const GlonassEphemeris& e, double t);
 
 /// Returns GLONASS system time from a satellite-time tag; *clockBias is tsv minus that time.
@@ -95,7 +96,8 @@ SatState glonassState(const GlonassEphemeris& e, double t);
 /// Applies the clock model of the GLONASS ICD: t = t_sv + tau_n - gamma_n (t_sv - t_b).
 /// @param e         Immediate data of the satellite (tau_n in s, gamma_n dimensionless, t_b in s of day).
 /// @param tsv       Transmit time as read from the satellite's clock (s of the day).
-/// @param clockBias If not null, receives the satellite clock offset -tau_n + gamma_n (tsv - t_b) (s).
+/// @param clockBias If not null, receives the satellite clock offset -tau_n + gamma_n (tsv - t_b) (s), with tsv - t_b
+///                  wrapped into +/-12 h as in glonassState().
 /// @return GLONASS system time of transmission (s of the day).
 double glonassTime(const GlonassEphemeris& e, double tsv, double* clockBias = nullptr);
 

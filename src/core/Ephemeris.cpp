@@ -147,8 +147,9 @@ void glonassRates(const double y[6], const double acc[3], double out[6])
 SatState glonassState(const GlonassEphemeris& e, double t)
 {
     double y[6] = {e.pos[0], e.pos[1], e.pos[2], e.vel[0], e.vel[1], e.vel[2]};
-    // Integrate from t_b to t (either direction) in equal steps of at most 30 s
-    const double span = t - e.tb;
+    // Integrate from t_b to t (either direction) in equal steps of at most 30 s. Both count seconds of the GLONASS day,
+    // so across midnight the difference is wrapped rather than spanning a whole day.
+    const double span = wrapHalfDay(t - e.tb);
     const int n = std::max(1, int(std::ceil(std::fabs(span) / 30.0)));
     const double h = span / n;
     for (int s = 0; s < n; ++s) {                            // fourth-order Runge-Kutta
@@ -175,7 +176,7 @@ SatState glonassState(const GlonassEphemeris& e, double t)
 double glonassTime(const GlonassEphemeris& e, double tsv, double* clockBias)
 {
     // The ICD evaluates the drift term at the satellite time, so no iteration is needed
-    const double bias = -e.tauN + e.gammaN * (tsv - e.tb);
+    const double bias = -e.tauN + e.gammaN * wrapHalfDay(tsv - e.tb);   // across midnight, as in glonassState()
     if (clockBias) *clockBias = bias;
     return tsv - bias;
 }

@@ -272,6 +272,17 @@ static void testOrbit()
     e.gammaN = 1e-11;
     const double t = orbit::glonassTime(e, 1100, &bias);
     check(std::fabs(t - (1100 + 1e-5 - 1e-9)) < 1e-12, "clock correction follows t = tsv + tauN - gamma (t - tb)");
+
+    // Across midnight: t_b at 23:55 (86100 s), and the instant ten minutes later given both as 86700 s and as 300 s of
+    // the next day. Both must give the same state and clock; unwrapped, 300 s would mean integrating a day backwards.
+    e.tb = 86100;
+    const SatState late = orbit::glonassState(e, 86700), next = orbit::glonassState(e, 300);
+    double biasLate = 0, biasNext = 0;
+    orbit::glonassTime(e, 86700, &biasLate);
+    orbit::glonassTime(e, 300, &biasNext);
+    check((late.pos - next.pos).norm() < 1e-6 && std::fabs(late.clockBias - next.clockBias) < 1e-15
+              && std::fabs(biasLate - biasNext) < 1e-15,
+          "a time just after midnight is ten minutes from a t_b just before it, not a day");
 }
 
 /// Measures how a BandSplitter set up as in SmInput passes a tone.
