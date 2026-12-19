@@ -108,9 +108,8 @@ public:
     ///        default settings 46 ms for GPS, 88 ms for Galileo, 40 ms for GLONASS).
     /// @param s Search settings: systems, sampling and IF frequency, band and bin width, non-coherent counts,
     ///        threshold, PRN and SVID lists, Doppler hint.
-    /// @param cancel Optional flag, polled before each Doppler bin (GPS) or satellite (Galileo, GLONASS). Once set, the
-    ///        GPS and Galileo searches return with error "Cancelled"; the GLONASS search returns its unfinished results
-    ///        (unsearched channels with prn 0) without an error. May be null.
+    /// @param cancel Optional flag, polled before each Doppler bin (GPS) or satellite (Galileo, GLONASS). Once set,
+    ///        each search returns with error "Cancelled" and adds no results. May be null.
     /// @param progress Optional progress callback (see Progress); may be empty.
     /// @return The results; AcquisitionOutput::error is set if there was not enough data or the search was cancelled.
     /// @note Blocks the calling thread and spreads the work over Qt's global thread pool (QtConcurrent::blockingMap)

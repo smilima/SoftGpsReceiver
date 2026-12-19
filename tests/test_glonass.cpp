@@ -101,6 +101,10 @@ static void testSearchAndTrack()
     check(src.open(path, s.format, 0, &err), "opened the test signal");
     // GLONASS only: the search covers every frequency channel; only channel +2 carries a signal
     const AcquisitionOutput out = Acquisition::run(src, s, nullptr, nullptr);
+    // A search cancelled before it starts reports "Cancelled" and no results, as the GPS and Galileo searches do
+    const std::atomic<bool> cancelled{true};
+    const AcquisitionOutput stopped = Acquisition::run(src, s, &cancelled, nullptr);
+    check(stopped.error == QLatin1String("Cancelled") && stopped.results.empty(), "a cancelled search says so");
     const AcqResult* hit = nullptr;
     int count = 0;
     for (const AcqResult& r : out.results)

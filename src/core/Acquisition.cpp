@@ -691,8 +691,8 @@ void acquireCa(const SignalSource& src, const ReceiverSettings& s, AcquisitionOu
 /// @param src Sample source.
 /// @param s Search settings (acqNonCoherent, acqSearchBand, acqStep, acqThreshold).
 /// @param out Output to fill: search parameters, one result per channel (appended), or error.
-/// @param cancel Optional cancel flag, polled before each channel; may be null. A cancelled search leaves the
-///        remaining channels' results empty (prn 0) and sets no error.
+/// @param cancel Optional cancel flag, polled before each channel; may be null. A cancelled search sets
+///        out.error to "Cancelled" and adds no results.
 /// @param progress Optional progress callback, 0..100 for this search; may be empty.
 void acquireG1(const SignalSource& src, const ReceiverSettings& s, AcquisitionOutput& out, const std::atomic<bool>* cancel,
                const Acquisition::Progress& progress)
@@ -830,6 +830,11 @@ void acquireG1(const SignalSource& src, const ReceiverSettings& s, AcquisitionOu
             progress(d * 100 / int(found.size()), QStringLiteral("GLONASS L1OF: frequency channel %1 searched, %2 of %3 channels, %4 Doppler bins")
                                                       .arg(channel).arg(d).arg(found.size()).arg(nBins));
     });
+    // A cancelled search says so, as the GPS and Galileo searches do, rather than give channels it never searched
+    if (cancel && cancel->load()) {
+        out.error = QStringLiteral("Cancelled");
+        return;
+    }
     out.results.insert(out.results.end(), std::make_move_iterator(found.begin()), std::make_move_iterator(found.end()));
 }
 
