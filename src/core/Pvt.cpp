@@ -216,30 +216,41 @@ bool solveLsq(const std::vector<std::array<double, Cols>>& H, const std::vector<
 /// Solves the position and clock bias of one epoch by iterative least squares, then DOP and residuals.
 ///
 /// Iterates evaluate() and solveLsq() (at most 20 times) until the position and clock steps are both below 0.1 mm.
-/// At the first convergence the elevation mask is applied, as long as more than 'states' satellites remain, and the
-/// iteration goes on without the masked satellites. A final evaluation gives the post-fit residuals, and the
-/// unweighted cofactor matrix gives the DOP values.
+/// The unknowns are the position and the receiver clock, plus the Galileo minus GPS bias while both systems are among
+/// the satellites used: with one of them missing the bias cannot be told from the clock, so it keeps its starting value
+/// (unknownsFor()). At the first convergence the elevation mask is applied, keeping any satellite whose removal would
+/// leave too few for the unknowns, and the iteration goes on without the masked satellites. A final evaluation gives
+/// the post-fit residuals, and the unweighted cofactor matrix gives the DOP values.
 /// @param sol    Epoch with its observations built (buildObservations()); receives the fix, or message on failure.
 /// @param x      Starting position (ECEF, m): the previous fix, or the Earth's centre.
 /// @param b      Starting clock bias (m).
-/// @param isb    Starting Galileo minus GPS bias (m); only estimated when states is 5.
-/// @param states 'states' is 4, or 5 when GPS and Galileo are mixed: the extra unknown is the bias between the two.
+/// @param isb    Starting Galileo minus GPS bias (m); only estimated while both systems are used.
 /// @param s      Settings (corrections, elevation mask and weighting).
 /// @param g      Klobuchar parameters.
 /// @param record True to keep each iteration's residuals and design matrix in sol.iterations (for the display).
 /// @return True when the fix converged; sol.valid is then set.
-bool positionFix(NavSolution& sol, Vec3 x, double b, double isb, int states, const ReceiverSettings& s,
-                 const GlobalNavData& g, bool record)
+bool positionFix(NavSolution& sol, Vec3 x, double b, double isb, const ReceiverSettings& s, const GlobalNavData& g,
+                 bool record)
 {
+    // 4 unknowns (position, clock), or 5 with the Galileo minus GPS bias when both systems are among the observations
+    // selected; GLONASS solutions are never mixed with GPS, so they count as the first system
+    const auto unknownsFor = [&sol](const auto& selected) {
+        bool gps = false, gal = false;
+        for (size_t k = 0; k < sol.obs.size(); ++k)
+            if (selected(k)) (isGalileo(sol.obs[k].prn) ? gal : gps) = true;
+        return gps && gal ? 5 : 4;
+    };
     std::vector<char> include(sol.obs.size(), 1);
     std::vector<std::array<double, 5>> H;
     std::vector<double> res, w;
     std::vector<int> rows;
+    const auto inRows = [&rows](size_t k) { return std::find(rows.begin(), rows.end(), int(k)) != rows.end(); };
     sol.iterations.clear();
     bool converged = false;
     int maskPass = 0;
     for (int iter = 0; iter < 20; ++iter) {
         const int n = evaluate(sol, x, b, isb, s, g, include, H, res, w, rows);
+        const int states = unknownsFor(inRows);
         if (n < states) {
             sol.message = QStringLiteral("Only %1 satellites available").arg(n);
             return false;
@@ -271,19 +282,22 @@ bool positionFix(NavSolution& sol, Vec3 x, double b, double isb, int states, con
         // Converged when position and clock both move by less than 0.1 mm
         if (li.stepNorm < 1e-4 && std::fabs(dx[3]) < 1e-4) {
             // elevation mask (needs a converged position)
-            // Applied once only (maskPass 0), and never so far that fewer than 'states' satellites would remain
+            // Applied once only (maskPass 0). A satellite stays if dropping it would leave fewer satellites than the
+            // unknowns that remain, which also keeps the last satellite of a system that still has to fix the bias.
             bool changed = false;
-            int remaining = 0;
-            for (size_t k = 0; k < sol.obs.size(); ++k)
-                if (sol.obs[k].available && include[k]) ++remaining;
+            const auto inUse = [&](size_t k) { return sol.obs[k].available && include[k] != 0; };
             for (size_t k = 0; k < sol.obs.size() && maskPass == 0; ++k) {
                 SatObservation& o = sol.obs[k];
-                if (o.available && include[k] && o.el * 180.0 / kPi < s.elevationMask && remaining > states) {
-                    include[k] = 0;
-                    --remaining;
-                    o.status = QStringLiteral("Below elevation mask (%1 deg)").arg(o.el * 180.0 / kPi, 0, 'f', 1);
-                    changed = true;
+                if (!inUse(k) || o.el * 180.0 / kPi >= s.elevationMask) continue;
+                include[k] = 0;
+                int remaining = 0;
+                for (size_t j = 0; j < sol.obs.size(); ++j) remaining += inUse(j) ? 1 : 0;
+                if (remaining < unknownsFor(inUse)) {
+                    include[k] = 1;
+                    continue;
                 }
+                o.status = QStringLiteral("Below elevation mask (%1 deg)").arg(o.el * 180.0 / kPi, 0, 'f', 1);
+                changed = true;
             }
             ++maskPass;
             if (!changed) { converged = true; break; }
@@ -301,7 +315,11 @@ bool positionFix(NavSolution& sol, Vec3 x, double b, double isb, int states, con
     std::vector<double> ones(H.size(), 1.0);
     double dummy[5];
     Matrix Q;
-    if (!solveLsq(H, res, ones, states, dummy, &Q)) return false;
+    const int states = unknownsFor(inRows);
+    if (!solveLsq(H, res, ones, states, dummy, &Q)) {
+        sol.message = QStringLiteral("Singular geometry");
+        return false;
+    }
     sol.pos = x;
     sol.bias = b;
     sol.isb = isb;
@@ -507,13 +525,6 @@ void LiveSolver::update(const std::vector<TrackingChannel>& trk, const std::vect
     for (; nextR_ < R1; nextR_ += step) {
         NavSolution sol;
         sol.rxSample = nextR_;
-        // Which satellites are usable changes from epoch to epoch here, and with them the unknowns
-        const auto statesOf = [](const NavSolution& n) {
-            int nGps = 0, nGal = 0;
-            for (const auto& o : n.obs)
-                if (o.available) (isGalileo(o.prn) ? nGal : nGps)++;
-            return nGps > 0 && nGal > 0 ? 5 : 4;
-        };
         // Until the receiver time scale is fixed, try to fix it at this epoch, as solve() does (see there); an epoch
         // where that fails is skipped
         if (!haveRef_) {
@@ -524,7 +535,7 @@ void LiveSolver::update(const std::vector<TrackingChannel>& trk, const std::vect
             if (maxTx < -1e299) continue;
             sol.rxTime = maxTx + 0.0688;
             buildObservations(sol, out.usableChannels, trk, nav, s, kLivePhaseLock);
-            if (!positionFix(sol, Vec3(), 0.0, 0.0, statesOf(sol), s, gnav, false)) continue;
+            if (!positionFix(sol, Vec3(), 0.0, 0.0, s, gnav, false)) continue;
             trxRef_ = sol.rxTime - sol.bias / c;
             Rref_ = nextR_;
             haveRef_ = true;
@@ -535,7 +546,7 @@ void LiveSolver::update(const std::vector<TrackingChannel>& trk, const std::vect
         sol.rxSample = nextR_;
         sol.rxTime = trxRef_ + (nextR_ - Rref_) / fs;
         buildObservations(sol, out.usableChannels, trk, nav, s, kLivePhaseLock);
-        if (positionFix(sol, havePrev_ ? xPrev_ : Vec3(), havePrev_ ? bPrev_ : 0.0, isbPrev_, statesOf(sol), s, gnav, true)) {
+        if (positionFix(sol, havePrev_ ? xPrev_ : Vec3(), havePrev_ ? bPrev_ : 0.0, isbPrev_, s, gnav, true)) {
             xPrev_ = sol.pos;
             bPrev_ = sol.bias;
             isbPrev_ = sol.isb;
@@ -578,8 +589,9 @@ PvtOutput solve(const std::vector<TrackingChannel>& trk, const std::vector<NavCh
         (isGalileo(n.prn) ? out.nGalileo : out.nGps)++;
         if (out.weekNumber < 0) out.weekNumber = n.eph.weekNumber % 1024;
     }
-    // Four unknowns (position, clock), plus the Galileo minus GPS bias when both systems are present; the number is
-    // fixed for the whole recording
+    // At least four unknowns (position, clock), plus the Galileo minus GPS bias when both systems are present. Each
+    // epoch's fix decides its own unknowns from the satellites it uses (positionFix()); this only checks that the
+    // recording can give a fix at all
     const int states = out.nGps > 0 && out.nGalileo > 0 ? 5 : 4;
     if (int(out.usableChannels.size()) < states) {
         out.error = QStringLiteral("Need at least %1 satellites with ephemeris and timing (have %2)").arg(states).arg(out.usableChannels.size());
@@ -627,7 +639,7 @@ PvtOutput solve(const std::vector<TrackingChannel>& trk, const std::vector<NavCh
         if (maxTx < -1e299) continue;                                  // no satellite available at this epoch
         sol.rxTime = maxTx + 0.0688;   // nominal ~69 ms travel time for the nearest satellite
         buildObservations(sol, out.usableChannels, trk, nav, s);
-        if (positionFix(sol, Vec3(), 0.0, 0.0, states, s, gnav, false)) {
+        if (positionFix(sol, Vec3(), 0.0, 0.0, s, gnav, false)) {
             trxRef = sol.rxTime - sol.bias / c;
             Rref = epochs[e];
             haveRef = true;
@@ -659,7 +671,7 @@ PvtOutput solve(const std::vector<TrackingChannel>& trk, const std::vector<NavCh
         sol.rxSample = epochs[e];
         sol.rxTime = trxRef + (epochs[e] - Rref) / fs;
         buildObservations(sol, out.usableChannels, trk, nav, s);
-        const bool ok = positionFix(sol, havePrev ? xPrev : Vec3(), havePrev ? bPrev : 0.0, isbPrev, states, s, gnav, true);
+        const bool ok = positionFix(sol, havePrev ? xPrev : Vec3(), havePrev ? bPrev : 0.0, isbPrev, s, gnav, true);
         if (ok) {
             xPrev = sol.pos;
             bPrev = sol.bias;

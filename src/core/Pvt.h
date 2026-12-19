@@ -194,10 +194,10 @@ constexpr double kLivePhaseLock = 0.12;
 
 /// Solves a whole recording: position, clock and velocity at every measurement epoch, then the statistics.
 ///
-/// Uses every channel with valid tracking, a time reference and a complete ephemeris (five unknowns when both GPS
-/// and Galileo are among them, else four). Epochs are spaced s.navSolPeriodMs apart over the interval that all these
-/// channels cover, starting after s.bitSyncStartMs. The receiver time scale is fixed from the first epoch that can be
-/// solved; every epoch's fix then starts from the previous one.
+/// Uses every channel with valid tracking, a time reference and a complete ephemeris. Each epoch's fix has five
+/// unknowns when both GPS and Galileo are among the satellites it uses, else four. Epochs are spaced s.navSolPeriodMs
+/// apart over the interval that all these channels cover, starting after s.bitSyncStartMs. The receiver time scale is
+/// fixed from the first epoch that can be solved; every epoch's fix then starts from the previous one.
 /// @param trk      Tracking results, one per channel.
 /// @param nav      Navigation results, same indices as trk.
 /// @param gnav     Data common to all satellites; its Klobuchar parameters are used when valid.
@@ -222,7 +222,7 @@ public:
     /// Solves the epochs from where the last call stopped up to the newest one every usable channel has reached.
     ///
     /// The first call goes back over the history already tracked (from s.bitSyncStartMs into each channel). The
-    /// number of unknowns is chosen per epoch, from the systems whose satellites are available at it. Measurements
+    /// number of unknowns is chosen per epoch, from the systems whose satellites the fix uses. Measurements
     /// count only while the channel's phase lock holds (kLivePhaseLock).
     /// @param trk      Tracking window of each live channel.
     /// @param nav      Navigation results, same indices as trk.
