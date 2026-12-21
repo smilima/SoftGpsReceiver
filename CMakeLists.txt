@@ -207,6 +207,11 @@ if(GNSS_BUILD_TESTS)
         endif()
         add_test(NAME test_gui COMMAND test_gui)
         set_tests_properties(test_gui PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+        # A static Qt links in only its default platform plugin (windows), so the offscreen one is named here
+        get_target_property(qt_core_type Qt6::Core TYPE)
+        if(qt_core_type STREQUAL "STATIC_LIBRARY")
+            qt_import_plugins(test_gui INCLUDE Qt6::QOffscreenIntegrationPlugin)
+        endif()
     endif()
 
     # Stands in for the UHD driver, to test the USRP path without a radio (see fake_uhd.cpp)
