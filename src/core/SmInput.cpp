@@ -28,9 +28,9 @@ namespace {
 /// smNoError. Negative status values are errors, positive ones warnings.
 constexpr int kSmNoError = 0;
 /// sm_api.h values: kSmModeIQ is the I/Q streaming mode for smConfigure; kSmRateNative the native 50 MS/s base rate;
-/// kSmData32fc interleaved 32-bit float complex samples; kSmTrue and kSmFalse the API's booleans.
+/// kSmData32fc interleaved 32-bit float complex samples; kSmFalse the API's false, the only boolean passed here.
 ///@{
-constexpr int kSmModeIQ = 3, kSmRateNative = 0, kSmData32fc = 0, kSmTrue = 1, kSmFalse = 0;
+constexpr int kSmModeIQ = 3, kSmRateNative = 0, kSmData32fc = 0, kSmFalse = 0;
 ///@}
 /// Hz: the native sample rate, and the bandwidth usable at that rate (SM API manual).
 ///@{

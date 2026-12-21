@@ -1,6 +1,5 @@
 var NAVTREEINDEX14 =
 {
-"structgnss_1_1_live_settings.html#abdef3784db301221d295a7cc6efa5459":[2,0,4,35,0],
 "structgnss_1_1_live_settings.html#ac4a77c5b727b00c0c6e7b4fde11dfb03":[1,0,7,45,5],
 "structgnss_1_1_live_settings.html#ac4a77c5b727b00c0c6e7b4fde11dfb03":[2,0,4,35,5],
 "structgnss_1_1_live_settings.html#ac56f1c9d6dfc0a83822876149361e377":[1,0,7,45,27],
@@ -249,5 +248,6 @@ var NAVTREEINDEX14 =
 "structgnss_1_1_nav_solution.html#a6dce4dc86099da27e2dcb6f636827951":[2,0,4,42,11],
 "structgnss_1_1_nav_solution.html#a75f1f0dffc16cc6a54a523fc432e8e2c":[1,0,7,52,20],
 "structgnss_1_1_nav_solution.html#a75f1f0dffc16cc6a54a523fc432e8e2c":[2,0,4,42,20],
-"structgnss_1_1_nav_solution.html#a7683cb2c163345bbc93187143099fd7e":[1,0,7,52,8]
+"structgnss_1_1_nav_solution.html#a7683cb2c163345bbc93187143099fd7e":[1,0,7,52,8],
+"structgnss_1_1_nav_solution.html#a7683cb2c163345bbc93187143099fd7e":[2,0,4,42,8]
 };

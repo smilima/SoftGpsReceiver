@@ -1,6 +1,5 @@
 var NAVTREEINDEX12 =
 {
-"structgnss_1_1_almanac_entry.html#ad6f468c6786435318ba7e96f5cf6a4a6":[2,0,4,9,5],
 "structgnss_1_1_almanac_entry.html#af49cf54c764d0393cc01fc43e5b602c9":[1,0,7,19,8],
 "structgnss_1_1_almanac_entry.html#af49cf54c764d0393cc01fc43e5b602c9":[2,0,4,9,8],
 "structgnss_1_1_ca_code_info.html":[1,0,7,22],
@@ -249,5 +248,6 @@ var NAVTREEINDEX12 =
 "structgnss_1_1_global_nav_data.html#ae2944c8ff4c0dcce9a0b44d424d982f9":[2,0,4,22,1],
 "structgnss_1_1_glonass_ephemeris.html":[1,0,7,34],
 "structgnss_1_1_glonass_ephemeris.html":[2,0,4,24],
-"structgnss_1_1_glonass_ephemeris.html#a11e035b5c2b2b4c96de2c69ebd6d53d4":[1,0,7,34,4]
+"structgnss_1_1_glonass_ephemeris.html#a11e035b5c2b2b4c96de2c69ebd6d53d4":[1,0,7,34,4],
+"structgnss_1_1_glonass_ephemeris.html#a11e035b5c2b2b4c96de2c69ebd6d53d4":[2,0,4,24,4]
 };

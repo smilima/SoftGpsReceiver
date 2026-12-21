@@ -1,6 +1,5 @@
 var NAVTREEINDEX13 =
 {
-"structgnss_1_1_glonass_ephemeris.html#a11e035b5c2b2b4c96de2c69ebd6d53d4":[2,0,4,24,4],
 "structgnss_1_1_glonass_ephemeris.html#a406286a834d3045309cb46747da83629":[1,0,7,34,11],
 "structgnss_1_1_glonass_ephemeris.html#a406286a834d3045309cb46747da83629":[2,0,4,24,11],
 "structgnss_1_1_glonass_ephemeris.html#a44ca39bcca88aa344f2f4ba10370ecb8":[1,0,7,34,6],
@@ -249,5 +248,6 @@ var NAVTREEINDEX13 =
 "structgnss_1_1_live_settings.html#a9f7164f990b84e192605fef2a427060b":[2,0,4,35,19],
 "structgnss_1_1_live_settings.html#abcd5b20917c4f6b2a12d05482fd12f91":[1,0,7,45,2],
 "structgnss_1_1_live_settings.html#abcd5b20917c4f6b2a12d05482fd12f91":[2,0,4,35,2],
-"structgnss_1_1_live_settings.html#abdef3784db301221d295a7cc6efa5459":[1,0,7,45,0]
+"structgnss_1_1_live_settings.html#abdef3784db301221d295a7cc6efa5459":[1,0,7,45,0],
+"structgnss_1_1_live_settings.html#abdef3784db301221d295a7cc6efa5459":[2,0,4,35,0]
 };

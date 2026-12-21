@@ -35,7 +35,6 @@ var namespacegnss =
       [ "kSmModeIQ", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#aad8d3adfde77c527d9c0dfd16644c5a8", null ],
       [ "kSmRateNative", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#a9838cfabe9769f4544fd92ecd78e1ed8", null ],
       [ "kSmData32fc", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#a3ab710d8a0faa0a1321c359b53cd9897", null ],
-      [ "kSmTrue", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#a570f57b9fed4b03f9d9b3d35221701d3", null ],
       [ "kSmFalse", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#ae5c3966a1e5bd84b14245f8f5b355af6", null ],
       [ "kInputRate", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#a1408ab2e97d0042817e354e69b7c715e", null ],
       [ "kUsableBandwidth", "namespacegnss_1_1anonymous__namespace_02_sm_input_8cpp_03.html#a5b848d9091467213deb72e2d360afabd", null ],

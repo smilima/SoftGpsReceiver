@@ -76,16 +76,16 @@ var NAVTREEINDEX =
 "classgui_1_1_plot_widget.html#a674f8a9ba2bd22cc2c51e5d794612c5a",
 "classgui_1_1_satellites_page.html#ac77fcb352155062b319aa12f3138953b",
 "functions_vars_w.html",
-"namespacegnss_1_1anonymous__namespace_02_tracking_8cpp_03.html",
-"pages.html",
-"structgnss_1_1_almanac_entry.html#ad6f468c6786435318ba7e96f5cf6a4a6",
-"structgnss_1_1_glonass_ephemeris.html#a11e035b5c2b2b4c96de2c69ebd6d53d4",
-"structgnss_1_1_live_settings.html#abdef3784db301221d295a7cc6efa5459",
-"structgnss_1_1_nav_solution.html#a7683cb2c163345bbc93187143099fd7e",
-"structgnss_1_1_receiver_settings.html#aca3828d36b2a5cb115ef4b2478d64a45",
-"structgnss_1_1_tracking_channel.html#a413d0be969f320eb32c2fd467f25b6ab",
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html",
-"test__replay_8cpp.html#af85073ef476d978adf7a70a9ad536edd"
+"namespacegnss_1_1anonymous__namespace_02_tracking_8cpp_03.html#a3198d4067ee6793d358f497b79ef2a0f",
+"struct_seen.html",
+"structgnss_1_1_almanac_entry.html#af49cf54c764d0393cc01fc43e5b602c9",
+"structgnss_1_1_glonass_ephemeris.html#a406286a834d3045309cb46747da83629",
+"structgnss_1_1_live_settings.html#ac4a77c5b727b00c0c6e7b4fde11dfb03",
+"structgnss_1_1_nav_solution.html#a8424ee72346827141fa1574904a344a7",
+"structgnss_1_1_receiver_settings.html#acd3048fe19da58cb7a785a40bdb943be",
+"structgnss_1_1_tracking_channel.html#a4313ca5d6da7f5b67c029e03ed3e0927",
+"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html#a584b05333fbb1b41da0200edb6d0d465",
+"test__replay_8cpp.html#afd9ef02343de5e41ca044ffc2f299533"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

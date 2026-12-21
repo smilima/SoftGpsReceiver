@@ -1,6 +1,5 @@
 var NAVTREEINDEX17 =
 {
-"structgnss_1_1_tracking_channel.html#a413d0be969f320eb32c2fd467f25b6ab":[2,0,4,60,40],
 "structgnss_1_1_tracking_channel.html#a4313ca5d6da7f5b67c029e03ed3e0927":[1,0,7,70,20],
 "structgnss_1_1_tracking_channel.html#a4313ca5d6da7f5b67c029e03ed3e0927":[2,0,4,60,20],
 "structgnss_1_1_tracking_channel.html#a436f501a58001cd5c4bfd3a251209450":[1,0,7,70,34],
@@ -249,5 +248,6 @@ var NAVTREEINDEX17 =
 "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a5d0407b2208b646919e1381ca6d15334":[2,0,4,3,2,0],
 "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#ad1eeeeafe7797b8cba639db47c37f369":[1,0,7,9,2,2],
 "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#ad1eeeeafe7797b8cba639db47c37f369":[2,0,4,3,2,2],
-"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html":[1,0,7,9,3]
+"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html":[1,0,7,9,3],
+"structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html":[2,0,4,3,3]
 };

@@ -1,6 +1,5 @@
 var NAVTREEINDEX11 =
 {
-"pages.html":[],
 "struct_seen.html":[2,0,7],
 "struct_seen.html#a893923f60b168b292ac11c26a6017ef7":[2,0,7,0],
 "struct_seen.html#ac1fa24c5cf6afdaa1db5ad1be433aae7":[2,0,7,2],
@@ -249,5 +248,6 @@ var NAVTREEINDEX11 =
 "structgnss_1_1_almanac_entry.html#ab9d102c4ddbf1894e4ed111803ade7a8":[2,0,4,9,12],
 "structgnss_1_1_almanac_entry.html#ad43cd832afb08597e87c6eb06ecf3541":[1,0,7,19,14],
 "structgnss_1_1_almanac_entry.html#ad43cd832afb08597e87c6eb06ecf3541":[2,0,4,9,14],
-"structgnss_1_1_almanac_entry.html#ad6f468c6786435318ba7e96f5cf6a4a6":[1,0,7,19,5]
+"structgnss_1_1_almanac_entry.html#ad6f468c6786435318ba7e96f5cf6a4a6":[1,0,7,19,5],
+"structgnss_1_1_almanac_entry.html#ad6f468c6786435318ba7e96f5cf6a4a6":[2,0,4,9,5]
 };
