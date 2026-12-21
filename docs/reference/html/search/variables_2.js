@@ -57,7 +57,7 @@ var searchData=
   ['codephase_54',['codePhase',['../structgnss_1_1_acq_result.html#ae581c96662459bcee7a730a8149168dc',1,'gnss::AcqResult']]],
   ['codephasechips_55',['codePhaseChips',['../structgnss_1_1_acq_result.html#abf1bedebf80599149a35664df2f4ab3b',1,'gnss::AcqResult']]],
   ['codeslice_56',['codeSlice',['../structgnss_1_1_acq_result.html#a6bca51a9cd9c611ce21b4f21e42cce1b',1,'gnss::AcqResult']]],
-  ['color_57',['color',['../structgui_1_1_plot_widget_1_1_series.html#a7c09fbf2de2791c678656dd1a0fcf6fa',1,'gui::PlotWidget::Series::color'],['../structgui_1_1_sky_plot_widget_1_1_sat.html#af6d434eed0b9dc61fc979b8598e34088',1,'gui::SkyPlotWidget::Sat::color'],['../structgui_1_1_sky_plot_widget_1_1_track.html#a05777e6918d8c4712aae894ec5a6bc5e',1,'gui::SkyPlotWidget::Track::color']]],
+  ['color_57',['color',['../structgui_1_1_globe_widget_1_1_sat.html#a7e059caa3477fbe4d798a198428ee6ce',1,'gui::GlobeWidget::Sat::color'],['../structgui_1_1_plot_widget_1_1_series.html#a7c09fbf2de2791c678656dd1a0fcf6fa',1,'gui::PlotWidget::Series::color'],['../structgui_1_1_sky_plot_widget_1_1_sat.html#af6d434eed0b9dc61fc979b8598e34088',1,'gui::SkyPlotWidget::Sat::color'],['../structgui_1_1_sky_plot_widget_1_1_track.html#a05777e6918d8c4712aae894ec5a6bc5e',1,'gui::SkyPlotWidget::Track::color']]],
   ['cols_5f_58',['cols_',['../classgnss_1_1_matrix.html#a833014fcede2af71cc9d7119e868eb7b',1,'gnss::Matrix']]],
   ['commondoppler_59',['commonDoppler',['../structgnss_1_1_acq_result.html#a0ca44184bd754af91a74e41be402bbfa',1,'gnss::AcqResult']]],
   ['commondoppler_5f_60',['commonDoppler_',['../classgnss_1_1_live_engine.html#a25ba5bc99d182554aaa78380f562fba9',1,'gnss::LiveEngine']]],

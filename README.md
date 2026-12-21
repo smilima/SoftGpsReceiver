@@ -21,6 +21,7 @@ each one is needed only for its radio.
 | `sm_api.dll` | live mode from a Signal Hound SM200 | `third_party/signal_hound/windows_x64/` | the [Signal Hound SDK](https://signalhound.com/software/signal-hound-software-development-kit-sdk/) |
 | Microsoft HTML Help Workshop | the help file, `SoftGpsReceiver.chm` | `C:\Program Files (x86)\HTML Help Workshop` | no longer offered by Microsoft |
 | Python 3 with NumPy and Pillow | only redrawing the icon (`resources/make_icon.py`) | | <https://www.python.org/>, then `pip install numpy pillow` |
+| Python 3 and Natural Earth's `ne_50m_land.geojson` | only remaking the globe's continents (`resources/make_land.py`) | | <https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/> |
 
 * **Qt.** Only Qt Base's modules are used (Core, Gui, Widgets, Concurrent and Network), so no add-ons are needed. The
   receiver was written with Qt 6.11.2 and MinGW 13.1, in a static build of Qt, whose programs run on their own. The
@@ -252,11 +253,12 @@ Every page, the main window and the settings dialog are `.ui` forms in `src/gui/
 | `MeasurementsPage.ui` | per-epoch pseudorange corrections table, PR change, residuals, code-minus-carrier, Doppler, tropo, SV clock |
 | `LivePage.ui` | live dashboard: radio status, channel table, signal strength, sky plot, recent fixes |
 | `PositionPage.ui` | summary, scatter/ENU/clock/DOP/velocity plots, solutions table, least-squares iterations, H and Q matrices |
+| `GlobePage.ui` | the receiver and the satellites of a fix on a globe, to scale, with their orbits and lines of sight |
 
 Notes for editing:
 
-* The plots and tables are **promoted widgets**: `gui::PlotWidget` and `gui::SkyPlotWidget` (from `QWidget`) and
-  `gui::DataTable` (from `QTableWidget`). You can move, resize, split or regroup them freely.
+* The plots and tables are **promoted widgets**: `gui::PlotWidget`, `gui::SkyPlotWidget` and `gui::GlobeWidget`
+  (from `QWidget`) and `gui::DataTable` (from `QTableWidget`). You can move, resize, split or regroup them freely.
 * Plot titles and axis labels are dynamic properties of the promoted widget (`title`, `xLabel`, `yLabel`, plus
   `aspectLocked` and `legendVisible`). Edit them in the Property Editor. Some titles are replaced at run time
   with PRN-specific text.
@@ -270,11 +272,11 @@ Plot interaction: mouse wheel zooms (Ctrl = x only, Shift = y only), left-drag b
 double-click resets, and right-click opens a menu (copy/save image, export CSV, legend, grid). The tracking-page
 time axes are linked. Tables support Ctrl+C and *Export to CSV* from the context menu.
 
-To see a plot larger, right-click it (a sky plot too) and choose *Open in its own window*. The plot moves into a
-window of its own, which can be resized or maximised, and a note with a *Put it back* button holds its place on the
-page. It keeps updating, also during a live run while its page is not on view, and is read-only when its page is.
-Closing the window (or Escape, *Put it back*, or *Put back in the page* on the plot's menu) returns the plot to
-exactly where it was; closing the main window returns every plot (`src/gui/PopOutWindow.cpp`).
+To see a plot larger, right-click it (a sky plot or the globe too) and choose *Open in its own window*. The plot
+moves into a window of its own, which can be resized or maximised, and a note with a *Put it back* button holds its
+place on the page. It keeps updating, also during a live run while its page is not on view, and is read-only when its
+page is. Closing the window (or Escape, *Put it back*, or *Put back in the page* on the plot's menu) returns the plot
+to exactly where it was; closing the main window returns every plot (`src/gui/PopOutWindow.cpp`).
 
 ## Command line
 
@@ -489,6 +491,16 @@ matrix and residuals, and the cofactor matrix in the local E/N/U/clock frame.
 
 ![Position - least-squares detail](docs/screenshots/19_Position_Least-squares_detail.png)
 
+### Globe
+The fix of the selected epoch in space, to scale: the receiver on the earth, every tracked satellite where it was
+(coloured when used in the fix, grey when not) with its orbit and line of sight, and, hollow, the GPS satellites the
+almanac places elsewhere. Drag to turn the globe, use the wheel to zoom towards the mouse, and double-click to bring the
+receiver back to the centre; the right-click menu also switches the orbits, the lines of sight and the predicted
+satellites. During a live run the globe can still be turned while it follows the newest fix. The continents are
+Natural Earth's 1:50 million land polygons, compiled in as `resources/land.bin`.
+
+![Globe](docs/screenshots/24_Globe.png)
+
 ### Galileo
 
 Sky plot with GPS and Galileo together, the BOC(1,1) correlation function measured on E30, with its negative side lobes,
@@ -530,13 +542,15 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   CoreReservation    keeps live mode's threads off one processor, so the window stays responsive (Windows)
   GalileoCodes       E1-B and E1-C primary codes (memory codes, from a table)
   GalileoNav         I/NAV: page sync, deinterleaver, Viterbi decoder, CRC-24Q, word fields, ephemeris
-src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, PopOutWindow, DataTable)
+src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, GlobeWidget,
+                     PopOutWindow, DataTable)
 src/cli/             command-line front end
 tests/               decoder test against the worked example in the Galileo ICD (option GNSS_BUILD_TESTS)
 docs/help/          the help file, including how the receiver works
 docs/overview/       software overview and its flow graphs (Graphviz .dot sources, rendered .svg)
 docs/Doxyfile        settings for the reference documentation (target docs)
-resources/           application icon (make_icon.py regenerates the .ico)
+resources/           application icon (make_icon.py regenerates the .ico) and the globe's continents (make_land.py
+                     makes land.bin from Natural Earth)
 ```
 
 ## Acknowledgements
@@ -545,3 +559,6 @@ The Galileo E1 primary codes come from Annex C of the European GNSS (Galileo) Op
 Control Document, Issue 2.1, (c) European Union 2023, and are used under the Authorisation in its Annex H. The tables were
 transcribed from GNSS-DSP-tools and checked against GNSS-SDR, and the codes in use here are confirmed by correlating them
 with live signals. This project is not endorsed by the EU.
+
+The continents on the Globe page are the 1:50 million land polygons of Natural Earth
+(<https://www.naturalearthdata.com/>), which are in the public domain.

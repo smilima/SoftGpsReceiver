@@ -139,7 +139,7 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:af0e90b7884f1537038c8295202706a63"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the position fix succeeded.  <br /></td></tr>
 <tr class="memitem:a2eb654cd1473777fa4d9e8ad75b9b423" id="r_a2eb654cd1473777fa4d9e8ad75b9b423"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2eb654cd1473777fa4d9e8ad75b9b423">nUsed</a> = 0</td></tr>
 <tr class="memdesc:a2eb654cd1473777fa4d9e8ad75b9b423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Satellites used in the fix.  <br /></td></tr>
-<tr class="memitem:a6da4004b2e61ae1f7818234d55f87a17" id="r_a6da4004b2e61ae1f7818234d55f87a17"><td class="memItemLeft"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6da4004b2e61ae1f7818234d55f87a17">pos</a></td></tr>
+<tr class="memitem:a6da4004b2e61ae1f7818234d55f87a17" id="r_a6da4004b2e61ae1f7818234d55f87a17"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6da4004b2e61ae1f7818234d55f87a17">pos</a></td></tr>
 <tr class="memdesc:a6da4004b2e61ae1f7818234d55f87a17"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">Receiver</a> position (ECEF, m).  <br /></td></tr>
 <tr class="memitem:ac6652a48992f2a921f2c395a9f4bd9c0" id="r_ac6652a48992f2a921f2c395a9f4bd9c0"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ac6652a48992f2a921f2c395a9f4bd9c0">bias</a> = 0</td></tr>
 <tr class="memdesc:ac6652a48992f2a921f2c395a9f4bd9c0"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">Receiver</a> clock bias (m), relative to rxTime.  <br /></td></tr>
@@ -147,7 +147,7 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a7683cb2c163345bbc93187143099fd7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Galileo minus GPS: system time offset plus receiver delays (m).  <br /></td></tr>
 <tr class="memitem:ae3106166f027b76e1d1322c5fc775c12" id="r_ae3106166f027b76e1d1322c5fc775c12"><td class="memItemLeft"><a class="el" href="structgnss_1_1_geodetic.html">Geodetic</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae3106166f027b76e1d1322c5fc775c12">llh</a></td></tr>
 <tr class="memdesc:ae3106166f027b76e1d1322c5fc775c12"><td class="mdescLeft">&#160;</td><td class="mdescRight">pos as latitude, longitude and height  <br /></td></tr>
-<tr class="memitem:ac4f34e6281d960b3540adc1b03ecdd1c" id="r_ac4f34e6281d960b3540adc1b03ecdd1c"><td class="memItemLeft"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac4f34e6281d960b3540adc1b03ecdd1c">enu</a></td></tr>
+<tr class="memitem:ac4f34e6281d960b3540adc1b03ecdd1c" id="r_ac4f34e6281d960b3540adc1b03ecdd1c"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac4f34e6281d960b3540adc1b03ecdd1c">enu</a></td></tr>
 <tr class="memdesc:ac4f34e6281d960b3540adc1b03ecdd1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">pos relative to the mean position (East, North, Up, m)  <br /></td></tr>
 <tr class="memitem:a6dce4dc86099da27e2dcb6f636827951" id="r_a6dce4dc86099da27e2dcb6f636827951"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a6dce4dc86099da27e2dcb6f636827951">gdop</a> = 0</td></tr>
 <tr class="memdesc:a6dce4dc86099da27e2dcb6f636827951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Geometric dilution of precision: sqrt of the trace of the position and clock cofactors.  <br /></td></tr>
@@ -165,9 +165,9 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:ac022c8cbe05060895e63fb34a3be6398"><td class="mdescLeft">&#160;</td><td class="mdescRight">RMS of the post-fit residuals (m).  <br /></td></tr>
 <tr class="memitem:a339d4f99c450592e6e8cdddb16703234" id="r_a339d4f99c450592e6e8cdddb16703234"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a339d4f99c450592e6e8cdddb16703234">velValid</a> = false</td></tr>
 <tr class="memdesc:a339d4f99c450592e6e8cdddb16703234"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the Doppler velocity was solved.  <br /></td></tr>
-<tr class="memitem:a60ab0032143de202f21afa204161011a" id="r_a60ab0032143de202f21afa204161011a"><td class="memItemLeft"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60ab0032143de202f21afa204161011a">vel</a></td></tr>
+<tr class="memitem:a60ab0032143de202f21afa204161011a" id="r_a60ab0032143de202f21afa204161011a"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60ab0032143de202f21afa204161011a">vel</a></td></tr>
 <tr class="memdesc:a60ab0032143de202f21afa204161011a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">Receiver</a> velocity (ECEF, m/s).  <br /></td></tr>
-<tr class="memitem:a75f1f0dffc16cc6a54a523fc432e8e2c" id="r_a75f1f0dffc16cc6a54a523fc432e8e2c"><td class="memItemLeft"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#a75f1f0dffc16cc6a54a523fc432e8e2c">velEnu</a></td></tr>
+<tr class="memitem:a75f1f0dffc16cc6a54a523fc432e8e2c" id="r_a75f1f0dffc16cc6a54a523fc432e8e2c"><td class="memItemLeft"><a class="el" href="struct_vec3.html">Vec3</a>&#160;</td><td class="memItemRight"><a class="el" href="#a75f1f0dffc16cc6a54a523fc432e8e2c">velEnu</a></td></tr>
 <tr class="memdesc:a75f1f0dffc16cc6a54a523fc432e8e2c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">Receiver</a> velocity in East/North/Up at the fix (m/s).  <br /></td></tr>
 <tr class="memitem:ae1900591ffbe22493719c7a12c4cfa38" id="r_ae1900591ffbe22493719c7a12c4cfa38"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ae1900591ffbe22493719c7a12c4cfa38">drift</a> = 0</td></tr>
 <tr class="memdesc:ae1900591ffbe22493719c7a12c4cfa38"><td class="mdescLeft">&#160;</td><td class="mdescRight">receiver clock drift (m/s)  <br /></td></tr>
@@ -261,7 +261,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00117">117</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="main__cli_8cpp_source.html#l00114">runLive()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, and <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="main__cli_8cpp_source.html#l00114">runLive()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">gui::GlobePage::showEpoch()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, and <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>.</p>
 
 </div>
 </div>
@@ -281,7 +281,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00118">118</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_satellites_page_8cpp_source.html#l00055">gui::SatellitesPage::currentSolution()</a>, <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00690">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00047">gui::GlobePage::currentSolution()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00055">gui::SatellitesPage::currentSolution()</a>, <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00710">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>.</p>
 
 </div>
 </div>
@@ -301,7 +301,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00119">119</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="main__cli_8cpp_source.html#l00114">runLive()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="test__gui_8cpp_source.html#l00690">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, and <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="main__cli_8cpp_source.html#l00114">runLive()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">gui::GlobePage::showEpoch()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="test__gui_8cpp_source.html#l00710">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, and <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>.</p>
 
 </div>
 </div>
@@ -312,7 +312,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a> gnss::NavSolution::pos</td>
+          <td class="memname"><a class="el" href="struct_vec3.html">Vec3</a> gnss::NavSolution::pos</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -321,7 +321,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00120">120</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00363">gnss::pvt::anonymous_namespace{Pvt.cpp}::velocityFix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">gui::GlobePage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00363">gnss::pvt::anonymous_namespace{Pvt.cpp}::velocityFix()</a>.</p>
 
 </div>
 </div>
@@ -381,7 +381,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00123">123</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="main__cli_8cpp_source.html#l00114">runLive()</a>, <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00363">gnss::pvt::anonymous_namespace{Pvt.cpp}::velocityFix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00205">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="main__cli_8cpp_source.html#l00114">runLive()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">gui::GlobePage::showEpoch()</a>, <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00363">gnss::pvt::anonymous_namespace{Pvt.cpp}::velocityFix()</a>.</p>
 
 </div>
 </div>
@@ -392,7 +392,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a> gnss::NavSolution::enu</td>
+          <td class="memname"><a class="el" href="struct_vec3.html">Vec3</a> gnss::NavSolution::enu</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -572,7 +572,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a> gnss::NavSolution::vel</td>
+          <td class="memname"><a class="el" href="struct_vec3.html">Vec3</a> gnss::NavSolution::vel</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -592,7 +592,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structgnss_1_1_vec3.html">Vec3</a> gnss::NavSolution::velEnu</td>
+          <td class="memname"><a class="el" href="struct_vec3.html">Vec3</a> gnss::NavSolution::velEnu</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -661,7 +661,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00140">140</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_pvt_8cpp_source.html#l00142">gnss::pvt::anonymous_namespace{Pvt.cpp}::evaluate()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00237">gui::SatellitesPage::showKepler()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="test__gui_8cpp_source.html#l00690">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00363">gnss::pvt::anonymous_namespace{Pvt.cpp}::velocityFix()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_pvt_8cpp_source.html#l00142">gnss::pvt::anonymous_namespace{Pvt.cpp}::evaluate()</a>, <a class="el" href="_pvt_8cpp_source.html#l00232">gnss::pvt::anonymous_namespace{Pvt.cpp}::positionFix()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">gui::GlobePage::showEpoch()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00237">gui::SatellitesPage::showKepler()</a>, <a class="el" href="_pvt_8cpp_source.html#l00574">gnss::pvt::solve()</a>, <a class="el" href="test__gui_8cpp_source.html#l00710">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="_pvt_8cpp_source.html#l00482">gnss::pvt::LiveSolver::update()</a>, <a class="el" href="_live_page_8cpp_source.html#l00171">gui::LivePage::updatePosition()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00363">gnss::pvt::anonymous_namespace{Pvt.cpp}::velocityFix()</a>.</p>
 
 </div>
 </div>

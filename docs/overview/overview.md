@@ -24,7 +24,7 @@ documentation generated from the code comments, which also draws a call graph an
 | Directory | Built as | Contents |
 |---|---|---|
 | `src/core/` | static library `gnsscore` (Qt Core, Concurrent, Network) | everything that does not need a window: sample input, codes, acquisition, tracking, navigation decoding, orbits, positioning, the batch pipeline `Receiver` and the real-time `LiveEngine` |
-| `src/gui/` | part of `SoftGpsReceiver` | `MainWindow`, the twelve tab pages (each a `PageBase` with a Qt Designer form), `PlotWidget`, `SkyPlotWidget`, `PopOutWindow` (a plot in a window of its own), `DataTable`, `SettingsDialog` |
+| `src/gui/` | part of `SoftGpsReceiver` | `MainWindow`, the thirteen tab pages (each a `PageBase` with a Qt Designer form), `PlotWidget`, `SkyPlotWidget`, `GlobeWidget` (the earth and satellites in 3-D), `PopOutWindow` (a plot in a window of its own), `DataTable`, `SettingsDialog` |
 | `src/main.cpp` | `SoftGpsReceiver` | the GUI program's `main()` |
 | `src/cli/` | `gnss_cli` | the command-line program |
 | `tests/` | test programs (option `GNSS_BUILD_TESTS`) | unit and GUI tests, recording generators, stand-in radio drivers |
@@ -85,7 +85,7 @@ stages it is about to recompute, so the worker only writes results that no page 
 | 1 Acquire | `runAcquisition()` -> `Acquisition::run()` | samples | `acq`: per satellite, acquired or not, code phase, Doppler, C/N0 | Acquisition, Overview |
 | 2 Track | `runTracking()` -> `Tracking::trackChannel()` per satellite, in parallel | samples, `acq` | `trk`: per channel and code period, correlator outputs, loop states, C/N0, lock | Tracking |
 | 3 Decode | `runNavigation()` -> `nav::decodeChannel()` per channel, `nav::collectGlobal()` | `trk` | `nav`: bits, subframes, pages and words, ephemeris; `gnav`: almanacs, health, ionosphere, UTC | Bit sync, Navigation message, Ephemeris |
-| 4 Solve | `runPvt()` -> `pvt::solve()` | `trk`, `nav`, `gnav` | `pvt`: per epoch, observations, position, clock, velocity, DOP; statistics | Satellites, Pseudoranges, Position, Overview |
+| 4 Solve | `runPvt()` -> `pvt::solve()` | `trk`, `nav`, `gnav` | `pvt`: per epoch, observations, position, clock, velocity, DOP; statistics | Satellites, Pseudoranges, Position, Globe, Overview |
 
 The Raw signal, C/A codes, Overview and Live pages do not wait for a stage (their `stage()` is 0).
 

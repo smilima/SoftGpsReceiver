@@ -93,7 +93,7 @@ endif()
 # GUI application. Every page, the main window and the settings dialog are
 # Qt Designer forms (.ui) - open them in Qt Creator to edit the layout. The
 # plots/tables are promoted widgets (gui::PlotWidget, gui::DataTable,
-# gui::SkyPlotWidget); plot titles and axis labels are dynamic properties
+# gui::SkyPlotWidget, gui::GlobeWidget); plot titles and axis labels are dynamic properties
 # (title, xLabel, yLabel) that can be edited in Designer.
 # ---------------------------------------------------------------------------
 option(GNSS_BUILD_GUI "Build the Qt Widgets application" ON)
@@ -112,9 +112,11 @@ set(GNSS_GUI_SOURCES
     src/gui/SatellitesPage.h       src/gui/SatellitesPage.cpp     src/gui/SatellitesPage.ui
     src/gui/MeasurementsPage.h     src/gui/MeasurementsPage.cpp   src/gui/MeasurementsPage.ui
     src/gui/PositionPage.h         src/gui/PositionPage.cpp       src/gui/PositionPage.ui
+    src/gui/GlobePage.h            src/gui/GlobePage.cpp          src/gui/GlobePage.ui
     src/gui/LivePage.h             src/gui/LivePage.cpp           src/gui/LivePage.ui
     src/gui/PlotWidget.h           src/gui/PlotWidget.cpp
     src/gui/SkyPlotWidget.h        src/gui/SkyPlotWidget.cpp
+    src/gui/GlobeWidget.h          src/gui/GlobeWidget.cpp
     src/gui/DataTable.h            src/gui/DataTable.cpp
     src/gui/GuiUtil.h              src/gui/GuiUtil.cpp
     src/gui/PopOutWindow.h         src/gui/PopOutWindow.cpp
@@ -124,6 +126,8 @@ qt_add_resources(SoftGpsReceiver "icon"
     PREFIX "/"
     FILES resources/SoftGpsReceiver.ico
 )
+# The continents of the Globe page, as :/land.bin (made by resources/make_land.py from Natural Earth)
+qt_add_resources(SoftGpsReceiver "land" PREFIX "/" BASE resources FILES resources/land.bin)
 if(WIN32)
     target_sources(SoftGpsReceiver PRIVATE resources/SoftGpsReceiver.rc)    # icon of the .exe in Explorer
 endif()
@@ -189,6 +193,7 @@ if(GNSS_BUILD_TESTS)
         qt_add_executable(test_gui tests/test_gui.cpp ${GNSS_GUI_SOURCES})
         target_include_directories(test_gui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/gui)
         target_link_libraries(test_gui PRIVATE gnsscore Qt6::Widgets Qt6::Gui)
+        qt_add_resources(test_gui "land" PREFIX "/" BASE resources FILES resources/land.bin)
         # The help file's sources, whose contents testHelpMenu() compares with the Help menu, and the source folder,
         # where MainWindow::referenceIndex() looks last for the code reference
         target_compile_definitions(test_gui PRIVATE GNSS_HELP_DIR="${CMAKE_CURRENT_SOURCE_DIR}/docs/help"

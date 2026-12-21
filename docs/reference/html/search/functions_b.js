@@ -16,10 +16,11 @@ var searchData=
   ['measurelevel_13',['measureLevel',['../classgnss_1_1_live_engine.html#a7c0fc5170a1198f31b1e395cdc6af375',1,'gnss::LiveEngine']]],
   ['measurementspage_14',['MeasurementsPage',['../classgui_1_1_measurements_page.html#a9fd7f2eaf173ebc30a6930c8f952a37c',1,'gui::MeasurementsPage']]],
   ['mergeglobal_15',['mergeGlobal',['../namespacegnss_1_1nav.html#a23c1594d3379773314ea5904223cb3cf',1,'gnss::nav']]],
-  ['minimumsizehint_16',['minimumSizeHint',['../classgui_1_1_plot_widget.html#aeabcd4ec044cc4d8f092efe1a4b3f85b',1,'gui::PlotWidget']]],
+  ['minimumsizehint_16',['minimumSizeHint',['../classgui_1_1_globe_widget.html#adb1db9d71f50aa541f21c10ad9783670',1,'gui::GlobeWidget::minimumSizeHint()'],['../classgui_1_1_plot_widget.html#aeabcd4ec044cc4d8f092efe1a4b3f85b',1,'gui::PlotWidget::minimumSizeHint()']]],
   ['modulate_17',['modulate',['../namespacegnss_1_1glo.html#a0eb5c636055312196c5b1b28a1b2023c',1,'gnss::glo']]],
-  ['mousedoubleclickevent_18',['mouseDoubleClickEvent',['../classgui_1_1_plot_widget.html#a4dbfce6f8ba21e78a822196580b6f53a',1,'gui::PlotWidget']]],
-  ['mousemoveevent_19',['mouseMoveEvent',['../classgui_1_1_plot_widget.html#a952e2062900eec79893783496cc111e2',1,'gui::PlotWidget::mouseMoveEvent()'],['../classgui_1_1_sky_plot_widget.html#aea6a35363d0f9f4218b57d4cc3b6d76e',1,'gui::SkyPlotWidget::mouseMoveEvent()']]],
-  ['mousepressevent_20',['mousePressEvent',['../classgui_1_1_plot_widget.html#ab2d89c8488a565bacbba3673326fcb98',1,'gui::PlotWidget::mousePressEvent()'],['../classgui_1_1_sky_plot_widget.html#a8b9a9897be85e0054c5c0384965ada61',1,'gui::SkyPlotWidget::mousePressEvent()']]],
-  ['mousereleaseevent_21',['mouseReleaseEvent',['../classgui_1_1_plot_widget.html#a5673abf88ba6b8d49771f947190e912e',1,'gui::PlotWidget']]]
+  ['mousedoubleclickevent_18',['mouseDoubleClickEvent',['../classgui_1_1_globe_widget.html#a5f57c4c721aa6867558d84d8da4412b3',1,'gui::GlobeWidget::mouseDoubleClickEvent()'],['../classgui_1_1_plot_widget.html#a4dbfce6f8ba21e78a822196580b6f53a',1,'gui::PlotWidget::mouseDoubleClickEvent()']]],
+  ['mousemoveevent_19',['mouseMoveEvent',['../classgui_1_1_globe_widget.html#ac8035874e40a18d2f0024eda35b99972',1,'gui::GlobeWidget::mouseMoveEvent()'],['../classgui_1_1_plot_widget.html#a952e2062900eec79893783496cc111e2',1,'gui::PlotWidget::mouseMoveEvent()'],['../classgui_1_1_sky_plot_widget.html#aea6a35363d0f9f4218b57d4cc3b6d76e',1,'gui::SkyPlotWidget::mouseMoveEvent()']]],
+  ['mousepressevent_20',['mousePressEvent',['../classgui_1_1_globe_widget.html#a55a13dd47f717f63d97f5da02ba3bd21',1,'gui::GlobeWidget::mousePressEvent()'],['../classgui_1_1_plot_widget.html#ab2d89c8488a565bacbba3673326fcb98',1,'gui::PlotWidget::mousePressEvent()'],['../classgui_1_1_sky_plot_widget.html#a8b9a9897be85e0054c5c0384965ada61',1,'gui::SkyPlotWidget::mousePressEvent()']]],
+  ['mousereleaseevent_21',['mouseReleaseEvent',['../classgui_1_1_globe_widget.html#ab1cb1263a1f6e22c060ba06d447cd870',1,'gui::GlobeWidget::mouseReleaseEvent()'],['../classgui_1_1_plot_widget.html#a5673abf88ba6b8d49771f947190e912e',1,'gui::PlotWidget::mouseReleaseEvent()']]],
+  ['moving_22',['moving',['../classgui_1_1_globe_widget.html#a75f4f4de215596da0a0677a227a124d3',1,'gui::GlobeWidget']]]
 ];

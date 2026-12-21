@@ -4,7 +4,7 @@ var searchData=
   ['warncolor_1',['warnColor',['../namespacegui.html#a1f61358684623eebf6fc2a96386e2988',1,'gui']]],
   ['watch_2',['watch',['../classgnss_1_1_hack_rf_input.html#a962c8e66675f7f59be52d77ed0cdebee',1,'gnss::HackRfInput']]],
   ['welchpsd_3',['welchPsd',['../namespacegnss_1_1analysis.html#a86b151d21d8a92ae78d905bc2281ad0a',1,'gnss::analysis']]],
-  ['wheelevent_4',['wheelEvent',['../classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0',1,'gui::PlotWidget']]],
+  ['wheelevent_4',['wheelEvent',['../classgui_1_1_globe_widget.html#ac7609deb20118cf5fcbea463f4d6621d',1,'gui::GlobeWidget::wheelEvent()'],['../classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0',1,'gui::PlotWidget::wheelEvent()']]],
   ['where_5',['where',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#af1f128a4ea5776f38d27581c852f73e2',1,'anonymous_namespace{test_gui.cpp}']]],
   ['widget_6',['widget',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4545bbb3bbc78cc5fe0e79b4cd3ea10c',1,'anonymous_namespace{test_gui.cpp}']]],
   ['worddescription_7',['wordDescription',['../namespacegnss_1_1inav.html#ae10efa85ab147afa905293cad50c807a',1,'gnss::inav']]],

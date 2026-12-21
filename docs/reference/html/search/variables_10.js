@@ -55,6 +55,10 @@ var searchData=
   ['rx_5fstreamer_5ffree_52',['rx_streamer_free',['../structgnss_1_1_uhd_input_1_1_api.html#a3122a58465c8ef22cd34a280bd4a1493',1,'gnss::UhdInput::Api']]],
   ['rx_5fstreamer_5fmake_53',['rx_streamer_make',['../structgnss_1_1_uhd_input_1_1_api.html#a719cb52e350b733ad34f8ba98b29be50',1,'gnss::UhdInput::Api']]],
   ['rxbits_54',['rxBits',['../structgnss_1_1_subframe.html#a7bd6e6a12e804a8deb0ec7f397e6d9d9',1,'gnss::Subframe']]],
-  ['rxsample_55',['rxSample',['../structgnss_1_1_nav_solution.html#aaba347339fc0ebc15e0d611d559433dc',1,'gnss::NavSolution']]],
-  ['rxtime_56',['rxTime',['../structgnss_1_1_nav_solution.html#a4e540d64d3cfa95f779e8e5992446705',1,'gnss::NavSolution']]]
+  ['rxheight_5f_55',['rxHeight_',['../classgui_1_1_globe_widget.html#a9681d2c52452fc009827af786d1a5e60',1,'gui::GlobeWidget']]],
+  ['rxlat_5f_56',['rxLat_',['../classgui_1_1_globe_widget.html#a0f2505bd4ad11a959404c9288a97fd5e',1,'gui::GlobeWidget']]],
+  ['rxlon_5f_57',['rxLon_',['../classgui_1_1_globe_widget.html#a327cdb936bd3d5abcd453f190339908e',1,'gui::GlobeWidget']]],
+  ['rxsample_58',['rxSample',['../structgnss_1_1_nav_solution.html#aaba347339fc0ebc15e0d611d559433dc',1,'gnss::NavSolution']]],
+  ['rxtime_59',['rxTime',['../structgnss_1_1_nav_solution.html#a4e540d64d3cfa95f779e8e5992446705',1,'gnss::NavSolution']]],
+  ['rxunit_5f_60',['rxUnit_',['../classgui_1_1_globe_widget.html#aac07149a544c5d9aed34698f4b73dbc3',1,'gui::GlobeWidget']]]
 ];

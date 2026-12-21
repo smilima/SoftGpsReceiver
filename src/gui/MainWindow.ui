@@ -121,6 +121,9 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
       <widget class="gui::PositionPage" name="positionPage">
        <attribute name="title"><string>Position</string></attribute>
       </widget>
+      <widget class="gui::GlobePage" name="globePage">
+       <attribute name="title"><string>Globe</string></attribute>
+      </widget>
      </widget>
     </item>
    </layout>
@@ -396,6 +399,12 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
    <class>gui::PositionPage</class>
    <extends>QWidget</extends>
    <header>gui/PositionPage.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>gui::GlobePage</class>
+   <extends>QWidget</extends>
+   <header>gui/GlobePage.h</header>
    <container>1</container>
   </customwidget>
  </customwidgets>

@@ -1,65 +1,88 @@
 <map id="gui::PopOutWindow::PopOutWindow" name="gui::PopOutWindow::PopOutWindow">
-<area shape="rect" id="Node000001" title="Builds the window around a plot that has just been taken out of its page." alt="" coords="1792,153,1937,196"/>
-<area shape="rect" id="Node000002" href="$classgui_1_1_pop_out_window.html#a5d9c7c46a2fc867e245f7b8c50465479" title="Adds the item that moves a plot between its page and a window of its own to the plot&#39;s right&#45;click me..." alt="" coords="1186,131,1331,173"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1774,154,1744,152,1631,144,1519,142,1332,149,1331,144,1519,136,1632,138,1744,147,1780,154"/>
-<area shape="rect" id="Node000017" href="$classgui_1_1_pop_out_window.html#a07a6d54fc39672abb4352b83223bc079" title="Returns the window a plot is shown in while it is out of its page." alt="" coords="1588,161,1744,188"/>
-<area shape="poly" id="edge26_Node000001_Node000017" title=" " alt="" coords="1773,175,1745,177,1744,172,1779,174"/>
-<area shape="rect" id="Node000020" href="$classgui_1_1_pop_out_window.html#a8b3e7b30c1b6239722aeaa3cef38b737" title="Moves a plot out of its page into a new window of its own and shows the window." alt="" coords="1394,248,1540,291"/>
-<area shape="poly" id="edge41_Node000001_Node000020" title=" " alt="" coords="1779,195,1540,255,1539,250,1774,196"/>
-<area shape="rect" id="Node000003" href="$classgui_1_1_sky_plot_widget.html#a81f51763a1042b58e6c95548d6b87a12" title="Shows the right&#45;click menu: open the sky plot in a window of its own, or put it back (PopOutWindow)." alt="" coords="963,68,1102,111"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1169,128,1102,111,1102,106,1174,128"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1_plot_widget.html#a80246e1d24d590ea5240b1f69e0a8cf8" title="Shows the right&#45;click menu at a screen position." alt="" coords="942,156,1123,183"/>
-<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="1168,159,1124,165,1123,160,1173,158"/>
-<area shape="rect" id="Node000015" href="$test__gui_8cpp.html#ae210dd61f658ff3fbf977476b617d02c" title="Tests opening plots in windows of their own (PopOutWindow) and putting them back." alt="" coords="989,239,1076,265"/>
-<area shape="poly" id="edge22_Node000002_Node000015" title=" " alt="" coords="1197,179,1066,241,1064,236,1192,181"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_sky_plot_widget.html#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap)." alt="" coords="724,68,858,111"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="945,90,859,92,858,87,950,89"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1_sky_plot_widget.html#a8b9a9897be85e0054c5c0384965ada61" title="Emits satelliteClicked() for a satellite under the mouse." alt="" coords="469,43,605,85"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="706,90,606,82,605,76,711,89"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1_satellites_page.html#ae89efe9caec253b1555b40cddc0e405f" title="Builds the form, sets the table columns and connects the epoch selector, the satellite selector,..." alt="" coords="472,133,602,176"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="707,111,604,140,602,135,712,109"/>
-<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="620,61,726,74,721,75,621,66"/>
-<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="576,118,563,114,537,112,513,114,499,119,493,125,495,134,490,132,488,123,496,114,512,109,537,107,564,109,582,118"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_plot_widget.html#a5673abf88ba6b8d49771f947190e912e" title="Ends a drag: a box zoom (both axes, or x only for a flat box), a click (clicked()),..." alt="" coords="688,148,894,191"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="923,170,894,172,894,167,928,169"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_plot_widget.html#a29debb2e5e8db89d6158c693841fecdf" title="Emitted when the user changes the x range: pan, box or wheel zoom, double click or Reset view." alt="" coords="434,200,640,227"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="695,195,641,207,640,202,700,193"/>
-<area shape="poly" id="edge19_Node000009_Node000007" title=" " alt="" coords="655,213,771,211,893,200,987,183,982,184,894,205,771,216,656,219"/>
-<area shape="poly" id="edge18_Node000009_Node000008" title=" " alt="" coords="593,193,690,178,685,179,595,199"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_tracking_page.html#af7bf95939956c366bf643fca9ae04f93" title="Connects the time plots so that zooming or panning one sets the same time range on the others while &quot;..." alt="" coords="220,288,354,331"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="493,232,387,278,355,290,353,285,385,274,488,234"/>
-<area shape="rect" id="Node000012" href="$classgui_1_1_plot_widget.html#a4dbfce6f8ba21e78a822196580b6f53a" title="Returns to the automatic scale, drops the user&#39;s view and emits xViewChanged()." alt="" coords="188,221,386,264"/>
-<area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="465,230,387,242,386,237,470,229"/>
-<area shape="rect" id="Node000013" href="$classgui_1_1_plot_widget.html#a952e2062900eec79893783496cc111e2" title="Moves the hover read&#45;out, pans the view while panning (emitting xViewChanged()) and stretches the zoo..." alt="" coords="192,104,382,147"/>
-<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="417,193,385,173,327,150,327,145,387,168,423,193"/>
-<area shape="rect" id="Node000014" href="$classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0" title="Zooms by 0.8 per wheel notch about the cursor: both axes, x only with Ctrl, y only with Shift." alt="" coords="194,171,380,197"/>
-<area shape="poly" id="edge20_Node000009_Node000014" title=" " alt="" coords="416,209,342,201,342,195,421,208"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="5,151,140,193"/>
-<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="202,285,186,278,132,237,93,197,93,191,136,233,189,274,208,285"/>
-<area shape="poly" id="edge13_Node000011_Node000011" title=" " alt="" coords="106,136,94,132,72,129,52,131,40,136,35,142,37,150,32,150,30,141,37,132,51,126,73,124,96,126,111,134"/>
-<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="401,218,436,216,431,217,402,223"/>
-<area shape="poly" id="edge17_Node000013_Node000009" title=" " alt="" coords="395,149,415,162,435,174,512,199,507,200,433,178,412,167,395,154"/>
-<area shape="poly" id="edge21_Node000014_Node000009" title=" " alt="" coords="395,185,485,199,480,200,396,190"/>
-<area shape="poly" id="edge25_Node000015_Node000015" title=" " alt="" coords="1070,223,1058,220,1032,217,1009,219,996,224,993,229,999,239,994,237,987,230,992,220,1007,214,1032,212,1059,215,1075,224"/>
-<area shape="rect" id="Node000016" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="740,307,842,333"/>
-<area shape="poly" id="edge23_Node000015_Node000016" title=" " alt="" coords="977,268,842,309,841,303,971,269"/>
-<area shape="poly" id="edge24_Node000016_Node000016" title=" " alt="" coords="831,292,819,288,791,285,766,287,752,292,748,297,755,307,750,305,743,298,748,288,764,282,791,280,820,283,837,292"/>
-<area shape="poly" id="edge27_Node000017_Node000002" title=" " alt="" coords="1570,170,1332,159,1332,153,1575,169"/>
-<area shape="poly" id="edge40_Node000017_Node000015" title=" " alt="" coords="1569,186,1077,249,1076,244,1575,186"/>
-<area shape="rect" id="Node000018" href="$classgui_1_1_tracking_page.html#a84bb7fdb04c7c066140337298b020830" title="Redraws the tabs in view that are out of date since refresh(): the current tab, and any tab with a pl..." alt="" coords="1400,29,1534,72"/>
-<area shape="poly" id="edge28_Node000017_Node000018" title=" " alt="" coords="1627,152,1502,75,1503,70,1632,153"/>
-<area shape="poly" id="edge31_Node000017_Node000020" title=" " alt="" coords="1624,195,1515,250,1513,245,1619,196"/>
-<area shape="poly" id="edge30_Node000018_Node000011" title=" " alt="" coords="1382,36,1346,33,1190,14,1122,10,1034,8,536,8,481,14,392,31,287,58,189,94,141,122,101,152,97,149,138,118,187,90,286,53,390,26,480,9,536,3,1034,3,1122,4,1191,9,1347,28,1387,36"/>
-<area shape="rect" id="Node000019" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists)..." alt="" coords="1192,43,1326,85"/>
-<area shape="poly" id="edge29_Node000018_Node000019" title=" " alt="" coords="1382,56,1327,62,1326,57,1387,55"/>
-<area shape="poly" id="edge32_Node000020_Node000002" title=" " alt="" coords="1412,240,1298,176,1299,171,1417,240"/>
-<area shape="poly" id="edge36_Node000020_Node000015" title=" " alt="" coords="1376,266,1076,256,1076,251,1382,266"/>
-<area shape="rect" id="Node000021" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a06dbdd21aee28f9f5a75ae134227aa0e" title="Tests File &gt; Close recording after processing a recording." alt="" coords="948,381,1116,424"/>
-<area shape="poly" id="edge33_Node000020_Node000021" title=" " alt="" coords="1442,302,1400,346,1375,365,1347,380,1290,399,1229,409,1170,413,1117,413,1117,407,1170,408,1229,404,1288,394,1345,375,1372,360,1397,342,1437,304"/>
-<area shape="rect" id="Node000022" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#aedc18a7ccaf5746afbe591db35fd58e8" title="Tests a live run that replays the recording in real time, and closing it afterwards." alt="" coords="1171,323,1346,365"/>
-<area shape="poly" id="edge37_Node000020_Node000022" title=" " alt="" coords="1394,296,1321,325,1320,319,1388,297"/>
-<area shape="poly" id="edge34_Node000021_Node000016" title=" " alt="" coords="951,376,832,337,833,331,956,376"/>
-<area shape="poly" id="edge35_Node000021_Node000021" title=" " alt="" coords="1067,365,1055,362,1032,360,1011,362,998,367,993,373,994,382,990,379,988,371,995,362,1010,357,1032,355,1057,357,1073,366"/>
-<area shape="poly" id="edge38_Node000022_Node000016" title=" " alt="" coords="1153,339,842,325,842,320,1158,339"/>
-<area shape="poly" id="edge39_Node000022_Node000022" title=" " alt="" coords="1291,307,1280,304,1259,301,1239,303,1227,308,1222,314,1224,324,1219,320,1217,313,1224,304,1238,298,1259,296,1281,298,1296,308"/>
+<area shape="rect" id="Node000001" title="Builds the window around a plot that has just been taken out of its page." alt="" coords="1792,513,1937,556"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_pop_out_window.html#a5d9c7c46a2fc867e245f7b8c50465479" title="Adds the item that moves a plot between its page and a window of its own to the plot&#39;s right&#45;click me..." alt="" coords="1186,471,1331,513"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1774,515,1744,512,1631,500,1519,494,1332,493,1331,487,1519,489,1632,495,1744,507,1779,515"/>
+<area shape="rect" id="Node000024" href="$classgui_1_1_pop_out_window.html#a07a6d54fc39672abb4352b83223bc079" title="Returns the window a plot is shown in while it is out of its page." alt="" coords="1588,521,1744,548"/>
+<area shape="poly" id="edge42_Node000001_Node000024" title=" " alt="" coords="1773,535,1745,537,1744,532,1779,534"/>
+<area shape="rect" id="Node000027" href="$classgui_1_1_pop_out_window.html#a8b3e7b30c1b6239722aeaa3cef38b737" title="Moves a plot out of its page into a new window of its own and shows the window." alt="" coords="1394,608,1540,651"/>
+<area shape="poly" id="edge57_Node000001_Node000027" title=" " alt="" coords="1779,555,1540,615,1539,610,1774,556"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_globe_widget.html#a60d7a6e8e594ac1c96a6b66e75405bbb" title="Shows the right&#45;click menu: centre the receiver, whole view, orbits, lines of sight,..." alt="" coords="946,471,1118,513"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1168,492,1119,495,1118,489,1173,492"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_sky_plot_widget.html#a81f51763a1042b58e6c95548d6b87a12" title="Shows the right&#45;click menu: open the sky plot in a window of its own, or put it back (PopOutWindow)." alt="" coords="963,381,1102,424"/>
+<area shape="poly" id="edge19_Node000002_Node000011" title=" " alt="" coords="1186,465,1088,427,1089,422,1191,465"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_plot_widget.html#a80246e1d24d590ea5240b1f69e0a8cf8" title="Shows the right&#45;click menu at a screen position." alt="" coords="942,196,1123,223"/>
+<area shape="poly" id="edge25_Node000002_Node000015" title=" " alt="" coords="1196,462,1169,442,1145,407,1107,344,1040,226,1042,221,1112,341,1149,404,1173,438,1201,463"/>
+<area shape="rect" id="Node000023" href="$test__gui_8cpp.html#ae210dd61f658ff3fbf977476b617d02c" title="Tests opening plots in windows of their own (PopOutWindow) and putting them back." alt="" coords="989,584,1076,611"/>
+<area shape="poly" id="edge39_Node000002_Node000023" title=" " alt="" coords="1200,519,1064,586,1062,581,1195,521"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_globe_widget.html#a7d40a3a2eab3ece49a6c3c7e1b4ff54b" title="Emitted when the orbits, the lines of sight or the predicted satellites are switched on or off,..." alt="" coords="706,500,876,543"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="928,505,877,514,876,508,933,504"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_globe_page.html#a1cd876ff161151d2567f01989fb402f0" title="Builds the form and connects the epoch selector, the check boxes, the button and the globe." alt="" coords="196,479,378,505"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="689,517,379,500,378,495,693,514"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_globe_widget.html#aa56c1653adc8c65afbc58ff90c61f8ba" title="Draws the satellites&#39; orbits or not, and emits displayChanged()." alt="" coords="446,633,628,676"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="753,551,701,590,642,624,614,635,612,630,639,619,698,585,748,553"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_globe_widget.html#ac7843041017b7618d04c475aba79d43b" title="Draws the hollow (predicted) satellites or not, and emits displayChanged()." alt="" coords="436,375,638,417"/>
+<area shape="poly" id="edge9_Node000004_Node000007" title=" " alt="" coords="744,491,695,462,639,432,612,420,612,415,641,427,698,457,749,491"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_globe_widget.html#a59c747110f97b8183789feef99262ea4" title="Draws the lines of sight from the receiver or not, and emits displayChanged()." alt="" coords="448,441,626,484"/>
+<area shape="poly" id="edge12_Node000004_Node000008" title=" " alt="" coords="688,499,627,486,626,481,693,498"/>
+<area shape="rect" id="Node000009" href="$test__gui_8cpp.html#a9e9d1b9bfd8111d2701081b9a3f5ee18" title="Tests the globe of the Globe page (GlobeWidget), and the page in the window." alt="" coords="498,583,576,609"/>
+<area shape="poly" id="edge15_Node000004_Node000009" title=" " alt="" coords="699,549,577,587,575,582,704,547"/>
+<area shape="poly" id="edge5_Node000005_Node000005" title=" " alt="" coords="322,464,311,460,287,457,264,459,252,464,249,469,255,478,250,478,244,470,249,460,263,454,287,452,312,455,327,463"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="643,627,764,594,893,552,985,515,990,513,895,557,765,599,644,632"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="441,627,433,624,391,595,353,563,300,508,300,503,356,559,394,591,435,619,446,626"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="654,412,894,456,948,470,943,471,893,461,654,417"/>
+<area shape="poly" id="edge11_Node000007_Node000005" title=" " alt="" coords="450,424,435,432,319,480,317,476,433,427,454,421"/>
+<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="641,466,948,486,943,488,642,471"/>
+<area shape="poly" id="edge14_Node000008_Node000005" title=" " alt="" coords="431,476,380,484,378,479,436,474"/>
+<area shape="poly" id="edge18_Node000009_Node000009" title=" " alt="" coords="580,569,567,564,537,561,511,563,496,568,493,574,501,583,495,582,488,574,493,564,509,558,537,556,569,559,585,569"/>
+<area shape="rect" id="Node000010" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="236,725,338,752"/>
+<area shape="poly" id="edge16_Node000009_Node000010" title=" " alt="" coords="481,606,435,624,395,648,358,676,303,727,300,723,354,672,392,643,433,619,486,603"/>
+<area shape="poly" id="edge17_Node000010_Node000010" title=" " alt="" coords="322,710,311,706,287,704,264,706,252,711,249,716,255,725,250,724,244,717,249,707,263,701,287,699,312,701,327,710"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_sky_plot_widget.html#a3a7f30b3f3829ad775336f6764f4ae1d" title="Emitted when a satellite is clicked (any mouse button; the one drawn on top when symbols overlap)." alt="" coords="724,277,858,320"/>
+<area shape="poly" id="edge20_Node000011_Node000012" title=" " alt="" coords="964,375,843,323,843,318,970,374"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_sky_plot_widget.html#a8b9a9897be85e0054c5c0384965ada61" title="Emits satelliteClicked() for a satellite under the mouse." alt="" coords="469,217,605,260"/>
+<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="707,289,598,263,597,258,712,287"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_satellites_page.html#ae89efe9caec253b1555b40cddc0e405f" title="Builds the form, sets the table columns and connects the epoch selector, the satellite selector,..." alt="" coords="472,308,602,351"/>
+<area shape="poly" id="edge23_Node000012_Node000014" title=" " alt="" coords="706,310,604,324,602,319,711,307"/>
+<area shape="poly" id="edge22_Node000013_Node000012" title=" " alt="" coords="620,247,733,276,728,278,621,252"/>
+<area shape="poly" id="edge24_Node000014_Node000014" title=" " alt="" coords="576,293,563,289,537,287,513,289,499,293,493,299,495,308,490,307,488,298,496,289,512,283,537,281,564,284,581,292"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_plot_widget.html#a5673abf88ba6b8d49771f947190e912e" title="Ends a drag: a box zoom (both axes, or x only for a flat box), a click (clicked()),..." alt="" coords="688,188,894,231"/>
+<area shape="poly" id="edge26_Node000015_Node000016" title=" " alt="" coords="923,210,895,212,893,207,928,208"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_plot_widget.html#a29debb2e5e8db89d6158c693841fecdf" title="Emitted when the user changes the x range: pan, box or wheel zoom, double click or Reset view." alt="" coords="434,167,640,193"/>
+<area shape="poly" id="edge27_Node000016_Node000017" title=" " alt="" coords="671,206,594,197,592,191,675,204"/>
+<area shape="poly" id="edge36_Node000017_Node000015" title=" " alt="" coords="655,169,771,166,894,173,942,182,988,195,983,196,941,187,893,179,771,171,657,174"/>
+<area shape="poly" id="edge35_Node000017_Node000016" title=" " alt="" coords="655,182,690,188,685,190,657,187"/>
+<area shape="rect" id="Node000018" href="$classgui_1_1_tracking_page.html#af7bf95939956c366bf643fca9ae04f93" title="Connects the time plots so that zooming or panning one sets the same time range on the others while &quot;..." alt="" coords="220,59,354,101"/>
+<area shape="poly" id="edge28_Node000017_Node000018" title=" " alt="" coords="491,161,385,116,355,104,353,99,387,111,496,159"/>
+<area shape="rect" id="Node000020" href="$classgui_1_1_plot_widget.html#a4dbfce6f8ba21e78a822196580b6f53a" title="Returns to the automatic scale, drops the user&#39;s view and emits xViewChanged()." alt="" coords="188,125,386,168"/>
+<area shape="poly" id="edge31_Node000017_Node000020" title=" " alt="" coords="416,174,387,171,385,166,421,172"/>
+<area shape="rect" id="Node000021" href="$classgui_1_1_plot_widget.html#a952e2062900eec79893783496cc111e2" title="Moves the hover read&#45;out, pans the view while panning (emitting xViewChanged()) and stretches the zoo..." alt="" coords="192,192,382,235"/>
+<area shape="poly" id="edge33_Node000017_Node000021" title=" " alt="" coords="470,198,383,212,381,207,474,195"/>
+<area shape="rect" id="Node000022" href="$classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0" title="Zooms by 0.8 per wheel notch about the cursor: both axes, x only with Ctrl, y only with Shift." alt="" coords="194,259,380,285"/>
+<area shape="poly" id="edge37_Node000017_Node000022" title=" " alt="" coords="488,199,463,208,435,220,421,229,412,240,402,251,387,261,382,263,379,260,385,256,399,247,408,236,418,225,433,215,461,203,493,196"/>
+<area shape="rect" id="Node000019" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="5,29,140,72"/>
+<area shape="poly" id="edge29_Node000018_Node000019" title=" " alt="" coords="202,70,141,62,139,58,206,67"/>
+<area shape="poly" id="edge30_Node000019_Node000019" title=" " alt="" coords="106,15,94,10,72,8,52,10,40,15,35,21,37,29,32,29,30,19,37,10,51,5,73,3,96,5,111,12"/>
+<area shape="poly" id="edge32_Node000020_Node000017" title=" " alt="" coords="400,150,489,165,485,167,402,155"/>
+<area shape="poly" id="edge34_Node000021_Node000017" title=" " alt="" coords="396,187,436,183,431,186,399,192"/>
+<area shape="poly" id="edge38_Node000022_Node000017" title=" " alt="" coords="330,252,385,232,399,223,408,212,417,202,435,192,432,196,421,206,412,216,402,227,387,237,333,256"/>
+<area shape="poly" id="edge40_Node000023_Node000010" title=" " alt="" coords="971,613,824,652,641,691,475,717,339,735,338,730,475,712,640,685,823,646,976,612"/>
+<area shape="poly" id="edge41_Node000023_Node000023" title=" " alt="" coords="1070,569,1058,565,1032,563,1009,565,996,569,993,575,999,584,994,583,987,575,992,565,1007,559,1032,557,1059,560,1075,569"/>
+<area shape="poly" id="edge43_Node000024_Node000002" title=" " alt="" coords="1570,525,1332,502,1332,497,1575,525"/>
+<area shape="poly" id="edge56_Node000024_Node000023" title=" " alt="" coords="1569,544,1077,596,1076,590,1575,543"/>
+<area shape="rect" id="Node000025" href="$classgui_1_1_tracking_page.html#a84bb7fdb04c7c066140337298b020830" title="Redraws the tabs in view that are out of date since refresh(): the current tab, and any tab with a pl..." alt="" coords="1400,385,1534,428"/>
+<area shape="poly" id="edge44_Node000024_Node000025" title=" " alt="" coords="1628,512,1501,431,1502,426,1633,513"/>
+<area shape="poly" id="edge47_Node000024_Node000027" title=" " alt="" coords="1624,554,1515,610,1513,605,1619,556"/>
+<area shape="poly" id="edge46_Node000025_Node000019" title=" " alt="" coords="1446,371,1389,278,1348,221,1299,163,1242,109,1178,65,1144,48,1109,35,1072,27,1034,24,536,24,319,32,142,46,139,42,319,27,536,19,1034,19,1073,22,1110,30,1146,43,1181,60,1245,105,1302,159,1352,217,1394,275,1451,372"/>
+<area shape="rect" id="Node000026" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists)..." alt="" coords="1192,385,1326,428"/>
+<area shape="poly" id="edge45_Node000025_Node000026" title=" " alt="" coords="1382,407,1327,409,1326,404,1387,406"/>
+<area shape="poly" id="edge48_Node000027_Node000002" title=" " alt="" coords="1418,599,1292,516,1293,511,1423,600"/>
+<area shape="poly" id="edge52_Node000027_Node000023" title=" " alt="" coords="1376,623,1076,603,1076,598,1382,623"/>
+<area shape="rect" id="Node000028" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a06dbdd21aee28f9f5a75ae134227aa0e" title="Tests File &gt; Close recording after processing a recording." alt="" coords="707,825,875,868"/>
+<area shape="poly" id="edge49_Node000027_Node000028" title=" " alt="" coords="1443,662,1401,709,1376,730,1348,748,1288,775,1225,796,1160,814,1096,827,975,843,876,849,875,844,975,837,1095,821,1159,808,1223,791,1286,770,1345,743,1372,726,1398,705,1438,664"/>
+<area shape="rect" id="Node000029" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#aedc18a7ccaf5746afbe591db35fd58e8" title="Tests a live run that replays the recording in real time, and closing it afterwards." alt="" coords="1171,691,1346,733"/>
+<area shape="poly" id="edge53_Node000027_Node000029" title=" " alt="" coords="1400,656,1315,693,1314,688,1394,658"/>
+<area shape="poly" id="edge50_Node000028_Node000010" title=" " alt="" coords="689,832,568,814,433,785,330,755,330,750,435,780,569,808,694,832"/>
+<area shape="poly" id="edge51_Node000028_Node000028" title=" " alt="" coords="829,809,816,806,791,804,768,806,754,811,749,817,750,826,746,823,744,815,751,806,767,801,791,799,817,801,834,810"/>
+<area shape="poly" id="edge54_Node000029_Node000010" title=" " alt="" coords="1155,717,338,740,338,735,1156,712"/>
+<area shape="poly" id="edge55_Node000029_Node000029" title=" " alt="" coords="1291,675,1280,672,1259,669,1239,671,1227,676,1222,682,1224,692,1219,689,1217,681,1224,672,1238,666,1259,664,1281,666,1296,675"/>
 </map>

@@ -1,35 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,360,78,387"/>
-<area shape="rect" id="Node000001" href="$classgui_1_1_page_base.html" title="Base class of every inspection page." alt="" coords="141,284,248,311"/>
-<area shape="poly" id="edge12_Node000000_Node000001" title=" " alt="" coords="74,349,124,320,154,309,150,313,127,325,78,353"/>
-<area shape="rect" id="Node000014" href="$classgui_1_1_plot_widget.html" title="Lightweight, fast 2&#45;D plotting widget." alt="" coords="139,335,250,361"/>
-<area shape="poly" id="edge25_Node000000_Node000014" title=" " alt="" coords="91,363,141,355,137,359,94,367"/>
-<area shape="rect" id="Node000015" href="$classgui_1_1_pop_out_window.html" title="A top&#45;level window holding one plot taken out of its page, until it is closed." alt="" coords="126,385,263,412"/>
-<area shape="poly" id="edge26_Node000000_Node000015" title=" " alt="" coords="92,379,128,386,123,389,94,384"/>
-<area shape="rect" id="Node000016" href="$classgui_1_1_sky_plot_widget.html" title="Polar azimuth/elevation plot of satellite positions: circles for GPS, squares for Galileo,..." alt="" coords="128,436,261,463"/>
-<area shape="poly" id="edge27_Node000000_Node000016" title=" " alt="" coords="75,393,127,422,155,435,150,436,124,426,76,398"/>
-<area shape="rect" id="Node000002" href="$classgui_1_1_acquisition_page.html" title="Results of the acquisition stage (gnss::Acquisition) with the search diagnostics of one satellite." alt="" coords="322,5,462,32"/>
-<area shape="poly" id="edge13_Node000001_Node000002" title=" " alt="" coords="198,268,210,219,232,159,264,96,285,67,309,42,331,31,327,34,313,46,289,71,268,99,236,161,215,221,203,270"/>
-<area shape="rect" id="Node000003" href="$classgui_1_1_bit_sync_page.html" title="Inspection page for bit synchronisation and preamble detection of one tracking channel." alt="" coords="331,56,453,83"/>
-<area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="202,268,216,229,239,182,270,134,309,93,333,81,329,85,313,97,274,137,244,185,221,232,206,271"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_ca_code_page.html" title="Properties of the GPS C/A codes, independent of any recording." alt="" coords="330,107,454,133"/>
-<area shape="poly" id="edge15_Node000001_Node000004" title=" " alt="" coords="207,269,247,206,276,172,309,143,334,132,330,136,313,148,280,176,252,209,212,272"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1_ephemeris_page.html" title="Inspection page for the decoded ephemerides and the system&#45;wide navigation data." alt="" coords="323,157,461,184"/>
-<area shape="poly" id="edge16_Node000001_Node000005" title=" " alt="" coords="216,271,257,231,310,194,338,183,334,186,312,198,261,236,220,274"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1_live_page.html" title="Dashboard of the running receiver: the radio, the channels and the current position." alt="" coords="342,208,442,235"/>
-<area shape="poly" id="edge17_Node000001_Node000006" title=" " alt="" coords="237,275,310,244,346,234,342,237,312,249,240,280"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1_measurements_page.html" title="Inspection page for the pseudorange and Doppler measurements of the position solution." alt="" coords="311,259,473,285"/>
-<area shape="poly" id="edge18_Node000001_Node000007" title=" " alt="" coords="262,286,313,281,308,284,264,291"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_nav_message_page.html" title="Inspection page for the decoded navigation message of one channel." alt="" coords="316,309,469,336"/>
-<area shape="poly" id="edge19_Node000001_Node000008" title=" " alt="" coords="262,303,317,312,312,314,264,309"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_overview_page.html" title="Summary page of the receiver: recording, pipeline stages, satellites and position solution." alt="" coords="326,360,458,387"/>
-<area shape="poly" id="edge20_Node000001_Node000009" title=" " alt="" coords="249,314,264,320,312,346,345,359,340,360,310,350,262,325,250,319"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_position_page.html" title="Presentation page for the position solution." alt="" coords="330,411,454,437"/>
-<area shape="poly" id="edge21_Node000001_Node000010" title=" " alt="" coords="257,316,265,321,281,340,289,360,297,379,313,397,334,410,328,410,309,401,292,381,284,362,277,343,261,325,258,321"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_raw_signal_page.html" title="Front&#45;end check of the raw samples of the open recording or live stream." alt="" coords="322,461,462,488"/>
-<area shape="poly" id="edge22_Node000001_Node000011" title=" " alt="" coords="259,317,265,321,278,337,285,354,289,386,294,417,300,432,313,447,330,461,325,461,309,451,296,435,288,419,284,387,280,355,273,340,261,324,259,322"/>
-<area shape="rect" id="Node000012" href="$classgui_1_1_satellites_page.html" title="Inspection page for satellite geometry and orbit computation." alt="" coords="327,512,457,539"/>
-<area shape="poly" id="edge23_Node000001_Node000012" title=" " alt="" coords="261,317,265,321,281,344,288,367,289,412,290,455,297,477,313,498,329,512,324,511,309,502,293,479,285,456,284,412,283,368,276,346,261,324,261,323"/>
-<area shape="rect" id="Node000013" href="$classgui_1_1_tracking_page.html" title="Tracking results of all channels, in four tabs." alt="" coords="329,563,455,589"/>
-<area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="260,317,265,321,284,351,292,380,292,409,289,438,286,466,286,493,294,521,313,549,331,564,326,563,309,553,289,523,281,494,280,465,284,437,287,409,287,381,279,353,261,324,260,322"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,31,75,57"/>
+<area shape="rect" id="Node000001" href="$classgnss_1_1_live_engine.html" title="The real&#45;time receiver." alt="" coords="123,5,244,32"/>
+<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="89,33,125,28,120,31,91,38"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages." alt="" coords="129,56,238,83"/>
+<area shape="poly" id="edge9_Node000000_Node000002" title=" " alt="" coords="90,50,131,59,126,60,90,55"/>
 </map>

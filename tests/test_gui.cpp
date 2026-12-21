@@ -22,6 +22,8 @@
 /// - testGnssMenu(): the GNSS menu's ticks choose the systems searched for, with GLONASS on its own.
 /// - testPopOut(): every plot opens in a window of its own and goes back to the same place when it closes.
 /// - testPlotRedraw(): a plot is drawn again after every kind of change, though repaints copy a kept image.
+/// - testGlobe(): the Globe page's globe: the continents, the view to scale and the right way round, turning and
+///   zooming with the mouse, clicks on satellites, the receiver, redrawing, speed, and the page's place.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -40,9 +42,9 @@
 /// I/Q, which the stand-in streams as 4.774 MS/s: it needs more than 8 s of samples (about 153 MB).
 ///
 /// Environment: QT_QPA_PLATFORM=offscreen to run without a display. Set TEST_GUI_SHOTS to a directory to save
-/// pictures: galileo_live.png and galileo_acquisition.png of the Galileo pages, and `closed_<page>.png` of five tabs
-/// after a recording is closed. The tests keep their QSettings in a temporary directory, away from the installed
-/// program's settings.
+/// pictures: galileo_live.png and galileo_acquisition.png of the Galileo pages, globe.png of a globe with two
+/// satellites, and `closed_<page>.png` of five tabs after a recording is closed. The tests keep their QSettings in a
+/// temporary directory, away from the installed program's settings.
 ///
 /// Output and passing: one line per check, "ok" or "FAILED" and what was checked, then the number of failures. The
 /// tests pass when no check fails: the exit code is then 0; it is 1 if any check failed and 2 if the recording could
@@ -51,6 +53,7 @@
 
 #include "AcquisitionPage.h"
 #include "DataTable.h"
+#include "GlobeWidget.h"
 #include "GuiUtil.h"
 #include "LivePage.h"
 #include "MainWindow.h"
@@ -71,7 +74,9 @@
 #include <QFileInfo>
 #include <QGroupBox>
 #include <QLabel>
+#include <QLineF>
 #include <QMenu>
+#include <QMouseEvent>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScrollArea>
@@ -86,7 +91,9 @@
 #include <QTemporaryDir>
 #include <QThread>
 #include <QTimer>
+#include <QWheelEvent>
 
+#include <cmath>
 #include <cstdio>
 #include <functional>
 
@@ -284,7 +291,8 @@ bool onCodePage(const QWidget* w)
 /// Describes everything in the window that could show something of a recording, one string per item.
 ///
 /// Everything that could show something of a recording: the window title, every named action's enabled state, every
-/// plot (empty or not, title and axis labels), table (rows and column headers), sky plot (number of satellites), named
+/// plot (empty or not, title and axis labels), table (rows and column headers), sky plot (number of satellites), globe
+/// (number of satellites, and whether it has a receiver), named
 /// label (text), group box (title), combo box (items and current text) and push button (enabled), on every page but
 /// the C/A code page. The spin boxes are left out: start times and lengths are the user's settings, and the epoch
 /// selectors are checked on their own (compareWithFresh()).
@@ -305,6 +313,9 @@ QStringList fingerprint(QMainWindow& w)
         out << QStringLiteral("table %1 rows %2 columns %3").arg(where(t)).arg(t->rowCount()).arg(headers.join(QLatin1Char(',')));
     }
     for (SkyPlotWidget* s : w.findChildren<SkyPlotWidget*>()) out << QStringLiteral("sky %1 sats %2").arg(where(s)).arg(s->satellites().size());
+    for (GlobeWidget* g : w.findChildren<GlobeWidget*>())
+        out << QStringLiteral("globe %1 sats %2 receiver %3").arg(where(g)).arg(g->satellites().size())
+                   .arg(g->hasReceiver());
     for (QLabel* l : w.findChildren<QLabel*>())
         if (!l->objectName().isEmpty() && !onCodePage(l)) out << QStringLiteral("label %1 '%2'").arg(where(l), l->text());
     for (QGroupBox* g : w.findChildren<QGroupBox*>())
@@ -320,7 +331,7 @@ QStringList fingerprint(QMainWindow& w)
 ///
 /// Compares fingerprint() with that of a fresh window and prints every item that differs ("left over" in this window,
 /// "fresh" in the new one). Then checks that the epoch selectors (spin box and slider) of the Satellites,
-/// Measurements and Position pages are back at 0 with a maximum of 0.
+/// Measurements, Position and Globe pages are back at 0 with a maximum of 0.
 /// @param w the main window under test
 /// @param fresh fingerprint() of a window just started, taken by main()
 /// @param what when the comparison is made, for the printed check
@@ -333,7 +344,7 @@ void compareWithFresh(QMainWindow& w, const QStringList& fresh, const QString& w
     for (const QString& s : b - a) std::printf("         fresh:     %s\n", qPrintable(s));
     check(a == b, QStringLiteral("%1: %2 items match a fresh window, %3 differ").arg(what).arg((a & b).size()).arg((a - b).size()));
     // The spin boxes are not in the fingerprint, so these are checked here
-    for (const char* page : {"satellitesPage", "measurementsPage", "positionPage"}) {
+    for (const char* page : {"satellitesPage", "measurementsPage", "positionPage", "globePage"}) {
         QWidget* p = w.findChild<QWidget*>(QLatin1String(page));
         auto* spin = p->findChild<QSpinBox*>(QStringLiteral("epochSpin"));
         auto* slider = p->findChild<QSlider*>(QStringLiteral("epochSlider"));
@@ -457,6 +468,10 @@ void testBatch(const QString& path, const QStringList& fresh)
     if (allOut) allOut->close();
     const QString first = widget<DataTable>(w, "solutionsTable")->toCsv(false);
     check(first.count(QLatin1Char('\n')) > 10, QStringLiteral("%1 lines of solutions").arg(first.count(QLatin1Char('\n'))));
+    // The Globe page, seen by visitPages(), shows a fix: the receiver and at least the four satellites it needed
+    auto* globe = widget<GlobeWidget>(w, "globe");
+    check(globe->hasReceiver() && globe->satellites().size() >= 4,
+          QStringLiteral("the Globe page shows the receiver and %1 satellites").arg(globe->satellites().size()));
     const double full = privateMb();
 #ifdef Q_OS_WIN
     // Windows refuses to rename a file that is open, which shows whether the program still holds it
@@ -579,6 +594,11 @@ void testReplay(const QString& path, const QStringList& fresh)
     freeze->click();
     check(!tracking->isEnabled() && !channels->isEnabled() && freeze->text() == QLatin1String("Freeze Pages"),
           QStringLiteral("unfreezing makes them read-only again"));
+    // On the Globe page only the epoch selector is off: the globe can be turned while the fixes come in
+    QWidget* globePage = w.findChild<QWidget*>(QStringLiteral("globePage"));
+    check(globePage->findChild<GlobeWidget*>()->isEnabled()
+              && !globePage->findChild<QSpinBox*>(QStringLiteral("epochSpin"))->isEnabled(),
+          QStringLiteral("the globe can be turned while live, with its epoch selector off"));
     // The Live page reads "Current" while the newest fix is under 3 s old
     QLabel* fix = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("fixValue"));
     check(waitFor([fix] { return fix->text() == QLatin1String("Current"); }, 90000), QStringLiteral("live fix reached"));
@@ -928,12 +948,12 @@ void testGnssMenu()
 
 /// Tests opening plots in windows of their own (PopOutWindow) and putting them back.
 ///
-/// Every PlotWidget and SkyPlotWidget of the window is opened in a window of its own and closed again. Out, it must
-/// be in an open window with a title; back, it must be in exactly the place it had (parent, splitter slot or layout
-/// item with its grid cell, stretch and alignment), shown or hidden as before, and no placeholder may be left. Then,
-/// with one plot out at a time: the right-click menu's item must move it both ways; it must be read-only whenever
-/// its page is; clearing its page must clear a sky plot; and closing the main window must put it back. Last, a main
-/// window deleted with a plot out must not crash.
+/// Every PlotWidget, SkyPlotWidget and GlobeWidget of the window is opened in a window of its own and closed again.
+/// Out, it must be in an open window with a title; back, it must be in exactly the place it had (parent, splitter slot
+/// or layout item with its grid cell, stretch and alignment), shown or hidden as before, and no placeholder may be
+/// left. Then, with one plot out at a time: the right-click menu's item must move it both ways; it must be read-only
+/// whenever its page is; clearing its page must clear a sky plot and the globe; and closing the main window must put
+/// it back. Last, a main window deleted with a plot out must not crash.
 /// @note Defined outside the anonymous namespace; it needs no recording.
 void testPopOut()
 {
@@ -951,6 +971,7 @@ void testPopOut()
     QList<QWidget*> plots;
     for (PlotWidget* p : w.findChildren<PlotWidget*>()) plots << p;
     for (SkyPlotWidget* s : w.findChildren<SkyPlotWidget*>()) plots << s;
+    for (GlobeWidget* g : w.findChildren<GlobeWidget*>()) plots << g;
     QStringList notOut, notBack;
     for (QWidget* plot : plots) {
         const QString before = placeOf(plot);
@@ -1013,6 +1034,19 @@ void testPopOut()
     sky->setData({sat}, {});
     satellites->clearContents();
     check(sky->satellites().isEmpty(), QStringLiteral("clearing a page clears its sky plot while it is out"));
+    // And the Globe page its globe, which it keeps itself
+    auto* globePage = w.findChild<PageBase*>(QStringLiteral("globePage"));
+    auto* globe = globePage->findChild<GlobeWidget*>();
+    PopOutWindow* globeOut = PopOutWindow::popOut(globe);
+    GlobeWidget::Sat globeSat;
+    globeSat.prn = 5;
+    globeSat.pos = Vec3(26.56e6, 0, 0);
+    globe->setData({globeSat});
+    globe->setReceiver(45, 10, 100);
+    globePage->clearContents();
+    check(globe->satellites().isEmpty() && !globe->hasReceiver(), QStringLiteral("and the Globe page its globe"));
+    if (globeOut) globeOut->close();
+    settle();
 
     // Closing the main window puts the plot back and closes its window
     w.close();
@@ -1071,6 +1105,235 @@ void testPlotRedraw()
               .arg(stale.isEmpty() ? QString() : QStringLiteral(" but ") + stale.join(QStringLiteral(", "))));
 }
 
+/// Tests the globe of the Globe page (GlobeWidget), and the page in the window.
+///
+/// The continents must be read from the resource, with land and sea where they are on earth. The view must be
+/// orthographic and to scale: at zoom 1 a satellite above the equator 90 degrees east is drawn to the right of the
+/// centre at its true distance, one above the north pole straight up, and one on the far side is hidden. The earth
+/// must be the right way round: across the half in view, away from coasts and the grid, it is green where the land
+/// mask has land and blue where it has sea. Dragging must turn the globe, the wheel zoom it while keeping the point
+/// under the mouse, a click on a satellite report it, the first receiver turn to the centre while a view the user
+/// chose stays, clear() put back the start, and every display option change the picture. A large earth must be
+/// drawn quickly enough to turn. Last, the window must have the Globe tab after Position, and the page must keep the
+/// globe usable when its epoch selector is switched off. Saves globe.png when TEST_GUI_SHOTS names a directory.
+/// @note Defined outside the anonymous namespace; it needs no recording.
+void testGlobe()
+{
+    note(QStringLiteral("Globe"));
+    check(GlobeWidget::landRingCount() > 1000,
+          QStringLiteral("the continents are read from :/land.bin (%1 rings)").arg(GlobeWidget::landRingCount()));
+    struct Place
+    {
+        const char* name;
+        double lat, lon;
+        bool land;
+    };
+    const Place places[] = {{"the Congo", 0, 20, true},          {"Kansas", 39, -98, true},
+                            {"Siberia", 62, 100, true},          {"Australia", -25, 134, true},
+                            {"Brazil", -10, -55, true},          {"Antarctica", -82, 30, true},
+                            {"the Atlantic", 0, -30, false},     {"the Pacific", 10, -150, false},
+                            {"the Indian Ocean", -30, 80, false}, {"the Mediterranean", 35, 18, false}};
+    QStringList wrong;
+    for (const Place& pl : places)
+        if (GlobeWidget::isLand(pl.lat, pl.lon) != pl.land) wrong << QLatin1String(pl.name);
+    check(wrong.isEmpty(), QStringLiteral("land and sea where they are on earth%1")
+              .arg(wrong.isEmpty() ? QString() : QStringLiteral(", but not ") + wrong.join(QStringLiteral(", "))));
+
+    GlobeWidget g;
+    g.resize(600, 600);
+    g.setAttribute(Qt::WA_DontShowOnScreen);
+    g.show();
+    QCoreApplication::processEvents();
+    const QPointF c(300, 300);
+    const double orbit = 26.56e6;   // radius of the GPS orbits (m)
+    const double rad = kPi / 180;
+    const auto unit = [rad](double lat, double lon) {
+        return Vec3(std::cos(lat * rad) * std::cos(lon * rad), std::cos(lat * rad) * std::sin(lon * rad),
+                    std::sin(lat * rad));
+    };
+    g.setView(0, 0, 1);
+    const QPointF east = g.toScreen(Vec3(0, orbit, 0)), north = g.toScreen(Vec3(0, 0, orbit));
+    // At zoom 1, 30 500 km fill half the side less 8 px: 292 px
+    const double expected = 292 * orbit / 30.5e6;
+    check(std::abs(east.x() - c.x() - expected) < 0.5 && std::abs(east.y() - c.y()) < 0.5
+              && std::abs(north.y() - (c.y() - expected)) < 0.5 && std::abs(north.x() - c.x()) < 0.5
+              && QLineF(g.toScreen(Vec3(orbit, 0, 0)), c).length() < 0.5,
+          QStringLiteral("to scale with north up: a satellite 90° east is drawn %1 px right of the centre")
+              .arg(east.x() - c.x(), 0, 'f', 1));
+    check(g.behindEarth(Vec3(-orbit, 0, 0)) && !g.behindEarth(Vec3(orbit, 0, 0))
+              && !g.behindEarth(Vec3(-orbit, 7e6, 0)),
+          QStringLiteral("a satellite behind the earth is hidden, one in front or beside it is not"));
+
+    // Every 10 degrees across the half in view (within 70 degrees of its centre), between the grid lines and at
+    // least a degree from a coast: green over land, blue over sea
+    g.setView(10, 20, 3.5);
+    const QImage img = g.grab().toImage();
+    const double dpr = img.devicePixelRatio();
+    int agree = 0, total = 0;
+    QStringList off;
+    for (int lat = -55; lat <= 55; lat += 10)
+        for (int lon = -55; lon <= 95; lon += 10) {
+            if (unit(lat, lon).dot(unit(10, 20)) < std::cos(70 * rad)) continue;
+            const bool land = GlobeWidget::isLand(lat, lon);
+            bool coast = false;
+            for (int dla = -1; dla <= 1; ++dla)
+                for (int dlo = -1; dlo <= 1; ++dlo) coast |= GlobeWidget::isLand(lat + dla, lon + dlo) != land;
+            if (coast) continue;
+            const QPointF q = g.toScreen(unit(lat, lon) * 6371e3);
+            const QColor col = img.pixelColor(int(q.x() * dpr), int(q.y() * dpr));
+            ++total;
+            if ((col.green() > col.blue()) == land) ++agree;
+            else off << QStringLiteral("%1°,%2°").arg(lat).arg(lon);
+        }
+    check(total >= 40 && agree == total,
+          QStringLiteral("the earth is drawn the right way round: %1 of %2 points green on land and blue at sea%3")
+              .arg(agree).arg(total)
+              .arg(off.isEmpty() ? QString() : QStringLiteral(", not ") + off.join(QStringLiteral(" "))));
+
+    // Dragging right brings the west to the centre, dragging down the north
+    const auto mouse = [&g](QEvent::Type type, const QPointF& pos, Qt::MouseButton button, Qt::MouseButtons buttons) {
+        QMouseEvent e(type, pos, g.mapToGlobal(pos), button, buttons, Qt::NoModifier);
+        QCoreApplication::sendEvent(&g, &e);
+    };
+    const auto drag = [&](const QPointF& by) {
+        mouse(QEvent::MouseButtonPress, c, Qt::LeftButton, Qt::LeftButton);
+        mouse(QEvent::MouseMove, c + by, Qt::NoButton, Qt::LeftButton);
+        mouse(QEvent::MouseButtonRelease, c + by, Qt::LeftButton, Qt::NoButton);
+    };
+    g.setView(0, 0, 1);
+    drag(QPointF(60, 0));
+    const double westward = g.viewLon(), level = g.viewLat();
+    drag(QPointF(0, 60));
+    check(westward < -10 && std::abs(level) < 1e-9 && g.viewLat() > 10,
+          QStringLiteral("dragging turns the globe: right to longitude %1°, then down to latitude %2°")
+              .arg(westward, 0, 'f', 1).arg(g.viewLat(), 0, 'f', 1));
+    // Two wheel steps at the centre zoom by 1.2 twice; one off the centre keeps the point under the mouse
+    g.setView(0, 0, 1);
+    QWheelEvent twice(c, g.mapToGlobal(c), QPoint(), QPoint(0, 240), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase,
+                      false);
+    QCoreApplication::sendEvent(&g, &twice);
+    const double zoomed = g.zoom();
+    g.setView(0, 0, 4);
+    const QPointF at = c + QPointF(100, -50);
+    const double r = 4 * 292 * 6371e3 / 30.5e6;     // earth's radius in pixels at zoom 4
+    const double x = 100 / r, y = 50 / r;
+    const Vec3 under = Vec3(std::sqrt(1 - x * x - y * y), x, y) * 6371e3;   // seen from latitude 0, longitude 0
+    QWheelEvent once(at, g.mapToGlobal(at), QPoint(), QPoint(0, 120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase,
+                     false);
+    QCoreApplication::sendEvent(&g, &once);
+    const double moved = QLineF(g.toScreen(under), at).length();
+    check(std::abs(zoomed - 1.44) < 1e-9 && std::abs(g.zoom() - 4.8) < 1e-9 && moved < 2,
+          QStringLiteral("the wheel zooms by 1.2 a step, and the point under the mouse moves %1 px")
+              .arg(moved, 0, 'f', 2));
+
+    // A click on a satellite reports it, a drag over it does not
+    g.setView(0, 0, 1);
+    GlobeWidget::Sat sat;
+    sat.prn = 7;
+    sat.pos = Vec3(0, 0, orbit);
+    sat.color = Qt::red;
+    g.setData({sat});
+    g.grab();   // a paint records where the satellite is drawn
+    int clicked = 0;
+    QObject::connect(&g, &GlobeWidget::satelliteClicked, &g, [&clicked](int prn) { clicked = prn; });
+    const QPointF on = g.toScreen(sat.pos);
+    mouse(QEvent::MouseButtonPress, on, Qt::LeftButton, Qt::LeftButton);
+    mouse(QEvent::MouseButtonRelease, on, Qt::LeftButton, Qt::NoButton);
+    const int first = clicked;
+    clicked = 0;
+    mouse(QEvent::MouseButtonPress, on, Qt::LeftButton, Qt::LeftButton);
+    mouse(QEvent::MouseMove, on + QPointF(20, 0), Qt::NoButton, Qt::LeftButton);
+    mouse(QEvent::MouseButtonRelease, on + QPointF(20, 0), Qt::LeftButton, Qt::NoButton);
+    check(first == 7 && clicked == 0, QStringLiteral("a click on a satellite reports it, a drag does not"));
+
+    // The first receiver turns to the centre; after the user turned the globe a new one leaves the view alone
+    g.clear();
+    g.setReceiver(45, 10, 100);
+    const bool turned = std::abs(g.viewLat() - 45) < 1e-9 && std::abs(g.viewLon() - 10) < 1e-9;
+    g.setView(0, 0, 2);
+    g.clearReceiver();
+    g.setReceiver(46, 11, 100);
+    const bool kept = g.viewLat() == 0 && g.viewLon() == 0;
+    g.centreOnReceiver();
+    check(turned && kept && std::abs(g.viewLat() - 46) < 1e-9 && std::abs(g.viewLon() - 11) < 1e-9 && g.zoom() == 2,
+          QStringLiteral("the first receiver turns to the centre, a later one keeps the view, and centring turns "
+                         "to it"));
+    g.clear();
+    check(g.satellites().isEmpty() && !g.hasReceiver() && g.viewLat() == 0 && g.viewLon() == 0 && g.zoom() == 1,
+          QStringLiteral("clearing empties the globe and puts the view back"));
+
+    // Each display option changes the picture, and each switch is announced once
+    g.setReceiver(45, 10, 100);
+    GlobeWidget::Sat used;
+    used.prn = 5;
+    used.pos = unit(50, 30) * orbit;
+    used.orbitNormal = Vec3(-used.pos.y, used.pos.x, 0);
+    used.color = QColor(31, 119, 180);
+    used.sightLine = true;
+    GlobeWidget::Sat predicted;
+    predicted.prn = 9;
+    predicted.pos = unit(20, -20) * orbit;
+    predicted.color = QColor(120, 120, 120);
+    predicted.filled = false;
+    g.setData({used, predicted});
+    const QString shots = qEnvironmentVariable("TEST_GUI_SHOTS");
+    if (!shots.isEmpty() && QDir().mkpath(shots)) g.grab().save(QDir(shots).filePath(QStringLiteral("globe.png")));
+    int announced = 0;
+    QObject::connect(&g, &GlobeWidget::displayChanged, &g, [&announced] { ++announced; });
+    QImage last = g.grab().toImage();
+    QStringList stale;
+    const auto change = [&](const QString& what, const std::function<void()>& make) {
+        make();
+        const QImage now = g.grab().toImage();
+        if (now == last) stale << what;
+        last = now;
+    };
+    change(QStringLiteral("orbits off"), [&] { g.setOrbitsVisible(false); });
+    change(QStringLiteral("lines of sight off"), [&] { g.setSightLinesVisible(false); });
+    change(QStringLiteral("predicted satellites off"), [&] { g.setPredictedVisible(false); });
+    change(QStringLiteral("a satellite marked"), [&] { g.setSelectedPrn(5); });
+    change(QStringLiteral("turned"), [&] { g.setView(40, 20, 1); });
+    change(QStringLiteral("zoomed"), [&] { g.setView(40, 20, 2); });
+    check(stale.isEmpty() && announced == 3,
+          QStringLiteral("the globe is drawn again after every change%1, and %2 switches announced")
+              .arg(stale.isEmpty() ? QString() : QStringLiteral(" but ") + stale.join(QStringLiteral(", ")))
+              .arg(announced));
+
+    // A large earth, drawn afresh for each of 5 views as while it is turned
+    GlobeWidget large;
+    large.resize(1200, 900);
+    large.setAttribute(Qt::WA_DontShowOnScreen);
+    large.show();
+    QElapsedTimer timer;
+    timer.start();
+    for (int i = 0; i < 5; ++i) {
+        large.setView(30, 10 * i, 6);
+        large.grab();
+    }
+    const double ms = timer.elapsed() / 5.0;
+    check(ms < 500, QStringLiteral("a large earth is drawn in %1 ms").arg(ms, 0, 'f', 0));
+
+    // In the window: the tab after Position, the globe usable while the epoch selector is off
+    MainWindow w;
+    w.setAttribute(Qt::WA_DontShowOnScreen);
+    w.show();
+    auto* pages = widget<QTabWidget>(w, "pages");
+    int globeTab = -1, positionTab = -1;
+    for (int i = 0; i < pages->count(); ++i) {
+        if (pages->widget(i)->objectName() == QLatin1String("globePageArea")) globeTab = i;
+        if (pages->widget(i)->objectName() == QLatin1String("positionPageArea")) positionTab = i;
+    }
+    check(globeTab >= 0 && globeTab == positionTab + 1 && pages->tabText(globeTab) == QLatin1String("Globe"),
+          QStringLiteral("the Globe tab follows the Position tab"));
+    auto* page = w.findChild<PageBase*>(QStringLiteral("globePage"));
+    page->setInteractive(false);
+    const bool usable = page->findChild<GlobeWidget*>()->isEnabled()
+                        && !page->findChild<QSpinBox*>(QStringLiteral("epochSpin"))->isEnabled();
+    page->setInteractive(true);
+    check(usable && page->findChild<QSpinBox*>(QStringLiteral("epochSpin"))->isEnabled(),
+          QStringLiteral("a read-only Globe page switches off only its epoch selector"));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -1124,6 +1387,7 @@ int main(int argc, char** argv)
     testGnssMenu();
     testPopOut();
     testPlotRedraw();
+    testGlobe();
     testCoreReservation();
 
     if (argc >= 2) {

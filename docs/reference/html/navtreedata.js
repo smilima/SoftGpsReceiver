@@ -67,23 +67,24 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_acquisition_8cpp.html",
-"classgnss_1_1_channel_tracker.html",
-"classgnss_1_1_live_engine.html#a38ede33b7894b1db67f6dc0751c11d4c",
-"classgnss_1_1_receiver.html#ac3ecd7058105faf38f027fcab53a64bc",
-"classgnss_1_1pvt_1_1_live_solver.html#a6901a00134ee8c71cd693aba1ba55ac3",
-"classgui_1_1_main_window.html#ad3d8d74d27978e19f95b07b98e69271c",
-"classgui_1_1_plot_widget.html#a94e10e2eff5cc95d06fba3517b03e3c1",
-"classgui_1_1_sky_plot_widget.html#a917b5b2a221156838b6714785e9c8379",
-"namespaceanonymous__namespace_02fake__sm_8cpp_03.html#a3e3de29b691bac1f117b3328e12a82ef",
-"namespacegnss_1_1inav_1_1anonymous__namespace_02_galileo_nav_8cpp_03.html",
-"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_device.html#a53d09c0c5527b7202a14a5131ee699e0",
-"structgnss_1_1_ephemeris.html#ac90a7515ceff183145e0fed9edfdf0cb",
-"structgnss_1_1_live_channel_status.html#a1d84322076164a18b3f625592d68493d",
-"structgnss_1_1_nav_channel.html#aa0142def99ded6fbdc345ef26bf47922",
-"structgnss_1_1_receiver_settings.html#a02d3a1debf1a12d713deb0284dc50b7f",
-"structgnss_1_1_spectrogram.html#a0574beb5571d07ff3f02209e2bc64846",
-"structgnss_1_1_vec3.html#a86d52477079e00513d056f69b0678cc3",
-"test__galileo_8cpp_source.html"
+"classgnss_1_1_ca_code.html#aad1dd77678c3e91809f21fadbe4e60e5",
+"classgnss_1_1_live_engine.html#a2d829ce18ccef4d6c54920d71183d092",
+"classgnss_1_1_receiver.html#aa92f01a0734fb8ffd53eece6eec8f57c",
+"classgnss_1_1pvt_1_1_live_solver.html#a414dcb4ddd9757fbe1ea8f99154fb062",
+"classgui_1_1_globe_widget.html#a9fe0c26c4a24e039d76991f6d53ee40e",
+"classgui_1_1_overview_page.html#a7049202be207dc079e0e26da024eb1c4",
+"classgui_1_1_plot_widget.html#ad8c6222fda33490bba7c5d6817ab9591",
+"dir_68267d1309a1af8e8297ef4c3efbcdba.html",
+"namespacegnss.html#a05385f3a520c247b624b3d0c32ffd50eacf4c2a4bf7c328c4e51f902350475343",
+"namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a32425568e57b5769fc805892e478692d",
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a777e41f059c3d4da02d813bda9de7b41",
+"structgnss_1_1_galileo_global.html#a78c616e58352e1dd1a4e567c970e9318",
+"structgnss_1_1_live_input_info.html#a1d732286ccb6e707dd3991032dc5a531",
+"structgnss_1_1_nav_field_def.html#a307cae5fbda3e92b9698c205fad376b1",
+"structgnss_1_1_receiver_settings.html#a692062a7576025cde5ae66d1d78ada6c",
+"structgnss_1_1_subframe.html#a825fa153cc09c08cce8b1c6d0e69b63a",
+"structgnss_1_1anonymous__namespace_02_tracking_8cpp_03_1_1_carrier_lut.html#a670edc431a01db772353ebff9b3f6288",
+"test__glonass_8cpp.html#a4ec26d41651e20137b9939095612d845"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

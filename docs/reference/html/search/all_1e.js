@@ -10,7 +10,7 @@ var searchData=
   ['weeknumber_7',['weekNumber',['../structgnss_1_1_ephemeris.html#a2b51ea822b7612080aa6fdc4b9257c32',1,'gnss::Ephemeris::weekNumber'],['../structgnss_1_1_global_nav_data.html#a9aab9f8f05f39a536082451b3b0cb8aa',1,'gnss::GlobalNavData::weekNumber'],['../structgnss_1_1_pvt_output.html#ad51fc866d6fd3f50a072c32e3a913c0c',1,'gnss::PvtOutput::weekNumber']]],
   ['weight_8',['weight',['../structgnss_1_1_sat_observation.html#a6930ff99665711623cecee06dfd41eda',1,'gnss::SatObservation']]],
   ['welchpsd_9',['welchPsd',['../namespacegnss_1_1analysis.html#a86b151d21d8a92ae78d905bc2281ad0a',1,'gnss::analysis']]],
-  ['wheelevent_10',['wheelEvent',['../classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0',1,'gui::PlotWidget']]],
+  ['wheelevent_10',['wheelEvent',['../classgui_1_1_globe_widget.html#ac7609deb20118cf5fcbea463f4d6621d',1,'gui::GlobeWidget::wheelEvent()'],['../classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0',1,'gui::PlotWidget::wheelEvent()']]],
   ['where_11',['where',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#af1f128a4ea5776f38d27581c852f73e2',1,'anonymous_namespace{test_gui.cpp}']]],
   ['widget_12',['widget',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4545bbb3bbc78cc5fe0e79b4cd3ea10c',1,'anonymous_namespace{test_gui.cpp}']]],
   ['width_13',['width',['../structgui_1_1_plot_widget_1_1_series.html#a3fc2fbc0607fb79b2bbd932f7a2dce77',1,'gui::PlotWidget::Series']]],

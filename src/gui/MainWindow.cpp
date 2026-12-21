@@ -18,6 +18,7 @@
 #include "BitSyncPage.h"
 #include "CaCodePage.h"
 #include "EphemerisPage.h"
+#include "GlobePage.h"
 #include "GuiUtil.h"
 #include "LivePage.h"
 #include "MeasurementsPage.h"
@@ -104,7 +105,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     // of the form, which clearContents() puts back.
     pages_ = {ui->overviewPage, ui->livePage, ui->rawSignalPage, ui->caCodePage, ui->acquisitionPage, ui->trackingPage,
               ui->bitSyncPage, ui->navMessagePage, ui->ephemerisPage, ui->satellitesPage, ui->measurementsPage,
-              ui->positionPage};
+              ui->positionPage, ui->globePage};
     for (PageBase* p : pages_) p->setReceiver(&rx_);
 
     // icons from the platform style (no external resources required)
@@ -706,6 +707,7 @@ void MainWindow::selectPrnEverywhere(int prn)
     ui->bitSyncPage->selectPrn(prn);
     ui->navMessagePage->selectPrn(prn);
     ui->satellitesPage->selectPrn(prn);
+    ui->globePage->selectPrn(prn);
     // Tracking shows the most about one satellite; before tracking results exist, Acquisition does
     showPage(readableStage() >= Receiver::StageTracked ? static_cast<QWidget*>(ui->trackingPage)
                                                         : static_cast<QWidget*>(ui->acquisitionPage));

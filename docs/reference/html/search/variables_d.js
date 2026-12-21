@@ -8,13 +8,14 @@ var searchData=
   ['open_5',['open',['../structgnss_1_1_sm_input_1_1_api.html#a4d1e8f139bc976f273c5ff9510d0ab45',1,'gnss::SmInput::Api']]],
   ['open_5fby_5fserial_6',['open_by_serial',['../structgnss_1_1_hack_rf_input_1_1_api.html#a89cfab598104cc67421b58a5c0d1d0be',1,'gnss::HackRfInput::Api']]],
   ['opened_5f_7',['opened_',['../classgnss_1_1_tcp_input.html#aa706328af6976da025e717fd01501754',1,'gnss::TcpInput']]],
-  ['otw_5fformat_8',['otw_format',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_args.html#a3c756e0dbd244eb2543da6aaec50033a',1,'gnss::anonymous_namespace{UhdInput.cpp}::StreamArgs::otw_format'],['../structuhd__stream__args__t.html#a06719a92d67f3c57307ed4c7b704b735',1,'uhd_stream_args_t::otw_format']]],
-  ['out_9',['out',['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk.html#a183b52184acc867038371e56f2507eab',1,'anonymous_namespace{add_galileo.cpp}::Chunk']]],
-  ['outer_5f_10',['outer_',['../classgnss_1_1_receiver_1_1_run_scope.html#a8f427bf1c499b91e7911b9c35bc87599',1,'gnss::Receiver::RunScope']]],
-  ['outofbuffer_11',['outOfBuffer',['../structgnss_1_1_live_engine_1_1_channel.html#aef85a3dbfa5d65529b591f03f8f32bbd',1,'gnss::LiveEngine::Channel']]],
-  ['overallbar_5f_12',['overallBar_',['../classgui_1_1_main_window.html#a14e13f5292ef351331d841fdd2caadeb',1,'gui::MainWindow']]],
-  ['overallpercent_13',['overallPercent',['../structgnss_1_1_run_progress.html#abf18f9cc8c05e8bee731a9c9c1627877',1,'gnss::RunProgress']]],
-  ['overalltext_5f_14',['overallText_',['../classgui_1_1_main_window.html#aaf620c5d25377fb3e4d472917a2a0a39',1,'gui::MainWindow']]],
-  ['overflows_15',['overflows',['../structgnss_1_1_live_status.html#a9119ffada79f1446b4482da2f2996af2',1,'gnss::LiveStatus']]],
-  ['overflows_5f_16',['overflows_',['../classgnss_1_1_live_input.html#aea3fe67dcbd19dbccd44a56302a9c84e',1,'gnss::LiveInput']]]
+  ['orbitnormal_8',['orbitNormal',['../structgui_1_1_globe_widget_1_1_sat.html#a4aed33a399966f4eac4a255381162706',1,'gui::GlobeWidget::Sat']]],
+  ['otw_5fformat_9',['otw_format',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_args.html#a3c756e0dbd244eb2543da6aaec50033a',1,'gnss::anonymous_namespace{UhdInput.cpp}::StreamArgs::otw_format'],['../structuhd__stream__args__t.html#a06719a92d67f3c57307ed4c7b704b735',1,'uhd_stream_args_t::otw_format']]],
+  ['out_10',['out',['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk.html#a183b52184acc867038371e56f2507eab',1,'anonymous_namespace{add_galileo.cpp}::Chunk']]],
+  ['outer_5f_11',['outer_',['../classgnss_1_1_receiver_1_1_run_scope.html#a8f427bf1c499b91e7911b9c35bc87599',1,'gnss::Receiver::RunScope']]],
+  ['outofbuffer_12',['outOfBuffer',['../structgnss_1_1_live_engine_1_1_channel.html#aef85a3dbfa5d65529b591f03f8f32bbd',1,'gnss::LiveEngine::Channel']]],
+  ['overallbar_5f_13',['overallBar_',['../classgui_1_1_main_window.html#a14e13f5292ef351331d841fdd2caadeb',1,'gui::MainWindow']]],
+  ['overallpercent_14',['overallPercent',['../structgnss_1_1_run_progress.html#abf18f9cc8c05e8bee731a9c9c1627877',1,'gnss::RunProgress']]],
+  ['overalltext_5f_15',['overallText_',['../classgui_1_1_main_window.html#aaf620c5d25377fb3e4d472917a2a0a39',1,'gui::MainWindow']]],
+  ['overflows_16',['overflows',['../structgnss_1_1_live_status.html#a9119ffada79f1446b4482da2f2996af2',1,'gnss::LiveStatus']]],
+  ['overflows_5f_17',['overflows_',['../classgnss_1_1_live_input.html#aea3fe67dcbd19dbccd44a56302a9c84e',1,'gnss::LiveInput']]]
 ];

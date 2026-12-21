@@ -106,7 +106,9 @@ var searchData=
   ['auto_103',['Auto',['../namespacegnss.html#a05385f3a520c247b624b3d0c32ffd50ea06b9281e396db002010bde1de57262eb',1,'gnss']]],
   ['autoscale_104',['autoScale',['../classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c',1,'gui::PlotWidget']]],
   ['available_105',['available',['../structgnss_1_1_sat_observation.html#ad1889286c03e08a695db7dce8eb713fa',1,'gnss::SatObservation::available'],['../classgnss_1_1_live_ring.html#acfbb1b6f037716136108aa6ebe5753d9',1,'gnss::LiveRing::available()']]],
-  ['az_106',['az',['../structgnss_1_1_sat_observation.html#af891bddfe0d7a795578027dc7f961431',1,'gnss::SatObservation::az'],['../structgui_1_1_sky_plot_widget_1_1_sat.html#af888bbdb5f477f8b510d0f7270cc228d',1,'gui::SkyPlotWidget::Sat::az'],['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html#ab5cb77dd7bbad255ca7fea15f95036d6',1,'anonymous_namespace{add_galileo.cpp}::Satellite::az']]],
-  ['azel_107',['azel',['../structgui_1_1_sky_plot_widget_1_1_track.html#a79afac5707e64f23fe5b8cdcbb36c2c7',1,'gui::SkyPlotWidget::Track']]],
-  ['azimuthelevation_108',['azimuthElevation',['../namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd',1,'gnss::geo']]]
+  ['ax_5f_106',['ax_',['../classgui_1_1_globe_widget.html#a5ab1791871c77b0defb869bca3d619f6',1,'gui::GlobeWidget']]],
+  ['axes_107',['Axes',['../structgui_1_1_globe_widget_1_1_axes.html',1,'gui::GlobeWidget']]],
+  ['az_108',['az',['../structgnss_1_1_sat_observation.html#af891bddfe0d7a795578027dc7f961431',1,'gnss::SatObservation::az'],['../structgui_1_1_sky_plot_widget_1_1_sat.html#af888bbdb5f477f8b510d0f7270cc228d',1,'gui::SkyPlotWidget::Sat::az'],['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html#ab5cb77dd7bbad255ca7fea15f95036d6',1,'anonymous_namespace{add_galileo.cpp}::Satellite::az']]],
+  ['azel_109',['azel',['../structgui_1_1_sky_plot_widget_1_1_track.html#a79afac5707e64f23fe5b8cdcbb36c2c7',1,'gui::SkyPlotWidget::Track']]],
+  ['azimuthelevation_110',['azimuthElevation',['../namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd',1,'gnss::geo']]]
 ];

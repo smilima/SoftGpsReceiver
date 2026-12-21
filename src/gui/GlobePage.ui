@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GlobePage</class>
+ <widget class="QWidget" name="GlobePage">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1400</width><height>1000</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <layout class="QHBoxLayout" name="controlsLayout">
+     <item><widget class="QLabel" name="epochLabel"><property name="text"><string>Epoch</string></property></widget></item>
+     <item><widget class="QSlider" name="epochSlider"><property name="orientation"><enum>Qt::Horizontal</enum></property></widget></item>
+     <item><widget class="QSpinBox" name="epochSpin"/></item>
+     <item><widget class="QLabel" name="epochInfoLabel"><property name="text"><string>-</string></property></widget></item>
+     <item><widget class="QCheckBox" name="orbitsCheck"><property name="text"><string>Orbits</string></property><property name="checked"><bool>true</bool></property></widget></item>
+     <item><widget class="QCheckBox" name="sightCheck"><property name="text"><string>Lines of sight</string></property><property name="checked"><bool>true</bool></property></widget></item>
+     <item><widget class="QCheckBox" name="predictedCheck"><property name="text"><string>Predicted from the almanac</string></property><property name="checked"><bool>true</bool></property></widget></item>
+     <item><widget class="QPushButton" name="centreButton"><property name="text"><string>Centre the receiver</string></property></widget></item>
+    </layout>
+   </item>
+   <item>
+    <widget class="gui::GlobeWidget" name="globe" native="true">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding"><horstretch>0</horstretch><verstretch>1</verstretch></sizepolicy>
+     </property>
+     <property name="title" stdset="0"><string>Receiver and satellites at the selected epoch, to scale</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>gui::GlobeWidget</class>
+   <extends>QWidget</extends>
+   <header>gui/GlobeWidget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>epochSlider</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>epochSpin</receiver>
+   <slot>setValue(int)</slot>
+  </connection>
+  <connection>
+   <sender>epochSpin</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>epochSlider</receiver>
+   <slot>setValue(int)</slot>
+  </connection>
+ </connections>
+</ui>

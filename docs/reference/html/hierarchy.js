@@ -7,6 +7,7 @@ var hierarchy =
     [ "gnss::HackRfInput::Api", "structgnss_1_1_hack_rf_input_1_1_api.html", null ],
     [ "gnss::SmInput::Api", "structgnss_1_1_sm_input_1_1_api.html", null ],
     [ "gnss::UhdInput::Api", "structgnss_1_1_uhd_input_1_1_api.html", null ],
+    [ "gui::GlobeWidget::Axes", "structgui_1_1_globe_widget_1_1_axes.html", null ],
     [ "gnss::BandSplitter", "classgnss_1_1_band_splitter.html", null ],
     [ "gnss::CaCode", "classgnss_1_1_ca_code.html", null ],
     [ "gnss::CaCodeInfo", "structgnss_1_1_ca_code_info.html", null ],
@@ -35,6 +36,7 @@ var hierarchy =
     [ "gnss::IonoUtc", "structgnss_1_1_iono_utc.html", null ],
     [ "gnss::KeplerStep", "structgnss_1_1_kepler_step.html", null ],
     [ "gui::PageBase::LabelText", "structgui_1_1_page_base_1_1_label_text.html", null ],
+    [ "gui::anonymous_namespace{GlobeWidget.cpp}::Land", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land.html", null ],
     [ "gnss::nav::anonymous_namespace{NavMessage.cpp}::LB", "structgnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03_1_1_l_b.html", null ],
     [ "gui::PlotWidget::Line", "structgui_1_1_plot_widget_1_1_line.html", null ],
     [ "gnss::LiveChannelStatus", "structgnss_1_1_live_channel_status.html", null ],
@@ -79,11 +81,13 @@ var hierarchy =
       [ "gui::anonymous_namespace{DataTable.cpp}::SortItem", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html", null ]
     ] ],
     [ "QWidget", null, [
+      [ "gui::GlobeWidget", "classgui_1_1_globe_widget.html", null ],
       [ "gui::PageBase", "classgui_1_1_page_base.html", [
         [ "gui::AcquisitionPage", "classgui_1_1_acquisition_page.html", null ],
         [ "gui::BitSyncPage", "classgui_1_1_bit_sync_page.html", null ],
         [ "gui::CaCodePage", "classgui_1_1_ca_code_page.html", null ],
         [ "gui::EphemerisPage", "classgui_1_1_ephemeris_page.html", null ],
+        [ "gui::GlobePage", "classgui_1_1_globe_page.html", null ],
         [ "gui::LivePage", "classgui_1_1_live_page.html", null ],
         [ "gui::MeasurementsPage", "classgui_1_1_measurements_page.html", null ],
         [ "gui::NavMessagePage", "classgui_1_1_nav_message_page.html", null ],
@@ -104,6 +108,7 @@ var hierarchy =
     [ "gnss::Receiver::RunScope", "classgnss_1_1_receiver_1_1_run_scope.html", null ],
     [ "anonymous_namespace{add_galileo.cpp}::RxClock", "classanonymous__namespace_02add__galileo_8cpp_03_1_1_rx_clock.html", null ],
     [ "anonymous_namespace{gen_glonass.cpp}::Sat", "structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html", null ],
+    [ "gui::GlobeWidget::Sat", "structgui_1_1_globe_widget_1_1_sat.html", null ],
     [ "gui::SkyPlotWidget::Sat", "structgui_1_1_sky_plot_widget_1_1_sat.html", null ],
     [ "anonymous_namespace{add_galileo.cpp}::Satellite", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html", null ],
     [ "gnss::SatObservation", "structgnss_1_1_sat_observation.html", null ],
@@ -130,5 +135,6 @@ var hierarchy =
     [ "uhd_tune_result_t", "structuhd__tune__result__t.html", null ],
     [ "gnss::Utm", "structgnss_1_1_utm.html", null ],
     [ "gnss::Vec3", "structgnss_1_1_vec3.html", null ],
+    [ "Vec3", "struct_vec3.html", null ],
     [ "anonymous_namespace{add_galileo.cpp}::Word", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_word.html", null ]
 ];

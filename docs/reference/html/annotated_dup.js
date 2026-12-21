@@ -105,11 +105,16 @@ var annotated_dup =
       [ "anonymous_namespace{DataTable.cpp}", "namespacegui_1_1anonymous__namespace_02_data_table_8cpp_03.html", [
         [ "SortItem", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item" ]
       ] ],
+      [ "anonymous_namespace{GlobeWidget.cpp}", "namespacegui_1_1anonymous__namespace_02_globe_widget_8cpp_03.html", [
+        [ "Land", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land.html", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land" ]
+      ] ],
       [ "AcquisitionPage", "classgui_1_1_acquisition_page.html", "classgui_1_1_acquisition_page" ],
       [ "BitSyncPage", "classgui_1_1_bit_sync_page.html", "classgui_1_1_bit_sync_page" ],
       [ "CaCodePage", "classgui_1_1_ca_code_page.html", "classgui_1_1_ca_code_page" ],
       [ "DataTable", "classgui_1_1_data_table.html", "classgui_1_1_data_table" ],
       [ "EphemerisPage", "classgui_1_1_ephemeris_page.html", "classgui_1_1_ephemeris_page" ],
+      [ "GlobePage", "classgui_1_1_globe_page.html", "classgui_1_1_globe_page" ],
+      [ "GlobeWidget", "classgui_1_1_globe_widget.html", "classgui_1_1_globe_widget" ],
       [ "LivePage", "classgui_1_1_live_page.html", "classgui_1_1_live_page" ],
       [ "MainWindow", "classgui_1_1_main_window.html", "classgui_1_1_main_window" ],
       [ "MeasurementsPage", "classgui_1_1_measurements_page.html", "classgui_1_1_measurements_page" ],
@@ -128,5 +133,6 @@ var annotated_dup =
     [ "uhd_stream_args_t", "structuhd__stream__args__t.html", "structuhd__stream__args__t" ],
     [ "uhd_stream_cmd_t", "structuhd__stream__cmd__t.html", "structuhd__stream__cmd__t" ],
     [ "uhd_tune_request_t", "structuhd__tune__request__t.html", "structuhd__tune__request__t" ],
-    [ "uhd_tune_result_t", "structuhd__tune__result__t.html", "structuhd__tune__result__t" ]
+    [ "uhd_tune_result_t", "structuhd__tune__result__t.html", "structuhd__tune__result__t" ],
+    [ "Vec3", "struct_vec3.html", "struct_vec3" ]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['sat_0',['Sat',['../structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html',1,'anonymous_namespace{gen_glonass.cpp}::Sat'],['../structgui_1_1_sky_plot_widget_1_1_sat.html',1,'gui::SkyPlotWidget::Sat']]],
+  ['sat_0',['Sat',['../structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html',1,'anonymous_namespace{gen_glonass.cpp}::Sat'],['../structgui_1_1_globe_widget_1_1_sat.html',1,'gui::GlobeWidget::Sat'],['../structgui_1_1_sky_plot_widget_1_1_sat.html',1,'gui::SkyPlotWidget::Sat']]],
   ['satellite_1',['Satellite',['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html',1,'anonymous_namespace{add_galileo.cpp}']]],
   ['satellitespage_2',['SatellitesPage',['../classgui_1_1_satellites_page.html',1,'gui']]],
   ['satobservation_3',['SatObservation',['../structgnss_1_1_sat_observation.html',1,'gnss']]],

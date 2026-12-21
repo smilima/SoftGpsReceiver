@@ -1,6 +1,7 @@
 var namespacegui =
 [
     [ "anonymous_namespace{DataTable.cpp}", "namespacegui_1_1anonymous__namespace_02_data_table_8cpp_03.html", "namespacegui_1_1anonymous__namespace_02_data_table_8cpp_03" ],
+    [ "anonymous_namespace{GlobeWidget.cpp}", "namespacegui_1_1anonymous__namespace_02_globe_widget_8cpp_03.html", "namespacegui_1_1anonymous__namespace_02_globe_widget_8cpp_03" ],
     [ "anonymous_namespace{LivePage.cpp}", "namespacegui_1_1anonymous__namespace_02_live_page_8cpp_03.html", [
       [ "stateColor", "namespacegui_1_1anonymous__namespace_02_live_page_8cpp_03.html#a267227354c31a0064e5b2ed7d71b5616", null ],
       [ "kMaxHistory", "namespacegui_1_1anonymous__namespace_02_live_page_8cpp_03.html#a4141fb7ff98affe1b83bdd7e494ffe54", null ]
@@ -28,6 +29,8 @@ var namespacegui =
     [ "CaCodePage", "classgui_1_1_ca_code_page.html", "classgui_1_1_ca_code_page" ],
     [ "DataTable", "classgui_1_1_data_table.html", "classgui_1_1_data_table" ],
     [ "EphemerisPage", "classgui_1_1_ephemeris_page.html", "classgui_1_1_ephemeris_page" ],
+    [ "GlobePage", "classgui_1_1_globe_page.html", "classgui_1_1_globe_page" ],
+    [ "GlobeWidget", "classgui_1_1_globe_widget.html", "classgui_1_1_globe_widget" ],
     [ "LivePage", "classgui_1_1_live_page.html", "classgui_1_1_live_page" ],
     [ "MainWindow", "classgui_1_1_main_window.html", "classgui_1_1_main_window" ],
     [ "MeasurementsPage", "classgui_1_1_measurements_page.html", "classgui_1_1_measurements_page" ],

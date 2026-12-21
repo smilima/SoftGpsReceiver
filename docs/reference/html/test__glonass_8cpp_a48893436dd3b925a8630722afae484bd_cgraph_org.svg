@@ -12,8 +12,8 @@
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Tests the GLONASS orbit integration and clock correction.">
-<polygon fill="#999999" stroke="#666666" points="53.5,-114 0,-114 0,-94 53.5,-94 53.5,-114"/>
-<text xml:space="preserve" text-anchor="middle" x="26.75" y="-100.5" font-family="Helvetica,sans-Serif" font-size="10.00">testOrbit</text>
+<polygon fill="#999999" stroke="#666666" points="53.5,-96 0,-96 0,-76 53.5,-76 53.5,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="26.75" y="-82.5" font-family="Helvetica,sans-Serif" font-size="10.00">testOrbit</text>
 </a>
 </g>
 </g>
@@ -21,8 +21,8 @@
 <g id="edge12_Node000001_Node000001" class="edge">
 <title>Node1&#45;&gt;Node1</title>
 <g id="a_edge12_Node000001_Node000001"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M6.87,-114.34C-1.63,-122.98 5,-132 26.75,-132 38.64,-132 46.02,-129.3 48.87,-125.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="52.33,-124.94 46.93,-115.82 45.47,-126.32 52.33,-124.94"/>
+<path fill="none" stroke="#63b8ff" d="M6.87,-96.34C-1.63,-104.98 5,-114 26.75,-114 38.64,-114 46.02,-111.3 48.87,-107.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="52.33,-106.94 46.93,-97.82 45.47,-108.32 52.33,-106.94"/>
 </a>
 </g>
 </g>
@@ -39,8 +39,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M34.53,-114.42C44.78,-129.47 65.6,-157.28 89.5,-174 98.49,-180.29 109.36,-185.23 119.44,-188.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="118.31,-192.27 128.9,-192.17 120.56,-185.64 118.31,-192.27"/>
+<path fill="none" stroke="#63b8ff" d="M31.81,-96.35C39.87,-115.54 59.71,-156.7 89.5,-179 98.19,-185.51 109.15,-189.81 119.4,-192.65"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="118.49,-196.03 129.02,-194.92 120.09,-189.22 118.49,-196.03"/>
 </a>
 </g>
 </g>
@@ -48,8 +48,8 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="namespacegnss_1_1orbit.html#ab4936fa2c5ce46da5a363d102fef85d7" target="_top" xlink:title="Computes a GLONASS satellite state at system time t (s of day) by integrating the broadcast state vec...">
-<polygon fill="white" stroke="#666666" points="214.25,-114 89.5,-114 89.5,-94 214.25,-94 214.25,-114"/>
-<text xml:space="preserve" text-anchor="middle" x="151.88" y="-100.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::orbit::glonassState</text>
+<polygon fill="white" stroke="#666666" points="214.25,-152 89.5,-152 89.5,-132 214.25,-132 214.25,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="151.88" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::orbit::glonassState</text>
 </a>
 </g>
 </g>
@@ -57,26 +57,8 @@
 <g id="edge3_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
 <g id="a_edge3_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M53.86,-104C61.08,-104 69.28,-104 77.78,-104"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="77.57,-107.5 87.57,-104 77.57,-100.5 77.57,-107.5"/>
-</a>
-</g>
-</g>
-<!-- Node4 -->
-<g id="Node000004" class="node">
-<title>Node4</title>
-<g id="a_Node000004"><a xlink:href="structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" target="_top" xlink:title="Creates the zero vector.">
-<polygon fill="white" stroke="#666666" points="346.5,-142 254,-142 254,-122 346.5,-122 346.5,-142"/>
-<text xml:space="preserve" text-anchor="middle" x="300.25" y="-128.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::Vec3::Vec3</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node4 -->
-<g id="edge13_Node000001_Node000004" class="edge">
-<title>Node1&#45;&gt;Node4</title>
-<g id="a_edge13_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M40.51,-114.5C52.37,-123.52 70.95,-135.87 89.5,-141 139.86,-154.93 199.59,-150.44 242.41,-143.79"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="242.95,-147.24 252.24,-142.16 241.81,-140.34 242.95,-147.24"/>
+<path fill="none" stroke="#63b8ff" d="M42.43,-96.17C54.61,-104.27 72.61,-115.46 89.5,-123 93.29,-124.69 97.27,-126.29 101.31,-127.79"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="100.02,-131.05 110.62,-131.03 102.32,-124.44 100.02,-131.05"/>
 </a>
 </g>
 </g>
@@ -84,8 +66,8 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="namespacegnss_1_1orbit.html#a003576af3dfff2536444f50a61eb90ae" target="_top" xlink:title="Returns GLONASS system time from a satellite&#45;time tag; *clockBias is tsv minus that time.">
-<polygon fill="white" stroke="#666666" points="213.5,-58 90.25,-58 90.25,-38 213.5,-38 213.5,-58"/>
-<text xml:space="preserve" text-anchor="middle" x="151.88" y="-44.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::orbit::glonassTime</text>
+<polygon fill="white" stroke="#666666" points="213.5,-96 90.25,-96 90.25,-76 213.5,-76 213.5,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="151.88" y="-82.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::orbit::glonassTime</text>
 </a>
 </g>
 </g>
@@ -93,8 +75,8 @@
 <g id="edge8_Node000001_Node000006" class="edge">
 <title>Node1&#45;&gt;Node6</title>
 <g id="a_edge8_Node000001_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M50.62,-93.6C69.54,-84.99 96.66,-72.66 117.92,-62.99"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="119.1,-66.3 126.75,-58.97 116.2,-59.93 119.1,-66.3"/>
+<path fill="none" stroke="#63b8ff" d="M53.86,-86C61.31,-86 69.8,-86 78.6,-86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="78.33,-89.5 88.33,-86 78.33,-82.5 78.33,-89.5"/>
 </a>
 </g>
 </g>
@@ -102,8 +84,8 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="structgnss_1_1_vec3.html#aa3f793f4d466077b0b3d4832e3dc9b94" target="_top" xlink:title="Returns the Euclidean length.">
-<polygon fill="white" stroke="#666666" points="198.12,-20 105.62,-20 105.62,0 198.12,0 198.12,-20"/>
-<text xml:space="preserve" text-anchor="middle" x="151.88" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::Vec3::norm</text>
+<polygon fill="white" stroke="#666666" points="198.12,-58 105.62,-58 105.62,-38 198.12,-38 198.12,-58"/>
+<text xml:space="preserve" text-anchor="middle" x="151.88" y="-44.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::Vec3::norm</text>
 </a>
 </g>
 </g>
@@ -111,8 +93,26 @@
 <g id="edge11_Node000001_Node000007" class="edge">
 <title>Node1&#45;&gt;Node7</title>
 <g id="a_edge11_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M33.54,-93.64C43.11,-77.47 63.73,-46.29 89.5,-29 91.57,-27.61 93.75,-26.32 95.99,-25.12"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="97.21,-28.41 104.83,-21.06 94.28,-22.06 97.21,-28.41"/>
+<path fill="none" stroke="#63b8ff" d="M53.86,-77.94C69.11,-73.24 88.75,-67.17 106.37,-61.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="107.33,-65.1 115.86,-58.81 105.27,-58.41 107.33,-65.1"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="struct_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" target="_top" xlink:title="Creates the zero vector.">
+<polygon fill="white" stroke="#666666" points="184.62,-20 119.12,-20 119.12,0 184.62,0 184.62,-20"/>
+<text xml:space="preserve" text-anchor="middle" x="151.88" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">Vec3::Vec3</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node8 -->
+<g id="edge13_Node000001_Node000008" class="edge">
+<title>Node1&#45;&gt;Node8</title>
+<g id="a_edge13_Node000001_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M36.31,-75.66C47.36,-62.95 67.76,-41.53 89.5,-29 95.26,-25.68 101.66,-22.88 108.09,-20.53"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="109,-23.92 117.41,-17.47 106.81,-17.27 109,-23.92"/>
 </a>
 </g>
 </g>
@@ -129,8 +129,17 @@
 <g id="edge4_Node000003_Node000003" class="edge">
 <title>Node3&#45;&gt;Node3</title>
 <g id="a_edge4_Node000003_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M131.99,-114.34C123.5,-122.98 130.12,-132 151.88,-132 163.77,-132 171.14,-129.3 173.99,-125.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="177.46,-124.94 172.05,-115.82 170.6,-126.32 177.46,-124.94"/>
+<path fill="none" stroke="#63b8ff" d="M131.99,-152.34C123.5,-160.98 130.12,-170 151.88,-170 163.77,-170 171.14,-167.3 173.99,-163.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="177.46,-162.94 172.05,-153.82 170.6,-164.32 177.46,-162.94"/>
+</a>
+</g>
+</g>
+<!-- Node4 -->
+<g id="Node000004" class="node">
+<title>Node4</title>
+<g id="a_Node000004"><a xlink:href="structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e" target="_top" xlink:title="Creates the zero vector.">
+<polygon fill="white" stroke="#666666" points="346.5,-152 254,-152 254,-132 346.5,-132 346.5,-152"/>
+<text xml:space="preserve" text-anchor="middle" x="300.25" y="-138.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::Vec3::Vec3</text>
 </a>
 </g>
 </g>
@@ -138,8 +147,8 @@
 <g id="edge5_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge5_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M207.38,-114.43C218.84,-116.62 230.96,-118.94 242.5,-121.14"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="241.83,-124.58 252.31,-123.02 243.15,-117.71 241.83,-124.58"/>
+<path fill="none" stroke="#63b8ff" d="M214.53,-142C223.76,-142 233.24,-142 242.36,-142"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="242.17,-145.5 252.17,-142 242.17,-138.5 242.17,-145.5"/>
 </a>
 </g>
 </g>
@@ -147,8 +156,8 @@
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:href="namespacegnss.html#a466341abdb05793e82f6ab1724c7ee0c" target="_top" xlink:title="Wraps a time difference into &#45;43200..+43200 s (half a day), for GLONASS times, which count seconds of...">
-<polygon fill="white" stroke="#666666" points="350.25,-86 250.25,-86 250.25,-66 350.25,-66 350.25,-86"/>
-<text xml:space="preserve" text-anchor="middle" x="300.25" y="-72.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::wrapHalfDay</text>
+<polygon fill="white" stroke="#666666" points="350.25,-96 250.25,-96 250.25,-76 350.25,-76 350.25,-96"/>
+<text xml:space="preserve" text-anchor="middle" x="300.25" y="-82.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::wrapHalfDay</text>
 </a>
 </g>
 </g>
@@ -156,8 +165,8 @@
 <g id="edge6_Node000003_Node000005" class="edge">
 <title>Node3&#45;&gt;Node5</title>
 <g id="a_edge6_Node000003_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M207.38,-93.57C217.65,-91.61 228.44,-89.55 238.87,-87.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="239.36,-91.02 248.53,-85.7 238.05,-84.14 239.36,-91.02"/>
+<path fill="none" stroke="#63b8ff" d="M189.12,-131.51C197.44,-128.9 206.2,-125.99 214.25,-123 231.9,-116.45 251.18,-108.16 266.9,-101.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="268.12,-104.37 275.78,-97.05 265.22,-98 268.12,-104.37"/>
 </a>
 </g>
 </g>
@@ -165,8 +174,8 @@
 <g id="edge7_Node000005_Node000005" class="edge">
 <title>Node5&#45;&gt;Node5</title>
 <g id="a_edge7_Node000005_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M276.67,-86.34C266.6,-94.98 274.46,-104 300.25,-104 314.35,-104 323.1,-101.3 326.47,-97.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="329.9,-96.73 324.18,-87.81 323.09,-98.35 329.9,-96.73"/>
+<path fill="none" stroke="#63b8ff" d="M276.67,-96.34C266.6,-104.98 274.46,-114 300.25,-114 314.35,-114 323.1,-111.3 326.47,-107.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="329.9,-106.73 324.18,-97.81 323.09,-108.35 329.9,-106.73"/>
 </a>
 </g>
 </g>
@@ -174,8 +183,8 @@
 <g id="edge10_Node000006_Node000005" class="edge">
 <title>Node6&#45;&gt;Node5</title>
 <g id="a_edge10_Node000006_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M207.38,-58.43C217.65,-60.39 228.44,-62.45 238.87,-64.45"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="238.05,-67.86 248.53,-66.3 239.36,-60.98 238.05,-67.86"/>
+<path fill="none" stroke="#63b8ff" d="M213.68,-86C221.9,-86 230.34,-86 238.56,-86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="238.48,-89.5 248.48,-86 238.48,-82.5 238.48,-89.5"/>
 </a>
 </g>
 </g>
@@ -183,8 +192,8 @@
 <g id="edge9_Node000006_Node000006" class="edge">
 <title>Node6&#45;&gt;Node6</title>
 <g id="a_edge9_Node000006_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M131.99,-58.34C123.5,-66.98 130.12,-76 151.88,-76 163.77,-76 171.14,-73.3 173.99,-69.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="177.46,-68.94 172.05,-59.82 170.6,-70.32 177.46,-68.94"/>
+<path fill="none" stroke="#63b8ff" d="M131.99,-96.34C123.5,-104.98 130.12,-114 151.88,-114 163.77,-114 171.14,-111.3 173.99,-107.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="177.46,-106.94 172.05,-97.82 170.6,-108.32 177.46,-106.94"/>
 </a>
 </g>
 </g>
