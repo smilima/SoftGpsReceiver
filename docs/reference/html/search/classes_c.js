@@ -1,8 +1,7 @@
 var searchData=
 [
-  ['navchannel_0',['NavChannel',['../structgnss_1_1_nav_channel.html',1,'gnss']]],
-  ['navfielddef_1',['NavFieldDef',['../structgnss_1_1_nav_field_def.html',1,'gnss']]],
-  ['navmessagepage_2',['NavMessagePage',['../classgui_1_1_nav_message_page.html',1,'gui']]],
-  ['navsolution_3',['NavSolution',['../structgnss_1_1_nav_solution.html',1,'gnss']]],
-  ['navword_4',['NavWord',['../structgnss_1_1_nav_word.html',1,'gnss']]]
+  ['mainwindow_0',['MainWindow',['../classgui_1_1_main_window.html',1,'gui']]],
+  ['matrix_1',['Matrix',['../classgnss_1_1_matrix.html',1,'gnss']]],
+  ['measurementspage_2',['MeasurementsPage',['../classgui_1_1_measurements_page.html',1,'gui']]],
+  ['metadata_3',['Metadata',['../structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html',1,'anonymous_namespace{fake_uhd.cpp}']]]
 ];

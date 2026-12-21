@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['word_0',['Word',['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_word.html',1,'anonymous_namespace{add_galileo.cpp}']]]
+  ['vec3_0',['Vec3',['../structgnss_1_1_vec3.html',1,'gnss::Vec3'],['../struct_vec3.html',1,'Vec3']]]
 ];

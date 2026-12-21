@@ -123,6 +123,16 @@ Variables</h2></td></tr>
 <tr class="memdesc:a43296778b66873b1b4bf8730a4a87f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">s: a channel below kWeakCn0, or out of phase lock, this long is dropped  <br /></td></tr>
 <tr class="memitem:a160fb53959addce51b8961b50cf2feb2" id="r_a160fb53959addce51b8961b50cf2feb2"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a160fb53959addce51b8961b50cf2feb2">kUnverifiedSec</a> = 25.0</td></tr>
 <tr class="memdesc:a160fb53959addce51b8961b50cf2feb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">s: tracking without data that passes its check is a false lock  <br /></td></tr>
+<tr class="memitem:a5a7434f76aba706d3c08ee7f65c36fee" id="r_a5a7434f76aba706d3c08ee7f65c36fee"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#a5a7434f76aba706d3c08ee7f65c36fee">kSliceSec</a> = 0.5</td></tr>
+<tr class="memdesc:a5a7434f76aba706d3c08ee7f65c36fee"><td class="mdescLeft">&#160;</td><td class="mdescRight">s of signal: the most one pass of the pipeline loop advances a channel by.  <br /></td></tr>
+<tr class="memitem:af0ca3e8e1ff82227b389cbd9353ebd7c" id="r_af0ca3e8e1ff82227b389cbd9353ebd7c"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#af0ca3e8e1ff82227b389cbd9353ebd7c">kStateEverySec</a> = 0.5</td></tr>
+<tr class="memdesc:af0ca3e8e1ff82227b389cbd9353ebd7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">s of signal between the loop states a replayed channel keeps for going back (<a class="el" href="structgnss_1_1_channel_tracker_1_1_state.html" title="Everything step() carries from one code period to the next: the loops between two code periods.">ChannelTracker::State</a>).  <br /></td></tr>
+<tr class="memitem:ad15900215fde2bf43d8480bed54c09f6" id="r_ad15900215fde2bf43d8480bed54c09f6"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#ad15900215fde2bf43d8480bed54c09f6">kTrackThroughSec</a> = 60.0</td></tr>
+<tr class="memdesc:ad15900215fde2bf43d8480bed54c09f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">s of signal: a replay moved forwards by no more than this is tracked through to the new place, which keeps every channel and all it has decoded.  <br /></td></tr>
+<tr class="memitem:af17e51e4f9a78e127ffa0f33cd3e1d6b" id="r_af17e51e4f9a78e127ffa0f33cd3e1d6b"><td class="memItemLeft">constexpr double&#160;</td><td class="memItemRight"><a class="el" href="#af17e51e4f9a78e127ffa0f33cd3e1d6b">kRunUpSec</a> = 36.0</td></tr>
+<tr class="memdesc:af17e51e4f9a78e127ffa0f33cd3e1d6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">s of signal before the new place at which the receiver starts again after a move it can neither track through nor go back over: a whole GPS frame of five subframes and one more subframe, so that a channel arrives with its bit and frame timing, and with its orbit if that was not known yet.  <br /></td></tr>
+<tr class="memitem:a682c19268c9df6598ef9a3ea675f62a0" id="r_a682c19268c9df6598ef9a3ea675f62a0"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a682c19268c9df6598ef9a3ea675f62a0">kAfterMoveMs</a> = 100</td></tr>
+<tr class="memdesc:a682c19268c9df6598ef9a3ea675f62a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">ms: after a move of the replay, the least time between two snapshots that show where it has got to.  <br /></td></tr>
 </table>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
 <a id="ad94f9f39d5bba2faec875df6843a3377" name="ad94f9f39d5bba2faec875df6843a3377"></a>
@@ -147,7 +157,7 @@ Variables</h2></td></tr>
 
 <p>dB-Hz: below this a channel is not really tracking anything </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00029">29</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00034">34</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -173,7 +183,7 @@ Variables</h2></td></tr>
 
 <p>s: a channel below kWeakCn0, or out of phase lock, this long is dropped </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00030">30</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00035">35</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -199,7 +209,142 @@ Variables</h2></td></tr>
 
 <p>s: tracking without data that passes its check is a false lock </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00031">31</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00036">36</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a5a7434f76aba706d3c08ee7f65c36fee" name="a5a7434f76aba706d3c08ee7f65c36fee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a7434f76aba706d3c08ee7f65c36fee">&#9670;&#160;</a></span>kSliceSec</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double gnss::anonymous_namespace{LiveEngine.cpp}::kSliceSec = 0.5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>s of signal: the most one pass of the pipeline loop advances a channel by. </p>
+<p>A channel with far to go (the replay was moved, or processing fell behind) then takes several passes, between which the loop can publish, stop or move again. <a class="el" href="classgnss_1_1_tracking.html" title="Batch tracking and the correlation-shape display. Static functions only.">Tracking</a> runs several times faster than real time, so a pass stays well under a second. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00041">41</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af0ca3e8e1ff82227b389cbd9353ebd7c" name="af0ca3e8e1ff82227b389cbd9353ebd7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0ca3e8e1ff82227b389cbd9353ebd7c">&#9670;&#160;</a></span>kStateEverySec</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double gnss::anonymous_namespace{LiveEngine.cpp}::kStateEverySec = 0.5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>s of signal between the loop states a replayed channel keeps for going back (<a class="el" href="structgnss_1_1_channel_tracker_1_1_state.html" title="Everything step() carries from one code period to the next: the loops between two code periods.">ChannelTracker::State</a>). </p>
+<p>Going back tracks again at most this much per channel. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00044">44</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad15900215fde2bf43d8480bed54c09f6" name="ad15900215fde2bf43d8480bed54c09f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad15900215fde2bf43d8480bed54c09f6">&#9670;&#160;</a></span>kTrackThroughSec</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double gnss::anonymous_namespace{LiveEngine.cpp}::kTrackThroughSec = 60.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>s of signal: a replay moved forwards by no more than this is tracked through to the new place, which keeps every channel and all it has decoded. </p>
+<p>Further than that the receiver starts again near the new place. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00047">47</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af17e51e4f9a78e127ffa0f33cd3e1d6b" name="af17e51e4f9a78e127ffa0f33cd3e1d6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af17e51e4f9a78e127ffa0f33cd3e1d6b">&#9670;&#160;</a></span>kRunUpSec</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double gnss::anonymous_namespace{LiveEngine.cpp}::kRunUpSec = 36.0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>s of signal before the new place at which the receiver starts again after a move it can neither track through nor go back over: a whole GPS frame of five subframes and one more subframe, so that a channel arrives with its bit and frame timing, and with its orbit if that was not known yet. </p>
+<p>It is also the history a channel must still hold before the new place to be taken back to it instead. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00052">52</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a682c19268c9df6598ef9a3ea675f62a0" name="a682c19268c9df6598ef9a3ea675f62a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a682c19268c9df6598ef9a3ea675f62a0">&#9670;&#160;</a></span>kAfterMoveMs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int gnss::anonymous_namespace{LiveEngine.cpp}::kAfterMoveMs = 100</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>ms: after a move of the replay, the least time between two snapshots that show where it has got to. </p>
+<p>Moves can come many times a second while a slider is dragged, and a snapshot copies every channel's history. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00055">55</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>

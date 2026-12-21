@@ -571,6 +571,37 @@ void LiveSolver::update(const std::vector<TrackingChannel>& trk, const std::vect
     statistics(out, s, sign_);
 }
 
+void LiveSolver::moveTo(double sample, double dataFrom, const ReceiverSettings& s, PvtOutput& out)
+{
+    // ---- the solutions from the new place on: that signal comes again (they are in order of rxSample)
+    const auto from = std::lower_bound(out.sols.begin(), out.sols.end(), sample,
+                                       [](const NavSolution& sol, double R) { return sol.rxSample < R; });
+    out.sols.erase(from, out.sols.end());
+    // ---- the next epoch
+    if (haveEpoch_) {
+        const double step = std::max(1, s.navSolPeriodMs) * s.samplingFreq / 1000.0;
+        if (nextR_ > sample) {
+            // Back to the first epoch at or beyond the new place, on the grid the epochs have kept so far
+            nextR_ -= std::floor((nextR_ - sample) / step) * step;
+        } else if (dataFrom > nextR_) {
+            // Nothing was tracked between the next epoch and the new channels: start from them, as at a first fix
+            haveEpoch_ = false;
+        }
+    }
+    // ---- numbering continues after the last solution kept, and the next fix starts from the last valid one
+    nextIndex_ = out.sols.empty() ? 0 : out.sols.back().index + 1;
+    havePrev_ = false;
+    for (auto it = out.sols.rbegin(); it != out.sols.rend() && !havePrev_; ++it) {
+        if (!it->valid) continue;
+        xPrev_ = it->pos;
+        bPrev_ = it->bias;
+        isbPrev_ = it->isb;
+        havePrev_ = true;
+    }
+    // The mean and the scatter are those of the solutions kept; with none left only the count is reset
+    statistics(out, s, sign_);
+}
+
 PvtOutput solve(const std::vector<TrackingChannel>& trk, const std::vector<NavChannel>& nav,
                 const GlobalNavData& gnav, const ReceiverSettings& s,
                 const std::function<void(int percent, const QString& detail)>& progress)

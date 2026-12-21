@@ -33,7 +33,7 @@ var searchData=
   ['dllwn_30',['dllWn',['../structgnss_1_1_tracking_channel.html#a90fea8a3d38a419fe6c186b25872523b',1,'gnss::TrackingChannel']]],
   ['dn_31',['dn',['../structgnss_1_1_iono_utc.html#af55e07af26b78069714e3db88ddb80bc',1,'gnss::IonoUtc::dn'],['../structgnss_1_1_galileo_global.html#aee485d55565a9f9208b857d4776f4137',1,'gnss::GalileoGlobal::dn']]],
   ['done_5f_32',['done_',['../classgui_1_1_raw_signal_page.html#a01c25f11108b9b415fc29a0b223ffa30',1,'gui::RawSignalPage']]],
-  ['doppler_33',['doppler',['../structgnss_1_1_acq_result.html#a18bccdec8481a007634f07c137f04fe2',1,'gnss::AcqResult::doppler'],['../structgnss_1_1_live_channel_status.html#af32b102301ce7ff108512f7b4be6b3ab',1,'gnss::LiveChannelStatus::doppler'],['../structgnss_1_1_sat_observation.html#a30b2e0d0c11ce4b3d7325eb1ce27805d',1,'gnss::SatObservation::doppler']]],
+  ['doppler_33',['doppler',['../structgnss_1_1_acq_result.html#a18bccdec8481a007634f07c137f04fe2',1,'gnss::AcqResult::doppler'],['../structgnss_1_1_live_channel_status.html#af32b102301ce7ff108512f7b4be6b3ab',1,'gnss::LiveChannelStatus::doppler'],['../structgnss_1_1_sat_observation.html#a30b2e0d0c11ce4b3d7325eb1ce27805d',1,'gnss::SatObservation::doppler'],['../structsynth_1_1_sat.html#afa7fbcab367c57d9494d3a7249ba9d5d',1,'synth::Sat::doppler']]],
   ['dopplersign_34',['dopplerSign',['../structgnss_1_1_pvt_output.html#a7ec18a8c18eca73b353cbbfdeca37c03',1,'gnss::PvtOutput::dopplerSign'],['../structgnss_1_1_receiver_settings.html#a6778b698eaae6972f8eff04bab3131b0',1,'gnss::ReceiverSettings::dopplerSign']]],
   ['dopplerslice_35',['dopplerSlice',['../structgnss_1_1_acq_result.html#ad31a534ad515afc7444b26e5c9c4fd4f',1,'gnss::AcqResult']]],
   ['dopsign_5f_36',['dopSign_',['../classgnss_1_1_channel_tracker.html#a951a62f55fe6cab20d6a6deec65db8e1',1,'gnss::ChannelTracker']]],
@@ -45,11 +45,12 @@ var searchData=
   ['drift_42',['drift',['../structgnss_1_1_nav_solution.html#ae1900591ffbe22493719c7a12c4cfa38',1,'gnss::NavSolution']]],
   ['drms2_43',['drms2',['../structgnss_1_1_pvt_output.html#a2aeba559794e04a2010fd5faf325b274',1,'gnss::PvtOutput']]],
   ['dropat_44',['dropAt',['../structanonymous__namespace_02fake__uhd_8cpp_03_1_1_device.html#a15c111f6da5b1b2d682df662369f0af8',1,'anonymous_namespace{fake_uhd.cpp}::Device']]],
-  ['dropsec_45',['dropSec',['../structanonymous__namespace_02fake__uhd_8cpp_03_1_1_device.html#a5f713b49ba6a6b74f769bd16e9980211',1,'anonymous_namespace{fake_uhd.cpp}::Device']]],
-  ['dsp_5ffreq_46',['dsp_freq',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a1f6901b13aec39d4180e08c9ce3d19c7',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneRequest::dsp_freq'],['../structuhd__tune__request__t.html#a4ec2f1725cde3ff303c0a758df21000d',1,'uhd_tune_request_t::dsp_freq']]],
-  ['dsp_5ffreq_5fpolicy_47',['dsp_freq_policy',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a2e5ac9d84482a2858949e138d1e359f4',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneRequest::dsp_freq_policy'],['../structuhd__tune__request__t.html#ac46223505cdfa8ad19fea539045d30d1',1,'uhd_tune_request_t::dsp_freq_policy']]],
-  ['dtls_48',['dtLs',['../structgnss_1_1_galileo_global.html#a11228d4440f74400d98a1a1fa7c1ecd9',1,'gnss::GalileoGlobal']]],
-  ['dtls_49',['dtls',['../structgnss_1_1_iono_utc.html#af08efdd56f4c81884728e17da6a4cf97',1,'gnss::IonoUtc']]],
-  ['dtlsf_50',['dtLsf',['../structgnss_1_1_galileo_global.html#abe49aa12d1f3184d7df8f4bbda9f9cc1',1,'gnss::GalileoGlobal']]],
-  ['dtlsf_51',['dtlsf',['../structgnss_1_1_iono_utc.html#a4f72d84d6508d648e80dcb1b08189041',1,'gnss::IonoUtc']]]
+  ['droppedat_45',['droppedAt',['../structgnss_1_1_live_engine_1_1_channel.html#af9af6219bdac29bcc68b280d86f7537b',1,'gnss::LiveEngine::Channel']]],
+  ['dropsec_46',['dropSec',['../structanonymous__namespace_02fake__uhd_8cpp_03_1_1_device.html#a5f713b49ba6a6b74f769bd16e9980211',1,'anonymous_namespace{fake_uhd.cpp}::Device']]],
+  ['dsp_5ffreq_47',['dsp_freq',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a1f6901b13aec39d4180e08c9ce3d19c7',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneRequest::dsp_freq'],['../structuhd__tune__request__t.html#a4ec2f1725cde3ff303c0a758df21000d',1,'uhd_tune_request_t::dsp_freq']]],
+  ['dsp_5ffreq_5fpolicy_48',['dsp_freq_policy',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a2e5ac9d84482a2858949e138d1e359f4',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneRequest::dsp_freq_policy'],['../structuhd__tune__request__t.html#ac46223505cdfa8ad19fea539045d30d1',1,'uhd_tune_request_t::dsp_freq_policy']]],
+  ['dtls_49',['dtLs',['../structgnss_1_1_galileo_global.html#a11228d4440f74400d98a1a1fa7c1ecd9',1,'gnss::GalileoGlobal']]],
+  ['dtls_50',['dtls',['../structgnss_1_1_iono_utc.html#af08efdd56f4c81884728e17da6a4cf97',1,'gnss::IonoUtc']]],
+  ['dtlsf_51',['dtLsf',['../structgnss_1_1_galileo_global.html#abe49aa12d1f3184d7df8f4bbda9f9cc1',1,'gnss::GalileoGlobal']]],
+  ['dtlsf_52',['dtlsf',['../structgnss_1_1_iono_utc.html#a4f72d84d6508d648e80dcb1b08189041',1,'gnss::IonoUtc']]]
 ];

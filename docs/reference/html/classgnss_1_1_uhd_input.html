@@ -217,7 +217,7 @@ Additional Inherited Members</h2></td></tr>
 <p>UHD is loaded when live mode starts, through its C API: its C++ API cannot be used across compilers, the Windows installer is built with MSVC, and the program must also run on computers without UHD.</p>
 <p><a class="el" href="#a35992c3c9333e814304c5aef360051af" title="Loads UHD, opens and configures the USRP, creates the receive streamer and fills info() with the rate...">open()</a> loads uhd.dll (libuhd elsewhere), resolves the C functions it needs, opens the device and sets the clock source, subdevice, rate, frequency (an LO offset is taken out again by the digital down-converter), gain, antenna and bandwidth, then creates a receive streamer of complex int16 samples (sc16). <a class="el" href="#a5786806e4f33b469229da61940e7be91" title="Issues the continuous stream command and starts the receive thread.">start()</a> issues a continuous stream command and starts the receive thread (<a class="el" href="#a9b7bbcbfb7081dcaeed48d0eaed5512e" title="Receive thread: reads packets into the ring until stop() or a failure, which it reports through fail(...">run()</a>) at time-critical priority. Every sample keeps the index that matches its USRP time stamp: a gap after an overflow is filled with zeros. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00142">142</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00181">181</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2f829ef7ea2ab18036ed9ba03a212b3e" name="a2f829ef7ea2ab18036ed9ba03a212b3e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2f829ef7ea2ab18036ed9ba03a212b3e">&#9670;&#160;</a></span>UhdInput()</h2>
@@ -252,7 +252,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00136">136</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, and <a class="el" href="_live_input_8h_source.html#l00179">cfg_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, and <a class="el" href="_live_input_8h_source.html#l00218">cfg_</a>.</p>
 
 </div>
 </div>
@@ -329,7 +329,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00310">310</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_live_input_8h_source.html#l00185">ring_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, <a class="el" href="_live_input_8h_source.html#l00182">streamer_</a>, <a class="el" href="_live_input_8h_source.html#l00187">thread_</a>, and <a class="el" href="_live_input_8h_source.html#l00181">usrp_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_live_input_8h_source.html#l00224">ring_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, <a class="el" href="_live_input_8h_source.html#l00221">streamer_</a>, <a class="el" href="_live_input_8h_source.html#l00226">thread_</a>, and <a class="el" href="_live_input_8h_source.html#l00220">usrp_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -367,7 +367,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00331">331</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, <a class="el" href="_live_input_8h_source.html#l00186">stop_</a>, <a class="el" href="_live_input_8h_source.html#l00182">streamer_</a>, and <a class="el" href="_live_input_8h_source.html#l00187">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, <a class="el" href="_live_input_8h_source.html#l00225">stop_</a>, <a class="el" href="_live_input_8h_source.html#l00221">streamer_</a>, and <a class="el" href="_live_input_8h_source.html#l00226">thread_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00138">~UhdInput()</a>.</p>
 <div class="dynheader">
@@ -404,7 +404,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00186">186</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_settings_8h_source.html#l00084">gnss::LiveSettings::antenna</a>, <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, <a class="el" href="_settings_8h_source.html#l00098">gnss::LiveSettings::bandwidth</a>, <a class="el" href="_live_input_8h_source.html#l00043">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_settings_8h_source.html#l00094">gnss::LiveSettings::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00179">cfg_</a>, <a class="el" href="_settings_8h_source.html#l00085">gnss::LiveSettings::clockSource</a>, <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00047">gnss::LiveInputInfo::details</a>, <a class="el" href="_settings_8h_source.html#l00082">gnss::LiveSettings::deviceArgs</a>, <a class="el" href="_live_input_8h_source.html#l00044">gnss::LiveInputInfo::gainDb</a>, <a class="el" href="_settings_8h_source.html#l00097">gnss::LiveSettings::gainDb</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00105">gnss::UhdInput::Api::get_last_error</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00126">gnss::UhdInput::Api::get_pp_string</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00119">gnss::UhdInput::Api::get_rx_freq</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00121">gnss::UhdInput::Api::get_rx_gain</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00117">gnss::UhdInput::Api::get_rx_rate</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00111">gnss::UhdInput::Api::get_rx_stream</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00133">gnss::UhdInput::Api::get_version_string</a>, <a class="el" href="_live_input_8h_source.html#l00095">gnss::LiveInput::info_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00115">gnss::UhdInput::Api::issue_stream_cmd</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00102">gnss::UhdInput::Api::lib</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00161">gnss::loadLibrary()</a>, <a class="el" href="_settings_8h_source.html#l00099">gnss::LiveSettings::loOffset</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00112">gnss::UhdInput::Api::max_num_samps</a>, <a class="el" href="_live_input_8h_source.html#l00184">maxSamps_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00130">gnss::UhdInput::Api::md_error_code</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00131">gnss::UhdInput::Api::md_has_time_spec</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00132">gnss::UhdInput::Api::md_time_spec</a>, <a class="el" href="_live_input_8h_source.html#l00183">metadata_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00110">gnss::UhdInput::Api::rx_metadata_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00109">gnss::UhdInput::Api::rx_metadata_make</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00114">gnss::UhdInput::Api::rx_recv</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00108">gnss::UhdInput::Api::rx_streamer_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00107">gnss::UhdInput::Api::rx_streamer_make</a>, <a class="el" href="_live_input_8h_source.html#l00042">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_settings_8h_source.html#l00096">gnss::LiveSettings::sampleRate</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00124">gnss::UhdInput::Api::set_clock_source</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00122">gnss::UhdInput::Api::set_rx_antenna</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00123">gnss::UhdInput::Api::set_rx_bandwidth</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00118">gnss::UhdInput::Api::set_rx_freq</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00120">gnss::UhdInput::Api::set_rx_gain</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00116">gnss::UhdInput::Api::set_rx_rate</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00127">gnss::UhdInput::Api::set_rx_subdev_spec</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00125">gnss::UhdInput::Api::set_time_now</a>, <a class="el" href="_live_input_8h_source.html#l00182">streamer_</a>, <a class="el" href="_settings_8h_source.html#l00083">gnss::LiveSettings::subdev</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00129">gnss::UhdInput::Api::subdev_spec_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00128">gnss::UhdInput::Api::subdev_spec_make</a>, <a class="el" href="_settings_8h_source.html#l00086">gnss::LiveSettings::uhdLibrary</a>, <a class="el" href="_live_input_8h_source.html#l00181">usrp_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00104">gnss::UhdInput::Api::usrp_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00106">gnss::UhdInput::Api::usrp_last_error</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00103">gnss::UhdInput::Api::usrp_make</a>.</p>
+<p class="reference">References <a class="el" href="_settings_8h_source.html#l00084">gnss::LiveSettings::antenna</a>, <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, <a class="el" href="_settings_8h_source.html#l00098">gnss::LiveSettings::bandwidth</a>, <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_settings_8h_source.html#l00094">gnss::LiveSettings::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00218">cfg_</a>, <a class="el" href="_settings_8h_source.html#l00085">gnss::LiveSettings::clockSource</a>, <a class="el" href="_live_input_8h_source.html#l00049">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00050">gnss::LiveInputInfo::details</a>, <a class="el" href="_settings_8h_source.html#l00082">gnss::LiveSettings::deviceArgs</a>, <a class="el" href="_live_input_8h_source.html#l00047">gnss::LiveInputInfo::gainDb</a>, <a class="el" href="_settings_8h_source.html#l00097">gnss::LiveSettings::gainDb</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00105">gnss::UhdInput::Api::get_last_error</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00126">gnss::UhdInput::Api::get_pp_string</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00119">gnss::UhdInput::Api::get_rx_freq</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00121">gnss::UhdInput::Api::get_rx_gain</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00117">gnss::UhdInput::Api::get_rx_rate</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00111">gnss::UhdInput::Api::get_rx_stream</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00133">gnss::UhdInput::Api::get_version_string</a>, <a class="el" href="_live_input_8h_source.html#l00098">gnss::LiveInput::info_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00115">gnss::UhdInput::Api::issue_stream_cmd</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00102">gnss::UhdInput::Api::lib</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00161">gnss::loadLibrary()</a>, <a class="el" href="_settings_8h_source.html#l00099">gnss::LiveSettings::loOffset</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00112">gnss::UhdInput::Api::max_num_samps</a>, <a class="el" href="_live_input_8h_source.html#l00223">maxSamps_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00130">gnss::UhdInput::Api::md_error_code</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00131">gnss::UhdInput::Api::md_has_time_spec</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00132">gnss::UhdInput::Api::md_time_spec</a>, <a class="el" href="_live_input_8h_source.html#l00222">metadata_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00110">gnss::UhdInput::Api::rx_metadata_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00109">gnss::UhdInput::Api::rx_metadata_make</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00114">gnss::UhdInput::Api::rx_recv</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00108">gnss::UhdInput::Api::rx_streamer_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00107">gnss::UhdInput::Api::rx_streamer_make</a>, <a class="el" href="_live_input_8h_source.html#l00045">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_settings_8h_source.html#l00096">gnss::LiveSettings::sampleRate</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00124">gnss::UhdInput::Api::set_clock_source</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00122">gnss::UhdInput::Api::set_rx_antenna</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00123">gnss::UhdInput::Api::set_rx_bandwidth</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00118">gnss::UhdInput::Api::set_rx_freq</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00120">gnss::UhdInput::Api::set_rx_gain</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00116">gnss::UhdInput::Api::set_rx_rate</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00127">gnss::UhdInput::Api::set_rx_subdev_spec</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00125">gnss::UhdInput::Api::set_time_now</a>, <a class="el" href="_live_input_8h_source.html#l00221">streamer_</a>, <a class="el" href="_settings_8h_source.html#l00083">gnss::LiveSettings::subdev</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00129">gnss::UhdInput::Api::subdev_spec_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00128">gnss::UhdInput::Api::subdev_spec_make</a>, <a class="el" href="_settings_8h_source.html#l00086">gnss::LiveSettings::uhdLibrary</a>, <a class="el" href="_live_input_8h_source.html#l00220">usrp_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00104">gnss::UhdInput::Api::usrp_free</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00106">gnss::UhdInput::Api::usrp_last_error</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00103">gnss::UhdInput::Api::usrp_make</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -438,9 +438,9 @@ Here is the call graph for this function:</div>
 
 <p>Gives the ring the receive thread writes into. Call after <a class="el" href="#a35992c3c9333e814304c5aef360051af" title="Loads UHD, opens and configures the USRP, creates the receive streamer and fills info() with the rate...">open()</a> and before <a class="el" href="#a5786806e4f33b469229da61940e7be91" title="Issues the continuous stream command and starts the receive thread.">start()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00166">166</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00205">205</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00185">ring_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00224">ring_</a>.</p>
 
 </div>
 </div>
@@ -471,7 +471,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00354">354</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, <a class="el" href="_live_input_8h_source.html#l00082">gnss::LiveInput::fail()</a>, <a class="el" href="_live_input_8h_source.html#l00095">gnss::LiveInput::info_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_live_input_8h_source.html#l00094">gnss::LiveInput::lost_</a>, <a class="el" href="_live_input_8h_source.html#l00184">maxSamps_</a>, <a class="el" href="_live_input_8h_source.html#l00183">metadata_</a>, <a class="el" href="_live_input_8h_source.html#l00093">gnss::LiveInput::overflows_</a>, <a class="el" href="_live_input_8h_source.html#l00185">ring_</a>, <a class="el" href="_live_input_8h_source.html#l00042">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_live_input_8h_source.html#l00186">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00182">streamer_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, <a class="el" href="_live_input_8h_source.html#l00085">gnss::LiveInput::fail()</a>, <a class="el" href="_live_input_8h_source.html#l00098">gnss::LiveInput::info_</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_live_input_8h_source.html#l00097">gnss::LiveInput::lost_</a>, <a class="el" href="_live_input_8h_source.html#l00223">maxSamps_</a>, <a class="el" href="_live_input_8h_source.html#l00222">metadata_</a>, <a class="el" href="_live_input_8h_source.html#l00096">gnss::LiveInput::overflows_</a>, <a class="el" href="_live_input_8h_source.html#l00224">ring_</a>, <a class="el" href="_live_input_8h_source.html#l00045">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_live_input_8h_source.html#l00225">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00221">streamer_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>.</p>
 <div class="dynheader">
@@ -520,7 +520,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00144">144</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, and <a class="el" href="_live_input_8h_source.html#l00181">usrp_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, and <a class="el" href="_live_input_8h_source.html#l00220">usrp_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>.</p>
 <div class="dynheader">
@@ -558,7 +558,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_uhd_input_8cpp_source.html#l00346">346</a> of file <a class="el" href="_uhd_input_8cpp_source.html">UhdInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00180">api_</a>, <a class="el" href="_live_input_8h_source.html#l00183">metadata_</a>, <a class="el" href="_live_input_8h_source.html#l00182">streamer_</a>, and <a class="el" href="_live_input_8h_source.html#l00181">usrp_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00219">api_</a>, <a class="el" href="_live_input_8h_source.html#l00222">metadata_</a>, <a class="el" href="_live_input_8h_source.html#l00221">streamer_</a>, and <a class="el" href="_live_input_8h_source.html#l00220">usrp_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00138">~UhdInput()</a>.</p>
 <div class="dynheader">
@@ -592,7 +592,7 @@ Here is the caller graph for this function:</div>
 
 <p>the requested settings </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00179">179</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00218">218</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00136">UhdInput()</a>.</p>
 
@@ -620,7 +620,7 @@ Here is the caller graph for this function:</div>
 
 <p>the loaded library and its functions </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00180">180</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00219">219</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00346">closeDevice()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00331">stop()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00136">UhdInput()</a>.</p>
 
@@ -648,7 +648,7 @@ Here is the caller graph for this function:</div>
 
 <p>uhd_usrp_handle once open </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00181">181</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00220">220</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00346">closeDevice()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00144">lastError()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>.</p>
 
@@ -676,7 +676,7 @@ Here is the caller graph for this function:</div>
 
 <p>uhd_rx_streamer_handle </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00182">182</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00221">221</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00346">closeDevice()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00331">stop()</a>.</p>
 
@@ -704,7 +704,7 @@ Here is the caller graph for this function:</div>
 
 <p>uhd_rx_metadata_handle, filled by every receive call </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00183">183</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00222">222</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00346">closeDevice()</a>, <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>.</p>
 
@@ -732,7 +732,7 @@ Here is the caller graph for this function:</div>
 
 <p>samples in one packet (uhd_rx_streamer_max_num_samps) </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00184">184</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00223">223</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00186">open()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>.</p>
 
@@ -760,9 +760,9 @@ Here is the caller graph for this function:</div>
 
 <p>where the samples go </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00185">185</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00224">224</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, <a class="el" href="_live_input_8h_source.html#l00166">setRing()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, <a class="el" href="_live_input_8h_source.html#l00205">setRing()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>.</p>
 
 </div>
 </div>
@@ -788,7 +788,7 @@ Here is the caller graph for this function:</div>
 
 <p>asks the receive thread to end </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00186">186</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00225">225</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00354">run()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00331">stop()</a>.</p>
 
@@ -816,7 +816,7 @@ Here is the caller graph for this function:</div>
 
 <p>the receive thread, from <a class="el" href="#a5786806e4f33b469229da61940e7be91" title="Issues the continuous stream command and starts the receive thread.">start()</a> to <a class="el" href="#ab03fd2561a0932b11daf4fb321660b99" title="Joins the receive thread, then issues the stop stream command.">stop()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00187">187</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00226">226</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_uhd_input_8cpp_source.html#l00310">start()</a>, and <a class="el" href="_uhd_input_8cpp_source.html#l00331">stop()</a>.</p>
 

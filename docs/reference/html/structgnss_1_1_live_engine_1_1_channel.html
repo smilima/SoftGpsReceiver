@@ -140,13 +140,23 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:aef85a3dbfa5d65529b591f03f8f32bbd" id="r_aef85a3dbfa5d65529b591f03f8f32bbd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aef85a3dbfa5d65529b591f03f8f32bbd">outOfBuffer</a> = false</td></tr>
 <tr class="memdesc:aef85a3dbfa5d65529b591f03f8f32bbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">the samples it needs have left the ring: it fell behind  <br /></td></tr>
 <tr class="memitem:a49c7d9656c8a124ba5b7952c2712ed21" id="r_a49c7d9656c8a124ba5b7952c2712ed21"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a49c7d9656c8a124ba5b7952c2712ed21">remove</a> = false</td></tr>
-<tr class="memdesc:a49c7d9656c8a124ba5b7952c2712ed21"><td class="mdescLeft">&#160;</td><td class="mdescRight">drop it at the next <a class="el" href="classgnss_1_1_live_engine.html#a836d3e198632642455800c6bde47ab2f" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a>  <br /></td></tr>
+<tr class="memdesc:a49c7d9656c8a124ba5b7952c2712ed21"><td class="mdescLeft">&#160;</td><td class="mdescRight">drop it at the next <a class="el" href="classgnss_1_1_live_engine.html#a16f7049aa8b9866c74c8f4e49bb4a4db" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a>  <br /></td></tr>
+<tr class="memitem:a30c8b130d84b8bd97dfe726342860506" id="r_a30c8b130d84b8bd97dfe726342860506"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a30c8b130d84b8bd97dfe726342860506">behind</a> = false</td></tr>
+<tr class="memdesc:a30c8b130d84b8bd97dfe726342860506"><td class="mdescLeft">&#160;</td><td class="mdescRight">the last <a class="el" href="classgnss_1_1_live_engine.html#a25f8765630210e3d784038e289bff37a" title="Advances every channel towards &#39;head&#39;, the channels in parallel on pool_, each by half a second of si...">advanceChannels()</a> stopped it short of the newest sample  <br /></td></tr>
+<tr class="memitem:aa58059cb6b2c30d87591077091c6fbde" id="r_aa58059cb6b2c30d87591077091c6fbde"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#aa58059cb6b2c30d87591077091c6fbde">judgedTo</a> = 0</td></tr>
+<tr class="memdesc:aa58059cb6b2c30d87591077091c6fbde"><td class="mdescLeft">&#160;</td><td class="mdescRight">sample it had reached at the last <a class="el" href="classgnss_1_1_live_engine.html#a16f7049aa8b9866c74c8f4e49bb4a4db" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a>, for weakSec  <br /></td></tr>
+<tr class="memitem:a3a90cfce6af563d987b3dd3aa49c1dc0" id="r_a3a90cfce6af563d987b3dd3aa49c1dc0"><td class="memItemLeft">std::vector&lt; <a class="el" href="structgnss_1_1_channel_tracker_1_1_state.html">ChannelTracker::State</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3a90cfce6af563d987b3dd3aa49c1dc0">states</a></td></tr>
+<tr class="memdesc:a3a90cfce6af563d987b3dd3aa49c1dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replay only: the loops at the start and after every kStateEverySec of signal, oldest first, for going back.  <br /></td></tr>
+<tr class="memitem:a8b60c2525b64b8317b807010b1960b2d" id="r_a8b60c2525b64b8317b807010b1960b2d"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#a8b60c2525b64b8317b807010b1960b2d">trimmed</a> = 0</td></tr>
+<tr class="memdesc:a8b60c2525b64b8317b807010b1960b2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">entries trimmed from the front of data since the channel started  <br /></td></tr>
+<tr class="memitem:af9af6219bdac29bcc68b280d86f7537b" id="r_af9af6219bdac29bcc68b280d86f7537b"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#af9af6219bdac29bcc68b280d86f7537b">droppedAt</a> = 0</td></tr>
+<tr class="memdesc:af9af6219bdac29bcc68b280d86f7537b"><td class="mdescLeft">&#160;</td><td class="mdescRight">once dropped (kept in retired_): the sample it had reached  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One tracking channel of the live receiver: a satellite followed from an acquisition result until it is dropped. </p>
-<p>Created by <a class="el" href="classgnss_1_1_live_engine.html#a9e43bc3718866aacd9e28ae1f0be17ba" title="Turns the queued acquisition results into tracking channels, each in the lowest free slot,...">adoptAcquisitions()</a>, stepped by <a class="el" href="classgnss_1_1_live_engine.html#a2cdc40fce11df4171fcf9bd52726ad99" title="Advances every channel up to &#39;head&#39;, the channels in parallel on pool_.">advanceChannels()</a> (one task on pool_ per channel), judged by <a class="el" href="classgnss_1_1_live_engine.html#a836d3e198632642455800c6bde47ab2f" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a> and <a class="el" href="classgnss_1_1_live_engine.html#adba0c7b770712ef6275e77a2250c11e9" title="Builds a snapshot and hands it over: drops lost channels (updateChannels()), decodes the tracking win...">publish()</a>. Used only by the pipeline thread and, during <a class="el" href="classgnss_1_1_live_engine.html#a2cdc40fce11df4171fcf9bd52726ad99" title="Advances every channel up to &#39;head&#39;, the channels in parallel on pool_.">advanceChannels()</a>, by pool_. </p>
+<p>Created by <a class="el" href="classgnss_1_1_live_engine.html#a9e43bc3718866aacd9e28ae1f0be17ba" title="Turns the queued acquisition results into tracking channels, each in the lowest free slot,...">adoptAcquisitions()</a>, stepped by <a class="el" href="classgnss_1_1_live_engine.html#a25f8765630210e3d784038e289bff37a" title="Advances every channel towards &#39;head&#39;, the channels in parallel on pool_, each by half a second of si...">advanceChannels()</a> (one task on pool_ per channel), judged by <a class="el" href="classgnss_1_1_live_engine.html#a16f7049aa8b9866c74c8f4e49bb4a4db" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a> and <a class="el" href="classgnss_1_1_live_engine.html#adba0c7b770712ef6275e77a2250c11e9" title="Builds a snapshot and hands it over: drops lost channels (updateChannels()), decodes the tracking win...">publish()</a>. Used only by the pipeline thread and, during <a class="el" href="classgnss_1_1_live_engine.html#a25f8765630210e3d784038e289bff37a" title="Advances every channel towards &#39;head&#39;, the channels in parallel on pool_, each by half a second of si...">advanceChannels()</a>, by pool_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00038">38</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00062">62</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a5d69da277a3717152fa8a2e3c27d5fbe" name="a5d69da277a3717152fa8a2e3c27d5fbe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5d69da277a3717152fa8a2e3c27d5fbe">&#9670;&#160;</a></span>slot</h2>
@@ -162,7 +172,7 @@ Public Attributes</h2></td></tr>
 
 <p>channel number: the lowest one free when it started </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00040">40</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00064">64</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -180,7 +190,7 @@ Public Attributes</h2></td></tr>
 
 <p>satellite id </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00041">41</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00065">65</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -198,7 +208,7 @@ Public Attributes</h2></td></tr>
 
 <p>sample at which tracking started (search start + code phase) </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00042">42</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00066">66</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -216,7 +226,7 @@ Public Attributes</h2></td></tr>
 
 <p>the tracking history the tracker appends to (rolling window) </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00043">43</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00067">67</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -234,7 +244,7 @@ Public Attributes</h2></td></tr>
 
 <p>the loops; each step() adds one code period </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00044">44</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00068">68</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -252,7 +262,7 @@ Public Attributes</h2></td></tr>
 
 <p>s, how long C/N0 or the phase lock has stayed too low </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00045">45</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00069">69</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -270,7 +280,7 @@ Public Attributes</h2></td></tr>
 
 <p>the samples it needs have left the ring: it fell behind </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00046">46</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00070">70</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>
@@ -286,9 +296,100 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>drop it at the next <a class="el" href="classgnss_1_1_live_engine.html#a836d3e198632642455800c6bde47ab2f" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a> </p>
+<p>drop it at the next <a class="el" href="classgnss_1_1_live_engine.html#a16f7049aa8b9866c74c8f4e49bb4a4db" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00047">47</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00071">71</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a30c8b130d84b8bd97dfe726342860506" name="a30c8b130d84b8bd97dfe726342860506"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30c8b130d84b8bd97dfe726342860506">&#9670;&#160;</a></span>behind</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gnss::LiveEngine::Channel::behind = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>the last <a class="el" href="classgnss_1_1_live_engine.html#a25f8765630210e3d784038e289bff37a" title="Advances every channel towards &#39;head&#39;, the channels in parallel on pool_, each by half a second of si...">advanceChannels()</a> stopped it short of the newest sample </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00072">72</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa58059cb6b2c30d87591077091c6fbde" name="aa58059cb6b2c30d87591077091c6fbde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa58059cb6b2c30d87591077091c6fbde">&#9670;&#160;</a></span>judgedTo</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::LiveEngine::Channel::judgedTo = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>sample it had reached at the last <a class="el" href="classgnss_1_1_live_engine.html#a16f7049aa8b9866c74c8f4e49bb4a4db" title="Drops channels that no longer follow a signal, fell behind the ring or were marked by publish(),...">updateChannels()</a>, for weakSec </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00073">73</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a3a90cfce6af563d987b3dd3aa49c1dc0" name="a3a90cfce6af563d987b3dd3aa49c1dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a90cfce6af563d987b3dd3aa49c1dc0">&#9670;&#160;</a></span>states</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structgnss_1_1_channel_tracker_1_1_state.html">ChannelTracker::State</a>&gt; gnss::LiveEngine::Channel::states</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replay only: the loops at the start and after every kStateEverySec of signal, oldest first, for going back. </p>
+<p>Those from before the history still kept are dropped with it. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00076">76</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8b60c2525b64b8317b807010b1960b2d" name="a8b60c2525b64b8317b807010b1960b2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b60c2525b64b8317b807010b1960b2d">&#9670;&#160;</a></span>trimmed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::LiveEngine::Channel::trimmed = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>entries trimmed from the front of data since the channel started </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00077">77</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af9af6219bdac29bcc68b280d86f7537b" name="af9af6219bdac29bcc68b280d86f7537b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9af6219bdac29bcc68b280d86f7537b">&#9670;&#160;</a></span>droppedAt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::LiveEngine::Channel::droppedAt = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>once dropped (kept in retired_): the sample it had reached </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_engine_8cpp_source.html#l00078">78</a> of file <a class="el" href="_live_engine_8cpp_source.html">LiveEngine.cpp</a>.</p>
 
 </div>
 </div>

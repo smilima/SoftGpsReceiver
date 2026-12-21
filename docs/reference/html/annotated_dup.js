@@ -108,6 +108,9 @@ var annotated_dup =
       [ "anonymous_namespace{GlobeWidget.cpp}", "namespacegui_1_1anonymous__namespace_02_globe_widget_8cpp_03.html", [
         [ "Land", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land.html", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land" ]
       ] ],
+      [ "anonymous_namespace{MainWindow.cpp}", "namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html", [
+        [ "JumpSliderStyle", "classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style.html", "classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style" ]
+      ] ],
       [ "AcquisitionPage", "classgui_1_1_acquisition_page.html", "classgui_1_1_acquisition_page" ],
       [ "BitSyncPage", "classgui_1_1_bit_sync_page.html", "classgui_1_1_bit_sync_page" ],
       [ "CaCodePage", "classgui_1_1_ca_code_page.html", "classgui_1_1_ca_code_page" ],
@@ -130,6 +133,10 @@ var annotated_dup =
       [ "SkyPlotWidget", "classgui_1_1_sky_plot_widget.html", "classgui_1_1_sky_plot_widget" ],
       [ "TrackingPage", "classgui_1_1_tracking_page.html", "classgui_1_1_tracking_page" ]
     ] ],
+    [ "synth", "namespacesynth.html", [
+      [ "Sat", "structsynth_1_1_sat.html", "structsynth_1_1_sat" ]
+    ] ],
+    [ "Seen", "struct_seen.html", "struct_seen" ],
     [ "uhd_stream_args_t", "structuhd__stream__args__t.html", "structuhd__stream__args__t" ],
     [ "uhd_stream_cmd_t", "structuhd__stream__cmd__t.html", "structuhd__stream__cmd__t" ],
     [ "uhd_tune_request_t", "structuhd__tune__request__t.html", "structuhd__tune__request__t" ],

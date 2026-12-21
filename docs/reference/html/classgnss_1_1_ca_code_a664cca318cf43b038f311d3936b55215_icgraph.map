@@ -1,29 +1,41 @@
 <map id="gnss::CaCode::chips" name="gnss::CaCode::chips">
-<area shape="rect" id="Node000001" title="+1/&#45;1 chips: logic 0 &#45;&gt; +1, logic 1 &#45;&gt; &#45;1." alt="" coords="524,179,668,205"/>
-<area shape="rect" id="Node000002" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#aa2efd327085d6a00c5119587df793b93" title="GPS C/A search." alt="" coords="11,29,210,72"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="581,164,565,133,542,97,512,63,475,37,439,23,401,14,361,10,322,9,246,17,182,31,179,26,245,12,322,4,362,4,401,9,440,18,477,32,515,59,546,94,570,131,586,165"/>
-<area shape="rect" id="Node000003" href="$classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b" title="Fills the table of all 32 PRNs: G2 taps and delay, first ten chips in octal against IS&#45;GPS&#45;200 Table ..." alt="" coords="275,137,465,164"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="506,177,447,167,447,162,511,176"/>
-<area shape="rect" id="Node000005" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#a7222265e5b87793af3464e911b185945" title="Fine frequency estimation robust to navigation&#45;bit transitions: the code is wiped off with the acquir..." alt="" coords="264,71,476,113"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="558,171,475,128,446,116,446,111,477,123,563,170"/>
-<area shape="rect" id="Node000006" href="$namespacegnss_1_1anonymous__namespace_02_tracking_8cpp_03.html#a60d01dfd49d89169b249fdd598f99a68" title="Replica table used by the correlators: one value per chip for C/A, two per chip for BOC(1,..." alt="" coords="271,212,469,255"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="506,209,470,218,469,213,511,207"/>
-<area shape="rect" id="Node000007" href="$namespaceanonymous__namespace_02test__tracking_8cpp_03.html#ae5d0f68d7a9640c26a7bceaf6a5831f5" title="Simulates a GPS signal whose carrier jumps, tracks it from a slightly wrong frequency,..." alt="" coords="289,353,451,412"/>
-<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="576,216,533,268,478,319,426,355,424,351,474,315,529,264,572,219"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_ca_code_page.html#a340f962df6cd8141d39c92b295726a4a" title="Redraws the five plots for the PRNs and chip count in the spin boxes." alt="" coords="269,279,470,305"/>
-<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="567,214,525,244,477,269,443,281,442,275,475,264,522,240,562,216"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="151,15,137,10,110,8,86,10,71,15,65,21,67,29,62,29,60,19,68,10,85,5,111,3,138,5,156,13"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_ca_code_page.html#adfe7076293137e47c8e739b1e75f21de" title="Builds the code table the first time, then redraws the plots (the sampled correlation peak and spectr..." alt="" coords="24,171,197,197"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="257,166,198,175,196,170,261,163"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="246,74,211,69,209,64,251,71"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="405,56,393,52,370,49,348,51,335,56,330,62,332,71,327,69,325,61,332,52,347,46,370,44,394,46,410,55"/>
-<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="405,197,393,193,370,191,348,193,335,197,330,203,332,212,327,210,325,202,332,193,347,187,370,185,394,188,410,196"/>
-<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="404,338,392,334,370,332,350,334,337,339,331,345,330,355,326,351,326,343,334,334,349,329,370,327,393,329,409,339"/>
-<area shape="rect" id="Node000008" href="$test__tracking_8cpp.html#ab4ca92f01331b5da8f217d4d954473db" title="Runs the tracking and file&#45;name tests (see the file header)." alt="" coords="45,369,176,396"/>
-<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="271,383,177,385,177,380,276,382"/>
-<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="154,355,140,350,110,348,83,350,68,355,65,360,72,369,67,369,59,361,65,351,82,345,111,343,142,345,159,354"/>
-<area shape="poly" id="edge17_Node000009_Node000004" title=" " alt="" coords="283,274,263,269,136,200,137,195,265,264,288,274"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_ca_code_page.html#a6c76d945d2e8514fe0ee9050d63c22e4" title="Builds the form, sets the table columns and connects the table and the spin boxes." alt="" coords="5,279,216,305"/>
-<area shape="poly" id="edge15_Node000009_Node000010" title=" " alt="" coords="251,293,217,295,216,289,256,291"/>
-<area shape="poly" id="edge16_Node000010_Node000010" title=" " alt="" coords="154,265,140,260,110,257,83,259,68,264,65,269,72,278,67,279,59,270,65,260,82,254,111,252,142,255,159,263"/>
+<area shape="rect" id="Node000001" title="+1/&#45;1 chips: logic 0 &#45;&gt; +1, logic 1 &#45;&gt; &#45;1." alt="" coords="674,229,819,256"/>
+<area shape="rect" id="Node000002" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#aa2efd327085d6a00c5119587df793b93" title="GPS C/A search." alt="" coords="162,69,360,112"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="723,217,681,175,655,154,625,137,559,114,490,99,422,92,361,89,359,84,422,86,491,94,561,108,627,132,658,150,685,171,728,217"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b" title="Fills the table of all 32 PRNs: G2 taps and delay, first ten chips in octal against IS&#45;GPS&#45;200 Table ..." alt="" coords="425,147,615,173"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="704,222,625,188,589,177,588,171,627,183,710,221"/>
+<area shape="rect" id="Node000005" href="$namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#a7222265e5b87793af3464e911b185945" title="Fine frequency estimation robust to navigation&#45;bit transitions: the code is wiped off with the acquir..." alt="" coords="414,29,626,72"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="728,215,686,155,658,122,625,93,595,75,595,70,628,88,661,118,690,152,733,216"/>
+<area shape="rect" id="Node000006" href="$namespacegnss_1_1anonymous__namespace_02_tracking_8cpp_03.html#a60d01dfd49d89169b249fdd598f99a68" title="Replica table used by the correlators: one value per chip for C/A, two per chip for BOC(1,..." alt="" coords="421,221,619,264"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="656,243,621,245,619,240,661,242"/>
+<area shape="rect" id="Node000007" href="$namespaceanonymous__namespace_02test__tracking_8cpp_03.html#ae5d0f68d7a9640c26a7bceaf6a5831f5" title="Simulates a GPS signal whose carrier jumps, tracks it from a slightly wrong frequency,..." alt="" coords="439,363,601,421"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="717,264,628,329,572,364,570,360,625,324,712,266"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_ca_code_page.html#a340f962df6cd8141d39c92b295726a4a" title="Redraws the five plots for the PRNs and chip count in the spin boxes." alt="" coords="420,288,621,315"/>
+<area shape="poly" id="edge14_Node000001_Node000009" title=" " alt="" coords="680,262,627,279,582,290,580,285,626,273,685,260"/>
+<area shape="rect" id="Node000011" href="$namespacesynth.html#af635106aff46ff839b6f807919ce6b68" title="Writes a made&#45;up GPS recording: complex int8 samples at kFs with zero IF, the satellites over white n..." alt="" coords="464,469,577,496"/>
+<area shape="poly" id="edge18_Node000001_Node000011" title=" " alt="" coords="736,269,696,351,665,395,628,435,598,456,565,471,564,466,595,452,625,431,661,392,691,348,732,272"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="292,55,281,50,261,48,242,50,230,55,225,61,227,69,222,68,220,59,227,50,240,45,261,43,283,45,297,53"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_ca_code_page.html#adfe7076293137e47c8e739b1e75f21de" title="Builds the code table the first time, then redraws the plots (the sampled correlation peak and spectr..." alt="" coords="175,165,347,192"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="407,169,349,175,347,170,412,167"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="397,71,362,78,359,73,401,68"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="555,14,543,10,520,8,499,10,486,15,481,21,482,29,477,28,475,19,483,10,498,5,520,3,544,5,560,13"/>
+<area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="555,206,543,202,520,200,499,202,486,207,481,213,482,222,477,220,475,211,483,202,498,197,520,195,544,197,561,205"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="554,348,542,344,520,341,500,343,488,348,481,354,480,364,476,361,476,352,485,344,499,338,520,336,544,339,560,348"/>
+<area shape="rect" id="Node000008" href="$test__tracking_8cpp.html#ab4ca92f01331b5da8f217d4d954473db" title="Runs the tracking and file&#45;name tests (see the file header)." alt="" coords="195,379,326,405"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="421,393,328,395,327,389,426,391"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="294,364,284,360,261,357,239,359,228,364,225,369,231,379,226,378,220,370,224,360,238,354,261,352,285,355,300,363"/>
+<area shape="poly" id="edge17_Node000009_Node000004" title=" " alt="" coords="430,283,413,278,373,259,336,236,279,195,279,190,339,231,376,254,415,274,436,283"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_ca_code_page.html#a6c76d945d2e8514fe0ee9050d63c22e4" title="Builds the form, sets the table columns and connects the table and the spin boxes." alt="" coords="156,288,366,315"/>
+<area shape="poly" id="edge15_Node000009_Node000010" title=" " alt="" coords="401,302,367,304,366,299,406,300"/>
+<area shape="poly" id="edge16_Node000010_Node000010" title=" " alt="" coords="294,273,284,269,261,267,239,269,228,273,225,279,231,288,226,288,220,279,224,270,238,263,261,261,285,264,300,272"/>
+<area shape="poly" id="edge25_Node000011_Node000011" title=" " alt="" coords="558,454,546,450,520,448,496,450,483,455,480,460,487,470,482,468,475,461,480,451,495,445,520,443,547,445,563,454"/>
+<area shape="rect" id="Node000012" href="$test__replay_8cpp.html#a0b0e89b4038469ab71e063fce5559ad9" title="Writes the recording and runs the tests (see the file header)." alt="" coords="201,461,321,488"/>
+<area shape="poly" id="edge19_Node000011_Node000012" title=" " alt="" coords="445,481,321,479,321,474,450,480"/>
+<area shape="rect" id="Node000013" href="$test__gui_8cpp.html#aacf75be847bdd3bda19d835b8692dfcb" title="Tests the player of a replayed recording: the live panel&#39;s Play, Pause, Stop and position." alt="" coords="221,536,301,563"/>
+<area shape="poly" id="edge21_Node000011_Node000013" title=" " alt="" coords="453,500,302,542,301,536,448,501"/>
+<area shape="poly" id="edge20_Node000012_Node000012" title=" " alt="" coords="294,446,284,442,261,440,239,442,228,447,225,452,231,461,226,460,220,453,224,443,238,437,261,435,285,437,300,446"/>
+<area shape="poly" id="edge24_Node000013_Node000013" title=" " alt="" coords="294,520,284,517,261,515,239,517,228,521,225,527,231,537,226,535,220,527,224,518,238,511,261,509,285,512,300,521"/>
+<area shape="rect" id="Node000014" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="5,536,108,563"/>
+<area shape="poly" id="edge22_Node000013_Node000014" title=" " alt="" coords="203,551,108,552,108,547,207,548"/>
+<area shape="poly" id="edge23_Node000014_Node000014" title=" " alt="" coords="90,521,79,517,56,515,35,517,24,521,21,527,27,535,21,536,16,527,20,518,34,511,57,509,81,512,95,520"/>
 </map>

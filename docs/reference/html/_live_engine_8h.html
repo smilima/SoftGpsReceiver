@@ -174,7 +174,8 @@ Namespaces</h2></td></tr>
 <li>pipeline (pipeline(), high priority): turns queued acquisitions into channels, advances every channel to the newest sample on the engine's own thread pool, and once per update period decodes the rolling window, extends the position solution and publishes a snapshot.</li>
 <li>recorder (recorderLoop(), only when recording): copies the ring to a file.</li>
 </ul>
-<p>Snapshot hand-off: publish() builds a LiveSnapshot that shares nothing with the running engine, moves it into latest_ under snapMutex_ and emits snapshotReady(); takeSnapshot() moves it out under the same mutex. The pipeline and acquisition threads exchange search requests and results under acqMutex_. While a run lasts, the thread that called start() keeps one processor to itself (CoreReservation), so the window stays responsive. </p>
+<p>Snapshot hand-off: publish() builds a LiveSnapshot that shares nothing with the running engine, moves it into latest_ under snapMutex_ and emits snapshotReady(); takeSnapshot() moves it out under the same mutex. The pipeline and acquisition threads exchange search requests and results under acqMutex_. While a run lasts, the thread that called start() keeps one processor to itself (CoreReservation), so the window stays responsive.</p>
+<p>A replayed recording can also be paused and moved to another place while it runs (setPaused(), seek()), which a radio cannot. The pipeline thread carries both out between two passes of its loop, so that the channels, the searches and the position solution go to the new place together with the replay: see seek(). </p>
 
 <p class="definition">Definition in file <a class="el" href="_live_engine_8h_source.html">LiveEngine.h</a>.</p>
 </div></div><!-- contents -->

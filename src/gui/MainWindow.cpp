@@ -7,7 +7,8 @@
 /// - batch run: startRun() -> worker thread (Receiver::run...) -> onProgress() and onStageCompleted() as it goes ->
 ///   onRunFinished();
 /// - live run: startLive() -> onLiveSnapshot() at every update -> stopLive() or the end of the stream ->
-///   onLiveFinished() -> leaveLive().
+///   onLiveFinished() -> leaveLive(). A replayed recording can be paused and moved meanwhile: setReplayPaused(),
+///   onPositionChosen(), showReplayStatus().
 ///
 /// captureScreenshots() drives either from the command line (--screenshots). See MainWindow.h for the threading rules.
 
@@ -47,6 +48,7 @@
 #include <QMessageBox>
 #include <QProcess>
 #include <QProgressBar>
+#include <QProxyStyle>
 #include <QScreen>
 #include <QScrollArea>
 #include <QSettings>
@@ -54,6 +56,9 @@
 #include <QThread>
 #include <QTimer>
 #include <QUrl>
+
+#include <algorithm>
+#include <cmath>
 
 using namespace gnss;
 
@@ -72,6 +77,36 @@ QString formatDuration(double sec)
     const QString ms = QStringLiteral("%1:%2").arg(t / 60 % 60).arg(t % 60, 2, 10, QLatin1Char('0'));
     return t >= 3600 ? QStringLiteral("%1:%2").arg(t / 3600).arg(ms.rightJustified(5, QLatin1Char('0'))) : ms;
 }
+
+/// Formats a position in a recording to a tenth of a second: 12.34 -> "12.3 s", or with minutes for a recording of a
+/// minute or more, 75.42 -> "1:15.4".
+/// @param sec Position in seconds; negative values show as 0.
+/// @param minutes True to write minutes and seconds, as the length of the recording asks for.
+/// @return The text.
+QString formatPosition(double sec, bool minutes)
+{
+    const int tenths = std::max(0, int(std::lround(sec * 10.0)));
+    if (!minutes) return QStringLiteral("%1.%2 s").arg(tenths / 10).arg(tenths % 10);
+    return QStringLiteral("%1:%2.%3").arg(tenths / 600).arg(tenths / 10 % 60, 2, 10, QLatin1Char('0')).arg(tenths % 10);
+}
+
+/// Style of the position slider: a click on its groove takes the handle there, as on a player's time bar, where the
+/// platform styles would only move it a page towards the click.
+class JumpSliderStyle : public QProxyStyle
+{
+public:
+    /// Answers the style hint that decides which mouse buttons set a slider to the place clicked; everything else is
+    /// left to the application's style.
+    /// @param hint The hint asked for.
+    /// @param option, widget, returnData As QStyle::styleHint().
+    /// @return The left and middle buttons for SH_Slider_AbsoluteSetButtons, else the base style's answer.
+    int styleHint(StyleHint hint, const QStyleOption* option = nullptr, const QWidget* widget = nullptr,
+                  QStyleHintReturn* returnData = nullptr) const override
+    {
+        if (hint == SH_Slider_AbsoluteSetButtons) return Qt::LeftButton | Qt::MiddleButton;
+        return QProxyStyle::styleHint(hint, option, widget, returnData);
+    }
+};
 
 } // namespace
 
@@ -121,6 +156,16 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->actionStartLive->setIcon(st->standardIcon(QStyle::SP_DriveNetIcon));
     ui->actionStop->setIcon(st->standardIcon(QStyle::SP_MediaStop));
     ui->actionAbout->setIcon(st->standardIcon(QStyle::SP_MessageBoxInformation));
+    // The player's controls on the live panel (its Stop gets its icon with its name, in updatePageAccess()). The step
+    // buttons show only their icon; their text is for screen readers
+    ui->playButton->setIcon(st->standardIcon(QStyle::SP_MediaPlay));
+    ui->pauseButton->setIcon(st->standardIcon(QStyle::SP_MediaPause));
+    ui->stepBackButton->setIcon(st->standardIcon(QStyle::SP_MediaSeekBackward));
+    ui->stepForwardButton->setIcon(st->standardIcon(QStyle::SP_MediaSeekForward));
+    // A click on the slider's groove goes to that place. The style belongs to the slider, which does not own it itself.
+    auto* jump = new JumpSliderStyle;
+    jump->setParent(ui->positionSlider);
+    ui->positionSlider->setStyle(jump);
     // View menu: show or hide the processing log and the toolbar
     ui->menuView->addAction(ui->logDock->toggleViewAction());
     ui->menuView->addAction(ui->toolBar->toggleViewAction());
@@ -195,10 +240,22 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
         rx_.cancel();
         onLog(tr("Stop requested"));
     });
-    // ---- The Live page's buttons and the Freeze Pages panel above the tabs (Freeze Pages, Stop Live, Refresh every)
+    // ---- The Live page's buttons and the live panel above the tabs (Freeze Pages or the player's controls, Stop,
+    // Refresh every)
     connect(ui->livePage, &LivePage::startRequested, this, &MainWindow::startLive);
     connect(ui->livePage, &LivePage::stopRequested, this, &MainWindow::stopLive);
     connect(ui->stopLiveButton, &QPushButton::clicked, this, &MainWindow::stopLive);
+    // The player of a replayed recording: Play and Pause, and the position, which the slider holds in ms. The step
+    // buttons move the slider by its single step (1 s), so they go through valueChanged like every other move.
+    connect(ui->playButton, &QPushButton::clicked, this, [this] { setReplayPaused(false); });
+    connect(ui->pauseButton, &QPushButton::clicked, this, [this] { setReplayPaused(true); });
+    connect(ui->positionSlider, &QSlider::valueChanged, this, &MainWindow::onPositionChosen);
+    connect(ui->stepBackButton, &QToolButton::clicked, this, [this] {
+        ui->positionSlider->setValue(ui->positionSlider->value() - ui->positionSlider->singleStep());
+    });
+    connect(ui->stepForwardButton, &QToolButton::clicked, this, [this] {
+        ui->positionSlider->setValue(ui->positionSlider->value() + ui->positionSlider->singleStep());
+    });
     // Refresh every (ms) takes effect at once: the engine reads the period at each pass of its pipeline loop
     connect(ui->refreshSpin, &QSpinBox::valueChanged, this, [this](int ms) {
         rx_.settings.live.updateMs = ms;      // saved with the other settings when the window closes
@@ -509,8 +566,9 @@ void MainWindow::startLive()
     setReadableStage(Receiver::StageNone);
     ui->livePage->clearContents();
     // The engine switches rx_.source to the live stream (or to paced reading of the recording) and reads it from its
-    // own threads until stopped
+    // own threads until stopped. A replay waits at the end of its recording, to be moved back or stopped from here.
     QString err;
+    live_.setHoldAtEnd(true);
     if (!live_.start(rx_.settings, &rx_.source, &err)) {
         ui->livePage->setMessage(tr("Could not start"));
         onLog(err);
@@ -524,6 +582,22 @@ void MainWindow::startLive()
     // Live mode: pages read-only (updateActions() -> updatePageAccess()), plots keep a view the user zoomed to
     setLiveMode(true);
     PlotWidget::setKeepUserView(true);
+    // A replay gets the player's controls: the slider spans the recording in ms and starts at its beginning. Blocked,
+    // as setting it up is no move of the replay.
+    replayMode_ = live_.isReplay();
+    lastSeek_ = 0;
+    replayLagSec_ = 0;
+    if (replayMode_) {
+        const QSignalBlocker block(ui->positionSlider);
+        ui->positionSlider->setRange(0, int(std::min(live_.replayLength() * 1000.0, 2.0e9)));
+        ui->positionSlider->setValue(0);
+        // Room for the longest text the label shows for this recording, so that the slider beside it keeps its
+        // length when the label says how far the receiver has to go (at most a minute, see LiveEngine::seek())
+        const QString length = formatPosition(live_.replayLength(), live_.replayLength() >= 60.0);
+        ui->positionLabel->setMinimumWidth(ui->positionLabel->fontMetrics().horizontalAdvance(
+            tr("%1 of %2").arg(length, length) + tr(" - tracking up to it, %1 to go").arg(formatPosition(60.0, false))));
+        showPosition();
+    }
     // Refresh every shows the period from the settings; blocked so that this does not echo back to the engine
     {
         const QSignalBlocker block(ui->refreshSpin);
@@ -557,9 +631,11 @@ void MainWindow::onLiveSnapshot()
     LiveSnapshot snap;
     if (!live_.takeSnapshot(snap)) return;
     const LiveStatus status = snap.status;
-    const bool frozen = ui->freezeButton->isChecked() && status.running;   // the last snapshot of a run is always shown
+    // The last snapshot of a run is always shown, and a replay is paused instead of frozen
+    const bool frozen = ui->freezeButton->isChecked() && status.running && !status.replay;
     // The Live page's state line and signal history follow the stream even while frozen
     ui->livePage->setStatus(status, snap.channels, frozen);
+    if (status.replay && replayMode_) showReplayStatus(status);
     if (frozen) {
         // A snapshot carries acquisition results only when they changed: keep the newest for when the pages follow
         // again, and drop the rest
@@ -613,9 +689,60 @@ void MainWindow::onLiveFinished(const QString& reason)
     stageLabel_->setText(tr("Live stopped: %1").arg(reason));
 }
 
+void MainWindow::setReplayPaused(bool paused)
+{
+    if (!liveMode() || !replayMode_) return;
+    // The engine's log says where: it pauses a moment after the last position shown here
+    live_.setPaused(paused);
+    // Play and Pause change places, and the pages become usable or read-only
+    updatePageAccess();
+}
+
+void MainWindow::onPositionChosen(int ms)
+{
+    if (!liveMode() || !replayMode_) return;
+    // The engine makes only the newest move asked for, so every step of a drag can go to it as it comes
+    lastSeek_ = live_.seek(ms / 1000.0);
+    showPosition();
+}
+
+void MainWindow::showReplayStatus(const LiveStatus& status)
+{
+    // The slider follows the replay; blocked, so that this is not taken for a move
+    if (!ui->positionSlider->isSliderDown() && status.seeksDone == lastSeek_) {
+        const QSignalBlocker block(ui->positionSlider);
+        ui->positionSlider->setValue(int(std::min(std::round(status.streamSec * 1000.0), 2.0e9)));
+    }
+    // How far the receiver still has to track to the place it was moved to. A snapshot from before the last move
+    // asked for says nothing about that, and lag at other times is a channel just started, not a move.
+    replayLagSec_ = status.arriving && status.seeksDone == lastSeek_ ? status.lagMs / 1000.0 : 0.0;
+    showPosition();
+    // At the end of the recording the engine pauses by itself: the buttons and the pages follow
+    if (ui->playButton->isEnabled() != live_.isPaused()) updatePageAccess();
+}
+
+void MainWindow::showPosition()
+{
+    const double total = ui->positionSlider->maximum() / 1000.0;
+    const bool minutes = total >= 60.0;
+    QString text = tr("%1 of %2").arg(formatPosition(ui->positionSlider->value() / 1000.0, minutes),
+                                      formatPosition(total, minutes));
+    // After a move further than the channels track in a moment, they are on their way to the new place
+    if (replayLagSec_ >= 0.2) text += tr(" - tracking up to it, %1 to go").arg(formatPosition(replayLagSec_, false));
+    ui->positionLabel->setText(text);
+}
+
 void MainWindow::leaveLive()
 {
     setLiveMode(false);
+    // The player goes back to how a new window has it: no recording to span, nothing to say
+    replayMode_ = false;
+    {
+        const QSignalBlocker block(ui->positionSlider);
+        ui->positionSlider->setRange(0, 0);
+    }
+    ui->positionLabel->clear();
+    ui->positionLabel->setMinimumWidth(0);
     PlotWidget::setKeepUserView(false);
     ui->livePage->setRunning(false);
     // Unchecking emits toggled -> updatePageAccess(): with live mode off it hides the panel and enables the pages
@@ -668,15 +795,30 @@ void MainWindow::updateActions()
 // button above the tabs, there only during a live run, freezes them and gives their controls back (green: following
 // the receiver, red: frozen); Stop Live beside it ends the run and Refresh every sets how often the pages and the
 // position update. The tabs themselves and the Live tab's Start and Stop stay usable throughout.
+// A replayed recording has no Freeze Pages: it can be paused instead, which stops the recording itself, so nothing
+// is missed while the pages are used. Its panel is a player: Play, Pause, Stop, and the position with its slider.
 void MainWindow::updatePageAccess()
 {
     const bool live = liveMode();
-    const bool frozen = ui->freezeButton->isChecked();
+    const bool replay = live && replayMode_;
+    const bool paused = replay && live_.isPaused();
+    const bool frozen = !replay && ui->freezeButton->isChecked();
     ui->freezePanel->setVisible(live);
+    ui->freezeButton->setVisible(!replay);
+    for (QWidget* w : {static_cast<QWidget*>(ui->playButton), static_cast<QWidget*>(ui->pauseButton),
+                       static_cast<QWidget*>(ui->stepBackButton), static_cast<QWidget*>(ui->positionSlider),
+                       static_cast<QWidget*>(ui->stepForwardButton), static_cast<QWidget*>(ui->positionLabel)})
+        w->setVisible(replay);
+    // Of Play and Pause, the one that would change nothing is off
+    ui->playButton->setEnabled(paused);
+    ui->pauseButton->setEnabled(replay && !paused);
+    // Stop is one of the player's three buttons, with an icon like them; beside Freeze Pages it is Stop Live, as before
+    ui->stopLiveButton->setText(replay ? tr("Stop") : tr("Stop Live"));
+    ui->stopLiveButton->setIcon(replay ? style()->standardIcon(QStyle::SP_MediaStop) : QIcon());
     // The button's style sheet in MainWindow.ui colours it green, and red while checked (frozen)
     ui->freezeButton->setText(frozen ? tr("Pages Freezed") : tr("Freeze Pages"));
     // Pages sit in scroll areas that stay enabled, so a read-only page can still be scrolled
-    for (PageBase* p : pages_) p->setInteractive(!live || frozen);
+    for (PageBase* p : pages_) p->setInteractive(!live || frozen || paused);
 }
 
 void MainWindow::onLog(const QString& text)

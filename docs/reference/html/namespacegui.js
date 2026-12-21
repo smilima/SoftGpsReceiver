@@ -6,9 +6,7 @@ var namespacegui =
       [ "stateColor", "namespacegui_1_1anonymous__namespace_02_live_page_8cpp_03.html#a267227354c31a0064e5b2ed7d71b5616", null ],
       [ "kMaxHistory", "namespacegui_1_1anonymous__namespace_02_live_page_8cpp_03.html#a4141fb7ff98affe1b83bdd7e494ffe54", null ]
     ] ],
-    [ "anonymous_namespace{MainWindow.cpp}", "namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html", [
-      [ "formatDuration", "namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html#afce34846bdc5664ddacc880cc848770e", null ]
-    ] ],
+    [ "anonymous_namespace{MainWindow.cpp}", "namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html", "namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03" ],
     [ "anonymous_namespace{NavMessagePage.cpp}", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html", [
       [ "bin", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a712568af07cf128ac3cf73f697c09832", null ],
       [ "contentOf", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#ac30ae95e1d0d4d422923aa991a64f0da", null ],

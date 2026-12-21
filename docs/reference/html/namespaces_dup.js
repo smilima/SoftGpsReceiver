@@ -49,5 +49,6 @@ var namespaces_dup =
     ] ],
     [ "anonymous_namespace{test_tracking.cpp}", "namespaceanonymous__namespace_02test__tracking_8cpp_03.html", "namespaceanonymous__namespace_02test__tracking_8cpp_03" ],
     [ "gnss", "namespacegnss.html", "namespacegnss" ],
-    [ "gui", "namespacegui.html", "namespacegui" ]
+    [ "gui", "namespacegui.html", "namespacegui" ],
+    [ "synth", "namespacesynth.html", "namespacesynth" ]
 ];

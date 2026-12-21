@@ -1,13 +1,22 @@
 var searchData=
 [
-  ['tablecolumns_0',['TableColumns',['../structgui_1_1_page_base_1_1_table_columns.html',1,'gui::PageBase']]],
-  ['tcpinput_1',['TcpInput',['../classgnss_1_1_tcp_input.html',1,'gnss']]],
-  ['text_2',['Text',['../structgui_1_1_plot_widget_1_1_text.html',1,'gui::PlotWidget']]],
-  ['track_3',['Track',['../structgui_1_1_sky_plot_widget_1_1_track.html',1,'gui::SkyPlotWidget']]],
-  ['tracking_4',['Tracking',['../classgnss_1_1_tracking.html',1,'gnss']]],
-  ['trackingchannel_5',['TrackingChannel',['../structgnss_1_1_tracking_channel.html',1,'gnss']]],
-  ['trackingpage_6',['TrackingPage',['../classgui_1_1_tracking_page.html',1,'gui']]],
-  ['transfer_7',['Transfer',['../structgnss_1_1anonymous__namespace_02_hack_rf_input_8cpp_03_1_1_transfer.html',1,'gnss::anonymous_namespace{HackRfInput.cpp}']]],
-  ['tunerequest_8',['TuneRequest',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html',1,'gnss::anonymous_namespace{UhdInput.cpp}']]],
-  ['tuneresult_9',['TuneResult',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html',1,'gnss::anonymous_namespace{UhdInput.cpp}']]]
+  ['sat_0',['Sat',['../structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html',1,'anonymous_namespace{gen_glonass.cpp}::Sat'],['../structgui_1_1_globe_widget_1_1_sat.html',1,'gui::GlobeWidget::Sat'],['../structgui_1_1_sky_plot_widget_1_1_sat.html',1,'gui::SkyPlotWidget::Sat'],['../structsynth_1_1_sat.html',1,'synth::Sat']]],
+  ['satellite_1',['Satellite',['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html',1,'anonymous_namespace{add_galileo.cpp}']]],
+  ['satellitespage_2',['SatellitesPage',['../classgui_1_1_satellites_page.html',1,'gui']]],
+  ['satobservation_3',['SatObservation',['../structgnss_1_1_sat_observation.html',1,'gnss']]],
+  ['satstate_4',['SatState',['../structgnss_1_1_sat_state.html',1,'gnss']]],
+  ['scene_5',['Scene',['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene.html',1,'anonymous_namespace{add_galileo.cpp}']]],
+  ['seen_6',['Seen',['../struct_seen.html',1,'']]],
+  ['series_7',['Series',['../structgui_1_1_plot_widget_1_1_series.html',1,'gui::PlotWidget']]],
+  ['settingsdialog_8',['SettingsDialog',['../classgui_1_1_settings_dialog.html',1,'gui']]],
+  ['signalsource_9',['SignalSource',['../classgnss_1_1_signal_source.html',1,'gnss']]],
+  ['skyplotwidget_10',['SkyPlotWidget',['../classgui_1_1_sky_plot_widget.html',1,'gui']]],
+  ['sminput_11',['SmInput',['../classgnss_1_1_sm_input.html',1,'gnss']]],
+  ['sortitem_12',['SortItem',['../classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html',1,'gui::anonymous_namespace{DataTable.cpp}']]],
+  ['span_13',['Span',['../structgui_1_1_plot_widget_1_1_span.html',1,'gui::PlotWidget']]],
+  ['spectrogram_14',['Spectrogram',['../structgnss_1_1_spectrogram.html',1,'gnss']]],
+  ['state_15',['State',['../structgnss_1_1_channel_tracker_1_1_state.html',1,'gnss::ChannelTracker']]],
+  ['streamargs_16',['StreamArgs',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_args.html',1,'gnss::anonymous_namespace{UhdInput.cpp}']]],
+  ['streamcmd_17',['StreamCmd',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html',1,'gnss::anonymous_namespace{UhdInput.cpp}']]],
+  ['subframe_18',['Subframe',['../structgnss_1_1_subframe.html',1,'gnss']]]
 ];

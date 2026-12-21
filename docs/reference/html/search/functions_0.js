@@ -17,7 +17,7 @@ var searchData=
   ['addtext_14',['addText',['../classgui_1_1_plot_widget.html#a662a2a1b6c20780effd2cf150a191196',1,'gui::PlotWidget']]],
   ['addvline_15',['addVLine',['../classgui_1_1_plot_widget.html#a3666d62dcecab9948705533c9c80d667',1,'gui::PlotWidget']]],
   ['adoptacquisitions_16',['adoptAcquisitions',['../classgnss_1_1_live_engine.html#a9e43bc3718866aacd9e28ae1f0be17ba',1,'gnss::LiveEngine']]],
-  ['advancechannels_17',['advanceChannels',['../classgnss_1_1_live_engine.html#a2cdc40fce11df4171fcf9bd52726ad99',1,'gnss::LiveEngine']]],
+  ['advancechannels_17',['advanceChannels',['../classgnss_1_1_live_engine.html#a25f8765630210e3d784038e289bff37a',1,'gnss::LiveEngine']]],
   ['allparityok_18',['allParityOk',['../structgnss_1_1_subframe.html#a825fa153cc09c08cce8b1c6d0e69b63a',1,'gnss::Subframe']]],
   ['almanacpage_19',['almanacPage',['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#a80e7c0933237acd67c8e54f43d53667f',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}']]],
   ['almanacposition_20',['almanacPosition',['../namespacegnss_1_1orbit.html#add60e5b032fc6cf2df1b57ab356cabeb',1,'gnss::orbit']]],
@@ -26,10 +26,11 @@ var searchData=
   ['applyaspect_23',['applyAspect',['../classgui_1_1_plot_widget.html#a7ce11951be97a43ce181cc92419286c4',1,'gui::PlotWidget']]],
   ['applylivesnapshot_24',['applyLiveSnapshot',['../classgnss_1_1_receiver.html#aef82b3f889fbf857b9329e898d16460f',1,'gnss::Receiver']]],
   ['applysettings_25',['applySettings',['../classgui_1_1_main_window.html#a726aa46c2031b30497584ec7ac87d83e',1,'gui::MainWindow']]],
-  ['aspectlocked_26',['aspectLocked',['../classgui_1_1_plot_widget.html#a5e53a6143dced0e5840fef2f167055e7',1,'gui::PlotWidget']]],
-  ['assembleephemeris_27',['assembleEphemeris',['../namespacegnss_1_1inav_1_1anonymous__namespace_02_galileo_nav_8cpp_03.html#ab9266645ecd1c9aec84543cf86cbec8b',1,'gnss::inav::anonymous_namespace{GalileoNav.cpp}::assembleEphemeris()'],['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#ac820305ea9bd8fef79fbe4f0c1aba1f0',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}::assembleEphemeris()']]],
-  ['attachring_28',['attachRing',['../classgnss_1_1_signal_source.html#a041663dfbbb30b22c9c2fd93a8d70827',1,'gnss::SignalSource']]],
-  ['autoscale_29',['autoScale',['../classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c',1,'gui::PlotWidget']]],
-  ['available_30',['available',['../classgnss_1_1_live_ring.html#acfbb1b6f037716136108aa6ebe5753d9',1,'gnss::LiveRing']]],
-  ['azimuthelevation_31',['azimuthElevation',['../namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd',1,'gnss::geo']]]
+  ['arrived_26',['arrived',['../test__replay_8cpp.html#a336ba63301534a39081b6fdbd39d66ce',1,'test_replay.cpp']]],
+  ['aspectlocked_27',['aspectLocked',['../classgui_1_1_plot_widget.html#a5e53a6143dced0e5840fef2f167055e7',1,'gui::PlotWidget']]],
+  ['assembleephemeris_28',['assembleEphemeris',['../namespacegnss_1_1inav_1_1anonymous__namespace_02_galileo_nav_8cpp_03.html#ab9266645ecd1c9aec84543cf86cbec8b',1,'gnss::inav::anonymous_namespace{GalileoNav.cpp}::assembleEphemeris()'],['../namespacegnss_1_1nav_1_1anonymous__namespace_02_nav_message_8cpp_03.html#ac820305ea9bd8fef79fbe4f0c1aba1f0',1,'gnss::nav::anonymous_namespace{NavMessage.cpp}::assembleEphemeris()']]],
+  ['attachring_29',['attachRing',['../classgnss_1_1_signal_source.html#a041663dfbbb30b22c9c2fd93a8d70827',1,'gnss::SignalSource']]],
+  ['autoscale_30',['autoScale',['../classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c',1,'gui::PlotWidget']]],
+  ['available_31',['available',['../classgnss_1_1_live_ring.html#acfbb1b6f037716136108aa6ebe5753d9',1,'gnss::LiveRing']]],
+  ['azimuthelevation_32',['azimuthElevation',['../namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd',1,'gnss::geo']]]
 ];

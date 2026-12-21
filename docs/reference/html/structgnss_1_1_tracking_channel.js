@@ -2,6 +2,7 @@ var structgnss_1_1_tracking_channel =
 [
     [ "reserve", "structgnss_1_1_tracking_channel.html#adf86538c10913a937954cf816d47f444", null ],
     [ "trimFront", "structgnss_1_1_tracking_channel.html#ab72e55f717c4322b807d4a4a52c300bd", null ],
+    [ "truncate", "structgnss_1_1_tracking_channel.html#a55ce585734cde634de8fe75eb21b5dc1", null ],
     [ "summarise", "structgnss_1_1_tracking_channel.html#a0dca8095fca3d1480417d0a374247b7b", null ],
     [ "channel", "structgnss_1_1_tracking_channel.html#ab296213dc147835ea2980a0f2ff29794", null ],
     [ "prn", "structgnss_1_1_tracking_channel.html#a1983b7f7768e5aea83099c5dafac9940", null ],

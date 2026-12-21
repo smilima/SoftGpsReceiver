@@ -1,8 +1,12 @@
 var classgnss_1_1_channel_tracker =
 [
+    [ "State", "structgnss_1_1_channel_tracker_1_1_state.html", "structgnss_1_1_channel_tracker_1_1_state" ],
     [ "ChannelTracker", "classgnss_1_1_channel_tracker.html#ad6dfb7dd51414d449725bb1f7f33085d", null ],
     [ "step", "classgnss_1_1_channel_tracker.html#a30c997cbb9da8730b047636631d78b27", null ],
     [ "nextSample", "classgnss_1_1_channel_tracker.html#ab7b1d3389e21cf637cdb1d9d6eba59cf", null ],
+    [ "epoch", "classgnss_1_1_channel_tracker.html#acb1f30537d562725d16ee789ef73be74", null ],
+    [ "state", "classgnss_1_1_channel_tracker.html#a4396121ce6ac6ba09d3e7b9d3630fdc7", null ],
+    [ "restore", "classgnss_1_1_channel_tracker.html#af5da0cdd7676135f75d453883ca25922", null ],
     [ "chipRate_", "classgnss_1_1_channel_tracker.html#a0871aeba633572303ba731fd1dabdac2", null ],
     [ "carrToCode_", "classgnss_1_1_channel_tracker.html#aceee5e7ce929ca74e27841d45d8d34ba", null ],
     [ "ch_", "classgnss_1_1_channel_tracker.html#a8e7c130f1a340cb16424ab9a5b722368", null ],

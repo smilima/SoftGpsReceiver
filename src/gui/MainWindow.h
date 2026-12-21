@@ -5,8 +5,8 @@
 /// (gnss::Receiver), whose stages it runs on a worker QThread, and the real-time receiver (gnss::LiveEngine). Every
 /// tab of MainWindow.ui holds one page (a PageBase subclass) in a scroll area of its own. MainWindow attaches the
 /// receiver to every page and tells the pages when to refresh; it also enables the actions to suit what is running,
-/// shows the progress of a batch run, makes the pages read-only while a live run updates them, and saves the settings
-/// and the window layout when it closes.
+/// shows the progress of a batch run, makes the pages read-only while a live run updates them, plays, pauses and
+/// moves a recording that is replayed live, and saves the settings and the window layout when it closes.
 
 #pragma once
 
@@ -33,9 +33,10 @@ class PageBase;
 /// The main window: owns both receivers, wires every action and page, and decides when the pages refresh.
 ///
 /// The widgets come from MainWindow.ui: the menus and the toolbar (Open, Close, Settings, Run all, 1 Acquire, 2 Track,
-/// 3 Decode, 4 Solve, Live, Stop), the tab widget `pages` with one page per tab, the Freeze Pages panel above it
-/// (shown only in live mode), the processing log in the dock `logDock` and the status bar. The GNSS menu's ticks
-/// choose the systems searched for (onSystemChosen()).
+/// 3 Decode, 4 Solve, Live, Stop), the tab widget `pages` with one page per tab, the live panel above it (shown only
+/// in live mode: Freeze Pages for a radio, or Play, Pause and the position for a replayed recording, then Stop and
+/// Refresh every), the processing log in the dock `logDock` and the status bar. The GNSS menu's ticks choose the
+/// systems searched for (onSystemChosen()).
 ///
 /// **Batch run** (a whole recording, stage by stage). A Run action calls startRun(), which invalidates the stages to
 /// compute and starts a worker QThread that calls Receiver::runAcquisition(), runTracking(), runNavigation() or
@@ -46,8 +47,14 @@ class PageBase;
 /// **Live run** (samples processed as they arrive). startLive() starts the LiveEngine on the receiver's signal
 /// source. At every update the engine emits LiveEngine::snapshotReady; onLiveSnapshot() takes the snapshot, copies
 /// it into the receiver with Receiver::applyLiveSnapshot() and refreshes the page on view. stopLive() stops the
-/// engine; its LiveEngine::finished signal (also sent when a replay reaches the end of the recording) reaches
-/// onLiveFinished(), which shows the final snapshot and calls leaveLive().
+/// engine; its LiveEngine::finished signal (also sent when a stream ends by itself) reaches onLiveFinished(), which
+/// shows the final snapshot and calls leaveLive().
+///
+/// **Replay** (a live run on the open recording). The live panel then works like a player: Pause stops the recording
+/// where it is and gives the pages back, as Freeze Pages does for a radio, but without missing anything; Play goes on.
+/// The position slider, its two step buttons and the keyboard move the replay anywhere in the recording, playing or
+/// paused (onPositionChosen() -> LiveEngine::seek()), and the pages follow as the receiver gets there. At the end of
+/// the recording the replay pauses rather than ends, so that it can be moved back; Stop ends the run.
 ///
 /// **Readable stage.** The pages read the receiver's results directly. The GUI-thread global readableStage() (see
 /// GuiUtil.h) says up to which stage they may: startRun() lowers it below the first stage the worker will rewrite,
@@ -158,9 +165,11 @@ private slots:
     /// Starts a live run from the source chosen in Settings > Live (the Live action, or Start on the Live page).
     ///
     /// For a replay, asks for a recording if none is open. Clears the results, starts the LiveEngine on the
-    /// receiver's signal source and enters live mode: pages read-only unless frozen, plots keep a view the user zoomed
-    /// to, Refresh every set from the settings, the Live page shown. If the engine cannot start, says why in a
-    /// message box (for the USRP with a hint to try a replay). Ignored while a batch or live run goes on.
+    /// receiver's signal source and enters live mode: pages read-only unless frozen (a replay: unless paused), plots
+    /// keep a view the user zoomed to, Refresh every set from the settings, the Live page shown. A replay starts
+    /// playing from the beginning of the recording, with the position slider spanning its length. If the engine
+    /// cannot start, says why in a message box (for the USRP with a hint to try a replay). Ignored while a batch or
+    /// live run goes on.
     void startLive();
     /// Stops the live run (the Stop action, the Stop Live button, Stop on the Live page).
     /// Returns once the engine's threads have ended; onLiveFinished() follows through the queued finished signal.
@@ -170,12 +179,26 @@ private slots:
     /// The Live page's status always follows. While the pages are frozen the rest of the snapshot is dropped, except
     /// its acquisition results, which are kept in pendingAcq_ because a snapshot carries them only when they changed.
     /// Otherwise the snapshot replaces the receiver's results, its stage becomes the readable stage and the page on
-    /// view is refreshed. The last snapshot of a run (status not running) is always shown in full.
+    /// view is refreshed. The last snapshot of a run (status not running) is always shown in full. A replay is never
+    /// frozen: its snapshots are always shown, and move the position slider (showReplayStatus()); paused, it sends
+    /// one only when something changed.
     void onLiveSnapshot();
     /// Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording, a failed
     /// stream). Connected (queued) to LiveEngine::finished. Shows the final snapshot and the reason.
     /// @param reason Why the run ended, as text for the user.
     void onLiveFinished(const QString& reason);
+    /// Pauses the replay, or plays it on (the Play and Pause buttons of the live panel). Paused, the recording stops
+    /// where it is and the pages become usable; playing, they follow the receiver again and are read-only. Playing
+    /// on from the end of the recording starts it again from the beginning (LiveEngine::setPaused()).
+    /// Ignored unless a replay is running.
+    /// @param paused True to pause, false to play.
+    void setReplayPaused(bool paused);
+    /// Moves the replay to the position chosen with the slider: by dragging it, clicking on it, the keyboard or the
+    /// step buttons. Connected to the slider's valueChanged, which the program's own updates of the slider do not
+    /// emit (showReplayStatus() blocks it). The receiver goes there at once, also while the slider is still being
+    /// dragged, and the pages follow as it arrives (LiveEngine::seek()). Ignored unless a replay is running.
+    /// @param ms The new position, in milliseconds from the start of the recording.
+    void onPositionChosen(int ms);
 
 private:
     /// Starts a batch run of the stages up to targetStage on a new worker thread (the Run actions).
@@ -205,9 +228,19 @@ private:
     /// (Stop does not), Freeze Pages is released, the current page is refreshed and the actions and page access are
     /// updated (the pages become interactive).
     void leaveLive();
-    /// Shows the Freeze Pages panel only in live mode, names the button after its state and makes the pages
-    /// interactive unless a live run updates them. Connected to the Freeze Pages button's toggled signal.
+    /// Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio, or Play,
+    /// Pause, the step buttons and the position for a replay, whose Play and Pause are enabled to suit its state.
+    /// Names the Freeze Pages and Stop buttons, and makes the pages interactive unless a live run updates them: in
+    /// live mode only while frozen or, for a replay, paused. Connected to the Freeze Pages button's toggled signal.
     void updatePageAccess();
+    /// Shows where a replay is, from the status of a snapshot: moves the position slider there, unless the user
+    /// holds it or the snapshot is from before the last move asked for (it would pull the slider back to the old
+    /// place), writes the position label, and follows a pause the engine made itself at the end of the recording.
+    /// @param status Status of the snapshot; its replay fields are used.
+    void showReplayStatus(const gnss::LiveStatus& status);
+    /// Writes the position label of the live panel from the slider: the position and the length of the recording
+    /// and, while the receiver is still tracking up to a position it was moved to, how far it has to go.
+    void showPosition();
     /// Opens a topic of the compiled help file SoftGpsReceiver.chm, next to the program, in the Windows HTML Help
     /// viewer (hh.exe). Warns in a message box if the file is missing or the viewer cannot be started. Each item of
     /// the Help menu for a page of the help file calls it with its page, which the constructor keeps as the item's
@@ -250,6 +283,12 @@ private:
     gnss::AcquisitionOutput pendingAcq_;    ///< Live acquisition results that arrived while the pages were frozen
     bool havePendingAcq_ = false;           ///< pendingAcq_ holds results not yet shown.
     QString liveReason_;                    ///< Why the last live run ended (set by onLiveFinished(); not read).
+    /// The live run replays the open recording: the live panel shows the player's controls instead of Freeze Pages.
+    /// Set by startLive(), cleared by leaveLive(); kept here because the engine forgets its input as soon as it stops.
+    bool replayMode_ = false;
+    int lastSeek_ = 0;                      ///< Number LiveEngine::seek() gave the last move asked for; 0 before any.
+    /// How far the receiver still had to track to the place it was moved to, in the last snapshot (s); 0 once there.
+    double replayLagSec_ = 0;
     QThread* worker_ = nullptr;             ///< Thread of the batch run going on; nullptr when none runs.
     QElapsedTimer runTimer_;                ///< Started with a batch run, for its duration in the status line.
     int runTarget_ = 0;                     ///< The stage (Receiver::Stage) the batch run in progress is to reach.

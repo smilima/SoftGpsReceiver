@@ -16,7 +16,9 @@ var searchData=
   ['island_13',['isLand',['../classgui_1_1_globe_widget.html#a8668b33f0b68fa65c7344df9cc7f15ad',1,'gui::GlobeWidget']]],
   ['islive_14',['isLive',['../classgnss_1_1_signal_source.html#a00dd845dd47d02250edf639f83a44c72',1,'gnss::SignalSource']]],
   ['isopen_15',['isOpen',['../classgnss_1_1_signal_source.html#a6c46f4fa52ad7fc342b21af9f6b47aa6',1,'gnss::SignalSource']]],
-  ['ispoweroftwo_16',['isPowerOfTwo',['../classgnss_1_1_fft.html#a2edb48b37bcf7338b06e110930b4baa0',1,'gnss::Fft']]],
-  ['isrunning_17',['isRunning',['../classgnss_1_1_live_engine.html#a0c7e7c77e298a44ceb63a5ae0f8cc2e2',1,'gnss::LiveEngine']]],
-  ['item_5f_18',['item_',['../classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113',1,'gui::DataTable']]]
+  ['ispaused_16',['isPaused',['../classgnss_1_1_live_engine.html#a7f21ee0985b8d104f42c03d27e6d4a07',1,'gnss::LiveEngine::isPaused()'],['../classgnss_1_1_replay_input.html#a35a4f95885aebe52720de18c8f7bc966',1,'gnss::ReplayInput::isPaused()']]],
+  ['ispoweroftwo_17',['isPowerOfTwo',['../classgnss_1_1_fft.html#a2edb48b37bcf7338b06e110930b4baa0',1,'gnss::Fft']]],
+  ['isreplay_18',['isReplay',['../classgnss_1_1_live_engine.html#a6a907a7411db050cffa8b012921205b4',1,'gnss::LiveEngine']]],
+  ['isrunning_19',['isRunning',['../classgnss_1_1_live_engine.html#a0c7e7c77e298a44ceb63a5ae0f8cc2e2',1,'gnss::LiveEngine']]],
+  ['item_5f_20',['item_',['../classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113',1,'gui::DataTable']]]
 ];

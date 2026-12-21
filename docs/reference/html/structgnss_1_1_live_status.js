@@ -24,5 +24,11 @@ var structgnss_1_1_live_status =
     [ "haveFix", "structgnss_1_1_live_status.html#a6caebb8033304d9a60be00b9374847e7", null ],
     [ "ttffSec", "structgnss_1_1_live_status.html#acaad5a32644965c09273bf6b941abd91", null ],
     [ "recordFile", "structgnss_1_1_live_status.html#a37c8c4d6ff8a2326be54cbabd73c1c90", null ],
-    [ "recordedBytes", "structgnss_1_1_live_status.html#a7ed7edef6f278f5168d73f2ab41d7858", null ]
+    [ "recordedBytes", "structgnss_1_1_live_status.html#a7ed7edef6f278f5168d73f2ab41d7858", null ],
+    [ "replay", "structgnss_1_1_live_status.html#a2b503bf7fc3ee2ca56453424df17dd35", null ],
+    [ "paused", "structgnss_1_1_live_status.html#abdc6bf6c149e9f7ce856280f79cb8f95", null ],
+    [ "atEnd", "structgnss_1_1_live_status.html#aa967e1d33b87d5dd853f0bcd7c6889ca", null ],
+    [ "totalSec", "structgnss_1_1_live_status.html#a7753c244bd53f413b873e111ded33ce3", null ],
+    [ "seeksDone", "structgnss_1_1_live_status.html#aac3795e09f89bd0fbe8f8d04334e8558", null ],
+    [ "arriving", "structgnss_1_1_live_status.html#a5facc86ed01ff067244ee915496d793a", null ]
 ];

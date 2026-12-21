@@ -16,8 +16,9 @@ var searchData=
   ['glonasstime_13',['glonassTime',['../namespacegnss_1_1orbit.html#a003576af3dfff2536444f50a61eb90ae',1,'gnss::orbit']]],
   ['glonasswork_14',['glonassWork',['../namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#a4bb9089ec9ec8b36b0a1d3b48d239b58',1,'gnss::anonymous_namespace{Acquisition.cpp}']]],
   ['goodcolor_15',['goodColor',['../namespacegui.html#ac9e988cf6cc3bb5d6f57b4f6cfc0cf26',1,'gui']]],
-  ['gpstodatetime_16',['gpsToDateTime',['../namespacegnss_1_1geo.html#ae22486fcf489c1ba063ed7fee74830bd',1,'gnss::geo']]],
-  ['gpswork_17',['gpsWork',['../namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#ae6be3c95e59fb9fd7eaa43da186996f3',1,'gnss::anonymous_namespace{Acquisition.cpp}']]],
-  ['group_18',['group',['../namespacegui.html#af8b62803de8181ccdee2c3b2ef6bd04f',1,'gui']]],
-  ['guicorereserved_19',['guiCoreReserved',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a43370ab9b06a56a05b0acd5cf95ac801',1,'anonymous_namespace{test_gui.cpp}']]]
+  ['gpsfilename_16',['gpsFileName',['../namespacesynth.html#ad27f4609013146485450b053a1ba2196',1,'synth']]],
+  ['gpstodatetime_17',['gpsToDateTime',['../namespacegnss_1_1geo.html#ae22486fcf489c1ba063ed7fee74830bd',1,'gnss::geo']]],
+  ['gpswork_18',['gpsWork',['../namespacegnss_1_1anonymous__namespace_02_acquisition_8cpp_03.html#ae6be3c95e59fb9fd7eaa43da186996f3',1,'gnss::anonymous_namespace{Acquisition.cpp}']]],
+  ['group_19',['group',['../namespacegui.html#af8b62803de8181ccdee2c3b2ef6bd04f',1,'gui']]],
+  ['guicorereserved_20',['guiCoreReserved',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a43370ab9b06a56a05b0acd5cf95ac801',1,'anonymous_namespace{test_gui.cpp}']]]
 ];

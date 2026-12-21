@@ -202,7 +202,7 @@ Additional Inherited Members</h2></td></tr>
 <p>TCP loses nothing, and the simulator waits for a slow reader.</p>
 <p>A QTcpSocket must stay on one thread, so the socket lives on the input's own thread from connection to end, and <a class="el" href="#a2cf963d404a29b7a37fb32841e4623a6" title="Connects and reads the rate and format from the stream (on the input&#39;s thread, which it starts; it wa...">open()</a> starts that thread already: it connects, reads the 40-byte stream header (sample rate, format, IF) into <a class="el" href="classgnss_1_1_live_input.html#a4d7a41f60c549b133a23b17424c790df" title="Returns the settings the input really runs with. Valid once open() has succeeded (for a replay,...">info()</a> and then waits for <a class="el" href="#acce8bc7bcf8379499b79d2f32fb76ca1" title="Lets the thread, connected by open(), start writing samples into the ring.">start()</a> before writing samples into the ring. int8 samples are multiplied by 256 to the int16 scale. The stream ends when the simulator closes the connection. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00306">306</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00345">345</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a25c923f59e33d39eddd703d34ea84790" name="a25c923f59e33d39eddd703d34ea84790"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a25c923f59e33d39eddd703d34ea84790">&#9670;&#160;</a></span>TcpInput()</h2>
@@ -231,7 +231,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_tcp_input_8cpp_source.html#l00027">27</a> of file <a class="el" href="_tcp_input_8cpp_source.html">TcpInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00333">cfg_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00372">cfg_</a>.</p>
 
 </div>
 </div>
@@ -302,7 +302,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tcp_input_8cpp_source.html#l00048">48</a> of file <a class="el" href="_tcp_input_8cpp_source.html">TcpInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00336">ready_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00375">ready_</a>.</p>
 
 </div>
 </div>
@@ -335,7 +335,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tcp_input_8cpp_source.html#l00055">55</a> of file <a class="el" href="_tcp_input_8cpp_source.html">TcpInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00337">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00338">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00376">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00377">thread_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00034">open()</a>, and <a class="el" href="_tcp_input_8cpp_source.html#l00029">~TcpInput()</a>.</p>
 <div class="dynheader">
@@ -372,7 +372,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tcp_input_8cpp_source.html#l00034">34</a> of file <a class="el" href="_tcp_input_8cpp_source.html">TcpInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00091">gnss::LiveInput::failed_</a>, <a class="el" href="_live_input_8h_source.html#l00070">gnss::LiveInput::failure()</a>, <a class="el" href="_live_input_8h_source.html#l00335">opened_</a>, <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, <a class="el" href="_tcp_input_8cpp_source.html#l00055">stop()</a>, and <a class="el" href="_live_input_8h_source.html#l00338">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00094">gnss::LiveInput::failed_</a>, <a class="el" href="_live_input_8h_source.html#l00073">gnss::LiveInput::failure()</a>, <a class="el" href="_live_input_8h_source.html#l00374">opened_</a>, <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, <a class="el" href="_tcp_input_8cpp_source.html#l00055">stop()</a>, and <a class="el" href="_live_input_8h_source.html#l00377">thread_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -406,9 +406,9 @@ Here is the call graph for this function:</div>
 
 <p>Gives the ring the thread writes into. Call after <a class="el" href="#a2cf963d404a29b7a37fb32841e4623a6" title="Connects and reads the rate and format from the stream (on the input&#39;s thread, which it starts; it wa...">open()</a> and before <a class="el" href="#acce8bc7bcf8379499b79d2f32fb76ca1" title="Lets the thread, connected by open(), start writing samples into the ring.">start()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00326">326</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00365">365</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00334">ring_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00373">ring_</a>.</p>
 
 </div>
 </div>
@@ -439,7 +439,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tcp_input_8cpp_source.html#l00066">66</a> of file <a class="el" href="_tcp_input_8cpp_source.html">TcpInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00043">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00333">cfg_</a>, <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00047">gnss::LiveInputInfo::details</a>, <a class="el" href="_live_input_8h_source.html#l00082">gnss::LiveInput::fail()</a>, <a class="el" href="_live_input_8h_source.html#l00090">gnss::LiveInput::finished_</a>, <a class="el" href="_live_input_8h_source.html#l00095">gnss::LiveInput::info_</a>, <a class="el" href="_constants_8h_source.html#l00033">gnss::kL1Freq</a>, <a class="el" href="_live_input_8h_source.html#l00335">opened_</a>, <a class="el" href="_live_input_8h_source.html#l00336">ready_</a>, <a class="el" href="_live_input_8h_source.html#l00334">ring_</a>, <a class="el" href="_live_input_8h_source.html#l00042">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_live_input_8h_source.html#l00337">stop_</a>, <a class="el" href="_settings_8h_source.html#l00114">gnss::LiveSettings::tcpHost</a>, and <a class="el" href="_settings_8h_source.html#l00115">gnss::LiveSettings::tcpPort</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00372">cfg_</a>, <a class="el" href="_live_input_8h_source.html#l00049">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00050">gnss::LiveInputInfo::details</a>, <a class="el" href="_live_input_8h_source.html#l00085">gnss::LiveInput::fail()</a>, <a class="el" href="_live_input_8h_source.html#l00093">gnss::LiveInput::finished_</a>, <a class="el" href="_live_input_8h_source.html#l00098">gnss::LiveInput::info_</a>, <a class="el" href="_constants_8h_source.html#l00033">gnss::kL1Freq</a>, <a class="el" href="_live_input_8h_source.html#l00374">opened_</a>, <a class="el" href="_live_input_8h_source.html#l00375">ready_</a>, <a class="el" href="_live_input_8h_source.html#l00373">ring_</a>, <a class="el" href="_live_input_8h_source.html#l00045">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_live_input_8h_source.html#l00376">stop_</a>, <a class="el" href="_settings_8h_source.html#l00114">gnss::LiveSettings::tcpHost</a>, and <a class="el" href="_settings_8h_source.html#l00115">gnss::LiveSettings::tcpPort</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00034">open()</a>.</p>
 <div class="dynheader">
@@ -478,7 +478,7 @@ Here is the caller graph for this function:</div>
 
 <p>the requested settings (host and port) </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00333">333</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00372">372</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, and <a class="el" href="_tcp_input_8cpp_source.html#l00027">TcpInput()</a>.</p>
 
@@ -506,9 +506,9 @@ Here is the caller graph for this function:</div>
 
 <p>where the samples go; set before <a class="el" href="#acce8bc7bcf8379499b79d2f32fb76ca1" title="Lets the thread, connected by open(), start writing samples into the ring.">start()</a>, read by the thread after it </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00334">334</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00373">373</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, and <a class="el" href="_live_input_8h_source.html#l00326">setRing()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, and <a class="el" href="_live_input_8h_source.html#l00365">setRing()</a>.</p>
 
 </div>
 </div>
@@ -534,7 +534,7 @@ Here is the caller graph for this function:</div>
 
 <p>set by the thread once the header is read and <a class="el" href="classgnss_1_1_live_input.html#a4d7a41f60c549b133a23b17424c790df" title="Returns the settings the input really runs with. Valid once open() has succeeded (for a replay,...">info()</a> filled </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00335">335</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00374">374</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00034">open()</a>, and <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>.</p>
 
@@ -562,7 +562,7 @@ Here is the caller graph for this function:</div>
 
 <p>set by <a class="el" href="#acce8bc7bcf8379499b79d2f32fb76ca1" title="Lets the thread, connected by open(), start writing samples into the ring.">start()</a>: the thread may write samples </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00336">336</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00375">375</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, and <a class="el" href="_tcp_input_8cpp_source.html#l00048">start()</a>.</p>
 
@@ -590,7 +590,7 @@ Here is the caller graph for this function:</div>
 
 <p>asks the thread to end </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00337">337</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00376">376</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00066">run()</a>, and <a class="el" href="_tcp_input_8cpp_source.html#l00055">stop()</a>.</p>
 
@@ -618,7 +618,7 @@ Here is the caller graph for this function:</div>
 
 <p>the input thread, from <a class="el" href="#a2cf963d404a29b7a37fb32841e4623a6" title="Connects and reads the rate and format from the stream (on the input&#39;s thread, which it starts; it wa...">open()</a> to <a class="el" href="#a73e06edb19f6ddbb172118da44ec1b24" title="Joins the thread, which closes the connection.">stop()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00338">338</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00377">377</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_tcp_input_8cpp_source.html#l00034">open()</a>, and <a class="el" href="_tcp_input_8cpp_source.html#l00055">stop()</a>.</p>
 

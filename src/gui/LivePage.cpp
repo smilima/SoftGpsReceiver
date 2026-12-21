@@ -108,24 +108,36 @@ void LivePage::setMessage(const QString& text)
 
 void LivePage::setStatus(const LiveStatus& st, const std::vector<LiveChannelStatus>& channels, bool frozen)
 {
-    // ---- C/N0 history: one point per channel and snapshot at the stream time, capped at kMaxHistory per satellite
+    // ---- C/N0 history: one point per channel and snapshot, at the stream time the channel has tracked to, capped at
+    // kMaxHistory per satellite. A replay moved back plays that signal again, so what the history holds from the
+    // new place on goes first: of every satellite beyond the replay's position, and of each channel beyond where it is.
+    const auto cutFrom = [](QVector<QPointF>& h, double sec) {
+        while (!h.isEmpty() && h.last().x() >= sec) h.removeLast();
+    };
+    if (st.replay)
+        for (auto it = history_.begin(); it != history_.end(); ++it) cutFrom(it.value(), st.streamSec + 1e-6);
     for (const LiveChannelStatus& c : channels) {
         QVector<QPointF>& h = history_[c.prn];
-        h.append(QPointF(st.streamSec, c.cn0));
+        cutFrom(h, c.atSec);
+        h.append(QPointF(c.atSec, c.cn0));
         if (h.size() > kMaxHistory) h.remove(0, h.size() - kMaxHistory);
     }
     // ---- state line: channels per system, and how many have orbit and timing (LiveStatus::usable)
     int gps = 0, galileo = 0, glonass = 0;
     for (const LiveChannelStatus& c : channels) ++(isGlonass(c.prn) ? glonass : isGalileo(c.prn) ? galileo : gps);
-    ui->stateLabel->setText(st.running ? tr("Running: %1 GPS, %2 Galileo and %3 GLONASS channels, %4 with orbit and timing").arg(gps).arg(galileo).arg(glonass).arg(st.usable)
-                                       : tr("Stopped"));
+    const QString counts = tr("%1 GPS, %2 Galileo and %3 GLONASS channels, %4 with orbit and timing").arg(gps).arg(galileo).arg(glonass).arg(st.usable);
+    ui->stateLabel->setText(!st.running ? tr("Stopped")
+                            : st.paused ? tr("Paused at %1 s: %2").arg(st.streamSec, 0, 'f', 1).arg(counts)
+                                        : tr("Running: %1").arg(counts));
     if (frozen) return;               // the history above goes on, so the plot has no gap once the page follows again
 
     // ---- "Radio and stream" group
     status_ = st;
     channels_ = channels;
     ui->sourceValue->setText(st.source);
-    ui->streamValue->setText(tr("%1 s received, %2 MS/s").arg(st.streamSec, 0, 'f', 1).arg(st.measuredRate / 1e6, 0, 'f', 3));
+    // A stream has only its length so far; a replay has a position in a recording of known length
+    ui->streamValue->setText(st.replay ? tr("at %1 s of %2 s, %3 MS/s").arg(st.streamSec, 0, 'f', 1).arg(st.totalSec, 0, 'f', 1).arg(st.measuredRate / 1e6, 0, 'f', 3)
+                                       : tr("%1 s received, %2 MS/s").arg(st.streamSec, 0, 'f', 1).arg(st.measuredRate / 1e6, 0, 'f', 3));
     // A stream has its level in dB below full scale: above -12 dBFS RMS or with more than 0.5 % of the samples clipped
     // the gain is too high; below lowDbfs the noise spans too few converter steps. A replayed recording has no
     // absolute scale (levelDbfs is 0), so only its RMS in ADC counts is shown.
@@ -197,8 +209,10 @@ void LivePage::updatePosition()
         return;
     }
     // ---- "Position" group. The fix is current when its measurement epoch lies less than 3 s of stream behind the
-    // newest sample received
-    const double age = (double(status_.samples) - fix->rxSample) / std::max(1.0, status_.sampleRate);
+    // newest sample received. A replay has no samples of its own time to fall behind: its fix is current when it is
+    // that close to where the receiver has tracked to, which after a move of the replay is still on its way there.
+    const double behind = status_.replay ? status_.lagMs * 1e-3 : 0.0;
+    const double age = (double(status_.samples) - fix->rxSample) / std::max(1.0, status_.sampleRate) - behind;
     ui->fixValue->setText(age < 3.0 ? tr("Current") : tr("Lost: last fix %1 s ago").arg(age, 0, 'f', 0));
     ui->latValue->setText(tr("%1°  (%2)").arg(fix->llh.lat * 180 / kPi, 0, 'f', 7).arg(geo::formatDms(fix->llh.lat, true)));
     ui->lonValue->setText(tr("%1°  (%2)").arg(fix->llh.lon * 180 / kPi, 0, 'f', 7).arg(geo::formatDms(fix->llh.lon, false)));

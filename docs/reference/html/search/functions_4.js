@@ -12,10 +12,11 @@ var searchData=
   ['encodepart_9',['encodePart',['../namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a6965af8a3fe5a85913a4f851cb1c1f4f',1,'anonymous_namespace{add_galileo.cpp}']]],
   ['endfill_10',['endFill',['../classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b',1,'gui::DataTable']]],
   ['ephemerispage_11',['EphemerisPage',['../classgui_1_1_ephemeris_page.html#adf1b2f981345f71d631ac7137bf4880e',1,'gui::EphemerisPage']]],
-  ['estimateseconds_12',['estimateSeconds',['../classgnss_1_1_receiver.html#a18a501e4e842fe48b96770094a53a8e5',1,'gnss::Receiver']]],
-  ['evaluate_13',['evaluate',['../namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a4eb42adb3cefc6de996872b2e16bd8ea',1,'gnss::pvt::anonymous_namespace{Pvt.cpp}']]],
-  ['eventfilter_14',['eventFilter',['../classgui_1_1_pop_out_window.html#aeb09f6da27e76a85e95c2d8d54e14a5f',1,'gui::PopOutWindow']]],
-  ['expectedchannels_15',['expectedChannels',['../classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493',1,'gnss::Receiver']]],
-  ['exportcsv_16',['exportCsv',['../classgui_1_1_data_table.html#a85093acff2c29d75de541f679d98aeb0',1,'gui::DataTable::exportCsv()'],['../classgui_1_1_plot_widget.html#a15934f17c3600b1bc7ce692d45546653',1,'gui::PlotWidget::exportCsv()'],['../classgui_1_1_position_page.html#ae590a880dbc8af4875198b48724020e8',1,'gui::PositionPage::exportCsv()']]],
-  ['exportkml_17',['exportKml',['../classgui_1_1_position_page.html#adefc2755ab84f260cd67c00824ac4ee1',1,'gui::PositionPage']]]
+  ['epoch_12',['epoch',['../classgnss_1_1_channel_tracker.html#acb1f30537d562725d16ee789ef73be74',1,'gnss::ChannelTracker']]],
+  ['estimateseconds_13',['estimateSeconds',['../classgnss_1_1_receiver.html#a18a501e4e842fe48b96770094a53a8e5',1,'gnss::Receiver']]],
+  ['evaluate_14',['evaluate',['../namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a4eb42adb3cefc6de996872b2e16bd8ea',1,'gnss::pvt::anonymous_namespace{Pvt.cpp}']]],
+  ['eventfilter_15',['eventFilter',['../classgui_1_1_pop_out_window.html#aeb09f6da27e76a85e95c2d8d54e14a5f',1,'gui::PopOutWindow']]],
+  ['expectedchannels_16',['expectedChannels',['../classgnss_1_1_receiver.html#a067c8ee6c60225927aa1a7614cd12493',1,'gnss::Receiver']]],
+  ['exportcsv_17',['exportCsv',['../classgui_1_1_data_table.html#a85093acff2c29d75de541f679d98aeb0',1,'gui::DataTable::exportCsv()'],['../classgui_1_1_plot_widget.html#a15934f17c3600b1bc7ce692d45546653',1,'gui::PlotWidget::exportCsv()'],['../classgui_1_1_position_page.html#ae590a880dbc8af4875198b48724020e8',1,'gui::PositionPage::exportCsv()']]],
+  ['exportkml_18',['exportKml',['../classgui_1_1_position_page.html#adefc2755ab84f260cd67c00824ac4ee1',1,'gui::PositionPage']]]
 ];

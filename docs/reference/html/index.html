@@ -186,6 +186,7 @@ MainWindow event flow</div></div>
 <ul>
 <li><b>Processing a recording.</b> <span class="tt">startRun()</span> decides which stages must be redone, then starts a worker <span class="tt">QThread</span> that calls <span class="tt">Receiver::runAcquisition</span>, <span class="tt">runTracking</span>, <span class="tt">runNavigation</span> or <span class="tt">runPvt</span>. Each of these first runs the stages it lacks. The worker reports through queued signals: <span class="tt">progressChanged</span> (progress bars), <span class="tt">stageCompleted</span> (the pages of that stage may now read its results and are refreshed) and <span class="tt">logMessage</span>. <span class="tt">QThread::finished</span> ends the run. Stop sets the <span class="tt">Receiver</span>'s cancel flag, which acquisition and tracking poll.</li>
 <li><b>Live mode.</b> <span class="tt">startLive()</span> starts the <span class="tt">LiveEngine</span> (section 5). Its pipeline thread publishes a snapshot once per update period and signals <span class="tt">snapshotReady</span>; <span class="tt">onLiveSnapshot()</span> takes the snapshot, hands it to the <span class="tt">Receiver</span> (<span class="tt">applyLiveSnapshot</span>) so that every page reads it like batch results, and redraws only the page on screen. While a live run updates the pages they are read-only, unless the user freezes them.</li>
+<li><b>Replay.</b> A live run on the open recording can be paused and moved, which a radio cannot. Its panel above the tabs is a player: <span class="tt">setReplayPaused()</span> passes Play and Pause to <span class="tt">LiveEngine::setPaused</span>, and <span class="tt">onPositionChosen()</span> the position chosen with the slider to <span class="tt">LiveEngine::seek</span>. Paused, the pages are usable and the engine sends snapshots only when something changed; <span class="tt">showReplayStatus()</span> moves the slider with each one.</li>
 </ul>
 <p>The readable stage (<span class="tt">readableStage()</span>, <span class="tt">setReadableStage()</span> in <span class="tt">GuiUtil</span>) is the rule that keeps the threads apart: a page reads a stage's results only once that stage is complete, and a run first lowers the readable stage below the stages it is about to recompute, so the worker only writes results that no page is reading.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
@@ -221,13 +222,25 @@ LiveEngine threads</div></div>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Acquisition  </td><td class="markdownTableBodyNone">low  </td><td class="markdownTableBodyNone"><span class="tt">acquisitionLoop()</span>: searches for satellites without a channel, with <span class="tt">Acquisition::run()</span> on Qt's global pool  </td><td class="markdownTableBodyNone">writes <span class="tt">newlyAcquired_</span>, <span class="tt">acqBySat_</span> under <span class="tt">acqMutex_</span>  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Pipeline  </td><td class="markdownTableBodyNone">high  </td><td class="markdownTableBodyNone"><span class="tt">pipeline()</span>: adopts acquisitions as channels, advances every channel to the newest sample (thread pool <span class="tt">pool_</span>), and once per update period decodes, solves and publishes  </td><td class="markdownTableBodyNone">owns the channels; writes <span class="tt">latest_</span> under <span class="tt">snapMutex_</span>  </td></tr>
+<td class="markdownTableBodyNone">Pipeline  </td><td class="markdownTableBodyNone">high  </td><td class="markdownTableBodyNone"><span class="tt">pipeline()</span>: adopts acquisitions as channels, advances every channel to the newest sample (thread pool <span class="tt">pool_</span>), and once per update period decodes, solves and publishes; pauses and moves a replay (<span class="tt">steerReplay()</span>)  </td><td class="markdownTableBodyNone">owns the channels; writes <span class="tt">latest_</span> under <span class="tt">snapMutex_</span>  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Recorder (optional)  </td><td class="markdownTableBodyNone">normal  </td><td class="markdownTableBodyNone"><span class="tt">recorderLoop()</span>: writes the samples to an int16 I/Q file  </td><td class="markdownTableBodyNone">reads <span class="tt">LiveRing</span>  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">GUI (or the CLI's main thread)  </td><td class="markdownTableBodyNone">normal  </td><td class="markdownTableBodyNone"><span class="tt">takeSnapshot()</span>, <span class="tt">stop()</span>  </td><td class="markdownTableBodyNone">reads <span class="tt">latest_</span> under <span class="tt">snapMutex_</span>  </td></tr>
 </table>
 <p>While a live run is going, <span class="tt">CoreReservation</span> keeps every thread but the GUI's off one processor (Windows CPU Sets), so the window stays responsive however busy the receiver is. Processing a recording uses every processor.</p>
+<p><b>Pausing and moving a replay.</b> <span class="tt">ReplayInput</span> only decides how much of the recording is visible, so pausing it is enough to stop the receiver: no more samples arrive. Moving it takes the channels along, which the pipeline thread owns, so <span class="tt">LiveEngine::seek()</span> leaves a request that the pipeline carries out between two passes (<span class="tt">moveTo()</span>), in the way that keeps most of what the receiver knows:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Move  </th><th class="markdownTableHeadNone">What happens  </th><th class="markdownTableHeadNone">Function  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">forwards by up to 60 s  </td><td class="markdownTableBodyNone">the visible limit moves, and the channels track on to it in slices of half a second, with snapshots in between  </td><td class="markdownTableBodyNone"><span class="tt">ReplayInput::seek()</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">backwards, where every channel still holds 36 s of history before the new place  </td><td class="markdownTableBodyNone">each channel returns to the loop state it kept nearest before it (<span class="tt">ChannelTracker::State</span>, one every half second) and tracks the rest again, to the same values as the first time; channels that started later go, and channels dropped since come back  </td><td class="markdownTableBodyNone"><span class="tt">rewindTo()</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">anywhere else  </td><td class="markdownTableBodyNone">every channel is dropped, and the next round of searches looks 36 s before the new place, from where the new channels track up to it  </td><td class="markdownTableBodyNone"><span class="tt">restartAt()</span>  </td></tr>
+</table>
+<p>In every case the ephemeris cache and the position solutions before the new place are kept (<span class="tt">pvt::LiveSolver::moveTo()</span>), and a search under way is cancelled and its results dropped, as it looked at the old place (<span class="tt">redirectSearches()</span>).</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 6. The command-line program: gnss_cli</h1>
 <div class="image">
@@ -247,10 +260,12 @@ gnss_cli main()</div></div>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">test_glonass</span>  </td><td class="markdownTableBodyNone">GLONASS search and tracking on a simulated signal, string encoding, Hamming check and decoding, orbit integration  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><span class="tt">test_gui</span>  </td><td class="markdownTableBodyNone">the real widgets (offscreen); given a recording, also processing, live replay and closing  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">test_replay</span>  </td><td class="markdownTableBodyNone">a replayed recording paused and moved forwards and backwards, on a made-up signal: the channels taken back hold exactly what they held the first time  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><span class="tt">gen_glonass</span>, <span class="tt">add_galileo</span>  </td><td class="markdownTableBodyNone">generate recordings with simulated GLONASS or Galileo satellites  </td></tr>
+<td class="markdownTableBodyNone"><span class="tt">test_gui</span>  </td><td class="markdownTableBodyNone">the real widgets (offscreen), with the player of a replayed recording on a made-up signal; given a recording, also processing, live replay and closing  </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">gen_glonass</span>, <span class="tt">add_galileo</span>  </td><td class="markdownTableBodyNone">generate recordings with simulated GLONASS or Galileo satellites  </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><span class="tt">fake_uhd</span>, <span class="tt">fake_sm</span>  </td><td class="markdownTableBodyNone">stand-in driver DLLs, to test the USRP and SM200 paths without a radio  </td></tr>
 </table>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>

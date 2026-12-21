@@ -34,7 +34,7 @@ var searchData=
   ['unitvector_31',['unitVector',['../namespacegui_1_1anonymous__namespace_02_globe_widget_8cpp_03.html#a171477784c3b823c21e49560b1ae55a5',1,'gui::anonymous_namespace{GlobeWidget.cpp}']]],
   ['update_32',['update',['../classgnss_1_1pvt_1_1_live_solver.html#a50314c444655037f8497df592b3e2f4c',1,'gnss::pvt::LiveSolver']]],
   ['updateactions_33',['updateActions',['../classgui_1_1_main_window.html#a1cfd5065978da9317859fe008d7935d8',1,'gui::MainWindow']]],
-  ['updatechannels_34',['updateChannels',['../classgnss_1_1_live_engine.html#a836d3e198632642455800c6bde47ab2f',1,'gnss::LiveEngine']]],
+  ['updatechannels_34',['updateChannels',['../classgnss_1_1_live_engine.html#a16f7049aa8b9866c74c8f4e49bb4a4db',1,'gnss::LiveEngine']]],
   ['updatederived_35',['updateDerived',['../classgui_1_1_settings_dialog.html#a7bc7b6ea53e15af4671d0dbd1b530ff4',1,'gui::SettingsDialog']]],
   ['updatepageaccess_36',['updatePageAccess',['../classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398',1,'gui::MainWindow']]],
   ['updateplots_37',['updatePlots',['../classgui_1_1_ca_code_page.html#a340f962df6cd8141d39c92b295726a4a',1,'gui::CaCodePage']]],

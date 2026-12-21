@@ -74,6 +74,9 @@ var hierarchy =
       [ "gnss::LiveEngine", "classgnss_1_1_live_engine.html", null ],
       [ "gnss::Receiver", "classgnss_1_1_receiver.html", null ]
     ] ],
+    [ "QProxyStyle", null, [
+      [ "gui::anonymous_namespace{MainWindow.cpp}::JumpSliderStyle", "classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style.html", null ]
+    ] ],
     [ "QTableWidget", null, [
       [ "gui::DataTable", "classgui_1_1_data_table.html", null ]
     ] ],
@@ -110,14 +113,17 @@ var hierarchy =
     [ "anonymous_namespace{gen_glonass.cpp}::Sat", "structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html", null ],
     [ "gui::GlobeWidget::Sat", "structgui_1_1_globe_widget_1_1_sat.html", null ],
     [ "gui::SkyPlotWidget::Sat", "structgui_1_1_sky_plot_widget_1_1_sat.html", null ],
+    [ "synth::Sat", "structsynth_1_1_sat.html", null ],
     [ "anonymous_namespace{add_galileo.cpp}::Satellite", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html", null ],
     [ "gnss::SatObservation", "structgnss_1_1_sat_observation.html", null ],
     [ "gnss::SatState", "structgnss_1_1_sat_state.html", null ],
     [ "anonymous_namespace{add_galileo.cpp}::Scene", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene.html", null ],
+    [ "Seen", "struct_seen.html", null ],
     [ "gui::PlotWidget::Series", "structgui_1_1_plot_widget_1_1_series.html", null ],
     [ "gnss::SignalSource", "classgnss_1_1_signal_source.html", null ],
     [ "gui::PlotWidget::Span", "structgui_1_1_plot_widget_1_1_span.html", null ],
     [ "gnss::Spectrogram", "structgnss_1_1_spectrogram.html", null ],
+    [ "gnss::ChannelTracker::State", "structgnss_1_1_channel_tracker_1_1_state.html", null ],
     [ "gnss::anonymous_namespace{UhdInput.cpp}::StreamArgs", "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_args.html", null ],
     [ "gnss::anonymous_namespace{UhdInput.cpp}::StreamCmd", "structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_cmd.html", null ],
     [ "gnss::Subframe", "structgnss_1_1_subframe.html", null ],

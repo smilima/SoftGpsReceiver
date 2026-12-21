@@ -234,6 +234,21 @@ public:
     void update(const std::vector<TrackingChannel>& trk, const std::vector<NavChannel>& nav,
                 const GlobalNavData& gnav, const ReceiverSettings& s, int maxFixes, PvtOutput& out);
 
+    /// Follows a replayed recording that was moved to another place (LiveEngine::seek()).
+    ///
+    /// The solutions from the new place on go, as that signal will be played again; those before it stay, and the
+    /// next update() goes on from the new place. The receiver time scale is kept: it ties receiver time to the
+    /// sample index, which holds anywhere in a recording, so the clock bias of the fixes to come continues that of
+    /// the fixes kept. The Doppler sign is kept too, and the next fix starts from the last one kept.
+    /// @param sample   The new place (receiver sample): solutions at or beyond it are removed.
+    /// @param dataFrom First sample of the tracking data the next update() will see, when the channels started
+    ///                 again (a place too far to track or go back to); negative when they kept their history. If the
+    ///                 next epoch lies before it, the epochs start afresh from the new channels, which leaves out
+    ///                 the stretch nothing was tracked in.
+    /// @param s        Settings of the live run (the epoch period, and the IF for the statistics).
+    /// @param out      The solution so far: trimmed, renumbered from the last one kept, and given fresh statistics.
+    void moveTo(double sample, double dataFrom, const ReceiverSettings& s, PvtOutput& out);
+
 private:
     bool haveEpoch_ = false;     ///< nextR_ has been set from the first update
     double nextR_ = 0;           ///< next measurement epoch (receiver sample)

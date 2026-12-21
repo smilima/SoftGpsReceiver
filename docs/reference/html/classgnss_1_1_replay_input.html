@@ -140,6 +140,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5734a197fd40db1009fd04c1f5750315"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.  <br /></td></tr>
 <tr class="memitem:ac7d3e586601047bd610ab24e6a027f9a" id="r_ac7d3e586601047bd610ab24e6a027f9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac7d3e586601047bd610ab24e6a027f9a">stop</a> () override</td></tr>
 <tr class="memdesc:ac7d3e586601047bd610ab24e6a027f9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joins the replay thread and makes the whole recording visible again.  <br /></td></tr>
+<tr class="memitem:aa6eb75364b7440a57293a3f77cf82193" id="r_aa6eb75364b7440a57293a3f77cf82193"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa6eb75364b7440a57293a3f77cf82193">setHoldAtEnd</a> (bool hold)</td></tr>
+<tr class="memdesc:aa6eb75364b7440a57293a3f77cf82193"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chooses what the end of the recording does: the input finishes, which ends the live run (the default), or the replay waits there, still running, until it is moved or stopped.  <br /></td></tr>
+<tr class="memitem:a828499a252ca82dbeea7a60a8f9cccd5" id="r_a828499a252ca82dbeea7a60a8f9cccd5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a828499a252ca82dbeea7a60a8f9cccd5">setPaused</a> (bool paused)</td></tr>
+<tr class="memdesc:a828499a252ca82dbeea7a60a8f9cccd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pauses the replay where it is, or lets it play on from there.  <br /></td></tr>
+<tr class="memitem:a35a4f95885aebe52720de18c8f7bc966" id="r_a35a4f95885aebe52720de18c8f7bc966"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a35a4f95885aebe52720de18c8f7bc966">isPaused</a> () const</td></tr>
+<tr class="memdesc:a35a4f95885aebe52720de18c8f7bc966"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether the replay is paused.  <br /></td></tr>
+<tr class="memitem:acfd51ad6989c0387db0e516e620eed1a" id="r_acfd51ad6989c0387db0e516e620eed1a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acfd51ad6989c0387db0e516e620eed1a">seek</a> (qint64 sample)</td></tr>
+<tr class="memdesc:acfd51ad6989c0387db0e516e620eed1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the replay: only the samples before 'sample' are visible from now on, and it plays on from there unless it is paused.  <br /></td></tr>
+<tr class="memitem:a5d03054189ae29f9e41d01effd6e2b17" id="r_a5d03054189ae29f9e41d01effd6e2b17"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#a5d03054189ae29f9e41d01effd6e2b17">position</a> () const</td></tr>
+<tr class="memdesc:a5d03054189ae29f9e41d01effd6e2b17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the position: the number of samples visible, which is the index of the next one to arrive.  <br /></td></tr>
+<tr class="memitem:aaf40b3cb17decaf115d2d12b45a8abbe" id="r_aaf40b3cb17decaf115d2d12b45a8abbe"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#aaf40b3cb17decaf115d2d12b45a8abbe">totalSamples</a> () const</td></tr>
+<tr class="memdesc:aaf40b3cb17decaf115d2d12b45a8abbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of the recording in samples. Valid once <a class="el" href="#a5734a197fd40db1009fd04c1f5750315" title="Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.">start()</a> has succeeded.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classgnss_1_1_live_input"><td colspan="2">Public Member Functions inherited from <a class="el" href="classgnss_1_1_live_input.html">gnss::LiveInput</a></td></tr>
 <tr class="memitem:a458c3e8d8f3d4bd72ae93ffc74b1dcce pub_methods_classgnss_1_1_live_input" id="r_a458c3e8d8f3d4bd72ae93ffc74b1dcce"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="classgnss_1_1_live_input.html#a458c3e8d8f3d4bd72ae93ffc74b1dcce">~LiveInput</a> ()=default</td></tr>
 <tr class="memdesc:a458c3e8d8f3d4bd72ae93ffc74b1dcce pub_methods_classgnss_1_1_live_input"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroys the input; the derived destructors stop the stream and close the device.  <br /></td></tr>
@@ -157,7 +169,9 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:aa93d1371890716e95da40e09d69c103e" id="r_aa93d1371890716e95da40e09d69c103e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa93d1371890716e95da40e09d69c103e">run</a> ()</td></tr>
-<tr class="memdesc:aa93d1371890716e95da40e09d69c103e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replay thread: raises limit_ every 2 ms until the end of the recording or <a class="el" href="#ac7d3e586601047bd610ab24e6a027f9a" title="Joins the replay thread and makes the whole recording visible again.">stop()</a>, then marks the input finished.  <br /></td></tr>
+<tr class="memdesc:aa93d1371890716e95da40e09d69c103e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replay thread: raises limit_ every 2 ms to the position played to, until <a class="el" href="#ac7d3e586601047bd610ab24e6a027f9a" title="Joins the replay thread and makes the whole recording visible again.">stop()</a> or, unless it waits there, the end of the recording; then marks the input finished.  <br /></td></tr>
+<tr class="memitem:aefb812bf40b322c0b34b4a732c5d9425" id="r_aefb812bf40b322c0b34b4a732c5d9425"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#aefb812bf40b322c0b34b4a732c5d9425">playedTo</a> () const</td></tr>
+<tr class="memdesc:aefb812bf40b322c0b34b4a732c5d9425"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the position played to: where the replay was paused or last moved, plus what has played since.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -167,8 +181,20 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a2e05d335a21849e93f6d5182bed45c09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hz, sample rate of the recording.  <br /></td></tr>
 <tr class="memitem:a4c13fa43a5259bc1e851280db8fc409e" id="r_a4c13fa43a5259bc1e851280db8fc409e"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a4c13fa43a5259bc1e851280db8fc409e">speed_</a></td></tr>
 <tr class="memdesc:a4c13fa43a5259bc1e851280db8fc409e"><td class="mdescLeft">&#160;</td><td class="mdescRight">replay speed, a multiple of real time (at least 0.01)  <br /></td></tr>
+<tr class="memitem:a789706e3377ecd69770c34a53c5c42c9" id="r_a789706e3377ecd69770c34a53c5c42c9"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#a789706e3377ecd69770c34a53c5c42c9">total_</a> = 0</td></tr>
+<tr class="memdesc:a789706e3377ecd69770c34a53c5c42c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">samples in the recording; set by <a class="el" href="#a5734a197fd40db1009fd04c1f5750315" title="Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.">start()</a>, read-only after  <br /></td></tr>
+<tr class="memitem:ad1806d304b829b4cb8033364a2fae7a3" id="r_ad1806d304b829b4cb8033364a2fae7a3"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad1806d304b829b4cb8033364a2fae7a3">holdAtEnd_</a> = false</td></tr>
+<tr class="memdesc:ad1806d304b829b4cb8033364a2fae7a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">wait at the end of the recording instead of finishing  <br /></td></tr>
+<tr class="memitem:a0f8d017fd2ee4bfab6ab1ea602758d61" id="r_a0f8d017fd2ee4bfab6ab1ea602758d61"><td class="memItemLeft">QMutex&#160;</td><td class="memItemRight"><a class="el" href="#a0f8d017fd2ee4bfab6ab1ea602758d61">mutex_</a></td></tr>
+<tr class="memdesc:a0f8d017fd2ee4bfab6ab1ea602758d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">guards base_, clock_ and paused_  <br /></td></tr>
+<tr class="memitem:a4def50e3484cb5c538a54b3429a61b3c" id="r_a4def50e3484cb5c538a54b3429a61b3c"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#a4def50e3484cb5c538a54b3429a61b3c">base_</a> = 0</td></tr>
+<tr class="memdesc:a4def50e3484cb5c538a54b3429a61b3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">position when clock_ was started: at the last start, pause, play or move  <br /></td></tr>
+<tr class="memitem:a81356d5d7af9da69243f6f064a7860f3" id="r_a81356d5d7af9da69243f6f064a7860f3"><td class="memItemLeft">QElapsedTimer&#160;</td><td class="memItemRight"><a class="el" href="#a81356d5d7af9da69243f6f064a7860f3">clock_</a></td></tr>
+<tr class="memdesc:a81356d5d7af9da69243f6f064a7860f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">time played since base_ (not read while paused)  <br /></td></tr>
+<tr class="memitem:a46dd522d29a880c767949d6a2a7e4bd1" id="r_a46dd522d29a880c767949d6a2a7e4bd1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a46dd522d29a880c767949d6a2a7e4bd1">paused_</a> = false</td></tr>
+<tr class="memdesc:a46dd522d29a880c767949d6a2a7e4bd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">paused: the position stays at base_  <br /></td></tr>
 <tr class="memitem:a0e59cc214c1c081bc2960cc650b780e8" id="r_a0e59cc214c1c081bc2960cc650b780e8"><td class="memItemLeft">std::atomic&lt; qint64 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0e59cc214c1c081bc2960cc650b780e8">limit_</a> {0}</td></tr>
-<tr class="memdesc:a0e59cc214c1c081bc2960cc650b780e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">samples visible so far; written by the replay thread, read by source_  <br /></td></tr>
+<tr class="memdesc:a0e59cc214c1c081bc2960cc650b780e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">samples visible so far; written under mutex_, read by source_  <br /></td></tr>
 <tr class="memitem:ae22bb751d48ab1132a43b62ec77dcfc0" id="r_ae22bb751d48ab1132a43b62ec77dcfc0"><td class="memItemLeft">std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ae22bb751d48ab1132a43b62ec77dcfc0">stop_</a> {false}</td></tr>
 <tr class="memdesc:ae22bb751d48ab1132a43b62ec77dcfc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">asks the replay thread to end  <br /></td></tr>
 <tr class="memitem:a87a2c2df4463f0fea70ae1110b476571" id="r_a87a2c2df4463f0fea70ae1110b476571"><td class="memItemLeft">QThread *&#160;</td><td class="memItemRight"><a class="el" href="#a87a2c2df4463f0fea70ae1110b476571">thread_</a> = nullptr</td></tr>
@@ -195,9 +221,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Plays the open recording at its real sample rate (or a multiple of it), so that everything downstream sees what it would see from a radio: lets the live mode be tried without any hardware. </p>
-<p>It copies no samples. Its thread raises a limit with the time elapsed (seconds x sample rate x speed), and <a class="el" href="classgnss_1_1_signal_source.html#aaa4b0b2915f760742be122efd78514f1" title="Makes only the first *limit samples of the file visible, as if the recording were still arriving.">SignalSource::setVisibleLimit()</a> shows only the samples below that limit, so <a class="el" href="classgnss_1_1_signal_source.html#acccd03858ce87c7a9ff8ed86fe73dfdf" title="Returns one past the newest readable sample index: the samples written so far for a ring,...">SignalSource::numSamples()</a> grows as if the recording were arriving. <a class="el" href="classgnss_1_1_live_engine.html" title="The real-time receiver.">LiveEngine</a> creates no ring for a replay. </p>
+<p>It copies no samples. Its thread raises a limit with the time played (seconds x sample rate x speed), and <a class="el" href="classgnss_1_1_signal_source.html#aaa4b0b2915f760742be122efd78514f1" title="Makes only the first *limit samples of the file visible, as if the recording were still arriving.">SignalSource::setVisibleLimit()</a> shows only the samples below that limit, so <a class="el" href="classgnss_1_1_signal_source.html#acccd03858ce87c7a9ff8ed86fe73dfdf" title="Returns one past the newest readable sample index: the samples written so far for a ring,...">SignalSource::numSamples()</a> grows as if the recording were arriving. <a class="el" href="classgnss_1_1_live_engine.html" title="The real-time receiver.">LiveEngine</a> creates no ring for a replay.</p>
+<p>Unlike a radio, a replay can be paused and moved. <a class="el" href="#a828499a252ca82dbeea7a60a8f9cccd5" title="Pauses the replay where it is, or lets it play on from there.">setPaused()</a> holds the limit where it is, and <a class="el" href="#acfd51ad6989c0387db0e516e620eed1a" title="Moves the replay: only the samples before &#39;sample&#39; are visible from now on, and it plays on from ther...">seek()</a> puts it anywhere in the recording, from where it plays on, or stays while paused. The limit only says how much of the recording is visible: taking the receiver's channels to the new place is <a class="el" href="classgnss_1_1_live_engine.html" title="The real-time receiver.">LiveEngine</a>'s part, so its pipeline thread makes both calls (<a class="el" href="classgnss_1_1_live_engine.html#a3fb81852596ac8e45e6c963b84b0a592" title="Moves a replay to another place in its recording, forwards or backwards, playing or paused.">LiveEngine::seek()</a>, <a class="el" href="classgnss_1_1_live_engine.html#a7306d772a17c43b4aad929c620e80c12" title="Pauses a replay where it is, or lets it play on.">LiveEngine::setPaused()</a>). With <a class="el" href="#aa6eb75364b7440a57293a3f77cf82193" title="Chooses what the end of the recording does: the input finishes, which ends the live run (the default)...">setHoldAtEnd()</a> the replay waits at the end of the recording instead of finishing, so that it can be moved back from there.</p>
+<p>Threading: <a class="el" href="#a828499a252ca82dbeea7a60a8f9cccd5" title="Pauses the replay where it is, or lets it play on from there.">setPaused()</a>, <a class="el" href="#a35a4f95885aebe52720de18c8f7bc966" title="Returns whether the replay is paused.">isPaused()</a> and <a class="el" href="#acfd51ad6989c0387db0e516e620eed1a" title="Moves the replay: only the samples before &#39;sample&#39; are visible from now on, and it plays on from ther...">seek()</a> may be called from any thread while the replay runs; they share the position with the replay thread under a mutex. <a class="el" href="#a5d03054189ae29f9e41d01effd6e2b17" title="Returns the position: the number of samples visible, which is the index of the next one to arrive.">position()</a> and <a class="el" href="#aaf40b3cb17decaf115d2d12b45a8abbe" title="Returns the length of the recording in samples. Valid once start() has succeeded.">totalSamples()</a> only read. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00104">104</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00116">116</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab5a31d5144c2182f5de7dbfada8560e7" name="ab5a31d5144c2182f5de7dbfada8560e7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab5a31d5144c2182f5de7dbfada8560e7">&#9670;&#160;</a></span>ReplayInput()</h2>
@@ -227,9 +255,9 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00017">17</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00024">24</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00043">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00126">fs_</a>, <a class="el" href="_live_input_8h_source.html#l00095">gnss::LiveInput::info_</a>, <a class="el" href="_signal_source_8h_source.html#l00071">gnss::SignalSource::path()</a>, <a class="el" href="_live_input_8h_source.html#l00042">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_live_input_8h_source.html#l00125">source_</a>, and <a class="el" href="_live_input_8h_source.html#l00127">speed_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00049">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00159">fs_</a>, <a class="el" href="_live_input_8h_source.html#l00098">gnss::LiveInput::info_</a>, <a class="el" href="_signal_source_8h_source.html#l00071">gnss::SignalSource::path()</a>, <a class="el" href="_live_input_8h_source.html#l00045">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_live_input_8h_source.html#l00158">source_</a>, and <a class="el" href="_live_input_8h_source.html#l00160">speed_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -263,9 +291,9 @@ Here is the call graph for this function:</div>
 
 <p>Stops the replay. </p>
 
-<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00026">26</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00033">33</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_replay_input_8cpp_source.html#l00046">stop()</a>.</p>
+<p class="reference">References <a class="el" href="_replay_input_8cpp_source.html#l00057">stop()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -309,13 +337,20 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classgnss_1_1_live_input.html#abb12c6ca8b75933801e94e9ad0f32f55">gnss::LiveInput</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00031">31</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00038">38</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_signal_source_8h_source.html#l00069">gnss::SignalSource::isLive()</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_live_input_8h_source.html#l00128">limit_</a>, <a class="el" href="_replay_input_8cpp_source.html#l00057">run()</a>, <a class="el" href="_signal_source_8h_source.html#l00064">gnss::SignalSource::setVisibleLimit()</a>, <a class="el" href="_live_input_8h_source.html#l00125">source_</a>, and <a class="el" href="_live_input_8h_source.html#l00130">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00164">base_</a>, <a class="el" href="_live_input_8h_source.html#l00165">clock_</a>, <a class="el" href="_signal_source_8h_source.html#l00069">gnss::SignalSource::isLive()</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_live_input_8h_source.html#l00167">limit_</a>, <a class="el" href="_live_input_8h_source.html#l00166">paused_</a>, <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, <a class="el" href="_signal_source_8h_source.html#l00064">gnss::SignalSource::setVisibleLimit()</a>, <a class="el" href="_live_input_8h_source.html#l00158">source_</a>, <a class="el" href="_live_input_8h_source.html#l00169">thread_</a>, <a class="el" href="_live_input_8h_source.html#l00161">total_</a>, and <a class="el" href="_signal_source_8h_source.html#l00079">gnss::SignalSource::totalFileSamples()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a5734a197fd40db1009fd04c1f5750315_cgraph.svg" width="530" height="238"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a5734a197fd40db1009fd04c1f5750315_cgraph.svg" width="531" height="304"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a5734a197fd40db1009fd04c1f5750315_icgraph.svg" width="476" height="70"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -347,11 +382,11 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classgnss_1_1_live_input.html#ae88f332cba60728ba251a7fa97663d0d">gnss::LiveInput</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00046">46</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00057">57</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_signal_source_8h_source.html#l00064">gnss::SignalSource::setVisibleLimit()</a>, <a class="el" href="_live_input_8h_source.html#l00125">source_</a>, <a class="el" href="_live_input_8h_source.html#l00129">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00130">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_signal_source_8h_source.html#l00064">gnss::SignalSource::setVisibleLimit()</a>, <a class="el" href="_live_input_8h_source.html#l00158">source_</a>, <a class="el" href="_live_input_8h_source.html#l00168">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00169">thread_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00026">~ReplayInput()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00033">~ReplayInput()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -360,7 +395,234 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_ac7d3e586601047bd610ab24e6a027f9a_icgraph.svg" width="355" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_ac7d3e586601047bd610ab24e6a027f9a_icgraph.svg" width="523" height="128"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa6eb75364b7440a57293a3f77cf82193" name="aa6eb75364b7440a57293a3f77cf82193"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6eb75364b7440a57293a3f77cf82193">&#9670;&#160;</a></span>setHoldAtEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gnss::ReplayInput::setHoldAtEnd </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hold</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Chooses what the end of the recording does: the input finishes, which ends the live run (the default), or the replay waits there, still running, until it is moved or stopped. </p>
+<p>Call before <a class="el" href="#a5734a197fd40db1009fd04c1f5750315" title="Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.">start()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hold</td><td>true to wait at the end </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00135">135</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00162">holdAtEnd_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aa6eb75364b7440a57293a3f77cf82193_icgraph.svg" width="476" height="70"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a828499a252ca82dbeea7a60a8f9cccd5" name="a828499a252ca82dbeea7a60a8f9cccd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a828499a252ca82dbeea7a60a8f9cccd5">&#9670;&#160;</a></span>setPaused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gnss::ReplayInput::setPaused </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>paused</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pauses the replay where it is, or lets it play on from there. </p>
+<p>Nothing happens if it already is as asked. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">paused</td><td>true to pause, false to play </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00075">75</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00164">base_</a>, <a class="el" href="_live_input_8h_source.html#l00165">clock_</a>, <a class="el" href="_live_input_8h_source.html#l00167">limit_</a>, <a class="el" href="_live_input_8h_source.html#l00163">mutex_</a>, <a class="el" href="_live_input_8h_source.html#l00166">paused_</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00519">gnss::LiveEngine::pipeline()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00732">gnss::LiveEngine::steerReplay()</a>, and <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a828499a252ca82dbeea7a60a8f9cccd5_cgraph.svg" width="330" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a828499a252ca82dbeea7a60a8f9cccd5_icgraph.svg" width="100%" height="550"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a35a4f95885aebe52720de18c8f7bc966" name="a35a4f95885aebe52720de18c8f7bc966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a4f95885aebe52720de18c8f7bc966">&#9670;&#160;</a></span>isPaused()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gnss::ReplayInput::isPaused </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns whether the replay is paused. </p>
+
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00086">86</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00163">mutex_</a>, and <a class="el" href="_live_input_8h_source.html#l00166">paused_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00898">gnss::LiveEngine::displayState()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00519">gnss::LiveEngine::pipeline()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00732">gnss::LiveEngine::steerReplay()</a>, and <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a35a4f95885aebe52720de18c8f7bc966_icgraph.svg" width="100%" height="525"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="acfd51ad6989c0387db0e516e620eed1a" name="acfd51ad6989c0387db0e516e620eed1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfd51ad6989c0387db0e516e620eed1a">&#9670;&#160;</a></span>seek()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gnss::ReplayInput::seek </td>
+          <td>(</td>
+          <td class="paramtype">qint64</td>          <td class="paramname"><span class="paramname"><em>sample</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Moves the replay: only the samples before 'sample' are visible from now on, and it plays on from there unless it is paused. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sample</td><td>the new position, a sample index; brought into 0..<a class="el" href="#aaf40b3cb17decaf115d2d12b45a8abbe" title="Returns the length of the recording in samples. Valid once start() has succeeded.">totalSamples()</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00092">92</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00164">base_</a>, <a class="el" href="_live_input_8h_source.html#l00165">clock_</a>, <a class="el" href="_live_input_8h_source.html#l00167">limit_</a>, <a class="el" href="_live_input_8h_source.html#l00163">mutex_</a>, and <a class="el" href="_live_input_8h_source.html#l00161">total_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00756">gnss::LiveEngine::moveTo()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00869">gnss::LiveEngine::restartAt()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00816">gnss::LiveEngine::rewindTo()</a>, and <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_acfd51ad6989c0387db0e516e620eed1a_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a5d03054189ae29f9e41d01effd6e2b17" name="a5d03054189ae29f9e41d01effd6e2b17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d03054189ae29f9e41d01effd6e2b17">&#9670;&#160;</a></span>position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::ReplayInput::position </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the position: the number of samples visible, which is the index of the next one to arrive. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00146">146</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00167">limit_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00732">gnss::LiveEngine::steerReplay()</a>, and <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_a5d03054189ae29f9e41d01effd6e2b17_icgraph.svg" width="100%" height="480"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="aaf40b3cb17decaf115d2d12b45a8abbe" name="aaf40b3cb17decaf115d2d12b45a8abbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf40b3cb17decaf115d2d12b45a8abbe">&#9670;&#160;</a></span>totalSamples()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::ReplayInput::totalSamples </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the length of the recording in samples. Valid once <a class="el" href="#a5734a197fd40db1009fd04c1f5750315" title="Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.">start()</a> has succeeded. </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00148">148</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00161">total_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00756">gnss::LiveEngine::moveTo()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00519">gnss::LiveEngine::pipeline()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00303">gnss::LiveEngine::replayLength()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00313">gnss::LiveEngine::seek()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00732">gnss::LiveEngine::steerReplay()</a>, and <a class="el" href="test__replay_8cpp_source.html#l00137">testReplayInput()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aaf40b3cb17decaf115d2d12b45a8abbe_icgraph.svg" width="100%" height="580"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -388,22 +650,61 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Replay thread: raises limit_ every 2 ms until the end of the recording or <a class="el" href="#ac7d3e586601047bd610ab24e6a027f9a" title="Joins the replay thread and makes the whole recording visible again.">stop()</a>, then marks the input finished. </p>
+<p>Replay thread: raises limit_ every 2 ms to the position played to, until <a class="el" href="#ac7d3e586601047bd610ab24e6a027f9a" title="Joins the replay thread and makes the whole recording visible again.">stop()</a> or, unless it waits there, the end of the recording; then marks the input finished. </p>
 
-<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00057">57</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00100">100</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00090">gnss::LiveInput::finished_</a>, <a class="el" href="_live_input_8h_source.html#l00126">fs_</a>, <a class="el" href="_live_input_8h_source.html#l00128">limit_</a>, <a class="el" href="_live_input_8h_source.html#l00125">source_</a>, <a class="el" href="_live_input_8h_source.html#l00127">speed_</a>, <a class="el" href="_live_input_8h_source.html#l00129">stop_</a>, and <a class="el" href="_signal_source_8h_source.html#l00079">gnss::SignalSource::totalFileSamples()</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00093">gnss::LiveInput::finished_</a>, <a class="el" href="_live_input_8h_source.html#l00162">holdAtEnd_</a>, <a class="el" href="_live_input_8h_source.html#l00167">limit_</a>, <a class="el" href="_live_input_8h_source.html#l00163">mutex_</a>, <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, <a class="el" href="_live_input_8h_source.html#l00168">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00161">total_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00031">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aa93d1371890716e95da40e09d69c103e_cgraph.svg" width="347" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aa93d1371890716e95da40e09d69c103e_cgraph.svg" width="348" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aa93d1371890716e95da40e09d69c103e_icgraph.svg" width="348" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aa93d1371890716e95da40e09d69c103e_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="aefb812bf40b322c0b34b4a732c5d9425" name="aefb812bf40b322c0b34b4a732c5d9425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefb812bf40b322c0b34b4a732c5d9425">&#9670;&#160;</a></span>playedTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::ReplayInput::playedTo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the position played to: where the replay was paused or last moved, plus what has played since. </p>
+<dl class="section note"><dt>Note</dt><dd>mutex_ must be held. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_replay_input_8cpp_source.html#l00068">68</a> of file <a class="el" href="_replay_input_8cpp_source.html">ReplayInput.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00164">base_</a>, <a class="el" href="_live_input_8h_source.html#l00165">clock_</a>, <a class="el" href="_live_input_8h_source.html#l00159">fs_</a>, <a class="el" href="_live_input_8h_source.html#l00166">paused_</a>, <a class="el" href="_live_input_8h_source.html#l00160">speed_</a>, and <a class="el" href="_live_input_8h_source.html#l00161">total_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00075">setPaused()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1_replay_input_aefb812bf40b322c0b34b4a732c5d9425_icgraph.svg" width="100%" height="561"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -431,9 +732,9 @@ Here is the caller graph for this function:</div>
 
 <p>the source holding the recording (not owned) </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00125">125</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00158">158</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00017">ReplayInput()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00057">run()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00031">start()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00046">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00024">ReplayInput()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00057">stop()</a>.</p>
 
 </div>
 </div>
@@ -459,9 +760,9 @@ Here is the caller graph for this function:</div>
 
 <p>Hz, sample rate of the recording. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00126">126</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00159">159</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00017">ReplayInput()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00057">run()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00024">ReplayInput()</a>.</p>
 
 </div>
 </div>
@@ -487,9 +788,177 @@ Here is the caller graph for this function:</div>
 
 <p>replay speed, a multiple of real time (at least 0.01) </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00127">127</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00160">160</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00017">ReplayInput()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00057">run()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00024">ReplayInput()</a>.</p>
+
+</div>
+</div>
+<a id="a789706e3377ecd69770c34a53c5c42c9" name="a789706e3377ecd69770c34a53c5c42c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a789706e3377ecd69770c34a53c5c42c9">&#9670;&#160;</a></span>total_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::ReplayInput::total_ = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>samples in the recording; set by <a class="el" href="#a5734a197fd40db1009fd04c1f5750315" title="Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.">start()</a>, read-only after </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00161">161</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00092">seek()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>, and <a class="el" href="_live_input_8h_source.html#l00148">totalSamples()</a>.</p>
+
+</div>
+</div>
+<a id="ad1806d304b829b4cb8033364a2fae7a3" name="ad1806d304b829b4cb8033364a2fae7a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1806d304b829b4cb8033364a2fae7a3">&#9670;&#160;</a></span>holdAtEnd_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gnss::ReplayInput::holdAtEnd_ = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>wait at the end of the recording instead of finishing </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00162">162</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, and <a class="el" href="_live_input_8h_source.html#l00135">setHoldAtEnd()</a>.</p>
+
+</div>
+</div>
+<a id="a0f8d017fd2ee4bfab6ab1ea602758d61" name="a0f8d017fd2ee4bfab6ab1ea602758d61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f8d017fd2ee4bfab6ab1ea602758d61">&#9670;&#160;</a></span>mutex_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QMutex gnss::ReplayInput::mutex_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel mutable">mutable</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>guards base_, clock_ and paused_ </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00163">163</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00086">isPaused()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00092">seek()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00075">setPaused()</a>.</p>
+
+</div>
+</div>
+<a id="a4def50e3484cb5c538a54b3429a61b3c" name="a4def50e3484cb5c538a54b3429a61b3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4def50e3484cb5c538a54b3429a61b3c">&#9670;&#160;</a></span>base_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gnss::ReplayInput::base_ = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>position when clock_ was started: at the last start, pause, play or move </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00164">164</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00092">seek()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00075">setPaused()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>.</p>
+
+</div>
+</div>
+<a id="a81356d5d7af9da69243f6f064a7860f3" name="a81356d5d7af9da69243f6f064a7860f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81356d5d7af9da69243f6f064a7860f3">&#9670;&#160;</a></span>clock_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QElapsedTimer gnss::ReplayInput::clock_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>time played since base_ (not read while paused) </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00165">165</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00092">seek()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00075">setPaused()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>.</p>
+
+</div>
+</div>
+<a id="a46dd522d29a880c767949d6a2a7e4bd1" name="a46dd522d29a880c767949d6a2a7e4bd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46dd522d29a880c767949d6a2a7e4bd1">&#9670;&#160;</a></span>paused_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gnss::ReplayInput::paused_ = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>paused: the position stays at base_ </p>
+
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00166">166</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00086">isPaused()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00068">playedTo()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00075">setPaused()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>.</p>
 
 </div>
 </div>
@@ -513,11 +982,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>samples visible so far; written by the replay thread, read by source_ </p>
+<p>samples visible so far; written under mutex_, read by source_ </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00128">128</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00167">167</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00057">run()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00031">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_live_input_8h_source.html#l00146">position()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00092">seek()</a>, <a class="el" href="_replay_input_8cpp_source.html#l00075">setPaused()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>.</p>
 
 </div>
 </div>
@@ -543,9 +1012,9 @@ Here is the caller graph for this function:</div>
 
 <p>asks the replay thread to end </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00129">129</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00168">168</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00057">run()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00046">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00100">run()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00057">stop()</a>.</p>
 
 </div>
 </div>
@@ -571,9 +1040,9 @@ Here is the caller graph for this function:</div>
 
 <p>the replay thread, from <a class="el" href="#a5734a197fd40db1009fd04c1f5750315" title="Hides the whole recording and starts the replay thread, which then reveals it at the replay speed.">start()</a> to <a class="el" href="#ac7d3e586601047bd610ab24e6a027f9a" title="Joins the replay thread and makes the whole recording visible again.">stop()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00130">130</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00169">169</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00031">start()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00046">stop()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_replay_input_8cpp_source.html#l00038">start()</a>, and <a class="el" href="_replay_input_8cpp_source.html#l00057">stop()</a>.</p>
 
 </div>
 </div>

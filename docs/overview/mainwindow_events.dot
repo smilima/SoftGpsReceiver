@@ -21,6 +21,8 @@ digraph mainwindow_events {
     aStopL  [label="Stop Live, or Stop on the Live tab"];
     aPrn    [label="Click a satellite on a page"];
     aFreeze [label="Freeze Pages"];
+    aPlay   [label="Play, Pause (a replay)"];
+    aSeek   [label="Position slider, step buttons,\narrow keys (a replay)"];
 
     // Column 2: GUI-thread handlers
     node [shape=box, style="rounded,filled", fillcolor="#e8f0fe", color="#4a6fa5"];
@@ -29,10 +31,12 @@ digraph mainwindow_events {
     onSettings [label="onSettings()\nSettingsDialog; save the settings;\nReceiver::reopen or resetResults"];
     startRun   [label="startRun(target, fromScratch)\ninvalidate the stages to redo,\nshow the progress panel"];
     stopBatch  [label="Receiver::cancel()\n(Stop during a batch run)"];
-    startLive  [label="startLive()\nLiveEngine::start, show the Live tab,\nFreeze Pages bar"];
+    startLive  [label="startLive()\nLiveEngine::start, show the Live tab,\nFreeze Pages bar or the player"];
     stopLive   [label="stopLive()\nLiveEngine::stop"];
     selPrn     [label="selectPrnEverywhere(prn)\nselectPrn on the pages, showPage"];
     access     [label="updatePageAccess()\nPageBase::setInteractive on every page"];
+    setPaused  [label="setReplayPaused(paused)\nLiveEngine::setPaused"];
+    onSeek     [label="onPositionChosen(ms)\nLiveEngine::seek"];
 
     // Column 3: the threads doing the work
     run [label="Worker QThread\nReceiver::runAcquisition / runTracking /\nrunNavigation / runPvt\n(each runs the earlier stages it lacks)",
@@ -44,15 +48,15 @@ digraph mainwindow_events {
     onStage    [label="onStageCompleted(stage)\nsetReadableStage(stage)"];
     onFinished [label="onRunFinished()\ndelete the worker, status text"];
     onLog      [label="onLog(text)\nProcessing log dock"];
-    onSnap     [label="onLiveSnapshot()\nLiveEngine::takeSnapshot,\nReceiver::applyLiveSnapshot"];
+    onSnap     [label="onLiveSnapshot()\nLiveEngine::takeSnapshot,\nReceiver::applyLiveSnapshot,\nshowReplayStatus (the slider)"];
     onLiveEnd  [label="onLiveFinished(reason)\nleaveLive()"];
 
     // Column 5: redrawing pages
     refresh [label="refreshPages(stage)\nPageBase::refresh on every page (-1)\nor on the pages showing that stage", fillcolor="#d2e3fc"];
     visible [label="refreshVisiblePage()\nPageBase::refresh on the page\non screen only", fillcolor="#d2e3fc"];
 
-    { rank=same; aOpen; aClose; aSet; aRun; aStop; aLive; aStopL; aPrn; aFreeze; }
-    { rank=same; onOpen; closeRec; onSettings; startRun; stopBatch; startLive; stopLive; selPrn; access; }
+    { rank=same; aOpen; aClose; aSet; aRun; aStop; aLive; aStopL; aPlay; aSeek; aPrn; aFreeze; }
+    { rank=same; onOpen; closeRec; onSettings; startRun; stopBatch; startLive; stopLive; setPaused; onSeek; selPrn; access; }
     { rank=same; run; engine; }
     { rank=same; onProgress; onStage; onFinished; onLog; onSnap; onLiveEnd; }
     { rank=same; refresh; visible; }
@@ -66,11 +70,16 @@ digraph mainwindow_events {
     aStopL -> stopLive;
     aPrn -> selPrn;
     aFreeze -> access;
+    aPlay -> setPaused;
+    aSeek -> onSeek;
+    setPaused -> access [constraint=false];
 
     startRun -> run [label="QThread::create,\nworker_->start()"];
     stopBatch -> run [style=dashed, label="cancel flag"];
     startLive -> engine [label="LiveEngine::start"];
     stopLive -> engine [style=dashed, label="stop flag"];
+    setPaused -> engine [style=dashed, label="pause flag"];
+    onSeek -> engine [style=dashed, label="move request"];
 
     run -> onProgress [label="progressChanged"];
     run -> onStage [label="stageCompleted"];

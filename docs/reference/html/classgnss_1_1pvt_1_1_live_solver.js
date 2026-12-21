@@ -1,6 +1,7 @@
 var classgnss_1_1pvt_1_1_live_solver =
 [
     [ "update", "classgnss_1_1pvt_1_1_live_solver.html#a50314c444655037f8497df592b3e2f4c", null ],
+    [ "moveTo", "classgnss_1_1pvt_1_1_live_solver.html#a6844a938d9fd03192350a176d9696649", null ],
     [ "haveEpoch_", "classgnss_1_1pvt_1_1_live_solver.html#ac870e2f9f263f4352ead106a0ca10214", null ],
     [ "nextR_", "classgnss_1_1pvt_1_1_live_solver.html#a414dcb4ddd9757fbe1ea8f99154fb062", null ],
     [ "haveRef_", "classgnss_1_1pvt_1_1_live_solver.html#a83cdebe5d9228dbcf0a297489d2e3d66", null ],

@@ -31,7 +31,7 @@ var searchData=
   ['acquired_28',['acquired',['../structgnss_1_1_acq_result.html#af586ea0958f92a2eed73eade8549dddf',1,'gnss::AcqResult']]],
   ['actual_5fdsp_5ffreq_29',['actual_dsp_freq',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html#a58c65e94b7fc7989e2a7daf6e64821ef',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneResult::actual_dsp_freq'],['../structuhd__tune__result__t.html#a5b857855a318958e26825bf6b77d6ddf',1,'uhd_tune_result_t::actual_dsp_freq']]],
   ['actual_5frf_5ffreq_30',['actual_rf_freq',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_result.html#ad2171a4075950f636211384a5b07c33f',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneResult::actual_rf_freq'],['../structuhd__tune__result__t.html#a0045855258021c69b0f288a632700862',1,'uhd_tune_result_t::actual_rf_freq']]],
-  ['adr_31',['adr',['../structgnss_1_1_tracking_channel.html#af7d41da327f23831788d4f4777f2007e',1,'gnss::TrackingChannel']]],
+  ['adr_31',['adr',['../structgnss_1_1_tracking_channel.html#af7d41da327f23831788d4f4777f2007e',1,'gnss::TrackingChannel::adr'],['../structgnss_1_1_channel_tracker_1_1_state.html#a6f15b82b3d5033fcc5adad25948cd30a',1,'gnss::ChannelTracker::State::adr']]],
   ['adr_5f_32',['adr_',['../classgnss_1_1_channel_tracker.html#add3be139461567e8adc4881df5733f92',1,'gnss::ChannelTracker']]],
   ['adrcycles_33',['adrCycles',['../structgnss_1_1_sat_observation.html#aa6ddbd28dd7cff18366461242ee1bcd0',1,'gnss::SatObservation']]],
   ['af0_34',['af0',['../structgnss_1_1_ephemeris.html#a99ef2b264eb718b836ffce864a59b84c',1,'gnss::Ephemeris::af0'],['../structgnss_1_1_almanac_entry.html#a1f8b95a554e049df9b482fed213a5850',1,'gnss::AlmanacEntry::af0']]],
@@ -52,9 +52,13 @@ var searchData=
   ['aodo_49',['aodo',['../structgnss_1_1_ephemeris.html#a021ab3069b9dae09f283f34adb0094ce',1,'gnss::Ephemeris']]],
   ['api_5f_50',['api_',['../classgnss_1_1_uhd_input.html#a9dbf76aa2f1088dc86c52fbe5c4091a2',1,'gnss::UhdInput::api_'],['../classgnss_1_1_sm_input.html#a5e707da13b03d2a541cad9cee1fb2661',1,'gnss::SmInput::api_'],['../classgnss_1_1_hack_rf_input.html#a3ba0b3c46425fc98a9e71f8e26651d5d',1,'gnss::HackRfInput::api_']]],
   ['args_51',['args',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_args.html#ad255f58811d716a06d8487e9feed4712',1,'gnss::anonymous_namespace{UhdInput.cpp}::StreamArgs::args'],['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_tune_request.html#a4e20c45af12d89a5bbf36d08198f16c4',1,'gnss::anonymous_namespace{UhdInput.cpp}::TuneRequest::args'],['../structuhd__stream__args__t.html#af6a465011ce9b156ec720df77b92af54',1,'uhd_stream_args_t::args'],['../structuhd__tune__request__t.html#a858c24b6165cf396c7a09147f6075933',1,'uhd_tune_request_t::args']]],
-  ['aspect_5f_52',['aspect_',['../classgui_1_1_plot_widget.html#af456dbe363d40ca9e174a90ee8862cb7',1,'gui::PlotWidget']]],
-  ['available_53',['available',['../structgnss_1_1_sat_observation.html#ad1889286c03e08a695db7dce8eb713fa',1,'gnss::SatObservation']]],
-  ['ax_5f_54',['ax_',['../classgui_1_1_globe_widget.html#a5ab1791871c77b0defb869bca3d619f6',1,'gui::GlobeWidget']]],
-  ['az_55',['az',['../structgnss_1_1_sat_observation.html#af891bddfe0d7a795578027dc7f961431',1,'gnss::SatObservation::az'],['../structgui_1_1_sky_plot_widget_1_1_sat.html#af888bbdb5f477f8b510d0f7270cc228d',1,'gui::SkyPlotWidget::Sat::az'],['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html#ab5cb77dd7bbad255ca7fea15f95036d6',1,'anonymous_namespace{add_galileo.cpp}::Satellite::az']]],
-  ['azel_56',['azel',['../structgui_1_1_sky_plot_widget_1_1_track.html#a79afac5707e64f23fe5b8cdcbb36c2c7',1,'gui::SkyPlotWidget::Track']]]
+  ['arriving_52',['arriving',['../structgnss_1_1_live_status.html#a5facc86ed01ff067244ee915496d793a',1,'gnss::LiveStatus']]],
+  ['arriving_5f_53',['arriving_',['../classgnss_1_1_live_engine.html#abd4f7ddebb19f045026ce27aad2e52d5',1,'gnss::LiveEngine']]],
+  ['aspect_5f_54',['aspect_',['../classgui_1_1_plot_widget.html#af456dbe363d40ca9e174a90ee8862cb7',1,'gui::PlotWidget']]],
+  ['atend_55',['atEnd',['../structgnss_1_1_live_status.html#aa967e1d33b87d5dd853f0bcd7c6889ca',1,'gnss::LiveStatus']]],
+  ['atsec_56',['atSec',['../structgnss_1_1_live_channel_status.html#a2cfdfea590f07b902a6f81ad720100be',1,'gnss::LiveChannelStatus']]],
+  ['available_57',['available',['../structgnss_1_1_sat_observation.html#ad1889286c03e08a695db7dce8eb713fa',1,'gnss::SatObservation']]],
+  ['ax_5f_58',['ax_',['../classgui_1_1_globe_widget.html#a5ab1791871c77b0defb869bca3d619f6',1,'gui::GlobeWidget']]],
+  ['az_59',['az',['../structgnss_1_1_sat_observation.html#af891bddfe0d7a795578027dc7f961431',1,'gnss::SatObservation::az'],['../structgui_1_1_sky_plot_widget_1_1_sat.html#af888bbdb5f477f8b510d0f7270cc228d',1,'gui::SkyPlotWidget::Sat::az'],['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_satellite.html#ab5cb77dd7bbad255ca7fea15f95036d6',1,'anonymous_namespace{add_galileo.cpp}::Satellite::az']]],
+  ['azel_60',['azel',['../structgui_1_1_sky_plot_widget_1_1_track.html#a79afac5707e64f23fe5b8cdcbb36c2c7',1,'gui::SkyPlotWidget::Track']]]
 ];

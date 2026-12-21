@@ -14,7 +14,7 @@
     <property name="bottomMargin"><number>2</number></property>
     <item>
      <widget class="QWidget" name="freezePanel">
-      <layout class="QHBoxLayout" name="freezeLayout">
+      <layout class="QHBoxLayout" name="freezeLayout" stretch="0,0,0,0,0,0,1,0,0,0,0,0,0">
        <property name="leftMargin"><number>0</number></property>
        <property name="topMargin"><number>2</number></property>
        <property name="rightMargin"><number>0</number></property>
@@ -42,10 +42,56 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="playButton">
+         <property name="minimumSize"><size><width>90</width><height>30</height></size></property>
+         <property name="toolTip"><string>Play the recording on from where it is paused. At the end of the recording, play it again from the start.</string></property>
+         <property name="text"><string>Play</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pauseButton">
+         <property name="minimumSize"><size><width>90</width><height>30</height></size></property>
+         <property name="toolTip"><string>Pause the recording where it is. The pages then hold still and can be used, and the position can be moved to look at another place.</string></property>
+         <property name="text"><string>Pause</string></property>
+        </widget>
+       </item>
+       <item>
         <widget class="QPushButton" name="stopLiveButton">
          <property name="minimumSize"><size><width>120</width><height>30</height></size></property>
          <property name="toolTip"><string>Stop the live run, like Stop on the toolbar and on the Live tab</string></property>
          <property name="text"><string>Stop Live</string></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="stepBackButton">
+         <property name="minimumSize"><size><width>30</width><height>30</height></size></property>
+         <property name="toolTip"><string>Move the position back by 1 s; hold to keep moving</string></property>
+         <property name="text"><string>Back 1 s</string></property>
+         <property name="autoRepeat"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSlider" name="positionSlider">
+         <property name="minimumSize"><size><width>200</width><height>0</height></size></property>
+         <property name="toolTip"><string>Position in the recording. Drag it, click where to go, or use the arrow keys (1 s) and Page Up and Page Down (10 s): the receiver moves there and the pages follow, playing or paused.</string></property>
+         <property name="maximum"><number>0</number></property>
+         <property name="singleStep"><number>1000</number></property>
+         <property name="pageStep"><number>10000</number></property>
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="stepForwardButton">
+         <property name="minimumSize"><size><width>30</width><height>30</height></size></property>
+         <property name="toolTip"><string>Move the position forward by 1 s; hold to keep moving</string></property>
+         <property name="text"><string>Forward 1 s</string></property>
+         <property name="autoRepeat"><bool>true</bool></property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="positionLabel">
+         <property name="toolTip"><string>Position in the recording and its length. While the receiver is still tracking up to a position it was moved to, how far it has to go.</string></property>
+         <property name="text"><string/></property>
         </widget>
        </item>
        <item>

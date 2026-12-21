@@ -153,6 +153,8 @@ tab: tick a group's title to show them. The group of the chosen live source open
   during a run) and let the pages follow again: it keeps updating there.
   *Stop Live*, beside it, ends the run like *Stop*. *Refresh every* sets how often the pages and the position update,
   at once; it is the same setting as *Update every* in *Settings > Live*.
+  A replayed recording has *Play* and *Pause* in place of *Freeze Pages*: see
+  [Trying it without a radio](#trying-it-without-a-radio).
 * **Recording:** tick *Record the samples to disk* in *Settings > Live* (20 MB/s at 5 MS/s). The file name starts
   with the radio and carries the rate, IF and format, such as `hackrf-20261105-102314-fs2_500000-if0_000000-int16iq.bin`,
   so *File > Open* processes it later like any recording.
@@ -229,6 +231,33 @@ version. Without UHD, take `libusb-1.0.dll` from the Windows binaries of a libus
 
 Set *Live source* to *Replay the open recording in real time* in *Settings > Live*: the open file then behaves like a
 stream, with no hardware or UHD.
+
+A replay can do what a radio cannot: stop, and go back. Above the tabs, where a radio has *Freeze Pages*, it has a
+player:
+
+![The player of a replayed recording, paused](docs/screenshots/25_Live_replay_player.png)
+
+* **Pause** stops the recording where it is. The pages hold still and can be used, as when frozen, but nothing is
+  missed meanwhile. **Play** goes on from there, and **Stop** ends the run.
+* The **position** slider shows where the replay is, and its label the position and the length of the recording.
+  Drag the slider, click where to go, or step 1 s back or forward with the buttons beside it or the arrow keys (Page
+  Up and Page Down step 10 s). The receiver moves there at once, playing or paused, and the pages follow, also while
+  the slider is still being dragged.
+* How the receiver gets there depends on the move:
+  * forwards by up to a minute, the channels track on through to the new place, several times faster than real time,
+    so nothing is lost;
+  * backwards, every channel goes back to the state its loops had there and tracks on from it, which gives the very
+    results of the first time. This reaches back as far as the *Tracking history* (*Settings > Live*, 60 s) less
+    36 s, the least history a channel is left with;
+  * anywhere else, the receiver starts again 36 s before the new place, a whole GPS frame, and tracks up to it, so
+    that it arrives with its channels in step with their navigation frames. The label then says how far it still has
+    to go.
+
+  The orbits decoded so far are remembered, so a channel needs only its place in the navigation message again, not
+  a whole frame of it, before the fixes go on: after a run-up that is at once. The fixes from before the new place
+  stay on the Position pages.
+* At the **end of the recording** the replay pauses instead of ending the run. Move it back, press *Play* to start
+  again from the beginning, or *Stop*.
 
 The USRP code itself can be tested through `tests/fake_uhd`, a stand-in `uhd.dll` that streams a file and can simulate
 lost packets and signal loss. It is built with `-DGNSS_BUILD_TESTS=ON`.
@@ -541,7 +570,8 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   Receiver           pipeline orchestration (runs on a worker thread)
   LiveEngine         real-time receiver: channels start and stop, rolling decoding, incremental solution
   LiveInput          sample sources for it: UhdInput (USRP through the UHD C API), HackRfInput (HackRF One through
-                     libhackrf), SmInput (SM200), TcpInput (GPSSim's stream), ReplayInput (a file at its real rate)
+                     libhackrf), SmInput (SM200), TcpInput (GPSSim's stream), ReplayInput (a file at its real rate,
+                     which can be paused and moved)
   LiveRing           sample ring buffer between the radio thread and everything that reads samples
   CoreReservation    keeps live mode's threads off one processor, so the window stays responsive (Windows)
   GalileoCodes       E1-B and E1-C primary codes (memory codes, from a table)
@@ -549,7 +579,8 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
 src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, GlobeWidget,
                      PopOutWindow, DataTable)
 src/cli/             command-line front end
-tests/               decoder test against the worked example in the Galileo ICD (option GNSS_BUILD_TESTS)
+tests/               decoder test against the worked example in the Galileo ICD, tracking, GLONASS, the replay's
+                     pause and moves, and the GUI (option GNSS_BUILD_TESTS)
 docs/help/          the help file, including how the receiver works
 docs/overview/       software overview and its flow graphs (Graphviz .dot sources, rendered .svg)
 docs/Doxyfile        settings for the reference documentation (target docs)

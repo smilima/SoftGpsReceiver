@@ -131,6 +131,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:adf86538c10913a937954cf816d47f444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserves room for n entries in every array (IB and QB only for Galileo), so that tracking does not reallocate.  <br /></td></tr>
 <tr class="memitem:ab72e55f717c4322b807d4a4a52c300bd" id="r_ab72e55f717c4322b807d4a4a52c300bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab72e55f717c4322b807d4a4a52c300bd">trimFront</a> (int n)</td></tr>
 <tr class="memdesc:ab72e55f717c4322b807d4a4a52c300bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops the oldest n entries of every array (live mode rolling window).  <br /></td></tr>
+<tr class="memitem:a55ce585734cde634de8fe75eb21b5dc1" id="r_a55ce585734cde634de8fe75eb21b5dc1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a55ce585734cde634de8fe75eb21b5dc1">truncate</a> (int n)</td></tr>
+<tr class="memdesc:a55ce585734cde634de8fe75eb21b5dc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps the oldest n entries of every array and drops the newer ones: a channel taken back to an earlier code period (<a class="el" href="classgnss_1_1_channel_tracker.html#af5da0cdd7676135f75d453883ca25922" title="Takes the loops back to an earlier state and drops what the channel recorded after it,...">ChannelTracker::restore()</a>) loses what it tracked after it.  <br /></td></tr>
 <tr class="memitem:a0dca8095fca3d1480417d0a374247b7b" id="r_a0dca8095fca3d1480417d0a374247b7b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0dca8095fca3d1480417d0a374247b7b">summarise</a> (const <a class="el" href="structgnss_1_1_receiver_settings.html">ReceiverSettings</a> &amp;s)</td></tr>
 <tr class="memdesc:a0dca8095fca3d1480417d0a374247b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets numMs and valid from the arrays, and computes the statistics meanCn0, lockFraction and finalDoppler (the fields above).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -270,7 +272,7 @@ Public Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="_tracking_8h_source.html#l00085">adr</a>, <a class="el" href="_tracking_8h_source.html#l00062">blockSize</a>, <a class="el" href="_tracking_8h_source.html#l00061">blockStart</a>, <a class="el" href="_tracking_8h_source.html#l00064">carrFreq</a>, <a class="el" href="_tracking_8h_source.html#l00081">carrNco</a>, <a class="el" href="_tracking_8h_source.html#l00083">cn0</a>, <a class="el" href="_tracking_8h_source.html#l00063">codeEpochSample</a>, <a class="el" href="_tracking_8h_source.html#l00065">codeFreq</a>, <a class="el" href="_tracking_8h_source.html#l00082">codeNco</a>, <a class="el" href="_tracking_8h_source.html#l00080">dllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00079">fllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00076">IB</a>, <a class="el" href="_tracking_8h_source.html#l00071">IE</a>, <a class="el" href="_tracking_8h_source.html#l00071">IL</a>, <a class="el" href="_tracking_8h_source.html#l00071">IP</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_tracking_8h_source.html#l00086">lock</a>, <a class="el" href="_tracking_8h_source.html#l00084">pli</a>, <a class="el" href="_tracking_8h_source.html#l00078">pllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00052">prn</a>, <a class="el" href="_tracking_8h_source.html#l00076">QB</a>, <a class="el" href="_tracking_8h_source.html#l00071">QE</a>, <a class="el" href="_tracking_8h_source.html#l00071">QL</a>, <a class="el" href="_tracking_8h_source.html#l00071">QP</a>, <a class="el" href="_tracking_8h_source.html#l00066">remCarrPhase</a>, and <a class="el" href="_tracking_8h_source.html#l00067">remCodePhase</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -311,11 +313,47 @@ Here is the caller graph for this function:</div>
 
 <p class="reference">References <a class="el" href="_tracking_8h_source.html#l00085">adr</a>, <a class="el" href="_tracking_8h_source.html#l00062">blockSize</a>, <a class="el" href="_tracking_8h_source.html#l00061">blockStart</a>, <a class="el" href="_tracking_8h_source.html#l00064">carrFreq</a>, <a class="el" href="_tracking_8h_source.html#l00081">carrNco</a>, <a class="el" href="_tracking_8h_source.html#l00083">cn0</a>, <a class="el" href="_tracking_8h_source.html#l00063">codeEpochSample</a>, <a class="el" href="_tracking_8h_source.html#l00065">codeFreq</a>, <a class="el" href="_tracking_8h_source.html#l00082">codeNco</a>, <a class="el" href="_tracking_8h_source.html#l00080">dllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00079">fllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00076">IB</a>, <a class="el" href="_tracking_8h_source.html#l00071">IE</a>, <a class="el" href="_tracking_8h_source.html#l00071">IL</a>, <a class="el" href="_tracking_8h_source.html#l00071">IP</a>, <a class="el" href="_tracking_8h_source.html#l00086">lock</a>, <a class="el" href="_tracking_8h_source.html#l00084">pli</a>, <a class="el" href="_tracking_8h_source.html#l00078">pllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00076">QB</a>, <a class="el" href="_tracking_8h_source.html#l00071">QE</a>, <a class="el" href="_tracking_8h_source.html#l00071">QL</a>, <a class="el" href="_tracking_8h_source.html#l00071">QP</a>, <a class="el" href="_tracking_8h_source.html#l00066">remCarrPhase</a>, and <a class="el" href="_tracking_8h_source.html#l00067">remCodePhase</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00510">gnss::LiveEngine::updateChannels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00660">gnss::LiveEngine::updateChannels()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structgnss_1_1_tracking_channel_ab72e55f717c4322b807d4a4a52c300bd_icgraph.svg" width="100%" height="384"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structgnss_1_1_tracking_channel_ab72e55f717c4322b807d4a4a52c300bd_icgraph.svg" width="100%" height="470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a55ce585734cde634de8fe75eb21b5dc1" name="a55ce585734cde634de8fe75eb21b5dc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55ce585734cde634de8fe75eb21b5dc1">&#9670;&#160;</a></span>truncate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gnss::TrackingChannel::truncate </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Keeps the oldest n entries of every array and drops the newer ones: a channel taken back to an earlier code period (<a class="el" href="classgnss_1_1_channel_tracker.html#af5da0cdd7676135f75d453883ca25922" title="Takes the loops back to an earlier state and drops what the channel recorded after it,...">ChannelTracker::restore()</a>) loses what it tracked after it. </p>
+<p>numMs is not updated: call <a class="el" href="#a0dca8095fca3d1480417d0a374247b7b" title="Sets numMs and valid from the arrays, and computes the statistics meanCn0, lockFraction and finalDopp...">summarise()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>entries to keep; nothing happens when the arrays hold no more than that, and less than 0 counts as 0 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_tracking_8cpp_source.html#l00209">209</a> of file <a class="el" href="_tracking_8cpp_source.html">Tracking.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_tracking_8h_source.html#l00085">adr</a>, <a class="el" href="_tracking_8h_source.html#l00062">blockSize</a>, <a class="el" href="_tracking_8h_source.html#l00061">blockStart</a>, <a class="el" href="_tracking_8h_source.html#l00064">carrFreq</a>, <a class="el" href="_tracking_8h_source.html#l00081">carrNco</a>, <a class="el" href="_tracking_8h_source.html#l00083">cn0</a>, <a class="el" href="_tracking_8h_source.html#l00063">codeEpochSample</a>, <a class="el" href="_tracking_8h_source.html#l00065">codeFreq</a>, <a class="el" href="_tracking_8h_source.html#l00082">codeNco</a>, <a class="el" href="_tracking_8h_source.html#l00080">dllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00079">fllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00076">IB</a>, <a class="el" href="_tracking_8h_source.html#l00071">IE</a>, <a class="el" href="_tracking_8h_source.html#l00071">IL</a>, <a class="el" href="_tracking_8h_source.html#l00071">IP</a>, <a class="el" href="_tracking_8h_source.html#l00086">lock</a>, <a class="el" href="_tracking_8h_source.html#l00084">pli</a>, <a class="el" href="_tracking_8h_source.html#l00078">pllDisc</a>, <a class="el" href="_tracking_8h_source.html#l00076">QB</a>, <a class="el" href="_tracking_8h_source.html#l00071">QE</a>, <a class="el" href="_tracking_8h_source.html#l00071">QL</a>, <a class="el" href="_tracking_8h_source.html#l00071">QP</a>, <a class="el" href="_tracking_8h_source.html#l00066">remCarrPhase</a>, and <a class="el" href="_tracking_8h_source.html#l00067">remCodePhase</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00479">gnss::ChannelTracker::restore()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="structgnss_1_1_tracking_channel_a55ce585734cde634de8fe75eb21b5dc1_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -343,11 +381,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_tracking_8cpp_source.html#l00209">209</a> of file <a class="el" href="_tracking_8cpp_source.html">Tracking.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_tracking_8cpp_source.html#l00221">221</a> of file <a class="el" href="_tracking_8cpp_source.html">Tracking.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="_settings_8h_source.html#l00179">gnss::ReceiverSettings::bitSyncStartMs</a>, <a class="el" href="_tracking_8h_source.html#l00064">carrFreq</a>, <a class="el" href="_tracking_8h_source.html#l00083">cn0</a>, <a class="el" href="_tracking_8h_source.html#l00101">finalDoppler</a>, <a class="el" href="_settings_8h_source.html#l00145">gnss::ReceiverSettings::ifFreq</a>, <a class="el" href="_tracking_8h_source.html#l00071">IP</a>, <a class="el" href="_tracking_8h_source.html#l00086">lock</a>, <a class="el" href="_tracking_8h_source.html#l00101">lockFraction</a>, <a class="el" href="_tracking_8h_source.html#l00101">meanCn0</a>, <a class="el" href="_tracking_8h_source.html#l00057">numMs</a>, <a class="el" href="_tracking_8h_source.html#l00058">periodMs</a>, and <a class="el" href="_tracking_8h_source.html#l00053">valid</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -373,7 +411,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00051">51</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00175">gui::channelLabel()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, and <a class="el" href="_receiver_8cpp_source.html#l00347">gnss::Receiver::runTracking()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00175">gui::channelLabel()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, and <a class="el" href="_receiver_8cpp_source.html#l00347">gnss::Receiver::runTracking()</a>.</p>
 
 </div>
 </div>
@@ -393,7 +431,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00052">52</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00175">gui::channelLabel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_receiver_8cpp_source.html#l00347">gnss::Receiver::runTracking()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, and <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00175">gui::channelLabel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_receiver_8cpp_source.html#l00347">gnss::Receiver::runTracking()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, and <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>.</p>
 
 </div>
 </div>
@@ -413,7 +451,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00053">53</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>.</p>
 
 </div>
 </div>
@@ -433,7 +471,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00054">54</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>.</p>
 
 </div>
 </div>
@@ -453,7 +491,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00055">55</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -473,7 +511,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00056">56</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -493,7 +531,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00057">57</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, and <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, and <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>.</p>
 
 </div>
 </div>
@@ -513,7 +551,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00058">58</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00510">gnss::LiveEngine::updateChannels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00660">gnss::LiveEngine::updateChannels()</a>.</p>
 
 </div>
 </div>
@@ -533,7 +571,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00059">59</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>.</p>
 
 </div>
 </div>
@@ -553,7 +591,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00061">61</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="test__replay_8cpp_source.html#l00264">testEngine()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -573,7 +611,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00062">62</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="test__replay_8cpp_source.html#l00264">testEngine()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -593,7 +631,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00063">63</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00037">gnss::pvt::anonymous_namespace{Pvt.cpp}::locate()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, <a class="el" href="test__galileo_8cpp_source.html#l00060">anonymous_namespace{test_galileo.cpp}::trackFrom()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00037">gnss::pvt::anonymous_namespace{Pvt.cpp}::locate()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="test__galileo_8cpp_source.html#l00060">anonymous_namespace{test_galileo.cpp}::trackFrom()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -613,7 +651,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00064">64</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00060">testSearchAndTrack()</a>, <a class="el" href="test__tracking_8cpp_source.html#l00076">anonymous_namespace{test_tracking.cpp}::trackThroughJump()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00060">testSearchAndTrack()</a>, <a class="el" href="test__tracking_8cpp_source.html#l00076">anonymous_namespace{test_tracking.cpp}::trackThroughJump()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -633,7 +671,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00065">65</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -653,7 +691,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00066">66</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -673,7 +711,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00067">67</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -694,7 +732,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00071">71</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -715,7 +753,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00071">71</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00478">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>, <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00510">gnss::LiveEngine::updateChannels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00545">gnss::Tracking::correlationShape()</a>, <a class="el" href="_glonass_nav_8cpp_source.html#l00248">gnss::glo::decodeChannel()</a>, <a class="el" href="_nav_message_8cpp_source.html#l00852">gnss::nav::decodeChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, <a class="el" href="test__replay_8cpp_source.html#l00264">testEngine()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00140">testMessage()</a>, <a class="el" href="test__replay_8cpp_source.html#l00098">testTrackerState()</a>, <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00660">gnss::LiveEngine::updateChannels()</a>.</p>
 
 </div>
 </div>
@@ -736,7 +774,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00071">71</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -757,7 +795,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00071">71</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -778,7 +816,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00071">71</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -799,7 +837,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00071">71</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -820,7 +858,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00076">76</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_galileo_nav_8cpp_source.html#l00339">gnss::inav::decodeChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="test__replay_8cpp_source.html#l00098">testTrackerState()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -841,7 +879,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00076">76</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -861,7 +899,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00078">78</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -881,7 +919,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00079">79</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -901,7 +939,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00080">80</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -921,7 +959,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00081">81</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -941,7 +979,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00082">82</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -961,7 +999,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00083">83</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00060">testSearchAndTrack()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00510">gnss::LiveEngine::updateChannels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00060">testSearchAndTrack()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00660">gnss::LiveEngine::updateChannels()</a>.</p>
 
 </div>
 </div>
@@ -981,7 +1019,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00084">84</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00060">testSearchAndTrack()</a>, <a class="el" href="test__tracking_8cpp_source.html#l00076">anonymous_namespace{test_tracking.cpp}::trackThroughJump()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00510">gnss::LiveEngine::updateChannels()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="test__glonass_8cpp_source.html#l00060">testSearchAndTrack()</a>, <a class="el" href="test__replay_8cpp_source.html#l00098">testTrackerState()</a>, <a class="el" href="test__tracking_8cpp_source.html#l00076">anonymous_namespace{test_tracking.cpp}::trackThroughJump()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>, and <a class="el" href="_live_engine_8cpp_source.html#l00660">gnss::LiveEngine::updateChannels()</a>.</p>
 
 </div>
 </div>
@@ -1001,7 +1039,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00085">85</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00061">gnss::pvt::anonymous_namespace{Pvt.cpp}::buildObservations()</a>, <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -1021,7 +1059,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00086">86</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00186">reserve()</a>, <a class="el" href="test__replay_8cpp_source.html#l00079">sameEntries()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>, <a class="el" href="_tracking_8cpp_source.html#l00196">trimFront()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">truncate()</a>.</p>
 
 </div>
 </div>
@@ -1041,7 +1079,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00091">91</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1099,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00091">91</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1081,7 +1119,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00091">91</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1101,7 +1139,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00091">91</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1121,7 +1159,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00095">95</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1141,7 +1179,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00095">95</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1161,7 +1199,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00095">95</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00223">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00235">gnss::ChannelTracker::ChannelTracker()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>.</p>
 
 </div>
 </div>
@@ -1181,7 +1219,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00101">101</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>.</p>
 
 </div>
 </div>
@@ -1201,7 +1239,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00101">101</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>.</p>
 
 </div>
 </div>
@@ -1221,7 +1259,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00101">101</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00209">summarise()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00221">summarise()</a>.</p>
 
 </div>
 </div>
@@ -1241,7 +1279,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00103">103</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00439">gnss::Tracking::trackChannel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, and <a class="el" href="_tracking_8cpp_source.html#l00506">gnss::Tracking::trackChannel()</a>.</p>
 
 </div>
 </div>
@@ -1261,7 +1299,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00104">104</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="test__galileo_8cpp_source.html#l00060">anonymous_namespace{test_galileo.cpp}::trackFrom()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00479">gnss::ChannelTracker::restore()</a>, <a class="el" href="_tracking_8cpp_source.html#l00451">gnss::ChannelTracker::state()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, and <a class="el" href="test__galileo_8cpp_source.html#l00060">anonymous_namespace{test_galileo.cpp}::trackFrom()</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1319,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_tracking_8h_source.html#l00107">107</a> of file <a class="el" href="_tracking_8h_source.html">Tracking.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00286">gnss::ChannelTracker::step()</a>, and <a class="el" href="test__tracking_8cpp_source.html#l00076">anonymous_namespace{test_tracking.cpp}::trackThroughJump()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_tracking_8cpp_source.html#l00479">gnss::ChannelTracker::restore()</a>, <a class="el" href="_tracking_8cpp_source.html#l00451">gnss::ChannelTracker::state()</a>, <a class="el" href="_tracking_8cpp_source.html#l00298">gnss::ChannelTracker::step()</a>, <a class="el" href="test__replay_8cpp_source.html#l00098">testTrackerState()</a>, and <a class="el" href="test__tracking_8cpp_source.html#l00076">anonymous_namespace{test_tracking.cpp}::trackThroughJump()</a>.</p>
 
 </div>
 </div>

@@ -120,6 +120,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_live_input_8h
 <div class="textblock"><code>#include &quot;<a class="el" href="_live_ring_8h_source.html">LiveRing.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_settings_8h_source.html">Settings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_signal_source_8h_source.html">SignalSource.h</a>&quot;</code><br />
+<code>#include &lt;QElapsedTimer&gt;</code><br />
+<code>#include &lt;QMutex&gt;</code><br />
 <code>#include &lt;QString&gt;</code><br />
 <code>#include &lt;atomic&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
@@ -167,7 +169,7 @@ Namespaces</h2></td></tr>
 <li>TcpInput: the I/Q stream of the GPSSim simulator over TCP (<a class="el" href="_tcp_input_8cpp.html" title="TcpInput: the I/Q sample stream of the GPSSim simulator, read over TCP.">TcpInput.cpp</a>).</li>
 <li>ReplayInput: the open recording, made visible at its real sample rate (<a class="el" href="_replay_input_8cpp.html" title="ReplayInput: the open recording played at its real sample rate, for trying live mode without a radio.">ReplayInput.cpp</a>).</li>
 </ul>
-<p>The radio and TCP inputs are used in three steps: open() connects, configures the device and fills info() with the settings it really gives, from which LiveEngine sizes the LiveRing; setRing() hands them the ring; start() starts the stream. Each then writes samples into the ring from a thread of its own (for the HackRF, a thread of libhackrf), filling samples lost on the way with zeros so that every later sample keeps the index that matches its time. ReplayInput has no ring: it moves a limit that SignalSource::setVisibleLimit() applies to the open file.</p>
+<p>The radio and TCP inputs are used in three steps: open() connects, configures the device and fills info() with the settings it really gives, from which LiveEngine sizes the LiveRing; setRing() hands them the ring; start() starts the stream. Each then writes samples into the ring from a thread of its own (for the HackRF, a thread of libhackrf), filling samples lost on the way with zeros so that every later sample keeps the index that matches its time. ReplayInput has no ring: it moves a limit that SignalSource::setVisibleLimit() applies to the open file, and it alone can be paused and moved to another place in its data.</p>
 <p>Threading: open(), setRing(), start() and stop() run on the thread that starts and stops LiveEngine (the GUI thread). The input's thread writes the ring and the atomic status in LiveInput; LiveEngine's pipeline, acquisition and recorder threads read that status through finished(), failure(), overflows() and lostSamples(). LiveEngine creates a new input for every run; an input is not started again after stop(). </p>
 
 <p class="definition">Definition in file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>

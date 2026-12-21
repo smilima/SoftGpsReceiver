@@ -151,6 +151,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_window_8
 <code>#include &lt;QMessageBox&gt;</code><br />
 <code>#include &lt;QProcess&gt;</code><br />
 <code>#include &lt;QProgressBar&gt;</code><br />
+<code>#include &lt;QProxyStyle&gt;</code><br />
 <code>#include &lt;QScreen&gt;</code><br />
 <code>#include &lt;QScrollArea&gt;</code><br />
 <code>#include &lt;QSettings&gt;</code><br />
@@ -158,6 +159,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_window_8
 <code>#include &lt;QThread&gt;</code><br />
 <code>#include &lt;QTimer&gt;</code><br />
 <code>#include &lt;QUrl&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for MainWindow.cpp:</div>
 <div class="dyncontent">
@@ -166,6 +169,11 @@ Include dependency graph for MainWindow.cpp:</div>
 </div>
 <p><a href="_main_window_8cpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:gui_3A_3Aanonymous_5Fnamespace_7BMainWindow_2Ecpp_7D_3A_3AJumpSliderStyle" id="r_gui_3A_3Aanonymous_5Fnamespace_7BMainWindow_2Ecpp_7D_3A_3AJumpSliderStyle"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style.html">gui::anonymous_namespace{MainWindow.cpp}::JumpSliderStyle</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Style of the position slider: a click on its groove takes the handle there, as on a player's time bar, where the platform styles would only move it a page towards the click.  <a href="classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:gui" id="r_gui"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html">gui</a></td></tr>
@@ -176,12 +184,14 @@ Namespaces</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:afce34846bdc5664ddacc880cc848770e" id="r_afce34846bdc5664ddacc880cc848770e"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html#afce34846bdc5664ddacc880cc848770e">gui::anonymous_namespace{MainWindow.cpp}::formatDuration</a> (double sec)</td></tr>
 <tr class="memdesc:afce34846bdc5664ddacc880cc848770e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats a duration for the status bar as m:ss, or h:mm:ss from one hour on: 75.4 -&gt; "1:15", 3725 -&gt; "1:02:05".  <br /></td></tr>
+<tr class="memitem:a3dfa3c85bc4eb415297c4770234d036f" id="r_a3dfa3c85bc4eb415297c4770234d036f"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html#a3dfa3c85bc4eb415297c4770234d036f">gui::anonymous_namespace{MainWindow.cpp}::formatPosition</a> (double sec, bool minutes)</td></tr>
+<tr class="memdesc:a3dfa3c85bc4eb415297c4770234d036f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formats a position in a recording to a tenth of a second: 12.34 -&gt; "12.3 s", or with minutes for a recording of a minute or more, 75.42 -&gt; "1:15.4".  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implementation of MainWindow: wiring of actions and pages, batch runs on a worker thread, live mode. </p>
 <p>The constructor wraps every page in a scroll area, builds the progress panel of the status bar, connects the actions, the pages and the signals of both receivers, and restores the settings and the window layout. The rest follows the two ways of processing:</p><ul>
 <li>batch run: startRun() -&gt; worker thread (Receiver::run...) -&gt; onProgress() and onStageCompleted() as it goes -&gt; onRunFinished();</li>
-<li>live run: startLive() -&gt; onLiveSnapshot() at every update -&gt; stopLive() or the end of the stream -&gt; onLiveFinished() -&gt; leaveLive().</li>
+<li>live run: startLive() -&gt; onLiveSnapshot() at every update -&gt; stopLive() or the end of the stream -&gt; onLiveFinished() -&gt; leaveLive(). A replayed recording can be paused and moved meanwhile: setReplayPaused(), onPositionChosen(), showReplayStatus().</li>
 </ul>
 <p>captureScreenshots() drives either from the command line (&ndash;screenshots). See <a class="el" href="_main_window_8h.html" title="Main window of the GUI program: menus, toolbar, page tabs, processing log and status bar.">MainWindow.h</a> for the threading rules. </p>
 

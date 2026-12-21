@@ -71,6 +71,10 @@ elsewhere:
   update period and signals `snapshotReady`; `onLiveSnapshot()` takes the snapshot, hands it to the `Receiver`
   (`applyLiveSnapshot`) so that every page reads it like batch results, and redraws only the page on screen. While a
   live run updates the pages they are read-only, unless the user freezes them.
+- **Replay.** A live run on the open recording can be paused and moved, which a radio cannot. Its panel above the
+  tabs is a player: `setReplayPaused()` passes Play and Pause to `LiveEngine::setPaused`, and `onPositionChosen()` the
+  position chosen with the slider to `LiveEngine::seek`. Paused, the pages are usable and the engine sends snapshots
+  only when something changed; `showReplayStatus()` moves the slider with each one.
 
 The readable stage (`readableStage()`, `setReadableStage()` in `GuiUtil`) is the rule that keeps the threads apart: a
 page reads a stage's results only once that stage is complete, and a run first lowers the readable stage below the
@@ -97,12 +101,26 @@ The Raw signal, C/A codes, Overview and Live pages do not wait for a stage (thei
 |---|---|---|---|
 | Input (one or more, per radio) | the driver's | `LiveInput` subclass: receives samples | writes `LiveRing` |
 | Acquisition | low | `acquisitionLoop()`: searches for satellites without a channel, with `Acquisition::run()` on Qt's global pool | writes `newlyAcquired_`, `acqBySat_` under `acqMutex_` |
-| Pipeline | high | `pipeline()`: adopts acquisitions as channels, advances every channel to the newest sample (thread pool `pool_`), and once per update period decodes, solves and publishes | owns the channels; writes `latest_` under `snapMutex_` |
+| Pipeline | high | `pipeline()`: adopts acquisitions as channels, advances every channel to the newest sample (thread pool `pool_`), and once per update period decodes, solves and publishes; pauses and moves a replay (`steerReplay()`) | owns the channels; writes `latest_` under `snapMutex_` |
 | Recorder (optional) | normal | `recorderLoop()`: writes the samples to an int16 I/Q file | reads `LiveRing` |
 | GUI (or the CLI's main thread) | normal | `takeSnapshot()`, `stop()` | reads `latest_` under `snapMutex_` |
 
 While a live run is going, `CoreReservation` keeps every thread but the GUI's off one processor (Windows CPU Sets), so
 the window stays responsive however busy the receiver is. Processing a recording uses every processor.
+
+**Pausing and moving a replay.** `ReplayInput` only decides how much of the recording is visible, so pausing it is
+enough to stop the receiver: no more samples arrive. Moving it takes the channels along, which the pipeline thread
+owns, so `LiveEngine::seek()` leaves a request that the pipeline carries out between two passes (`moveTo()`), in the
+way that keeps most of what the receiver knows:
+
+| Move | What happens | Function |
+|---|---|---|
+| forwards by up to 60 s | the visible limit moves, and the channels track on to it in slices of half a second, with snapshots in between | `ReplayInput::seek()` |
+| backwards, where every channel still holds 36 s of history before the new place | each channel returns to the loop state it kept nearest before it (`ChannelTracker::State`, one every half second) and tracks the rest again, to the same values as the first time; channels that started later go, and channels dropped since come back | `rewindTo()` |
+| anywhere else | every channel is dropped, and the next round of searches looks 36 s before the new place, from where the new channels track up to it | `restartAt()` |
+
+In every case the ephemeris cache and the position solutions before the new place are kept (`pvt::LiveSolver::moveTo()`),
+and a search under way is cancelled and its results dropped, as it looked at the old place (`redirectSearches()`).
 
 ## 6. The command-line program: gnss_cli
 
@@ -119,7 +137,8 @@ update. Its exit code says which stage failed (2 to 7).
 | `test_tracking` | carrier tracking through a jump of the receiver's oscillator; the names given to live recordings |
 | `test_galileo` | the Galileo I/NAV decoder, against the worked example in Annex D.2 of the Galileo OS SIS ICD, and the code tables |
 | `test_glonass` | GLONASS search and tracking on a simulated signal, string encoding, Hamming check and decoding, orbit integration |
-| `test_gui` | the real widgets (offscreen); given a recording, also processing, live replay and closing |
+| `test_replay` | a replayed recording paused and moved forwards and backwards, on a made-up signal: the channels taken back hold exactly what they held the first time |
+| `test_gui` | the real widgets (offscreen), with the player of a replayed recording on a made-up signal; given a recording, also processing, live replay and closing |
 | `gen_glonass`, `add_galileo` | generate recordings with simulated GLONASS or Galileo satellites |
 | `fake_uhd`, `fake_sm` | stand-in driver DLLs, to test the USRP and SM200 paths without a radio |
 

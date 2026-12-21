@@ -45,7 +45,7 @@ digraph gui_main {
         c2 [label="Put every tab page in its own QScrollArea\n(the window can shrink below a page's size)"];
         c3 [label="PageBase::setReceiver(&rx_) on each page"];
         c4 [label="Toolbar icons, status-bar progress panel\n(Overall and stage bars)"];
-        c5 [label="Connect actions: Open, Close, Settings, Run all,\n1 Acquire .. 4 Solve, Live, Stop, Freeze Pages, Refresh every"];
+        c5 [label="Connect actions: Open, Close, Settings, Run all,\n1 Acquire .. 4 Solve, Live, Stop, Freeze Pages, Refresh every,\nPlay, Pause and the position of a replay"];
         c6 [label="Connect Receiver signals (logMessage, progressChanged,\nstageCompleted) and LiveEngine signals (logMessage,\nsnapshotReady, finished), all queued to this thread"];
         c7 [label="Load ReceiverSettings from QSettings\nrestoreGeometry / restoreState (first start: fit the screen)"];
         c8 [label="updateActions(), refreshPages(-1)"];

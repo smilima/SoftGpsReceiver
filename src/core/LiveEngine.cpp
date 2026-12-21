@@ -8,6 +8,11 @@
 /// epochs to the position solution (pvt::LiveSolver) and publishes a LiveSnapshot. A channel is dropped when it stays
 /// weak or out of phase lock for 3 s, falls behind the ring, or produces no data that passes its check for 25 s; its
 /// satellite is then searched for again at once.
+///
+/// A replayed recording can be paused and moved (setPaused(), seek()). Both are requests that the pipeline thread
+/// carries out between two passes of its loop (steerReplay()): it alone owns the channels, which have to go to the
+/// new place with the replay. moveTo() chooses how: the channels track on to a place a little ahead, go back to a
+/// loop state kept from before (rewindTo()), or are started again with a run-up (restartAt()).
 #include "LiveEngine.h"
 #include "Constants.h"
 #include "Receiver.h"
@@ -30,6 +35,25 @@ constexpr double kWeakCn0 = 22.0;        ///< dB-Hz: below this a channel is not
 constexpr double kLostAfterSec = 3.0;    ///< s: a channel below kWeakCn0, or out of phase lock, this long is dropped
 constexpr double kUnverifiedSec = 25.0;  ///< s: tracking without data that passes its check is a false lock
 
+/// s of signal: the most one pass of the pipeline loop advances a channel by. A channel with far to go (the replay
+/// was moved, or processing fell behind) then takes several passes, between which the loop can publish, stop or move
+/// again. Tracking runs several times faster than real time, so a pass stays well under a second.
+constexpr double kSliceSec = 0.5;
+/// s of signal between the loop states a replayed channel keeps for going back (ChannelTracker::State). Going back
+/// tracks again at most this much per channel.
+constexpr double kStateEverySec = 0.5;
+/// s of signal: a replay moved forwards by no more than this is tracked through to the new place, which keeps every
+/// channel and all it has decoded. Further than that the receiver starts again near the new place.
+constexpr double kTrackThroughSec = 60.0;
+/// s of signal before the new place at which the receiver starts again after a move it can neither track through nor
+/// go back over: a whole GPS frame of five subframes and one more subframe, so that a channel arrives with its bit
+/// and frame timing, and with its orbit if that was not known yet. It is also the history a channel must still hold
+/// before the new place to be taken back to it instead.
+constexpr double kRunUpSec = 36.0;
+/// ms: after a move of the replay, the least time between two snapshots that show where it has got to. Moves can
+/// come many times a second while a slider is dragged, and a snapshot copies every channel's history.
+constexpr int kAfterMoveMs = 100;
+
 } // namespace
 
 /// One tracking channel of the live receiver: a satellite followed from an acquisition result until it is dropped.
@@ -45,6 +69,13 @@ struct LiveEngine::Channel
     double weakSec = 0;                         ///< s, how long C/N0 or the phase lock has stayed too low
     bool outOfBuffer = false;                   ///< the samples it needs have left the ring: it fell behind
     bool remove = false;                        ///< drop it at the next updateChannels()
+    bool behind = false;                        ///< the last advanceChannels() stopped it short of the newest sample
+    qint64 judgedTo = 0;                        ///< sample it had reached at the last updateChannels(), for weakSec
+    /// Replay only: the loops at the start and after every kStateEverySec of signal, oldest first, for going back.
+    /// Those from before the history still kept are dropped with it.
+    std::vector<ChannelTracker::State> states;
+    qint64 trimmed = 0;                         ///< entries trimmed from the front of data since the channel started
+    qint64 droppedAt = 0;                       ///< once dropped (kept in retired_): the sample it had reached
 };
 
 LiveEngine::LiveEngine(QObject* parent) : QObject(parent) {}
@@ -63,6 +94,8 @@ bool LiveEngine::start(const ReceiverSettings& settings, SignalSource* source, Q
     setUpdatePeriod(s_.live.updateMs);
     src_ = source;
     stop_ = false;
+    searchCancel_ = false;
+    paused_ = false;                  // every run starts playing
     clearState();
 
     // Settings that differ in live mode: a long enough tracking window, and no limit on the length processed
@@ -73,8 +106,12 @@ bool LiveEngine::start(const ReceiverSettings& settings, SignalSource* source, Q
     // ---- the input. A replay reads the open file, whose rate, IF and format stay as they are. Every other input
     // is opened first, and its ring sized from the rate it really gives: LiveSettings::ringSeconds (at least 2 s)
     // of complex int16 samples. The source is then attached to the ring, which closes the file it had open.
+    replay_ = nullptr;
     if (s_.live.source == LiveSourceKind::Replay) {
-        input_ = std::make_unique<ReplayInput>(source, s_);
+        auto replay = std::make_unique<ReplayInput>(source, s_);
+        replay->setHoldAtEnd(holdAtEnd_);
+        replay_ = replay.get();
+        input_ = std::move(replay);
     } else if (s_.live.source == LiveSourceKind::GpsSim) {
         auto tcp = std::make_unique<TcpInput>(s_.live);
         if (!tcp->open(error)) return false;
@@ -157,6 +194,7 @@ bool LiveEngine::start(const ReceiverSettings& settings, SignalSource* source, Q
     // stream, the searches, which take seconds, at low priority
     if (!input_->start(error)) {
         input_.reset();
+        replay_ = nullptr;
         return false;
     }
     running_ = true;
@@ -175,6 +213,18 @@ bool LiveEngine::start(const ReceiverSettings& settings, SignalSource* source, Q
 void LiveEngine::clearState()
 {
     channels_.clear();
+    retired_.clear();
+    seeksDone_ = 0;
+    arriving_ = false;
+    showSoon_ = false;
+    shown_ = 0;
+    {
+        QMutexLocker lock(&seekMutex_);
+        seekPending_ = false;
+        seeksAsked_ = 0;
+    }
+    searchEra_ = 0;
+    searchFrom_ = -1;
     trackedSats_.clear();
     newlyAcquired_.clear();
     acqBySat_.clear();
@@ -210,8 +260,11 @@ void LiveEngine::release()
 void LiveEngine::stop()
 {
     // The pipeline and the acquisition first: the pipeline publishes its last snapshot and emits finished() as it
-    // ends. Both read the input's status, so the input is stopped only once they have ended.
+    // ends. Both read the input's status, so the input is stopped only once they have ended. In this order: the
+    // acquisition thread clears the cancel flag as a round of searches begins and then looks at stop_, so a search
+    // either sees the flag or never starts.
     stop_ = true;
+    searchCancel_ = true;
     const auto join = [](QThread*& t) {
         if (t) {
             t->wait();
@@ -226,6 +279,7 @@ void LiveEngine::stop()
     // the disk takes them. It still writes what the ring holds, so the recording keeps its last samples.
     if (input_) input_->stop();
     join(recordThread_);
+    replay_ = nullptr;
     input_.reset();
     if (recordFile_.isOpen()) recordFile_.close();
     reservedCore_.release();
@@ -244,6 +298,29 @@ bool LiveEngine::takeSnapshot(LiveSnapshot& out)
 }
 
 // ---------------------------------------------------------------------------
+// Replay controls: requests from the controlling thread, carried out by the pipeline (steerReplay())
+// ---------------------------------------------------------------------------
+double LiveEngine::replayLength() const
+{
+    return replay_ ? double(replay_->totalSamples()) / s_.samplingFreq : 0.0;
+}
+
+void LiveEngine::setPaused(bool paused)
+{
+    if (replay_) paused_ = paused;
+}
+
+int LiveEngine::seek(double seconds)
+{
+    if (!replay_) return 0;
+    // The newest request replaces one the pipeline has not got to yet
+    QMutexLocker lock(&seekMutex_);
+    seekTarget_ = std::clamp<qint64>(qint64(std::llround(seconds * s_.samplingFreq)), 0, replay_->totalSamples());
+    seekPending_ = true;
+    return ++seeksAsked_;
+}
+
+// ---------------------------------------------------------------------------
 // Acquisition thread
 // ---------------------------------------------------------------------------
 void LiveEngine::acquisitionLoop()
@@ -251,39 +328,67 @@ void LiveEngine::acquisitionLoop()
     const qint64 need = qint64(0.2 * s_.samplingFreq);    // the search reads about 90 ms of the newest data
     QElapsedTimer sinceLast;
     bool first = true;
+    qint64 searchedAt = -1;                               // newest sample when the last round of searches began
     while (!stop_.load() && !input_->finished()) {
-        // Due at the start, when the pipeline asks (a channel was dropped), and every acqIntervalSec; and only once
-        // 0.2 s of samples are readable. Otherwise look again in 20 ms.
+        // Due at the start, when the pipeline asks (a channel was dropped, or the replay starts again elsewhere), and
+        // every acqIntervalSec, though not on the samples already searched: a paused replay brings no new ones.
         const qint64 head = src_->numSamples();
-        const bool due = first || searchNow_.load() || sinceLast.elapsed() >= s_.live.acqIntervalSec * 1000;
-        if (head < need + src_->oldestSample() || !due) {
+        const bool due = first || searchNow_.load()
+                         || (sinceLast.elapsed() >= s_.live.acqIntervalSec * 1000 && head != searchedAt);
+        // And only once 0.2 s of samples are readable: the newest, or those from where a moved replay takes its
+        // run-up. Under the lock, so that the round and a move of the replay come one after the other: the round
+        // takes the place to search and the era together, and its clearing of the cancel flag cannot undo a move's.
+        qint64 from = -1;
+        int era = 0;
+        bool go = false;
+        if (due) {
+            QMutexLocker lock(&acqMutex_);
+            const qint64 start = searchFrom_ >= 0 ? searchFrom_ : head - need;
+            if (start >= src_->oldestSample() && start + need <= head) {
+                go = true;
+                from = searchFrom_;
+                era = searchEra_;
+                searchFrom_ = -1;
+                searchNow_ = false;
+                searchCancel_ = false;
+            }
+        }
+        // Otherwise look again in 20 ms
+        if (!go) {
             QThread::msleep(20);
             continue;
         }
+        if (stop_.load()) break;              // stop() set its flags around the clearing above: see stop()
         first = false;
-        searchNow_ = false;
         sinceLast.start();
+        searchedAt = head;
         // GPS first and on its own: it takes a fraction of a second, and tells the much
-        // longer Galileo search where to look. Each starts from the newest samples.
-        if (s_.useGps()) searchFor(false);
-        if (s_.useGalileo() && !stop_.load()) searchFor(true);
-        if (s_.useGlonass() && !stop_.load()) searchGlonass();
+        // longer Galileo search where to look. Each starts from the newest samples, unless the round has a run-up.
+        if (s_.useGps()) searchFor(false, from, era);
+        if (s_.useGalileo() && !searchCancel_.load()) searchFor(true, from, era);
+        if (s_.useGlonass() && !searchCancel_.load()) searchGlonass(from, era);
     }
 }
 
-void LiveEngine::searchGlonass()
+void LiveEngine::searchGlonass(qint64 from, int era)
 {
-    // Search from 0.2 s before the newest sample (as a start in ms, rounded up), every GLONASS frequency channel
-    // each time, tracked or not; stop_ cancels a search in progress
+    // Search from 0.2 s before the newest sample, or from the run-up of a moved replay (as a start in ms, rounded
+    // up), every GLONASS frequency channel each time, tracked or not; searchCancel_ cancels a search in progress
     const double fs = s_.samplingFreq;
     ReceiverSettings a = s_;
-    a.acqStartMs = int(double(src_->numSamples() - qint64(0.2 * fs)) / fs * 1000.0) + 1;
-    AcquisitionOutput out = Acquisition::run(*src_, a, &stop_, nullptr);
-    if (stop_.load() || !out.error.isEmpty()) return;
+    a.acqStartMs = int(double(from >= 0 ? from : src_->numSamples() - qint64(0.2 * fs)) / fs * 1000.0) + 1;
+    AcquisitionOutput out = Acquisition::run(*src_, a, &searchCancel_, nullptr);
+    if (stop_.load()) return;
     // The code phases refer to the first sample searched. Queue the satellites found that have no channel; keep
     // every result for the Acquisition page.
     const qint64 first = qint64(std::llround(a.acqStartMs * fs / 1000.0));
     QMutexLocker lock(&acqMutex_);
+    // The replay was moved meanwhile: the results are of the old place, and a search of the new one is due
+    if (era != searchEra_) {
+        searchNow_ = true;
+        return;
+    }
+    if (!out.error.isEmpty()) return;
     for (AcqResult& r : out.results) {
         r.startSample = first;
         if (r.acquired && !trackedSats_.contains(r.prn)) newlyAcquired_.push_back(r);
@@ -293,13 +398,14 @@ void LiveEngine::searchGlonass()
     acqDirty_ = true;
 }
 
-void LiveEngine::searchFor(bool galileo)
+void LiveEngine::searchFor(bool galileo, qint64 from, int era)
 {
-    // Search from 0.2 s before the newest sample (as a start in ms, rounded up), one constellation at a time
+    // Search from 0.2 s before the newest sample, or from the run-up of a moved replay (as a start in ms, rounded
+    // up), one constellation at a time
     const double fs = s_.samplingFreq;
     const qint64 head = src_->numSamples();
     ReceiverSettings a = s_;
-    a.acqStartMs = int(double(head - qint64(0.2 * fs)) / fs * 1000.0) + 1;
+    a.acqStartMs = int(double(from >= 0 ? from : head - qint64(0.2 * fs)) / fs * 1000.0) + 1;
     a.acqPrns.clear();
     a.acqGalSvids.clear();
     a.constellations = galileo ? Constellations::GalileoOnly : Constellations::GpsOnly;
@@ -324,15 +430,20 @@ void LiveEngine::searchFor(bool galileo)
         a.acqHasDopplerHint = haveCommonDoppler_;
         a.acqDopplerHint = commonDoppler_;
     }
-    // The search itself runs without the lock; stop_ cancels it
-    AcquisitionOutput out = Acquisition::run(*src_, a, &stop_, nullptr);
+    // The search itself runs without the lock; searchCancel_ cancels it
+    AcquisitionOutput out = Acquisition::run(*src_, a, &searchCancel_, nullptr);
     if (stop_.load()) return;
+    // Queue the satellites found, and keep every result for the Acquisition page
+    QMutexLocker lock(&acqMutex_);
+    // The replay was moved meanwhile: the results are of the old place, and a search of the new one is due
+    if (era != searchEra_) {
+        searchNow_ = true;
+        return;
+    }
     if (!out.error.isEmpty()) {
         log(QStringLiteral("Acquisition: %1").arg(out.error));
         return;
     }
-    // Queue the satellites found, and keep every result for the Acquisition page
-    QMutexLocker lock(&acqMutex_);
     double sum = 0;
     int cnt = 0;
     for (AcqResult& r : out.results) {
@@ -412,22 +523,46 @@ void LiveEngine::pipeline()
     qint64 lastPublish = 0;
     QString reason;
     while (!stop_.load()) {
-        // New channels, then every channel up to the newest sample
+        // A replay first goes where it was asked to, and pauses or plays on
+        if (replay_) steerReplay();
+        // New channels, then every channel towards the newest sample, by a slice of signal at a time
         const qint64 head = src_->numSamples();
         const bool ended = input_->finished();
         adoptAcquisitions();
-        advanceChannels(head);
-        // The input ended: by its failure, or (replay, GPSSim) at the end of its data
-        if (ended) {
+        const bool behind = advanceChannels(head);
+        // The input ended: by its failure, or (replay, GPSSim) at the end of its data. The channels first track
+        // what is left.
+        if (ended && !behind) {
             const QString why = input_->failure();
             reason = why.isEmpty() ? QStringLiteral("End of recording") : why;
             break;
         }
-        // Publish once per update period; between updates, wait 5 ms for more samples
-        if (tick.elapsed() - lastPublish >= updateMs_.load()) {
+        // A replay told to wait at the end of its recording pauses there once every channel has got there. Only as
+        // it gets there playing: paused at the end already, it is left alone, so that a Play asked for at this very
+        // moment (paused_ false again) is still there for steerReplay() to find at the next pass.
+        if (replay_ && holdAtEnd_ && !behind && head >= replay_->totalSamples() && !replay_->isPaused()) {
+            replay_->setPaused(true);
+            paused_ = true;
+            log(QStringLiteral("End of the recording: paused there. Move the position back, play it again from the start, or stop"));
+        }
+        // After a move of the replay the receiver has arrived once it has channels and they have got to the new
+        // place: worth a snapshot at once
+        if (arriving_ && !behind && !channels_.empty()) {
+            arriving_ = false;
+            showSoon_ = true;
+        }
+        // Publish once per update period, and what a move of the replay did as soon as no channel is short of the
+        // newest sample (a tenth of a second after the last snapshot at the earliest), so that the display follows a
+        // move at once and not at the next update. A paused replay is published only while something still changes
+        // (its channels catching up after a move, a search that ended), so that the display holds still. Between
+        // updates, wait 5 ms for more samples, unless a channel has more to track already.
+        const qint64 since = tick.elapsed() - lastPublish;
+        const bool due = since >= updateMs_.load() || (showSoon_ && !behind && since >= kAfterMoveMs);
+        if (due && (!replay_ || !replay_->isPaused() || displayState(head) != shown_)) {
             lastPublish = tick.elapsed();
+            if (!behind) showSoon_ = false;
             publish(head, false);
-        } else {
+        } else if (!behind) {
             QThread::msleep(5);
         }
     }
@@ -476,6 +611,9 @@ void LiveEngine::adoptAcquisitions()
         ch->data = std::make_unique<TrackingChannel>();
         ch->data->channel = ch->slot;
         ch->tracker = std::make_unique<ChannelTracker>(s_, r, startSample, cpx, *ch->data);
+        ch->judgedTo = startSample;
+        // A replayed channel can be taken back as far as its start
+        if (replay_) ch->states.push_back(ch->tracker->state());
         log(QStringLiteral("Channel %1: tracking %2, Doppler %3 Hz, metric %4")
                 .arg(ch->slot).arg(satName(r.prn)).arg(r.doppler, 0, 'f', 1).arg(r.metric, 0, 'f', 1));
         channels_.push_back(std::move(ch));
@@ -488,34 +626,51 @@ void LiveEngine::adoptAcquisitions()
     for (const auto& c : channels_) trackedSats_.append(c->prn);
 }
 
-void LiveEngine::advanceChannels(qint64 head)
+bool LiveEngine::advanceChannels(qint64 head)
 {
-    if (channels_.empty()) return;
+    if (channels_.empty()) return false;
     // One task per channel on the engine's own pool; each steps its channel one code period at a time until the
-    // next period would need samples beyond head. blockingMap returns when every channel has caught up.
+    // next period would need samples beyond head, or beyond a slice of signal from where the channel was.
+    // blockingMap returns when every channel has got that far.
     std::vector<Channel*> list;
     list.reserve(channels_.size());
     for (const auto& c : channels_) list.push_back(c.get());
     const qint64 oldest = src_->oldestSample();
-    QtConcurrent::blockingMap(&pool_, list, [this, head, oldest](Channel* const& c) {
+    const qint64 slice = qint64(kSliceSec * s_.samplingFreq);
+    const bool keepStates = replay_ != nullptr;
+    QtConcurrent::blockingMap(&pool_, list, [this, head, oldest, slice, keepStates](Channel* const& c) {
+        c->behind = false;
         if (c->tracker->nextSample() < oldest) {
             c->outOfBuffer = true;                 // processing fell too far behind the radio
             return;
         }
-        while (!stop_.load(std::memory_order_relaxed) && c->tracker->step(*src_, head)) {}
+        const qint64 was = c->tracker->nextSample();
+        const qint64 upTo = std::min(head, was + slice);
+        // Code periods between two kept states: kStateEverySec of signal
+        const long long every = std::max(1, int(kStateEverySec * 1000.0) / c->data->periodMs);
+        while (!stop_.load(std::memory_order_relaxed) && c->tracker->step(*src_, upTo))
+            if (keepStates && c->tracker->epoch() % every == 0) c->states.push_back(c->tracker->state());
+        // Short of the newest sample, and getting on: a channel that cannot step is not worth another pass at once
+        c->behind = upTo < head && c->tracker->nextSample() > was;
     });
+    return std::any_of(list.begin(), list.end(), [](const Channel* c) { return c->behind; });
 }
 
 // Drops channels that no longer follow a signal, and limits the history of the others
-void LiveEngine::updateChannels()
+void LiveEngine::updateChannels(qint64 head)
 {
     // Called once per update period, so each call adds about one period to a weak channel's time
-    const double dt = updateMs_.load() * 1e-3;
+    const double period = updateMs_.load() * 1e-3;
     for (auto& cp : channels_) {
         Channel& c = *cp;
         TrackingChannel& t = *c.data;
         const int n = int(t.IP.size());
         const int perSec = 1000 / t.periodMs;
+        // Though no more than the signal the channel tracked since the last call: a paused replay brings none, and a
+        // channel must not be lost for the time the replay stood still
+        const qint64 at = c.tracker->nextSample();
+        const double dt = std::clamp(double(at - c.judgedTo) / s_.samplingFreq, 0.0, period);
+        c.judgedTo = at;
         // After the first 2 s: weak while the mean C/N0 or phase lock indicator over the last second is too low
         if (n > 2 * perSec) {
             double cn0 = 0, pli = 0;
@@ -531,19 +686,234 @@ void LiveEngine::updateChannels()
             log(QStringLiteral("Channel %1: %2 fell behind the sample buffer").arg(c.slot).arg(satName(c.prn)));
             c.remove = true;
         }
-        // Keep windowSeconds of history, trimmed once 10 s more have gathered rather than at every update
+        // Keep windowSeconds of history, trimmed once 10 s more have gathered rather than at every update. The loop
+        // states from before the history kept go with it: the channel cannot be taken back that far any more.
         const int keep = s_.live.windowSeconds * perSec;
-        if (n > keep + 10 * perSec) t.trimFront(n - keep);
+        if (n > keep + 10 * perSec) {
+            t.trimFront(n - keep);
+            c.trimmed += n - keep;
+            const auto kept = std::find_if(c.states.begin(), c.states.end(),
+                                           [&c](const ChannelTracker::State& st) { return st.epoch >= c.trimmed; });
+            c.states.erase(c.states.begin(), kept);
+        }
     }
-    // Remove the channels marked here or by publish(), and tell the searches
-    const auto gone = std::remove_if(channels_.begin(), channels_.end(), [](const std::unique_ptr<Channel>& c) { return c->remove; });
-    if (gone != channels_.end()) {
-        channels_.erase(gone, channels_.end());
+    // Remove the channels marked here or by publish(), and tell the searches. Those of a replay are kept aside: moved
+    // back to before one was dropped, the replay has it again.
+    bool gone = false;
+    for (auto it = channels_.begin(); it != channels_.end();) {
+        if (!(*it)->remove) {
+            ++it;
+            continue;
+        }
+        if (replay_) {
+            (*it)->droppedAt = (*it)->tracker->nextSample();
+            retired_.push_back(std::move(*it));
+        }
+        it = channels_.erase(it);
+        gone = true;
+    }
+    if (gone) {
         searchNow_ = true;                     // it may be back already, or be replaced by another satellite
         QMutexLocker lock(&acqMutex_);
         trackedSats_.clear();
         for (const auto& c : channels_) trackedSats_.append(c->prn);
     }
+    // A channel dropped longer ago than any history reaches back (the window and the 10 s that gather before a
+    // trim) cannot come back
+    const qint64 reach = qint64((s_.live.windowSeconds + 10) * s_.samplingFreq);
+    retired_.erase(std::remove_if(retired_.begin(), retired_.end(),
+                                  [head, reach](const std::unique_ptr<Channel>& c) { return c->droppedAt + reach < head; }),
+                   retired_.end());
+}
+
+// ---------------------------------------------------------------------------
+// Pipeline thread: pausing and moving a replay
+// ---------------------------------------------------------------------------
+void LiveEngine::steerReplay()
+{
+    // ---- pause and play. Played on from the end of its recording, a replay that waits there starts again.
+    const bool paused = paused_.load();
+    if (replay_->isPaused() != paused) {
+        if (!paused && holdAtEnd_ && replay_->position() >= replay_->totalSamples()) moveTo(0);
+        replay_->setPaused(paused);
+        log(QStringLiteral("Replay %1 %2 s").arg(paused ? "paused at" : "playing on from")
+                .arg(double(replay_->position()) / s_.samplingFreq, 0, 'f', 1));
+    }
+    // ---- then the newest move asked for since the last pass. After the pause, so that a replay paused and moved in
+    // one go stands exactly at the place asked for, and a move asked for with Play at the end is the one made.
+    qint64 target = -1;
+    {
+        QMutexLocker lock(&seekMutex_);
+        if (seekPending_) {
+            seekPending_ = false;
+            target = seekTarget_;
+            seeksDone_ = seeksAsked_;
+        }
+    }
+    if (target >= 0) moveTo(target);
+}
+
+void LiveEngine::moveTo(qint64 target)
+{
+    const double fs = s_.samplingFreq;
+    target = std::clamp<qint64>(target, 0, replay_->totalSamples());
+    // From now until the channels are there the receiver is on its way; what the move did is shown as soon as can be
+    arriving_ = true;
+    showSoon_ = true;
+    // Has anything tracked beyond the new place, or been dropped beyond it? Then the receiver has to go back. It can
+    // take along the channels that were tracking at the new place; with none of those, going back would leave it
+    // with nothing, so it starts again with a run-up instead.
+    bool beyond = false;
+    int there = 0;
+    qint64 slowest = src_->numSamples();
+    for (const auto& c : channels_) {
+        beyond = beyond || c->tracker->nextSample() > target;
+        there += c->startSample <= target ? 1 : 0;
+        slowest = std::min(slowest, c->tracker->nextSample());
+    }
+    for (const auto& c : retired_) {
+        const bool was = c->startSample <= target && c->droppedAt > target;
+        beyond = beyond || was;
+        there += was ? 1 : 0;
+    }
+
+    if (beyond && there > 0 && canRewind(target)) {
+        rewindTo(target);
+        log(QStringLiteral("Replay moved back to %1 s: %2 channels taken back").arg(double(target) / fs, 0, 'f', 1).arg(channels_.size()));
+    } else if (!beyond && !channels_.empty() && target - slowest <= qint64(kTrackThroughSec * fs)) {
+        // Forwards, or back to a place the channels have not reached yet: they track on to it. Only the limit of
+        // the visible samples moves; a search in progress stays good, as its satellites catch up like the rest.
+        replay_->seek(target);
+        lastTickNs_ = 0;
+        log(QStringLiteral("Replay moved to %1 s: the channels track on to it").arg(double(target) / fs, 0, 'f', 1));
+    } else {
+        // Too far to track through or to go back over, or there are no channels to keep
+        restartAt(target);
+        log(QStringLiteral("Replay moved to %1 s: starting again from %2 s")
+                .arg(double(target) / fs, 0, 'f', 1)
+                .arg(double(std::max<qint64>(0, target - qint64(kRunUpSec * fs))) / fs, 0, 'f', 1));
+    }
+}
+
+bool LiveEngine::canRewind(qint64 target) const
+{
+    const qint64 runUp = target - qint64(kRunUpSec * s_.samplingFreq);
+    const auto can = [target, runUp](const Channel& c) {
+        // A loop state from the new place or before
+        if (c.states.empty() || c.states.front().pos > target) return false;
+        // And the history from the run-up on: all of it if nothing was trimmed yet
+        return c.trimmed == 0 || c.data->blockStart.empty() || c.data->blockStart.front() <= runUp;
+    };
+    // Only the channels that were tracking at the new place matter: those that started later go, and those that
+    // have not reached it yet stay as they are
+    for (const auto& c : channels_)
+        if (c->startSample <= target && c->tracker->nextSample() > target && !can(*c)) return false;
+    for (const auto& c : retired_)
+        if (c->startSample <= target && c->droppedAt > target && !can(*c)) return false;
+    return true;
+}
+
+void LiveEngine::rewindTo(qint64 target)
+{
+    // Takes one channel back to its last loop state at or before the new place (canRewind() saw that it has one);
+    // advanceChannels() then tracks the rest again, half a second of signal at most
+    const auto back = [target](Channel& c) {
+        auto it = std::upper_bound(c.states.begin(), c.states.end(), target,
+                                   [](qint64 t, const ChannelTracker::State& st) { return t < st.pos; });
+        --it;
+        c.tracker->restore(*it, int(it->epoch - c.trimmed));
+        c.states.erase(it + 1, c.states.end());
+        c.judgedTo = it->pos;
+        c.weakSec = 0;
+        c.outOfBuffer = c.remove = c.behind = false;
+    };
+    // ---- the channels there are: those that started after the new place go, those beyond it go back
+    channels_.erase(std::remove_if(channels_.begin(), channels_.end(),
+                                   [target](const std::unique_ptr<Channel>& c) { return c->startSample > target; }),
+                    channels_.end());
+    for (auto& c : channels_)
+        if (c->tracker->nextSample() > target) back(*c);
+    // ---- the channels dropped since: one dropped beyond the new place was tracking there, and comes back
+    for (auto it = retired_.begin(); it != retired_.end();) {
+        Channel& c = **it;
+        if (c.startSample <= target && c.droppedAt <= target) {     // dropped before the new place: stays dropped
+            ++it;
+            continue;
+        }
+        if (c.startSample <= target) {
+            back(c);
+            // Its satellite may have been found again just before it was dropped, and its slot given away since
+            channels_.erase(std::remove_if(channels_.begin(), channels_.end(),
+                                           [&c](const std::unique_ptr<Channel>& o) { return o->prn == c.prn; }),
+                            channels_.end());
+            std::vector<char> taken(channels_.size() + 1, 0);
+            for (const auto& o : channels_)
+                if (size_t(o->slot) < taken.size()) taken[size_t(o->slot)] = 1;
+            if (size_t(c.slot) >= taken.size() || taken[size_t(c.slot)]) {
+                c.slot = int(std::find(taken.begin(), taken.end(), 0) - taken.begin());
+                c.data->channel = c.slot;
+            }
+            channels_.push_back(std::move(*it));
+        }
+        it = retired_.erase(it);                                    // back in use, or not yet started at the new place
+    }
+    std::sort(channels_.begin(), channels_.end(),
+              [](const std::unique_ptr<Channel>& a, const std::unique_ptr<Channel>& b) { return a->slot < b->slot; });
+    // ---- the rest of the receiver follows. The channels kept their history, so the solver goes on from its grid.
+    redirectSearches(-1);
+    solver_.moveTo(double(target), -1.0, s_, pvt_);
+    replay_->seek(target);
+    lastTickNs_ = 0;                           // the rate measurement starts anew: the position jumped
+}
+
+void LiveEngine::restartAt(qint64 target)
+{
+    // New channels from a run-up before the new place: the next round of searches looks there instead of at the
+    // newest samples, and the channels it starts then track up to the new place
+    const qint64 from = std::max<qint64>(0, target - qint64(kRunUpSec * s_.samplingFreq));
+    channels_.clear();
+    retired_.clear();
+    redirectSearches(from);
+    solver_.moveTo(double(target), double(from), s_, pvt_);
+    replay_->seek(target);
+    lastTickNs_ = 0;
+}
+
+void LiveEngine::redirectSearches(qint64 from)
+{
+    QMutexLocker lock(&acqMutex_);
+    // Whatever a search found or is finding belongs to the old place: the new era tells it so
+    ++searchEra_;
+    const bool queued = !newlyAcquired_.empty();
+    newlyAcquired_.clear();
+    trackedSats_.clear();
+    for (const auto& c : channels_) trackedSats_.append(c->prn);
+    searchFrom_ = from;
+    searchCancel_ = true;
+    // Satellites found but not yet given a channel are looked for again, and so is everything after a restart. A
+    // search still running asks for the next one itself when it sees the new era.
+    if (queued || from >= 0) searchNow_ = true;
+}
+
+quint64 LiveEngine::displayState(qint64 head)
+{
+    // The values a snapshot depends on, mixed into one number (FNV-1a over 64-bit words)
+    quint64 h = 1469598103934665603ull;
+    const auto mix = [&h](quint64 v) { h = (h ^ v) * 1099511628211ull; };
+    mix(quint64(head));
+    mix(quint64(channels_.size()));
+    for (const auto& c : channels_) {
+        mix(quint64(c->prn));
+        mix(quint64(c->tracker->nextSample()));
+    }
+    mix(quint64(seeksDone_));
+    mix(arriving_ ? 1 : 0);
+    mix(replay_ && replay_->isPaused() ? 1 : 0);
+    // Search results not shown yet count as a change
+    QMutexLocker lock(&acqMutex_);
+    mix(quint64(acqCycles_));
+    mix(acqDirty_ ? 1 : 0);
+    return h;
 }
 
 void LiveEngine::measureLevel(qint64 head, LiveStatus& st)
@@ -581,7 +951,7 @@ void LiveEngine::measureLevel(qint64 head, LiveStatus& st)
 
 void LiveEngine::publish(qint64 head, bool last)
 {
-    updateChannels();
+    updateChannels(head);
 
     // ---- a copy of the tracking window, on which everything below works
     LiveSnapshot snap;
@@ -616,6 +986,7 @@ void LiveEngine::publish(qint64 head, bool last)
         cs.channel = t.channel;
         cs.prn = t.prn;
         cs.ageSec = double(channels_[i]->tracker->nextSample() - channels_[i]->startSample) / s_.samplingFreq;
+        cs.atSec = double(channels_[i]->tracker->nextSample()) / s_.samplingFreq;
         if (t.numMs > 0) {
             cs.cn0 = t.cn0.back();
             cs.doppler = t.carrFreq.back() - s_.carrierIf(t.prn);
@@ -691,9 +1062,19 @@ void LiveEngine::publish(qint64 head, bool last)
     st.ttffSec = ttff_;
     st.recordFile = recordFile_.isOpen() ? recordFile_.fileName() : QString();
     st.recordedBytes = recordedBytes_.load();
+    // A replay: where it is in its recording, and which move this snapshot follows
+    if (replay_) {
+        st.replay = true;
+        st.paused = replay_->isPaused();
+        st.atEnd = head >= replay_->totalSamples();
+        st.totalSec = double(replay_->totalSamples()) / s_.samplingFreq;
+        st.seeksDone = seeksDone_;
+        st.arriving = arriving_;
+    }
 
     // The rate samples really arrive at: samples since the last update over the time since then, smoothed
     // (each update weighs 0.2)
+    // Not across a move of the replay, which is no arrival of samples (moveTo() sets lastTickNs_ to 0)
     const qint64 t = rateClock_.nsecsElapsed();
     if (lastTickNs_ > 0 && t > lastTickNs_) {
         const double rate = double(head - lastHead_) / (double(t - lastTickNs_) * 1e-9);
@@ -744,6 +1125,9 @@ void LiveEngine::publish(qint64 head, bool last)
         latest_ = std::move(snap);
         haveLatest_ = true;
     }
+    // What this snapshot shows, for the pipeline to tell when a paused replay has something new (updateChannels()
+    // above may have dropped channels, so it is taken now)
+    shown_ = displayState(head);
     emit snapshotReady();
 }
 

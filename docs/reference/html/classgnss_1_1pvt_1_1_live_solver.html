@@ -129,6 +129,8 @@ Collaboration diagram for gnss::pvt::LiveSolver:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a50314c444655037f8497df592b3e2f4c" id="r_a50314c444655037f8497df592b3e2f4c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a50314c444655037f8497df592b3e2f4c">update</a> (const std::vector&lt; <a class="el" href="structgnss_1_1_tracking_channel.html">TrackingChannel</a> &gt; &amp;trk, const std::vector&lt; <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &gt; &amp;nav, const <a class="el" href="structgnss_1_1_global_nav_data.html">GlobalNavData</a> &amp;gnav, const <a class="el" href="structgnss_1_1_receiver_settings.html">ReceiverSettings</a> &amp;s, int maxFixes, <a class="el" href="structgnss_1_1_pvt_output.html">PvtOutput</a> &amp;out)</td></tr>
 <tr class="memdesc:a50314c444655037f8497df592b3e2f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves the epochs from where the last call stopped up to the newest one every usable channel has reached.  <br /></td></tr>
+<tr class="memitem:a6844a938d9fd03192350a176d9696649" id="r_a6844a938d9fd03192350a176d9696649"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6844a938d9fd03192350a176d9696649">moveTo</a> (double sample, double dataFrom, const <a class="el" href="structgnss_1_1_receiver_settings.html">ReceiverSettings</a> &amp;s, <a class="el" href="structgnss_1_1_pvt_output.html">PvtOutput</a> &amp;out)</td></tr>
+<tr class="memdesc:a6844a938d9fd03192350a176d9696649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Follows a replayed recording that was moved to another place (<a class="el" href="classgnss_1_1_live_engine.html#a3fb81852596ac8e45e6c963b84b0a592" title="Moves a replay to another place in its recording, forwards or backwards, playing or paused.">LiveEngine::seek()</a>).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -218,9 +220,9 @@ Private Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_pvt_8cpp_source.html#l00482">482</a> of file <a class="el" href="_pvt_8cpp_source.html">Pvt.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_settings_8h_source.html#l00044">gnss::Auto</a>, <a class="el" href="_pvt_8h_source.html#l00121">gnss::NavSolution::bias</a>, <a class="el" href="_settings_8h_source.html#l00179">gnss::ReceiverSettings::bitSyncStartMs</a>, <a class="el" href="_pvt_8h_source.html#l00246">bPrev_</a>, <a class="el" href="_nav_message_8h_source.html#l00217">gnss::Ephemeris::complete()</a>, <a class="el" href="_pvt_8h_source.html#l00177">gnss::PvtOutput::dopplerSign</a>, <a class="el" href="_settings_8h_source.html#l00187">gnss::ReceiverSettings::dopplerSign</a>, <a class="el" href="_settings_8cpp_source.html#l00074">gnss::ReceiverSettings::dopplerSignValue()</a>, <a class="el" href="_nav_message_8h_source.html#l00369">gnss::NavChannel::eph</a>, <a class="el" href="_pvt_8h_source.html#l00182">gnss::PvtOutput::error</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_pvt_8h_source.html#l00238">haveEpoch_</a>, <a class="el" href="_pvt_8h_source.html#l00243">havePrev_</a>, <a class="el" href="_pvt_8h_source.html#l00240">haveRef_</a>, <a class="el" href="_pvt_8h_source.html#l00114">gnss::NavSolution::index</a>, <a class="el" href="_pvt_8h_source.html#l00122">gnss::NavSolution::isb</a>, <a class="el" href="_pvt_8h_source.html#l00246">isbPrev_</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_pvt_8h_source.html#l00193">gnss::pvt::kLivePhaseLock</a>, <a class="el" href="_pvt_8h_source.html#l00183">gnss::PvtOutput::log</a>, <a class="el" href="_settings_8h_source.html#l00180">gnss::ReceiverSettings::navSolPeriodMs</a>, <a class="el" href="_pvt_8h_source.html#l00249">nextIndex_</a>, <a class="el" href="_pvt_8h_source.html#l00239">nextR_</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGalileo</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGps</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00140">gnss::NavSolution::obs</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_nav_message_8h_source.html#l00321">gnss::NavChannel::prn</a>, <a class="el" href="_pvt_8h_source.html#l00242">Rref_</a>, <a class="el" href="_pvt_8h_source.html#l00115">gnss::NavSolution::rxSample</a>, <a class="el" href="_pvt_8h_source.html#l00116">gnss::NavSolution::rxTime</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_pvt_8h_source.html#l00248">sign_</a>, <a class="el" href="_pvt_8h_source.html#l00179">gnss::PvtOutput::signAuto</a>, <a class="el" href="_pvt_8h_source.html#l00247">signKnown_</a>, <a class="el" href="_pvt_8h_source.html#l00178">gnss::PvtOutput::signRms</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_nav_message_8h_source.html#l00374">gnss::NavChannel::timingValid</a>, <a class="el" href="_pvt_8h_source.html#l00242">trxRef_</a>, <a class="el" href="_pvt_8h_source.html#l00152">gnss::PvtOutput::usableChannels</a>, <a class="el" href="structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e">gnss::Vec3::Vec3()</a>, <a class="el" href="_nav_message_8h_source.html#l00187">gnss::Ephemeris::weekNumber</a>, <a class="el" href="_pvt_8h_source.html#l00180">gnss::PvtOutput::weekNumber</a>, and <a class="el" href="_pvt_8h_source.html#l00244">xPrev_</a>.</p>
+<p class="reference">References <a class="el" href="_settings_8h_source.html#l00044">gnss::Auto</a>, <a class="el" href="_pvt_8h_source.html#l00121">gnss::NavSolution::bias</a>, <a class="el" href="_settings_8h_source.html#l00179">gnss::ReceiverSettings::bitSyncStartMs</a>, <a class="el" href="_pvt_8h_source.html#l00261">bPrev_</a>, <a class="el" href="_nav_message_8h_source.html#l00217">gnss::Ephemeris::complete()</a>, <a class="el" href="_pvt_8h_source.html#l00177">gnss::PvtOutput::dopplerSign</a>, <a class="el" href="_settings_8h_source.html#l00187">gnss::ReceiverSettings::dopplerSign</a>, <a class="el" href="_settings_8cpp_source.html#l00074">gnss::ReceiverSettings::dopplerSignValue()</a>, <a class="el" href="_nav_message_8h_source.html#l00369">gnss::NavChannel::eph</a>, <a class="el" href="_pvt_8h_source.html#l00182">gnss::PvtOutput::error</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_pvt_8h_source.html#l00253">haveEpoch_</a>, <a class="el" href="_pvt_8h_source.html#l00258">havePrev_</a>, <a class="el" href="_pvt_8h_source.html#l00255">haveRef_</a>, <a class="el" href="_pvt_8h_source.html#l00114">gnss::NavSolution::index</a>, <a class="el" href="_pvt_8h_source.html#l00122">gnss::NavSolution::isb</a>, <a class="el" href="_pvt_8h_source.html#l00261">isbPrev_</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_pvt_8h_source.html#l00193">gnss::pvt::kLivePhaseLock</a>, <a class="el" href="_pvt_8h_source.html#l00183">gnss::PvtOutput::log</a>, <a class="el" href="_settings_8h_source.html#l00180">gnss::ReceiverSettings::navSolPeriodMs</a>, <a class="el" href="_pvt_8h_source.html#l00264">nextIndex_</a>, <a class="el" href="_pvt_8h_source.html#l00254">nextR_</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGalileo</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGps</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00140">gnss::NavSolution::obs</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_nav_message_8h_source.html#l00321">gnss::NavChannel::prn</a>, <a class="el" href="_pvt_8h_source.html#l00257">Rref_</a>, <a class="el" href="_pvt_8h_source.html#l00115">gnss::NavSolution::rxSample</a>, <a class="el" href="_pvt_8h_source.html#l00116">gnss::NavSolution::rxTime</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_pvt_8h_source.html#l00263">sign_</a>, <a class="el" href="_pvt_8h_source.html#l00179">gnss::PvtOutput::signAuto</a>, <a class="el" href="_pvt_8h_source.html#l00262">signKnown_</a>, <a class="el" href="_pvt_8h_source.html#l00178">gnss::PvtOutput::signRms</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_nav_message_8h_source.html#l00374">gnss::NavChannel::timingValid</a>, <a class="el" href="_pvt_8h_source.html#l00257">trxRef_</a>, <a class="el" href="_pvt_8h_source.html#l00152">gnss::PvtOutput::usableChannels</a>, <a class="el" href="structgnss_1_1_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e">gnss::Vec3::Vec3()</a>, <a class="el" href="_nav_message_8h_source.html#l00187">gnss::Ephemeris::weekNumber</a>, <a class="el" href="_pvt_8h_source.html#l00180">gnss::PvtOutput::weekNumber</a>, and <a class="el" href="_pvt_8h_source.html#l00259">xPrev_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00582">gnss::LiveEngine::publish()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00952">gnss::LiveEngine::publish()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -229,7 +231,60 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1pvt_1_1_live_solver_a50314c444655037f8497df592b3e2f4c_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1pvt_1_1_live_solver_a50314c444655037f8497df592b3e2f4c_icgraph.svg" width="100%" height="470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6844a938d9fd03192350a176d9696649" name="a6844a938d9fd03192350a176d9696649"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6844a938d9fd03192350a176d9696649">&#9670;&#160;</a></span>moveTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gnss::pvt::LiveSolver::moveTo </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>sample</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>dataFrom</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structgnss_1_1_receiver_settings.html">ReceiverSettings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structgnss_1_1_pvt_output.html">PvtOutput</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Follows a replayed recording that was moved to another place (<a class="el" href="classgnss_1_1_live_engine.html#a3fb81852596ac8e45e6c963b84b0a592" title="Moves a replay to another place in its recording, forwards or backwards, playing or paused.">LiveEngine::seek()</a>). </p>
+<p>The solutions from the new place on go, as that signal will be played again; those before it stay, and the next <a class="el" href="#a50314c444655037f8497df592b3e2f4c" title="Solves the epochs from where the last call stopped up to the newest one every usable channel has reac...">update()</a> goes on from the new place. The receiver time scale is kept: it ties receiver time to the sample index, which holds anywhere in a recording, so the clock bias of the fixes to come continues that of the fixes kept. The Doppler sign is kept too, and the next fix starts from the last one kept. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sample</td><td>The new place (receiver sample): solutions at or beyond it are removed. </td></tr>
+    <tr><td class="paramname">dataFrom</td><td>First sample of the tracking data the next <a class="el" href="#a50314c444655037f8497df592b3e2f4c" title="Solves the epochs from where the last call stopped up to the newest one every usable channel has reac...">update()</a> will see, when the channels started again (a place too far to track or go back to); negative when they kept their history. If the next epoch lies before it, the epochs start afresh from the new channels, which leaves out the stretch nothing was tracked in. </td></tr>
+    <tr><td class="paramname">s</td><td>Settings of the live run (the epoch period, and the IF for the statistics). </td></tr>
+    <tr><td class="paramname">out</td><td>The solution so far: trimmed, renumbered from the last one kept, and given fresh statistics. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_pvt_8cpp_source.html#l00574">574</a> of file <a class="el" href="_pvt_8cpp_source.html">Pvt.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_pvt_8h_source.html#l00261">bPrev_</a>, <a class="el" href="_pvt_8h_source.html#l00253">haveEpoch_</a>, <a class="el" href="_pvt_8h_source.html#l00258">havePrev_</a>, <a class="el" href="_pvt_8h_source.html#l00261">isbPrev_</a>, <a class="el" href="_settings_8h_source.html#l00180">gnss::ReceiverSettings::navSolPeriodMs</a>, <a class="el" href="_pvt_8h_source.html#l00264">nextIndex_</a>, <a class="el" href="_pvt_8h_source.html#l00254">nextR_</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_pvt_8h_source.html#l00263">sign_</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, and <a class="el" href="_pvt_8h_source.html#l00259">xPrev_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_live_engine_8cpp_source.html#l00869">gnss::LiveEngine::restartAt()</a>, <a class="el" href="_live_engine_8cpp_source.html#l00816">gnss::LiveEngine::rewindTo()</a>, and <a class="el" href="test__replay_8cpp_source.html#l00195">testSolverMove()</a>.</p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgnss_1_1pvt_1_1_live_solver_a6844a938d9fd03192350a176d9696649_icgraph.svg" width="100%" height="498"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -257,9 +312,9 @@ Here is the caller graph for this function:</div>
 
 <p>nextR_ has been set from the first update </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00238">238</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00253">253</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -285,9 +340,9 @@ Here is the caller graph for this function:</div>
 
 <p>next measurement epoch (receiver sample) </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00239">239</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00254">254</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -313,7 +368,7 @@ Here is the caller graph for this function:</div>
 
 <p>The receiver time scale (trxRef_, Rref_) is fixed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00240">240</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00255">255</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
@@ -341,7 +396,7 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">Receiver</a> time (s) at receiver sample Rref_: rxTime(R) = trxRef_ + (R - Rref_) / fs. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00242">242</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00257">257</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
@@ -369,7 +424,7 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">Receiver</a> sample at which the time scale was fixed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00242">242</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00257">257</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
@@ -397,9 +452,9 @@ Here is the caller graph for this function:</div>
 
 <p>A previous fix exists to start the next one from. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00243">243</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00258">258</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -425,9 +480,9 @@ Here is the caller graph for this function:</div>
 
 <p>Position of the last fix (ECEF, m). </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00244">244</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00259">259</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -453,9 +508,9 @@ Here is the caller graph for this function:</div>
 
 <p>Clock bias of the last fix (m). </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00246">246</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00261">261</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -481,9 +536,9 @@ Here is the caller graph for this function:</div>
 
 <p>Galileo minus GPS bias of the last fix (m). </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00246">246</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00261">261</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -509,7 +564,7 @@ Here is the caller graph for this function:</div>
 
 <p>The Doppler sign is set in the settings or has been detected. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00247">247</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00262">262</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
@@ -537,9 +592,9 @@ Here is the caller graph for this function:</div>
 
 <p>Doppler sign in use, +1 or -1. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00248">248</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00263">263</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>
@@ -565,9 +620,9 @@ Here is the caller graph for this function:</div>
 
 <p><a class="el" href="structgnss_1_1_nav_solution.html#afd1393c7503f03e08280b0bee48e6659" title="Epoch number: index in the batch epoch list, or a running count in live mode.">NavSolution::index</a> of the next solution. </p>
 
-<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00249">249</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_pvt_8h_source.html#l00264">264</a> of file <a class="el" href="_pvt_8h_source.html">Pvt.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_pvt_8cpp_source.html#l00574">moveTo()</a>, and <a class="el" href="_pvt_8cpp_source.html#l00482">update()</a>.</p>
 
 </div>
 </div>

@@ -58,7 +58,9 @@ public:
     /// unless frozen, the "Radio and stream" labels and the channel table (columns up to "Orbit"; refresh() adds
     /// elevation, azimuth and use in the fix).
     /// When 'frozen' only the state line and the signal history follow the stream; the rest of the page holds still.
-    /// The history plot itself is redrawn by the next refresh().
+    /// The history plot itself is redrawn by the next refresh(). For a replayed recording the state line says when
+    /// it is paused, the stream label gives its position in the recording, and when the replay was moved back the
+    /// history from the new position on is dropped, as that signal is played again.
     /// @param status  Receiver-wide status of the snapshot (stream, level, losses, lag, searches, recording, TTFF).
     /// @param channels One entry per tracking channel, in channel order.
     /// @param frozen  True while the user has frozen the pages (Freeze Pages button) during a run.
@@ -87,8 +89,9 @@ private:
     Ui::LivePage* ui;                          ///< Widgets of the Designer form, owned (deleted in the destructor).
     gnss::LiveStatus status_;                  ///< Status of the last snapshot shown (not updated while frozen).
     std::vector<gnss::LiveChannelStatus> channels_;   ///< Channels of the last snapshot shown, for the C/N0 bars.
-    /// C/N0 per satellite: key satellite id, points (stream time in s, C/N0 in dB-Hz), one per snapshot, at most
-    /// kMaxHistory (3600) per satellite. Kept for the whole run, also while frozen.
+    /// C/N0 per satellite: key satellite id, points (stream time in s the channel had tracked to, C/N0 in dB-Hz),
+    /// one per snapshot, in order of time, at most kMaxHistory (3600) per satellite. Kept for the whole run, also
+    /// while frozen; cut back when a replay is moved back.
     QMap<int, QVector<QPointF>> history_;
 };
 

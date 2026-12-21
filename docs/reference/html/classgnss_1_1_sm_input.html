@@ -209,7 +209,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Like UHD, sm_api.dll is loaded when live mode starts. The 50 MS/s stream is split down to one 10 MS/s band centred on zero frequency: L1/E1, or GLONASS channel 0.</p>
 <p><a class="el" href="#ae9e615e6c17bf9733b080d866bf625ea" title="Loads sm_api, checks the band against the usable bandwidth, opens and configures the SM200 and fills ...">open()</a> loads sm_api.dll, checks that the wanted band lies inside the 41.5 MHz usable at 50 MS/s around the centre frequency (<a class="el" href="structgnss_1_1_live_settings.html#a50bc449ae5cf5eda1dd776b41efca6e3" title="SM200 centre frequency (Hz). 1585 MHz would cut into GLONASS channel +6.">LiveSettings::smCenter</a>), opens the device and starts I/Q streaming as 32-bit float complex samples. The receive thread (<a class="el" href="#a2966aa8b97c0671f99dc461f3afebc1d" title="Receive thread: reads blocks of I/Q, fills lost samples with zeros, takes the band out and writes it ...">run()</a>) passes each block through a <a class="el" href="classgnss_1_1_band_splitter.html" title="Takes one band out of a wideband complex stream: shifts it to zero frequency, low-pass filters and de...">BandSplitter</a> (shift to zero frequency, low-pass filter, decimation by 5), which also scales the reference level to int16 full scale, and writes the result to the ring. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00197">197</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00236">236</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a0c6d595365e52f36288a07de6087a7cc" name="a0c6d595365e52f36288a07de6087a7cc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0c6d595365e52f36288a07de6087a7cc">&#9670;&#160;</a></span>SmInput()</h2>
@@ -241,7 +241,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_sm_input_8cpp_source.html#l00077">77</a> of file <a class="el" href="_sm_input_8cpp_source.html">SmInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00229">api_</a>, <a class="el" href="_live_input_8h_source.html#l00227">cfg_</a>, and <a class="el" href="_live_input_8h_source.html#l00228">glonass_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00268">api_</a>, <a class="el" href="_live_input_8h_source.html#l00266">cfg_</a>, and <a class="el" href="_live_input_8h_source.html#l00267">glonass_</a>.</p>
 
 </div>
 </div>
@@ -272,7 +272,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_sm_input_8cpp_source.html#l00079">79</a> of file <a class="el" href="_sm_input_8cpp_source.html">SmInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00229">api_</a>, <a class="el" href="_live_input_8h_source.html#l00230">handle_</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00190">stop()</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00268">api_</a>, <a class="el" href="_live_input_8h_source.html#l00269">handle_</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00190">stop()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -312,7 +312,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_sm_input_8cpp_source.html#l00181">181</a> of file <a class="el" href="_sm_input_8cpp_source.html">SmInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, <a class="el" href="_live_input_8h_source.html#l00232">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00233">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, <a class="el" href="_live_input_8h_source.html#l00271">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00272">thread_</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -350,7 +350,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_sm_input_8cpp_source.html#l00190">190</a> of file <a class="el" href="_sm_input_8cpp_source.html">SmInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00232">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00233">thread_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00271">stop_</a>, and <a class="el" href="_live_input_8h_source.html#l00272">thread_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00079">~SmInput()</a>.</p>
 <div class="dynheader">
@@ -387,7 +387,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_sm_input_8cpp_source.html#l00085">85</a> of file <a class="el" href="_sm_input_8cpp_source.html">SmInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00229">api_</a>, <a class="el" href="_live_input_8h_source.html#l00043">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00227">cfg_</a>, <a class="el" href="_sm_input_8cpp_source.html#l00053">gnss::SmInput::Api::close</a>, <a class="el" href="_sm_input_8cpp_source.html#l00060">gnss::SmInput::Api::configure</a>, <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00047">gnss::LiveInputInfo::details</a>, <a class="el" href="_sm_input_8cpp_source.html#l00064">gnss::SmInput::Api::errorString</a>, <a class="el" href="_live_input_8h_source.html#l00044">gnss::LiveInputInfo::gainDb</a>, <a class="el" href="_sm_input_8cpp_source.html#l00063">gnss::SmInput::Api::getIQ</a>, <a class="el" href="_sm_input_8cpp_source.html#l00061">gnss::SmInput::Api::getParameters</a>, <a class="el" href="_live_input_8h_source.html#l00228">glonass_</a>, <a class="el" href="_constants_8h_source.html#l00092">gnss::glonassFreq()</a>, <a class="el" href="_live_input_8h_source.html#l00230">handle_</a>, <a class="el" href="_live_input_8h_source.html#l00095">gnss::LiveInput::info_</a>, <a class="el" href="_constants_8h_source.html#l00069">gnss::kGlonassChipRate</a>, <a class="el" href="_constants_8h_source.html#l00070">gnss::kGlonassL1Base</a>, <a class="el" href="_constants_8h_source.html#l00067">gnss::kGlonassMaxChannel</a>, <a class="el" href="_constants_8h_source.html#l00067">gnss::kGlonassMinChannel</a>, <a class="el" href="_sm_input_8cpp_source.html#l00051">gnss::SmInput::Api::lib</a>, <a class="el" href="_sm_input_8cpp_source.html#l00052">gnss::SmInput::Api::open</a>, <a class="el" href="_live_input_8h_source.html#l00042">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_sm_input_8cpp_source.html#l00058">gnss::SmInput::Api::setBandwidth</a>, <a class="el" href="_sm_input_8cpp_source.html#l00056">gnss::SmInput::Api::setBaseRate</a>, <a class="el" href="_sm_input_8cpp_source.html#l00055">gnss::SmInput::Api::setCenter</a>, <a class="el" href="_sm_input_8cpp_source.html#l00059">gnss::SmInput::Api::setDataType</a>, <a class="el" href="_sm_input_8cpp_source.html#l00057">gnss::SmInput::Api::setDecimation</a>, <a class="el" href="_sm_input_8cpp_source.html#l00054">gnss::SmInput::Api::setRefLevel</a>, <a class="el" href="_sm_input_8cpp_source.html#l00072">gnss::smBandOffset()</a>, <a class="el" href="_settings_8h_source.html#l00090">gnss::LiveSettings::smCenter</a>, <a class="el" href="_settings_8h_source.html#l00089">gnss::LiveSettings::smLibrary</a>, and <a class="el" href="_settings_8h_source.html#l00091">gnss::LiveSettings::smRefLevel</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00268">api_</a>, <a class="el" href="_live_input_8h_source.html#l00046">gnss::LiveInputInfo::centerFreq</a>, <a class="el" href="_live_input_8h_source.html#l00266">cfg_</a>, <a class="el" href="_sm_input_8cpp_source.html#l00053">gnss::SmInput::Api::close</a>, <a class="el" href="_sm_input_8cpp_source.html#l00060">gnss::SmInput::Api::configure</a>, <a class="el" href="_live_input_8h_source.html#l00049">gnss::LiveInputInfo::description</a>, <a class="el" href="_live_input_8h_source.html#l00050">gnss::LiveInputInfo::details</a>, <a class="el" href="_sm_input_8cpp_source.html#l00064">gnss::SmInput::Api::errorString</a>, <a class="el" href="_live_input_8h_source.html#l00047">gnss::LiveInputInfo::gainDb</a>, <a class="el" href="_sm_input_8cpp_source.html#l00063">gnss::SmInput::Api::getIQ</a>, <a class="el" href="_sm_input_8cpp_source.html#l00061">gnss::SmInput::Api::getParameters</a>, <a class="el" href="_live_input_8h_source.html#l00267">glonass_</a>, <a class="el" href="_constants_8h_source.html#l00092">gnss::glonassFreq()</a>, <a class="el" href="_live_input_8h_source.html#l00269">handle_</a>, <a class="el" href="_live_input_8h_source.html#l00098">gnss::LiveInput::info_</a>, <a class="el" href="_constants_8h_source.html#l00069">gnss::kGlonassChipRate</a>, <a class="el" href="_constants_8h_source.html#l00070">gnss::kGlonassL1Base</a>, <a class="el" href="_constants_8h_source.html#l00067">gnss::kGlonassMaxChannel</a>, <a class="el" href="_constants_8h_source.html#l00067">gnss::kGlonassMinChannel</a>, <a class="el" href="_sm_input_8cpp_source.html#l00051">gnss::SmInput::Api::lib</a>, <a class="el" href="_sm_input_8cpp_source.html#l00052">gnss::SmInput::Api::open</a>, <a class="el" href="_live_input_8h_source.html#l00045">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_sm_input_8cpp_source.html#l00058">gnss::SmInput::Api::setBandwidth</a>, <a class="el" href="_sm_input_8cpp_source.html#l00056">gnss::SmInput::Api::setBaseRate</a>, <a class="el" href="_sm_input_8cpp_source.html#l00055">gnss::SmInput::Api::setCenter</a>, <a class="el" href="_sm_input_8cpp_source.html#l00059">gnss::SmInput::Api::setDataType</a>, <a class="el" href="_sm_input_8cpp_source.html#l00057">gnss::SmInput::Api::setDecimation</a>, <a class="el" href="_sm_input_8cpp_source.html#l00054">gnss::SmInput::Api::setRefLevel</a>, <a class="el" href="_sm_input_8cpp_source.html#l00072">gnss::smBandOffset()</a>, <a class="el" href="_settings_8h_source.html#l00090">gnss::LiveSettings::smCenter</a>, <a class="el" href="_settings_8h_source.html#l00089">gnss::LiveSettings::smLibrary</a>, and <a class="el" href="_settings_8h_source.html#l00091">gnss::LiveSettings::smRefLevel</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -421,9 +421,9 @@ Here is the call graph for this function:</div>
 
 <p>Gives the ring the receive thread writes into. Call after <a class="el" href="#ae9e615e6c17bf9733b080d866bf625ea" title="Loads sm_api, checks the band against the usable bandwidth, opens and configures the SM200 and fills ...">open()</a> and before <a class="el" href="#acb8bbff5d0cb7ce1acc6d98d274d93e6" title="Starts the receive thread at time-critical priority.">start()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00218">218</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00257">257</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00231">ring_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00270">ring_</a>.</p>
 
 </div>
 </div>
@@ -454,7 +454,7 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_sm_input_8cpp_source.html#l00200">200</a> of file <a class="el" href="_sm_input_8cpp_source.html">SmInput.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00229">api_</a>, <a class="el" href="_live_input_8h_source.html#l00227">cfg_</a>, <a class="el" href="_sm_input_8cpp_source.html#l00064">gnss::SmInput::Api::errorString</a>, <a class="el" href="_live_input_8h_source.html#l00082">gnss::LiveInput::fail()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00063">gnss::SmInput::Api::getIQ</a>, <a class="el" href="_live_input_8h_source.html#l00228">glonass_</a>, <a class="el" href="_live_input_8h_source.html#l00230">handle_</a>, <a class="el" href="_live_input_8h_source.html#l00095">gnss::LiveInput::info_</a>, <a class="el" href="_live_input_8h_source.html#l00094">gnss::LiveInput::lost_</a>, <a class="el" href="_live_input_8h_source.html#l00093">gnss::LiveInput::overflows_</a>, <a class="el" href="_band_splitter_8cpp_source.html#l00036">gnss::BandSplitter::process()</a>, <a class="el" href="_live_input_8h_source.html#l00231">ring_</a>, <a class="el" href="_live_input_8h_source.html#l00042">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_sm_input_8cpp_source.html#l00072">gnss::smBandOffset()</a>, <a class="el" href="_settings_8h_source.html#l00090">gnss::LiveSettings::smCenter</a>, <a class="el" href="_settings_8h_source.html#l00091">gnss::LiveSettings::smRefLevel</a>, and <a class="el" href="_live_input_8h_source.html#l00232">stop_</a>.</p>
+<p class="reference">References <a class="el" href="_live_input_8h_source.html#l00268">api_</a>, <a class="el" href="_live_input_8h_source.html#l00266">cfg_</a>, <a class="el" href="_sm_input_8cpp_source.html#l00064">gnss::SmInput::Api::errorString</a>, <a class="el" href="_live_input_8h_source.html#l00085">gnss::LiveInput::fail()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00063">gnss::SmInput::Api::getIQ</a>, <a class="el" href="_live_input_8h_source.html#l00267">glonass_</a>, <a class="el" href="_live_input_8h_source.html#l00269">handle_</a>, <a class="el" href="_live_input_8h_source.html#l00098">gnss::LiveInput::info_</a>, <a class="el" href="_live_input_8h_source.html#l00097">gnss::LiveInput::lost_</a>, <a class="el" href="_live_input_8h_source.html#l00096">gnss::LiveInput::overflows_</a>, <a class="el" href="_band_splitter_8cpp_source.html#l00036">gnss::BandSplitter::process()</a>, <a class="el" href="_live_input_8h_source.html#l00270">ring_</a>, <a class="el" href="_live_input_8h_source.html#l00045">gnss::LiveInputInfo::sampleRate</a>, <a class="el" href="_sm_input_8cpp_source.html#l00072">gnss::smBandOffset()</a>, <a class="el" href="_settings_8h_source.html#l00090">gnss::LiveSettings::smCenter</a>, <a class="el" href="_settings_8h_source.html#l00091">gnss::LiveSettings::smRefLevel</a>, and <a class="el" href="_live_input_8h_source.html#l00271">stop_</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00181">start()</a>.</p>
 <div class="dynheader">
@@ -493,7 +493,7 @@ Here is the caller graph for this function:</div>
 
 <p>the requested settings </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00227">227</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00266">266</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00085">open()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00077">SmInput()</a>.</p>
 
@@ -521,7 +521,7 @@ Here is the caller graph for this function:</div>
 
 <p>take the GLONASS band rather than L1/E1 </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00228">228</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00267">267</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00085">open()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00077">SmInput()</a>.</p>
 
@@ -549,7 +549,7 @@ Here is the caller graph for this function:</div>
 
 <p>the loaded library and its functions </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00229">229</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00268">268</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00085">open()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00077">SmInput()</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00079">~SmInput()</a>.</p>
 
@@ -577,7 +577,7 @@ Here is the caller graph for this function:</div>
 
 <p>SM API device handle once open; -1 when none. </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00230">230</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00269">269</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00085">open()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00079">~SmInput()</a>.</p>
 
@@ -605,9 +605,9 @@ Here is the caller graph for this function:</div>
 
 <p>where the samples go </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00231">231</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00270">270</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, and <a class="el" href="_live_input_8h_source.html#l00218">setRing()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, and <a class="el" href="_live_input_8h_source.html#l00257">setRing()</a>.</p>
 
 </div>
 </div>
@@ -633,7 +633,7 @@ Here is the caller graph for this function:</div>
 
 <p>asks the receive thread to end </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00232">232</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00271">271</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00200">run()</a>, <a class="el" href="_sm_input_8cpp_source.html#l00181">start()</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00190">stop()</a>.</p>
 
@@ -661,7 +661,7 @@ Here is the caller graph for this function:</div>
 
 <p>the receive thread, from <a class="el" href="#acb8bbff5d0cb7ce1acc6d98d274d93e6" title="Starts the receive thread at time-critical priority.">start()</a> to <a class="el" href="#ab8b66c57bce2529726117981fd3acbac" title="Joins the receive thread.">stop()</a> </p>
 
-<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00233">233</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_live_input_8h_source.html#l00272">272</a> of file <a class="el" href="_live_input_8h_source.html">LiveInput.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_sm_input_8cpp_source.html#l00181">start()</a>, and <a class="el" href="_sm_input_8cpp_source.html#l00190">stop()</a>.</p>
 

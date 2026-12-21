@@ -206,6 +206,18 @@ void TrackingChannel::trimFront(int n)
     cut(cn0); cut(pli); cut(adr); cut(lock);
 }
 
+void TrackingChannel::truncate(int n)
+{
+    const size_t keep = size_t(std::max(0, n));
+    // Empty arrays (IB and QB on GPS and GLONASS) are shorter than any length and so left alone
+    const auto cut = [keep](auto& v) { if (v.size() > keep) v.resize(keep); };
+    cut(blockStart); cut(blockSize); cut(codeEpochSample);
+    cut(carrFreq); cut(codeFreq); cut(remCarrPhase); cut(remCodePhase);
+    cut(IE); cut(IP); cut(IL); cut(QE); cut(QP); cut(QL); cut(IB); cut(QB);
+    cut(pllDisc); cut(fllDisc); cut(dllDisc); cut(carrNco); cut(codeNco);
+    cut(cn0); cut(pli); cut(adr); cut(lock);
+}
+
 void TrackingChannel::summarise(const ReceiverSettings& s)
 {
     numMs = int(IP.size());
@@ -434,6 +446,61 @@ bool ChannelTracker::step(const SignalSource& src, qint64 availableSamples)
     }
     ++epoch_;
     return true;
+}
+
+ChannelTracker::State ChannelTracker::state() const
+{
+    // Every member that step() changes, and the two counters it keeps in the record
+    State st;
+    st.pos = pos_;
+    st.epoch = epoch_;
+    st.fllUntil = fllUntil_;
+    st.unlocked = unlocked_;
+    st.carrFreq = carrFreq_;
+    st.codeFreq = codeFreq_;
+    st.remCode = remCode_;
+    st.remCarr = remCarr_;
+    st.carrInteg = carrInteg_;
+    st.codeInteg = codeInteg_;
+    st.adr = adr_;
+    st.sI2 = sI2_;
+    st.sQ2 = sQ2_;
+    st.prevI = prevI_;
+    st.prevQ = prevQ_;
+    st.cn0 = cn0_;
+    st.bumpEarly = bumpEarly_;
+    st.bumpLate = bumpLate_;
+    st.pwr = pwr_;
+    st.sidePeakJumps = ch_.sidePeakJumps;
+    st.carrierPullIns = ch_.carrierPullIns;
+    return st;
+}
+
+void ChannelTracker::restore(const State& st, int entries)
+{
+    pos_ = st.pos;
+    epoch_ = st.epoch;
+    fllUntil_ = st.fllUntil;
+    unlocked_ = st.unlocked;
+    carrFreq_ = st.carrFreq;
+    codeFreq_ = st.codeFreq;
+    remCode_ = st.remCode;
+    remCarr_ = st.remCarr;
+    carrInteg_ = st.carrInteg;
+    codeInteg_ = st.codeInteg;
+    adr_ = st.adr;
+    sI2_ = st.sI2;
+    sQ2_ = st.sQ2;
+    prevI_ = st.prevI;
+    prevQ_ = st.prevQ;
+    cn0_ = st.cn0;
+    bumpEarly_ = st.bumpEarly;
+    bumpLate_ = st.bumpLate;
+    pwr_ = st.pwr;
+    // The record goes back with the loops: what was tracked after the state is tracked again
+    ch_.truncate(entries);
+    ch_.sidePeakJumps = st.sidePeakJumps;
+    ch_.carrierPullIns = st.carrierPullIns;
 }
 
 void Tracking::trackChannel(const SignalSource& src, const ReceiverSettings& s, const AcqResult& acq,

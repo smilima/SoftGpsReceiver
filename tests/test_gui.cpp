@@ -6,7 +6,8 @@
 /// arguments, with QT_QPA_PLATFORM=offscreen.
 ///
 ///     test_gui                                   how Galileo satellites are shown, from made-up results; that the
-///                                                window fits a small screen; that live mode keeps a processor free
+///                                                window fits a small screen; that live mode keeps a processor free;
+///                                                the player of a replayed recording, on a made-up signal
 ///     test_gui <file.bin>                        also File > Close recording: after processing a recording and after
 ///                                                replaying it live, the window must match a freshly started one. The
 ///                                                file needs a fix within 800 MB, so about 16 MS/s of int8 samples at
@@ -27,6 +28,9 @@
 /// - testPositionTime(): the Position page's date and time in the chosen time zone, the GPS week offered, chosen,
 ///   remembered or settled by the recording, and the plots' time axes.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
+/// - testPlayer(): the live panel of a replayed recording, on a made-up GPS signal: Play, Pause and Stop in place of
+///   Freeze Pages, the pages usable while paused, the position moved with the step buttons, the slider, a click on
+///   it and the keyboard, the pause at the end of the recording, and a fresh window after closing.
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
 /// file about):
@@ -35,10 +39,11 @@
 ///   the way, the Tracking page draws only the tabs in view, and a channel chosen on its Correlator shape tab is
 ///   computed at once.
 /// - testNextStart(): a program started after a close opens nothing, while a first start still finds a recording.
-/// - testReplay(): replays the recording live until a fix; checks the read-only pages, the disabled GNSS menu, Freeze
-///   Pages, a plot in a window of its own following the run, Stop Live, the reserved processor, and closing after
-///   the run.
-/// - testStream(): with uhd.dll (the fake_uhd build) and iq.bin, streams from the stand-in USRP and closes after it.
+/// - testReplay(): replays the recording live until a fix; checks the read-only pages, the disabled GNSS menu, Pause
+///   and Play, the fix kept when the position is moved back and forward, a plot in a window of its own following the
+///   run, Stop, the reserved processor, and closing after the run.
+/// - testStream(): with uhd.dll (the fake_uhd build) and iq.bin, streams from the stand-in USRP, checks Freeze
+///   Pages, which a radio has in place of the player, and closes after it.
 ///
 /// Inputs: `<file.bin>` a recording whose name gives its sampling frequency and IF (ReceiverSettings::parseFileName())
 /// and which gives a fix within its first 800 MiB, also when replayed in real time (within 90 s); `<uhd.dll>` the
@@ -47,8 +52,9 @@
 ///
 /// Environment: QT_QPA_PLATFORM=offscreen to run without a display. Set TEST_GUI_SHOTS to a directory to save
 /// pictures: galileo_live.png and galileo_acquisition.png of the Galileo pages, globe.png of a globe with two
-/// satellites, and `closed_<page>.png` of five tabs after a recording is closed. The tests keep their QSettings in a
-/// temporary directory, away from the installed program's settings.
+/// satellites, player_playing.png and player_paused.png of a replay with its player, and `closed_<page>.png` of
+/// five tabs after a recording is closed. The tests keep their QSettings in a temporary directory, away from the
+/// installed program's settings. testPlayer() writes its signal, 80 MB, into a temporary directory of its own.
 ///
 /// Output and passing: one line per check, "ok" or "FAILED" and what was checked, then the number of failures. The
 /// tests pass when no check fails: the exit code is then 0; it is 1 if any check failed and 2 if the recording could
@@ -66,6 +72,7 @@
 #include "PopOutWindow.h"
 #include "PositionPage.h"
 #include "SkyPlotWidget.h"
+#include "synth_gps.h"
 #include "core/Constants.h"
 #include "core/CoreReservation.h"
 #include "core/Geodesy.h"
@@ -79,6 +86,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QGroupBox>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineF>
 #include <QMenu>
@@ -98,6 +106,7 @@
 #include <QThread>
 #include <QTimeZone>
 #include <QTimer>
+#include <QToolButton>
 #include <QWheelEvent>
 
 #include <cmath>
@@ -589,12 +598,13 @@ void stopLive(MainWindow& w)
 
 /// Tests a live run that replays the recording in real time, and closing it afterwards.
 ///
-/// Checks that while live: Close recording is off; the pages are read-only (disabled) while the Stop button and
-/// Freeze Pages stay usable; freezing makes the pages usable and unfreezing read-only again; a fix arrives within
-/// 90 s (the Live page's fix reads "Current"); every thread but the GUI's keeps off one processor (Windows, more than
-/// one processor); Stop Live and the refresh period show. Stopping with Stop Live while frozen must end the run,
-/// release the processor, unfreeze and hide Freeze Pages, leave at least 4 plots filled and enable Close
-/// recording, after which closing must leave a fresh window.
+/// Checks that while live: Close recording is off; the pages are read-only (disabled) while the Stop button and the
+/// player stay usable, with no Freeze Pages; pausing makes the pages usable and playing read-only again; a fix arrives
+/// within 90 s (the Live page's fix reads "Current"); paused there, moving the position back by two seconds and
+/// forward again keeps the fix current and takes the newest fix back and forward with it; every thread but the GUI's
+/// keeps off one processor (Windows, more than one processor); Stop and the refresh period show. Stopping while
+/// paused must end the run, release the processor, hide the player, leave the pages usable and at least 4 plots
+/// filled and enable Close recording, after which closing must leave a fresh window.
 /// @param path the copy of the recording
 /// @param fresh fingerprint() of a freshly started window
 /// @note Selects the replay source through the "live/source" setting, read when the window is made, and removes
@@ -610,19 +620,26 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off while live"));
     check(!action(w, "actionUseGps")->isEnabled() && !action(w, "actionUseGlonass")->isEnabled(),
           QStringLiteral("the GNSS menu is off while live"));
-    // The Freeze Pages button sits in the window's freeze panel; the channel table and Stop button on the Live page
+    // The player sits in the window's live panel, where a radio has Freeze Pages; the channel table and Stop button
+    // on the Live page
     auto* freeze = w.findChild<QPushButton*>(QStringLiteral("freezeButton"));
+    auto* play = w.findChild<QPushButton*>(QStringLiteral("playButton"));
+    auto* pause = w.findChild<QPushButton*>(QStringLiteral("pauseButton"));
+    auto* position = w.findChild<QSlider*>(QStringLiteral("positionSlider"));
     QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
     QWidget* channels = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QWidget*>(QStringLiteral("channelsTable"));
     QWidget* stop = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QPushButton*>(QStringLiteral("stopButton"));
-    check(freeze->isVisibleTo(&w) && !tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
-          QStringLiteral("pages are read-only while live, Stop and Freeze Pages are not"));
-    freeze->click();
-    check(tracking->isEnabled() && channels->isEnabled() && freeze->text() == QLatin1String("Pages Freezed"),
-          QStringLiteral("freezing the pages makes them usable"));
-    freeze->click();
-    check(!tracking->isEnabled() && !channels->isEnabled() && freeze->text() == QLatin1String("Freeze Pages"),
-          QStringLiteral("unfreezing makes them read-only again"));
+    check(!freeze->isVisibleTo(&w) && pause->isVisibleTo(&w) && pause->isEnabled() && play->isVisibleTo(&w) && !play->isEnabled()
+              && position->isVisibleTo(&w),
+          QStringLiteral("a replay has Play, Pause and the position in place of Freeze Pages"));
+    check(!tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
+          QStringLiteral("pages are read-only while it plays, Stop is not"));
+    pause->click();
+    check(tracking->isEnabled() && channels->isEnabled() && play->isEnabled() && !pause->isEnabled(),
+          QStringLiteral("pausing makes the pages usable"));
+    play->click();
+    check(!tracking->isEnabled() && !channels->isEnabled() && !play->isEnabled() && pause->isEnabled(),
+          QStringLiteral("playing on makes them read-only again"));
     // On the Globe page only the epoch selector is off: the globe can be turned while the fixes come in
     QWidget* globePage = w.findChild<QWidget*>(QStringLiteral("globePage"));
     check(globePage->findChild<GlobeWidget*>()->isEnabled()
@@ -644,6 +661,34 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(waitFor([&] { return !lastFix().isEmpty() && lastFix() != before; }, 15000) && !enu->isEnabled(),
           QStringLiteral("a position plot out of its page follows the run (%1, was %2) and is read-only")
               .arg(lastFix(), before.isEmpty() ? QStringLiteral("empty") : before));
+    // Paused with a fix, the position is moved back by two seconds and forward again. The receiver goes back with
+    // its channels and keeps its fix, and the newest fix on the position plot, still in its own window and so
+    // following, goes back and forward with it. The Live page says where the replay stands: "Paused at <seconds> s".
+    QLabel* state = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("stateLabel"));
+    const auto pausedAt = [state] {
+        const QRegularExpressionMatch m = QRegularExpression(QStringLiteral("^Paused at ([0-9.]+) s")).match(state->text());
+        return m.hasMatch() ? m.captured(1).toDouble() : -1.0;
+    };
+    const auto newestFix = [enu] { return enu->seriesCount() && !enu->series(0).x.isEmpty() ? enu->series(0).x.last() : 0.0; };
+    pause->click();
+    check(waitFor([&] { return pausedAt() >= 0 && std::fabs(pausedAt() - position->value() / 1000.0) < 0.06; }, 10000),
+          QStringLiteral("paused: the Live page says where, %1 s, and the slider stands there").arg(pausedAt(), 0, 'f', 1));
+    const double there = pausedAt(), fixThere = newestFix();
+    auto* stepBack = w.findChild<QToolButton*>(QStringLiteral("stepBackButton"));
+    auto* stepForward = w.findChild<QToolButton*>(QStringLiteral("stepForwardButton"));
+    stepBack->click();
+    stepBack->click();
+    check(waitFor([&] { return std::fabs(pausedAt() - (there - 2.0)) < 0.06 && fix->text() == QLatin1String("Current"); }, 20000)
+              && newestFix() < fixThere - 1.0 && newestFix() > fixThere - 3.0 && tracking->isEnabled(),
+          QStringLiteral("moved back by 2 s: at %1 s with a current fix, the newest %2 s earlier")
+              .arg(pausedAt(), 0, 'f', 1).arg(fixThere - newestFix(), 0, 'f', 1));
+    stepForward->click();
+    stepForward->click();
+    // To within one fix: the slider holds whole milliseconds, so the replay stands a fraction of one off its old place
+    check(waitFor([&] { return std::fabs(pausedAt() - there) < 0.06 && std::fabs(newestFix() - fixThere) < 0.51; }, 20000)
+              && fix->text() == QLatin1String("Current"),
+          QStringLiteral("moved forward again: at %1 s, with the newest fix back where it was").arg(pausedAt(), 0, 'f', 1));
+    play->click();
     if (window) window->close();
 #ifdef Q_OS_WIN
     // Seen from this thread, the GUI thread that started the run
@@ -651,16 +696,17 @@ void testReplay(const QString& path, const QStringList& fresh)
         check(guiCoreReserved(), QStringLiteral("live, every thread but the GUI's keeps off one processor"));
 #endif
     auto* stopLiveButton = w.findChild<QPushButton*>(QStringLiteral("stopLiveButton"));
-    check(stopLiveButton->isVisibleTo(&w), QStringLiteral("Stop Live shows beside Freeze Pages"));
+    check(stopLiveButton->isVisibleTo(&w) && stopLiveButton->text() == QLatin1String("Stop"), QStringLiteral("Stop shows beside Play and Pause"));
     auto* refresh = w.findChild<QSpinBox*>(QStringLiteral("refreshSpin"));
     check(refresh->isVisibleTo(&w) && refresh->isEnabled(), QStringLiteral("Refresh every shows during a live run"));
-    // Stops while frozen, to check that the end of the run undoes the freeze
-    freeze->setChecked(true);
+    // Stops while paused, to check that the end of the run undoes the pause
+    pause->click();
     stopLiveButton->click();
-    check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop Live stops the run"));
+    check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop stops the run"));
     check(noCoreReserved(), QStringLiteral("stopping gives every thread every processor again"));
-    check(!freeze->isChecked() && !freeze->isVisibleTo(&w) && tracking->isEnabled() && channels->isEnabled(),
-          QStringLiteral("stopping unfreezes the pages, hides Freeze Pages and makes the pages usable"));
+    check(!play->isVisibleTo(&w) && !play->isEnabled() && !pause->isEnabled() && !position->isVisibleTo(&w)
+              && tracking->isEnabled() && channels->isEnabled(),
+          QStringLiteral("stopping hides the player and leaves the pages usable"));
     check(filledPlots(w) >= 4, QStringLiteral("%1 plots filled").arg(filledPlots(w)));
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on after stopping"));
     action(w, "actionClose")->trigger();
@@ -671,9 +717,12 @@ void testReplay(const QString& path, const QStringList& fresh)
 /// Tests a live run from the stand-in USRP (tests/fake_uhd), and closing it afterwards.
 ///
 /// Points the stand-in at @p iq through FAKE_UHD_FILE and FAKE_UHD_RATE (4.774 MS/s), and selects the USRP source,
-/// @p dll as uhd.dll and the same sample rate in the settings. With no recording open it starts live, waits until the
-/// Live page shows 8.x s of stream received (at most 30 s), and stops. Close recording must then be on; closing must
-/// bring the private memory back to within a quarter of what the stream added and leave a fresh window.
+/// @p dll as uhd.dll and the same sample rate in the settings. With no recording open it starts live. A radio cannot
+/// be paused or moved, so the live panel must show Freeze Pages and Stop Live and none of the player: the pages are
+/// read-only, freezing makes them usable and unfreezing read-only again. It waits until the Live page shows 8.x s of
+/// stream received (at most 30 s), and stops while frozen, which must unfreeze the pages and hide Freeze Pages.
+/// Close recording must then be on; closing must bring the private memory back to within a quarter of what the
+/// stream added and leave a fresh window.
 /// @param dll path of the stand-in uhd.dll
 /// @param iq file of interleaved int16 I/Q for the stand-in to stream; more than 8 s of it at 4.774 MS/s
 /// @param fresh fingerprint() of a freshly started window
@@ -694,10 +743,34 @@ void testStream(const QString& dll, const QString& iq, const QStringList& fresh)
     MainWindow w;
     w.show();
     action(w, "actionStartLive")->trigger();
+    // The Freeze Pages button sits in the window's live panel; the channel table and Stop button on the Live page
+    auto* freeze = w.findChild<QPushButton*>(QStringLiteral("freezeButton"));
+    auto* stopLiveButton = w.findChild<QPushButton*>(QStringLiteral("stopLiveButton"));
+    QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
+    QWidget* channels = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QWidget*>(QStringLiteral("channelsTable"));
+    QWidget* stop = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QPushButton*>(QStringLiteral("stopButton"));
+    check(freeze->isVisibleTo(&w) && !tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
+          QStringLiteral("pages are read-only while live, Stop and Freeze Pages are not"));
+    check(stopLiveButton->isVisibleTo(&w) && stopLiveButton->text() == QLatin1String("Stop Live")
+              && !w.findChild<QWidget*>(QStringLiteral("playButton"))->isVisibleTo(&w)
+              && !w.findChild<QWidget*>(QStringLiteral("pauseButton"))->isVisibleTo(&w)
+              && !w.findChild<QWidget*>(QStringLiteral("positionSlider"))->isVisibleTo(&w),
+          QStringLiteral("a radio has Freeze Pages and Stop Live, and no player"));
+    freeze->click();
+    check(tracking->isEnabled() && channels->isEnabled() && freeze->text() == QLatin1String("Pages Freezed"),
+          QStringLiteral("freezing the pages makes them usable"));
+    freeze->click();
+    check(!tracking->isEnabled() && !channels->isEnabled() && freeze->text() == QLatin1String("Freeze Pages"),
+          QStringLiteral("unfreezing makes them read-only again"));
     // The label reads "<seconds> s received, <rate> MS/s"; it is refreshed once per update period (1 s by default)
     auto* stream = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("streamValue"));
     check(waitFor([stream] { return stream->text().startsWith(QLatin1String("8.")); }, 30000), QStringLiteral("stream running"));
-    stopLive(w);
+    // Stops while frozen, to check that the end of the run undoes the freeze
+    freeze->setChecked(true);
+    stopLiveButton->click();
+    check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop Live stops the run"));
+    check(!freeze->isChecked() && !freeze->isVisibleTo(&w) && tracking->isEnabled() && channels->isEnabled(),
+          QStringLiteral("stopping unfreezes the pages, hides Freeze Pages and makes the pages usable"));
     const double full = privateMb();
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on for a stopped stream"));
     action(w, "actionClose")->trigger();
@@ -1469,6 +1542,181 @@ void testPositionTime()
     QSettings().remove(QStringLiteral("position"));
 }
 
+/// Tests the player of a replayed recording: the live panel's Play, Pause, Stop and position.
+///
+/// Writes a made-up GPS recording (synth::writeGps(): four satellites, 20 s, no navigation message, so the receiver
+/// tracks but solves no position) into a temporary directory and replays it at four times real time. Checks, in this
+/// order:
+/// - playing: the panel shows Pause (on), Play (off), Stop, the step buttons and the slider, which spans the 20 s
+///   and moves on by itself, and no Freeze Pages; the pages are read-only; four channels are tracked;
+/// - Pause: Play and Pause change places, the pages become usable, the Live page says "Paused at", the slider stands
+///   still, and the tab then chosen is drawn from the paused results;
+/// - the step buttons move the position by a second back and forward, where the receiver arrives with its four
+///   channels; setting the slider (as dragging does), a click on its groove and the arrow and page keys move it too;
+/// - a move back while the replay plays leaves it playing from the new place;
+/// - at the end of the recording the replay pauses with the run still live, and Play starts it again from the start;
+/// - Stop ends the run and hides the player, and closing leaves a window like a fresh one.
+///
+/// With TEST_GUI_SHOTS set it saves player_playing.png and player_paused.png of the whole window.
+/// @note Selects the replay source and its speed through the "live" settings, read when the window is made, and
+///       removes that group and "lastFile" at the end.
+void testPlayer()
+{
+    note(QStringLiteral("The player of a replayed recording"));
+    QTemporaryDir dir;
+    const QString path = QDir(dir.path()).filePath(synth::gpsFileName(QStringLiteral("player")));
+    if (!synth::writeGps(path, 20.0)) {
+        check(false, QStringLiteral("could not write %1").arg(path));
+        return;
+    }
+    QStringList fresh;
+    {
+        MainWindow first;
+        first.show();
+        fresh = fingerprint(first);
+    }
+    QSettings qs;
+    qs.setValue("live/source", int(LiveSourceKind::Replay));
+    qs.setValue("live/replaySpeed", 4.0);
+    qs.setValue("live/updateMs", 200);
+    qs.sync();
+    MainWindow w;
+    w.show();
+    check(w.openFile(path), QStringLiteral("opened the made-up recording"));
+    auto* freeze = w.findChild<QPushButton*>(QStringLiteral("freezeButton"));
+    auto* play = w.findChild<QPushButton*>(QStringLiteral("playButton"));
+    auto* pause = w.findChild<QPushButton*>(QStringLiteral("pauseButton"));
+    auto* stopButton = w.findChild<QPushButton*>(QStringLiteral("stopLiveButton"));
+    auto* stepBack = w.findChild<QToolButton*>(QStringLiteral("stepBackButton"));
+    auto* stepForward = w.findChild<QToolButton*>(QStringLiteral("stepForwardButton"));
+    auto* slider = w.findChild<QSlider*>(QStringLiteral("positionSlider"));
+    auto* label = w.findChild<QLabel*>(QStringLiteral("positionLabel"));
+    QWidget* livePage = w.findChild<QWidget*>(QStringLiteral("livePage"));
+    QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
+    auto* table = livePage->findChild<DataTable*>(QStringLiteral("channelsTable"));
+    auto* state = livePage->findChild<QLabel*>(QStringLiteral("stateLabel"));
+    auto* stream = livePage->findChild<QLabel*>(QStringLiteral("streamValue"));
+    check(!play->isVisibleTo(&w) && !slider->isVisibleTo(&w) && !play->isEnabled() && !pause->isEnabled(),
+          QStringLiteral("no player before the replay starts"));
+    const QString shots = qEnvironmentVariable("TEST_GUI_SHOTS");
+    if (!shots.isEmpty()) QDir().mkpath(shots);
+
+    // Where the Live page says the replay is: "at <seconds> s of 20.0 s, ...", written from every snapshot shown
+    const auto shownAt = [stream] {
+        const QRegularExpressionMatch m = QRegularExpression(QStringLiteral("^at ([0-9.]+) s of 20\\.0 s")).match(stream->text());
+        return m.hasMatch() ? m.captured(1).toDouble() : -1.0;
+    };
+    // The receiver has arrived at the slider's position, with all four channels: the label says no more than the
+    // position, and the Live page shows a snapshot from there
+    const auto arrived = [&] {
+        return !label->text().contains(QLatin1String("to go")) && std::fabs(shownAt() - slider->value() / 1000.0) < 0.06
+               && table->rowCount() == 4;
+    };
+
+    // ---- playing
+    action(w, "actionStartLive")->trigger();
+    check(play->isVisibleTo(&w) && pause->isVisibleTo(&w) && stopButton->isVisibleTo(&w) && stepBack->isVisibleTo(&w)
+              && stepForward->isVisibleTo(&w) && slider->isVisibleTo(&w) && label->isVisibleTo(&w) && !freeze->isVisibleTo(&w),
+          QStringLiteral("a replay shows the player, and no Freeze Pages"));
+    check(pause->isEnabled() && !play->isEnabled() && stopButton->text() == QLatin1String("Stop"),
+          QStringLiteral("playing: Pause is on, Play is off"));
+    check(slider->maximum() == 20000 && slider->value() == 0 && label->text() == QLatin1String("0.0 s of 20.0 s"),
+          QStringLiteral("the slider spans the recording: \"%1\"").arg(label->text()));
+    check(!tracking->isEnabled() && !table->isEnabled(), QStringLiteral("the pages are read-only while it plays"));
+    check(waitFor([&] { return table->rowCount() == 4 && slider->value() > 3000; }, 30000)
+              && state->text().startsWith(QLatin1String("Running: 4 GPS")),
+          QStringLiteral("it plays: the slider at %1 ms, %2 channels").arg(slider->value()).arg(table->rowCount()));
+    if (!shots.isEmpty()) w.grab().save(QDir(shots).filePath(QStringLiteral("player_playing.png")));
+
+    // ---- paused
+    pause->click();
+    check(play->isEnabled() && !pause->isEnabled() && tracking->isEnabled() && table->isEnabled(),
+          QStringLiteral("Pause: Play and Pause change places and the pages are usable"));
+    check(waitFor([&] { return state->text().startsWith(QLatin1String("Paused at")) && arrived(); }, 10000),
+          QStringLiteral("the Live page says so: \"%1\"").arg(state->text().section(QLatin1Char(':'), 0, 0)));
+    const int held = slider->value();
+    QElapsedTimer still;
+    still.start();
+    waitFor([&] { return still.elapsed() > 600; }, 1000);
+    check(slider->value() == held && held > 3000 && held < 20000, QStringLiteral("paused, the position holds at %1 ms").arg(held));
+    // A tab chosen while paused is drawn from the paused results
+    auto* pages = widget<QTabWidget>(w, "pages");
+    auto* iq = tracking->findChild<PlotWidget*>(QStringLiteral("iqPlot"));
+    const bool emptyBefore = iq && iq->isEmpty();
+    const int liveTab = pages->currentIndex();
+    pages->setCurrentWidget(tracking->parentWidget()->parentWidget());
+    QCoreApplication::processEvents();
+    check(pages->currentIndex() != liveTab && emptyBefore && !iq->isEmpty(), QStringLiteral("a tab chosen while paused shows the paused results"));
+    pages->setCurrentIndex(liveTab);
+    QCoreApplication::processEvents();
+    if (!shots.isEmpty()) w.grab().save(QDir(shots).filePath(QStringLiteral("player_paused.png")));
+
+    // ---- the step buttons, a second at a time
+    stepBack->click();
+    check(slider->value() == held - 1000 && waitFor(arrived, 10000),
+          QStringLiteral("a step back: at %1 s with %2 channels").arg(shownAt(), 0, 'f', 2).arg(table->rowCount()));
+    stepBack->click();
+    stepBack->click();
+    check(slider->value() == held - 3000 && waitFor(arrived, 10000) && play->isEnabled(),
+          QStringLiteral("two more: at %1 s, still paused").arg(shownAt(), 0, 'f', 2));
+    stepForward->click();
+    check(slider->value() == held - 2000 && waitFor(arrived, 10000), QStringLiteral("a step forward: at %1 s").arg(shownAt(), 0, 'f', 2));
+
+    // ---- the slider itself: set as a drag sets it, clicked on its groove, and moved with the keyboard
+    slider->setValue(2500);
+    check(label->text().startsWith(QLatin1String("2.5 s of 20.0 s")) && waitFor(arrived, 10000),
+          QStringLiteral("the slider set to 2.5 s: \"%1\"").arg(label->text()));
+    const QPoint click(slider->width() * 3 / 4, slider->height() / 2);
+    QMouseEvent press(QEvent::MouseButtonPress, click, slider->mapToGlobal(click), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(slider, &press);
+    QMouseEvent release(QEvent::MouseButtonRelease, click, slider->mapToGlobal(click), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+    QApplication::sendEvent(slider, &release);
+    check(std::abs(slider->value() - 15000) < 1500 && waitFor(arrived, 20000),
+          QStringLiteral("a click three quarters along the slider goes there: %1 ms").arg(slider->value()));
+    const int clicked = slider->value();
+    const auto key = [slider](int k) {
+        QKeyEvent down(QEvent::KeyPress, k, Qt::NoModifier), up(QEvent::KeyRelease, k, Qt::NoModifier);
+        QApplication::sendEvent(slider, &down);
+        QApplication::sendEvent(slider, &up);
+    };
+    key(Qt::Key_Left);
+    const bool arrow = slider->value() == clicked - 1000;
+    key(Qt::Key_PageDown);
+    check(arrow && slider->value() == clicked - 11000 && waitFor(arrived, 10000),
+          QStringLiteral("the arrow keys move it by 1 s and the page keys by 10 s: %1 ms").arg(slider->value()));
+
+    // ---- playing on, and a move while it plays
+    play->click();
+    check(!play->isEnabled() && pause->isEnabled() && !tracking->isEnabled(), QStringLiteral("Play: the pages follow again, read-only"));
+    const int from = slider->value();
+    check(waitFor([&] { return slider->value() > from + 1500; }, 10000), QStringLiteral("it plays on from there"));
+    slider->setValue(1000);
+    check(waitFor([&] { return shownAt() > 1.0 && shownAt() < 4.0 && table->rowCount() == 4; }, 10000) && pause->isEnabled()
+              && slider->value() < 6000,
+          QStringLiteral("moved back to 1 s while playing: it plays on from there, at %1 s").arg(shownAt(), 0, 'f', 2));
+
+    // ---- the end of the recording: paused there, the run still live; Play starts it again
+    slider->setValue(19000);
+    check(waitFor([&] { return play->isEnabled() && slider->value() == 20000; }, 15000) && !pause->isEnabled()
+              && action(w, "actionStop")->isEnabled() && !action(w, "actionStartLive")->isEnabled() && tracking->isEnabled()
+              && label->text() == QLatin1String("20.0 s of 20.0 s"),
+          QStringLiteral("at the end of the recording it pauses, and the run goes on: \"%1\"").arg(label->text()));
+    play->click();
+    check(waitFor([&] { return shownAt() > 0.3 && shownAt() < 8.0 && slider->value() < 10000; }, 10000) && pause->isEnabled(),
+          QStringLiteral("Play at the end starts it again from the beginning: at %1 s").arg(shownAt(), 0, 'f', 2));
+
+    // ---- Stop, and closing
+    stopButton->click();
+    check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop stops the run"));
+    check(!play->isVisibleTo(&w) && !slider->isVisibleTo(&w) && !play->isEnabled() && !pause->isEnabled() && tracking->isEnabled()
+              && label->text().isEmpty() && slider->maximum() == 0,
+          QStringLiteral("stopping hides the player, empties it and leaves the pages usable"));
+    action(w, "actionClose")->trigger();
+    compareWithFresh(w, fresh, QStringLiteral("after closing the replay"));
+    qs.remove(QStringLiteral("live"));
+    qs.remove(QStringLiteral("lastFile"));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -1525,6 +1773,7 @@ int main(int argc, char** argv)
     testGlobe();
     testPositionTime();
     testCoreReservation();
+    testPlayer();
 
     if (argc >= 2) {
         // What a window shows before anything was opened, to compare with after each close

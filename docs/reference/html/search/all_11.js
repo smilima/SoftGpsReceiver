@@ -58,11 +58,13 @@ var searchData=
   ['island_55',['isLand',['../classgui_1_1_globe_widget.html#a8668b33f0b68fa65c7344df9cc7f15ad',1,'gui::GlobeWidget']]],
   ['islive_56',['isLive',['../classgnss_1_1_signal_source.html#a00dd845dd47d02250edf639f83a44c72',1,'gnss::SignalSource']]],
   ['isopen_57',['isOpen',['../classgnss_1_1_signal_source.html#a6c46f4fa52ad7fc342b21af9f6b47aa6',1,'gnss::SignalSource']]],
-  ['ispoweroftwo_58',['isPowerOfTwo',['../classgnss_1_1_fft.html#a2edb48b37bcf7338b06e110930b4baa0',1,'gnss::Fft']]],
-  ['isrunning_59',['isRunning',['../classgnss_1_1_live_engine.html#a0c7e7c77e298a44ceb63a5ae0f8cc2e2',1,'gnss::LiveEngine']]],
-  ['issigned_60',['isSigned',['../structgnss_1_1_nav_field_def.html#a55773f29e6f29abbaafb0a65dd0db783',1,'gnss::NavFieldDef']]],
-  ['issue_5fstream_5fcmd_61',['issue_stream_cmd',['../structgnss_1_1_uhd_input_1_1_api.html#ae0a2b25478b4bc393c6b3434fa7b3f64',1,'gnss::UhdInput::Api']]],
-  ['item_5f_62',['item_',['../classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113',1,'gui::DataTable']]],
-  ['iter_63',['iter',['../structgnss_1_1_lsq_iteration.html#a9aab38eaec2b779ac775ee73c6960b1f',1,'gnss::LsqIteration']]],
-  ['iterations_64',['iterations',['../structgnss_1_1_nav_solution.html#a30bccd25a0fd9f9faf416fb9cdbe29ee',1,'gnss::NavSolution']]]
+  ['ispaused_58',['isPaused',['../classgnss_1_1_live_engine.html#a7f21ee0985b8d104f42c03d27e6d4a07',1,'gnss::LiveEngine::isPaused()'],['../classgnss_1_1_replay_input.html#a35a4f95885aebe52720de18c8f7bc966',1,'gnss::ReplayInput::isPaused()']]],
+  ['ispoweroftwo_59',['isPowerOfTwo',['../classgnss_1_1_fft.html#a2edb48b37bcf7338b06e110930b4baa0',1,'gnss::Fft']]],
+  ['isreplay_60',['isReplay',['../classgnss_1_1_live_engine.html#a6a907a7411db050cffa8b012921205b4',1,'gnss::LiveEngine']]],
+  ['isrunning_61',['isRunning',['../classgnss_1_1_live_engine.html#a0c7e7c77e298a44ceb63a5ae0f8cc2e2',1,'gnss::LiveEngine']]],
+  ['issigned_62',['isSigned',['../structgnss_1_1_nav_field_def.html#a55773f29e6f29abbaafb0a65dd0db783',1,'gnss::NavFieldDef']]],
+  ['issue_5fstream_5fcmd_63',['issue_stream_cmd',['../structgnss_1_1_uhd_input_1_1_api.html#ae0a2b25478b4bc393c6b3434fa7b3f64',1,'gnss::UhdInput::Api']]],
+  ['item_5f_64',['item_',['../classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113',1,'gui::DataTable']]],
+  ['iter_65',['iter',['../structgnss_1_1_lsq_iteration.html#a9aab38eaec2b779ac775ee73c6960b1f',1,'gnss::LsqIteration']]],
+  ['iterations_66',['iterations',['../structgnss_1_1_nav_solution.html#a30bccd25a0fd9f9faf416fb9cdbe29ee',1,'gnss::NavSolution']]]
 ];

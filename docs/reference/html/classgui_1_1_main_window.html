@@ -183,6 +183,10 @@ Private Slots</h2></td></tr>
 <tr class="memdesc:a6cff5247ac2691ab84077d0aaf97764b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapshotReady.  <br /></td></tr>
 <tr class="memitem:adf8aa70ed7e40fa92440cd5bda4ff5ab" id="r_adf8aa70ed7e40fa92440cd5bda4ff5ab"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adf8aa70ed7e40fa92440cd5bda4ff5ab">onLiveFinished</a> (const QString &amp;reason)</td></tr>
 <tr class="memdesc:adf8aa70ed7e40fa92440cd5bda4ff5ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ends live mode once the engine has finished, after <a class="el" href="#a400e963b7b8b66b5b9b73d25ed6a0837" title="Stops the live run (the Stop action, the Stop Live button, Stop on the Live page).">stopLive()</a> or by itself (end of the recording, a failed stream).  <br /></td></tr>
+<tr class="memitem:a7d88f6acb3100269eb086c9de32eb2c1" id="r_a7d88f6acb3100269eb086c9de32eb2c1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7d88f6acb3100269eb086c9de32eb2c1">setReplayPaused</a> (bool paused)</td></tr>
+<tr class="memdesc:a7d88f6acb3100269eb086c9de32eb2c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pauses the replay, or plays it on (the Play and Pause buttons of the live panel).  <br /></td></tr>
+<tr class="memitem:aa13519b3cf29ee987807bd8210f37399" id="r_aa13519b3cf29ee987807bd8210f37399"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa13519b3cf29ee987807bd8210f37399">onPositionChosen</a> (int ms)</td></tr>
+<tr class="memdesc:aa13519b3cf29ee987807bd8210f37399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the replay to the position chosen with the slider: by dragging it, clicking on it, the keyboard or the step buttons.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -197,7 +201,11 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a656e05a8e237e04d8b073a6fd271f487" id="r_a656e05a8e237e04d8b073a6fd271f487"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a656e05a8e237e04d8b073a6fd271f487">leaveLive</a> ()</td></tr>
 <tr class="memdesc:a656e05a8e237e04d8b073a6fd271f487"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leaves live mode: plots auto-scale again on refill, the Live page's Start and Settings buttons work again (Stop does not), Freeze Pages is released, the current page is refreshed and the actions and page access are updated (the pages become interactive).  <br /></td></tr>
 <tr class="memitem:ade6d56c059e258a576922fda7c092398" id="r_ade6d56c059e258a576922fda7c092398"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ade6d56c059e258a576922fda7c092398">updatePageAccess</a> ()</td></tr>
-<tr class="memdesc:ade6d56c059e258a576922fda7c092398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the Freeze Pages panel only in live mode, names the button after its state and makes the pages interactive unless a live run updates them.  <br /></td></tr>
+<tr class="memdesc:ade6d56c059e258a576922fda7c092398"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio, or Play, Pause, the step buttons and the position for a replay, whose Play and Pause are enabled to suit its state.  <br /></td></tr>
+<tr class="memitem:abaad3262b2bcb9217a2406748f210723" id="r_abaad3262b2bcb9217a2406748f210723"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abaad3262b2bcb9217a2406748f210723">showReplayStatus</a> (const <a class="el" href="structgnss_1_1_live_status.html">gnss::LiveStatus</a> &amp;status)</td></tr>
+<tr class="memdesc:abaad3262b2bcb9217a2406748f210723"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows where a replay is, from the status of a snapshot: moves the position slider there, unless the user holds it or the snapshot is from before the last move asked for (it would pull the slider back to the old place), writes the position label, and follows a pause the engine made itself at the end of the recording.  <br /></td></tr>
+<tr class="memitem:a0e29f6fb7658196ea8cf639aa5533a78" id="r_a0e29f6fb7658196ea8cf639aa5533a78"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0e29f6fb7658196ea8cf639aa5533a78">showPosition</a> ()</td></tr>
+<tr class="memdesc:a0e29f6fb7658196ea8cf639aa5533a78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the position label of the live panel from the slider: the position and the length of the recording and, while the receiver is still tracking up to a position it was moved to, how far it has to go.  <br /></td></tr>
 <tr class="memitem:aa32090a3457deda044cf2e36d1dad32a" id="r_aa32090a3457deda044cf2e36d1dad32a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa32090a3457deda044cf2e36d1dad32a">openHelp</a> (const QString &amp;topic)</td></tr>
 <tr class="memdesc:aa32090a3457deda044cf2e36d1dad32a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens a topic of the compiled help file SoftGpsReceiver.chm, next to the program, in the Windows HTML Help viewer (hh.exe).  <br /></td></tr>
 <tr class="memitem:a726aa46c2031b30497584ec7ac87d83e" id="r_a726aa46c2031b30497584ec7ac87d83e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a726aa46c2031b30497584ec7ac87d83e">applySettings</a> (const <a class="el" href="structgnss_1_1_receiver_settings.html">gnss::ReceiverSettings</a> &amp;ns, const QString &amp;change)</td></tr>
@@ -223,6 +231,12 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:afd2e547357b553508779941b98b47591"><td class="mdescLeft">&#160;</td><td class="mdescRight">pendingAcq_ holds results not yet shown.  <br /></td></tr>
 <tr class="memitem:a2aca3fa5eaaf14d8e3527d9cbd9c8c4a" id="r_a2aca3fa5eaaf14d8e3527d9cbd9c8c4a"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#a2aca3fa5eaaf14d8e3527d9cbd9c8c4a">liveReason_</a></td></tr>
 <tr class="memdesc:a2aca3fa5eaaf14d8e3527d9cbd9c8c4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why the last live run ended (set by <a class="el" href="#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,...">onLiveFinished()</a>; not read).  <br /></td></tr>
+<tr class="memitem:afd34a619274910a6547bd67b9e473096" id="r_afd34a619274910a6547bd67b9e473096"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afd34a619274910a6547bd67b9e473096">replayMode_</a> = false</td></tr>
+<tr class="memdesc:afd34a619274910a6547bd67b9e473096"><td class="mdescLeft">&#160;</td><td class="mdescRight">The live run replays the open recording: the live panel shows the player's controls instead of Freeze Pages.  <br /></td></tr>
+<tr class="memitem:afa2b7dce31410f53fd65693edd8835bb" id="r_afa2b7dce31410f53fd65693edd8835bb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#afa2b7dce31410f53fd65693edd8835bb">lastSeek_</a> = 0</td></tr>
+<tr class="memdesc:afa2b7dce31410f53fd65693edd8835bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number LiveEngine::seek() gave the last move asked for; 0 before any.  <br /></td></tr>
+<tr class="memitem:a43f7058c9e06b84dc32c7ad2440690ec" id="r_a43f7058c9e06b84dc32c7ad2440690ec"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a43f7058c9e06b84dc32c7ad2440690ec">replayLagSec_</a> = 0</td></tr>
+<tr class="memdesc:a43f7058c9e06b84dc32c7ad2440690ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far the receiver still had to track to the place it was moved to, in the last snapshot (s); 0 once there.  <br /></td></tr>
 <tr class="memitem:a7b1102dda698282cb9f01a8fdcba915c" id="r_a7b1102dda698282cb9f01a8fdcba915c"><td class="memItemLeft">QThread *&#160;</td><td class="memItemRight"><a class="el" href="#a7b1102dda698282cb9f01a8fdcba915c">worker_</a> = nullptr</td></tr>
 <tr class="memdesc:a7b1102dda698282cb9f01a8fdcba915c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thread of the batch run going on; nullptr when none runs.  <br /></td></tr>
 <tr class="memitem:aa0ae7ceef9aeacea74fe86fc828e44b4" id="r_aa0ae7ceef9aeacea74fe86fc828e44b4"><td class="memItemLeft">QElapsedTimer&#160;</td><td class="memItemRight"><a class="el" href="#aa0ae7ceef9aeacea74fe86fc828e44b4">runTimer_</a></td></tr>
@@ -248,13 +262,14 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The main window: owns both receivers, wires every action and page, and decides when the pages refresh. </p>
-<p>The widgets come from <a class="el" href="#a8682deb203079f8f3f5d5df705e60703" title="Widgets of MainWindow.ui; owned, deleted in the destructor.">MainWindow.ui</a>: the menus and the toolbar (Open, Close, Settings, Run all, 1 Acquire, 2 Track, 3 Decode, 4 Solve, Live, Stop), the tab widget <span class="tt">pages</span> with one page per tab, the Freeze Pages panel above it (shown only in live mode), the processing log in the dock <span class="tt">logDock</span> and the status bar. The GNSS menu's ticks choose the systems searched for (<a class="el" href="#ab2b10cbfcf2d5bc38f9f0fb50f5e71a8" title="Applies a click on an item of the GNSS menu (GPS L1 C/A, Galileo E1, GLONASS L1OF),...">onSystemChosen()</a>).</p>
+<p>The widgets come from <a class="el" href="#a8682deb203079f8f3f5d5df705e60703" title="Widgets of MainWindow.ui; owned, deleted in the destructor.">MainWindow.ui</a>: the menus and the toolbar (Open, Close, Settings, Run all, 1 Acquire, 2 Track, 3 Decode, 4 Solve, Live, Stop), the tab widget <span class="tt">pages</span> with one page per tab, the live panel above it (shown only in live mode: Freeze Pages for a radio, or Play, Pause and the position for a replayed recording, then Stop and Refresh every), the processing log in the dock <span class="tt">logDock</span> and the status bar. The GNSS menu's ticks choose the systems searched for (<a class="el" href="#ab2b10cbfcf2d5bc38f9f0fb50f5e71a8" title="Applies a click on an item of the GNSS menu (GPS L1 C/A, Galileo E1, GLONASS L1OF),...">onSystemChosen()</a>).</p>
 <p><b>Batch run</b> (a whole recording, stage by stage). A Run action calls <a class="el" href="#ac39386f9364b209f1992108eb0771a56" title="Starts a batch run of the stages up to targetStage on a new worker thread (the Run actions).">startRun()</a>, which invalidates the stages to compute and starts a worker QThread that calls Receiver::runAcquisition(), runTracking(), runNavigation() or runPvt() (each runs the earlier stages it still needs). From that thread the receiver emits Receiver::progressChanged (to <a class="el" href="#aeda9a5dbb0b1515f58e585cdeb05a605" title="Shows the progress of a batch run in the status bar: the overall bar with the step,...">onProgress()</a>, which fills the progress panel) and Receiver::stageCompleted (to <a class="el" href="#a1fcdb5e8dbcf523bc209751a6ebb52b8" title="Makes the results of a stage that has just completed readable, refreshes the pages that show that sta...">onStageCompleted()</a>, which refreshes the pages of that stage). When the thread ends, <a class="el" href="#a4571d152ce7262c8c1d781dfa1606f9f" title="Tidies up after a batch run; connected to the worker thread&#39;s QThread::finished.">onRunFinished()</a> tidies up.</p>
-<p><b>Live run</b> (samples processed as they arrive). <a class="el" href="#a3c3cfe51d79d6716092e7a229d43393f" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa...">startLive()</a> starts the LiveEngine on the receiver's signal source. At every update the engine emits LiveEngine::snapshotReady; <a class="el" href="#a6cff5247ac2691ab84077d0aaf97764b" title="Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapsh...">onLiveSnapshot()</a> takes the snapshot, copies it into the receiver with Receiver::applyLiveSnapshot() and refreshes the page on view. <a class="el" href="#a400e963b7b8b66b5b9b73d25ed6a0837" title="Stops the live run (the Stop action, the Stop Live button, Stop on the Live page).">stopLive()</a> stops the engine; its LiveEngine::finished signal (also sent when a replay reaches the end of the recording) reaches <a class="el" href="#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,...">onLiveFinished()</a>, which shows the final snapshot and calls <a class="el" href="#a656e05a8e237e04d8b073a6fd271f487" title="Leaves live mode: plots auto-scale again on refill, the Live page&#39;s Start and Settings buttons work a...">leaveLive()</a>.</p>
+<p><b>Live run</b> (samples processed as they arrive). <a class="el" href="#a3c3cfe51d79d6716092e7a229d43393f" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa...">startLive()</a> starts the LiveEngine on the receiver's signal source. At every update the engine emits LiveEngine::snapshotReady; <a class="el" href="#a6cff5247ac2691ab84077d0aaf97764b" title="Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapsh...">onLiveSnapshot()</a> takes the snapshot, copies it into the receiver with Receiver::applyLiveSnapshot() and refreshes the page on view. <a class="el" href="#a400e963b7b8b66b5b9b73d25ed6a0837" title="Stops the live run (the Stop action, the Stop Live button, Stop on the Live page).">stopLive()</a> stops the engine; its LiveEngine::finished signal (also sent when a stream ends by itself) reaches <a class="el" href="#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,...">onLiveFinished()</a>, which shows the final snapshot and calls <a class="el" href="#a656e05a8e237e04d8b073a6fd271f487" title="Leaves live mode: plots auto-scale again on refill, the Live page&#39;s Start and Settings buttons work a...">leaveLive()</a>.</p>
+<p><b>Replay</b> (a live run on the open recording). The live panel then works like a player: Pause stops the recording where it is and gives the pages back, as Freeze Pages does for a radio, but without missing anything; Play goes on. The position slider, its two step buttons and the keyboard move the replay anywhere in the recording, playing or paused (<a class="el" href="#aa13519b3cf29ee987807bd8210f37399" title="Moves the replay to the position chosen with the slider: by dragging it, clicking on it,...">onPositionChosen()</a> -&gt; LiveEngine::seek()), and the pages follow as the receiver gets there. At the end of the recording the replay pauses rather than ends, so that it can be moved back; Stop ends the run.</p>
 <p><b>Readable stage.</b> The pages read the receiver's results directly. The GUI-thread global <a class="el" href="namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread.">readableStage()</a> (see <a class="el" href="_gui_util_8h.html" title="Base class of the pages, the GUI-thread state shared by MainWindow and the pages, and small GUI helpe...">GuiUtil.h</a>) says up to which stage they may: <a class="el" href="#ac39386f9364b209f1992108eb0771a56" title="Starts a batch run of the stages up to targetStage on a new worker thread (the Run actions).">startRun()</a> lowers it below the first stage the worker will rewrite, and <a class="el" href="#a1fcdb5e8dbcf523bc209751a6ebb52b8" title="Makes the results of a stage that has just completed readable, refreshes the pages that show that sta...">onStageCompleted()</a> raises it as each stage completes, so a page never reads results the worker thread is writing. In live mode the results are only replaced in the GUI thread, by <a class="el" href="#a6cff5247ac2691ab84077d0aaf97764b" title="Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapsh...">onLiveSnapshot()</a>.</p>
 <dl class="section note"><dt>Note</dt><dd>All member functions run in the GUI thread. The signals of the receiver and of the live engine come from their own threads and are connected with Qt::QueuedConnection. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00059">59</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00066">66</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a4768a94c7f3d669197b7c6c9af52e4d3" name="a4768a94c7f3d669197b7c6c9af52e4d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4768a94c7f3d669197b7c6c9af52e4d3">&#9670;&#160;</a></span>MainWindow()</h2>
@@ -287,11 +302,11 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00078">78</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00113">113</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00161">gnss::Receiver::cancel()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00351">onSettings()</a>, <a class="el" href="_main_window_8h_source.html#l00260">overallBar_</a>, <a class="el" href="_main_window_8h_source.html#l00262">overallText_</a>, <a class="el" href="_main_window_8h_source.html#l00265">pages_</a>, <a class="el" href="_main_window_8h_source.html#l00259">progressPanel_</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageAcquired</a>, <a class="el" href="_main_window_8h_source.html#l00261">stageBar_</a>, <a class="el" href="_main_window_8h_source.html#l00263">stageCaption_</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, <a class="el" href="_receiver_8cpp_source.html#l00116">gnss::Receiver::stageName()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8h_source.html#l00264">stageText_</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00161">gnss::Receiver::cancel()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00408">onSettings()</a>, <a class="el" href="_main_window_8h_source.html#l00299">overallBar_</a>, <a class="el" href="_main_window_8h_source.html#l00301">overallText_</a>, <a class="el" href="_main_window_8h_source.html#l00304">pages_</a>, <a class="el" href="_main_window_8h_source.html#l00298">progressPanel_</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageAcquired</a>, <a class="el" href="_main_window_8h_source.html#l00300">stageBar_</a>, <a class="el" href="_main_window_8h_source.html#l00302">stageCaption_</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, <a class="el" href="_receiver_8cpp_source.html#l00116">gnss::Receiver::stageName()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8h_source.html#l00303">stageText_</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -330,11 +345,11 @@ Here is the caller graph for this function:</div>
 
 <p>Deletes the Designer form. Settings are saved in <a class="el" href="#a4a38a3eb4e79b4c6bc2b2d898b7c333d" title="Shuts down before the window closes: stops a live run, cancels a batch run and waits for its worker t...">closeEvent()</a>, not here. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00260">260</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00317">317</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00260">~MainWindow()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00317">~MainWindow()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00260">~MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00317">~MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -373,11 +388,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the file was opened; false while a batch or live run goes on, or if opening failed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00298">298</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00355">355</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00265">openInitialFile()</a>, <a class="el" href="test__gui_8cpp_source.html#l00446">anonymous_namespace{test_gui.cpp}::testBatch()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00602">anonymous_namespace{test_gui.cpp}::testReplay()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00322">openInitialFile()</a>, <a class="el" href="test__gui_8cpp_source.html#l00455">anonymous_namespace{test_gui.cpp}::testBatch()</a>, <a class="el" href="test__gui_8cpp_source.html#l01563">testPlayer()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00612">anonymous_namespace{test_gui.cpp}::testReplay()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -414,11 +429,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00265">265</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00322">322</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00265">openInitialFile()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00322">openInitialFile()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00043">main()</a>, <a class="el" href="_main_window_8cpp_source.html#l00265">openInitialFile()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00564">anonymous_namespace{test_gui.cpp}::testNextStart()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="main_8cpp_source.html#l00043">main()</a>, <a class="el" href="_main_window_8cpp_source.html#l00322">openInitialFile()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00573">anonymous_namespace{test_gui.cpp}::testNextStart()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -467,11 +482,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Returns at once when no recording is open and usrp is false. With liveSeconds &gt; 0 it sets the live source in the receiver settings (Replay or Usrp), which <a class="el" href="#a4a38a3eb4e79b4c6bc2b2d898b7c333d" title="Shuts down before the window closes: stops a live run, cancels a batch run and waits for its worker t...">closeEvent()</a> would save; <a class="el" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Starts the GUI program: parses the command line, shows the main window and runs the Qt event loop.">main()</a> ends a screenshot run without closing the window, so the saved settings keep their live source. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00729">729</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00871">871</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00716">pageAt()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Replay</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>, <a class="el" href="_main_window_8cpp_source.html#l00546">stopLive()</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Usrp</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00858">pageAt()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Replay</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>, <a class="el" href="_main_window_8cpp_source.html#l00620">stopLive()</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Usrp</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, and <a class="el" href="main_8cpp_source.html#l00043">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, and <a class="el" href="main_8cpp_source.html#l00043">main()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -511,11 +526,11 @@ Here is the caller graph for this function:</div>
 <p>Finds the start page of the code reference, the HTML documentation Doxygen generates from the comments in the code (<span class="tt">docs/reference/html/index.html</span>, kept in git; rebuilt by the CMake target <span class="tt">docs</span>). </p>
 <p>Looks in the program's directory and up to four directories above it, which finds the copy in a project folder that holds the build folder, wherever the project was moved, then in the source folder the program was built from (GNSS_SOURCE_DIR, set by CMake), which finds it for a build folder kept anywhere else. </p><dl class="section return"><dt>Returns</dt><dd>Absolute path of index.html; empty if it is in none of those places. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00793">793</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00935">935</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00793">referenceIndex()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00935">referenceIndex()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00813">onCodeReference()</a>, <a class="el" href="_main_window_8cpp_source.html#l00793">referenceIndex()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00891">testHelpMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00955">onCodeReference()</a>, <a class="el" href="_main_window_8cpp_source.html#l00935">referenceIndex()</a>, and <a class="el" href="test__gui_8cpp_source.html#l00964">testHelpMenu()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -560,11 +575,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00847">847</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00989">989</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00847">closeEvent()</a>, <a class="el" href="_main_window_8h_source.html#l00249">live_</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00989">closeEvent()</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00847">closeEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00989">closeEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -604,11 +619,11 @@ Here is the caller graph for this function:</div>
 <p>Asks for a recording in a file dialog (starting in the folder last used) and opens it with <a class="el" href="#a0c38d25b75653364e71a9bce38ef6961" title="Opens a recorded sample file for batch processing (or for a later real-time replay).">openFile()</a>. </p>
 <p>Triggered by File &gt; Open; also called by <a class="el" href="#ac39386f9364b209f1992108eb0771a56" title="Starts a batch run of the stages up to targetStage on a new worker thread (the Run actions).">startRun()</a> and <a class="el" href="#a3c3cfe51d79d6716092e7a229d43393f" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa...">startLive()</a> when they need a recording. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00317">317</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00374">374</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, and <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, and <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -648,11 +663,11 @@ Here is the caller graph for this function:</div>
 <p>Closes the recording or the live stream: frees the live engine's buffers and the receiver's samples and results, empties every page and saves an empty <span class="tt">lastFile</span>, so the next start opens nothing. </p>
 <p>Triggered by File &gt; Close. Ignored while a batch or live run goes on. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00329">329</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00386">386</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8h_source.html#l00251">havePendingAcq_</a>, <a class="el" href="_main_window_8h_source.html#l00249">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8h_source.html#l00265">pages_</a>, <a class="el" href="_main_window_8h_source.html#l00250">pendingAcq_</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8h_source.html#l00284">havePendingAcq_</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8h_source.html#l00304">pages_</a>, <a class="el" href="_main_window_8h_source.html#l00283">pendingAcq_</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -692,11 +707,11 @@ Here is the caller graph for this function:</div>
 <p>Shows the settings dialog (File &gt; Settings, or Settings on the Live page) and, on OK, applies the result with <a class="el" href="#a726aa46c2031b30497584ec7ac87d83e" title="Takes new receiver settings: saves them at once and clears the results, which no longer match them.">applySettings()</a>. </p>
 <p>Ignored while a batch or live run goes on. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00351">351</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00408">408</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00351">onSettings()</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_settings_dialog_8cpp_source.html#l00186">gui::SettingsDialog::settings()</a>, <a class="el" href="_settings_8cpp_source.html#l00127">gnss::ReceiverSettings::summary()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00408">onSettings()</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_settings_dialog_8cpp_source.html#l00186">gui::SettingsDialog::settings()</a>, <a class="el" href="_settings_8cpp_source.html#l00127">gnss::ReceiverSettings::summary()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00351">onSettings()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00408">onSettings()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -735,11 +750,11 @@ Here is the caller graph for this function:</div>
 
 <p>Shows the About box (Help &gt; About). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00832">832</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00974">974</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00832">onAbout()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00974">onAbout()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00832">onAbout()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00974">onAbout()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -779,11 +794,11 @@ Here is the caller graph for this function:</div>
 <p>Opens the code reference (see <a class="el" href="#a556a14469820d60b0ef6f147c29e362a" title="Finds the start page of the code reference, the HTML documentation Doxygen generates from the comment...">referenceIndex()</a>) in the web browser (Help &gt; Code reference). </p>
 <p>Says in a message box where it looked if the reference is not found, or if no browser opens it. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00813">813</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00955">955</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00813">onCodeReference()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00793">referenceIndex()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00955">onCodeReference()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00935">referenceIndex()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00813">onCodeReference()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00955">onCodeReference()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -828,11 +843,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00682">682</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00824">824</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00265">openInitialFile()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00322">openInitialFile()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -877,11 +892,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00688">688</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00830">830</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00056">gnss::RunProgress::detail</a>, <a class="el" href="_receiver_8h_source.html#l00057">gnss::RunProgress::elapsedSec</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, <a class="el" href="_main_window_8h_source.html#l00260">overallBar_</a>, <a class="el" href="_receiver_8h_source.html#l00055">gnss::RunProgress::overallPercent</a>, <a class="el" href="_main_window_8h_source.html#l00262">overallText_</a>, <a class="el" href="_receiver_8h_source.html#l00058">gnss::RunProgress::remainingSec</a>, <a class="el" href="_receiver_8h_source.html#l00053">gnss::RunProgress::stage</a>, <a class="el" href="_main_window_8h_source.html#l00261">stageBar_</a>, <a class="el" href="_main_window_8h_source.html#l00263">stageCaption_</a>, <a class="el" href="_receiver_8h_source.html#l00054">gnss::RunProgress::stagePercent</a>, <a class="el" href="_main_window_8h_source.html#l00264">stageText_</a>, <a class="el" href="_receiver_8h_source.html#l00051">gnss::RunProgress::step</a>, <a class="el" href="_receiver_8h_source.html#l00052">gnss::RunProgress::steps</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00056">gnss::RunProgress::detail</a>, <a class="el" href="_receiver_8h_source.html#l00057">gnss::RunProgress::elapsedSec</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, <a class="el" href="_main_window_8h_source.html#l00299">overallBar_</a>, <a class="el" href="_receiver_8h_source.html#l00055">gnss::RunProgress::overallPercent</a>, <a class="el" href="_main_window_8h_source.html#l00301">overallText_</a>, <a class="el" href="_receiver_8h_source.html#l00058">gnss::RunProgress::remainingSec</a>, <a class="el" href="_receiver_8h_source.html#l00053">gnss::RunProgress::stage</a>, <a class="el" href="_main_window_8h_source.html#l00300">stageBar_</a>, <a class="el" href="_main_window_8h_source.html#l00302">stageCaption_</a>, <a class="el" href="_receiver_8h_source.html#l00054">gnss::RunProgress::stagePercent</a>, <a class="el" href="_main_window_8h_source.html#l00303">stageText_</a>, <a class="el" href="_receiver_8h_source.html#l00051">gnss::RunProgress::step</a>, <a class="el" href="_receiver_8h_source.html#l00052">gnss::RunProgress::steps</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -926,11 +941,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00489">489</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00546">546</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00489">onStageCompleted()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00546">onStageCompleted()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00489">onStageCompleted()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00546">onStageCompleted()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -971,11 +986,11 @@ Here is the caller graph for this function:</div>
 <p>Deletes the thread, replaces the progress panel by the status line with the run's duration (or "Stopped
 after"), makes readable whatever the run completed, and refreshes the Overview and the stage 4 pages: they explain a missing position solution only once no worker runs (<a class="el" href="namespacegui.html#a3881a169baa2e35a20e5433dd56b569d" title="True while a processing stage runs on the worker thread.">workerRunning()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00466">466</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00523">523</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8h_source.html#l00259">progressPanel_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00255">runTarget_</a>, <a class="el" href="_main_window_8h_source.html#l00254">runTimer_</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00027">gui::setWorkerRunning()</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8h_source.html#l00298">progressPanel_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00294">runTarget_</a>, <a class="el" href="_main_window_8h_source.html#l00293">runTimer_</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00027">gui::setWorkerRunning()</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1020,11 +1035,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00703">703</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00845">845</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00703">selectPrnEverywhere()</a>, <a class="el" href="_main_window_8cpp_source.html#l00723">showPage()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageTracked</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00845">selectPrnEverywhere()</a>, <a class="el" href="_main_window_8cpp_source.html#l00865">showPage()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageTracked</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00703">selectPrnEverywhere()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00845">selectPrnEverywhere()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1062,13 +1077,13 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live page). </p>
-<p>For a replay, asks for a recording if none is open. Clears the results, starts the LiveEngine on the receiver's signal source and enters live mode: pages read-only unless frozen, plots keep a view the user zoomed to, Refresh every set from the settings, the Live page shown. If the engine cannot start, says why in a message box (for the USRP with a hint to try a replay). Ignored while a batch or live run goes on. </p>
+<p>For a replay, asks for a recording if none is open. Clears the results, starts the LiveEngine on the receiver's signal source and enters live mode: pages read-only unless frozen (a replay: unless paused), plots keep a view the user zoomed to, Refresh every set from the settings, the Live page shown. A replay starts playing from the beginning of the recording, with the position slider spanning its length. If the engine cannot start, says why in a message box (for the USRP with a hint to try a replay). Ignored while a batch or live run goes on. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00498">498</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00555">555</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_settings_8h_source.html#l00071">gnss::GpsSim</a>, <a class="el" href="_main_window_8h_source.html#l00249">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Replay</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00061">gui::PlotWidget::setKeepUserView()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00033">gui::setLiveMode()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00723">showPage()</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Usrp</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_settings_8h_source.html#l00071">gnss::GpsSim</a>, <a class="el" href="_main_window_8h_source.html#l00289">lastSeek_</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Replay</a>, <a class="el" href="_main_window_8h_source.html#l00291">replayLagSec_</a>, <a class="el" href="_main_window_8h_source.html#l00288">replayMode_</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00061">gui::PlotWidget::setKeepUserView()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00033">gui::setLiveMode()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00865">showPage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Usrp</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1108,11 +1123,11 @@ Here is the caller graph for this function:</div>
 <p>Stops the live run (the Stop action, the Stop Live button, Stop on the Live page). </p>
 <p>Returns once the engine's threads have ended; <a class="el" href="#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,...">onLiveFinished()</a> follows through the queued finished signal. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00546">546</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00620">620</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00249">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00546">stopLive()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00620">stopLive()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00546">stopLive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00620">stopLive()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1150,17 +1165,17 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapshotReady. </p>
-<p>The Live page's status always follows. While the pages are frozen the rest of the snapshot is dropped, except its acquisition results, which are kept in pendingAcq_ because a snapshot carries them only when they changed. Otherwise the snapshot replaces the receiver's results, its stage becomes the readable stage and the page on view is refreshed. The last snapshot of a run (status not running) is always shown in full. </p>
+<p>The Live page's status always follows. While the pages are frozen the rest of the snapshot is dropped, except its acquisition results, which are kept in pendingAcq_ because a snapshot carries them only when they changed. Otherwise the snapshot replaces the receiver's results, its stage becomes the readable stage and the page on view is refreshed. The last snapshot of a run (status not running) is always shown in full. A replay is never frozen: its snapshots are always shown, and move the position slider (<a class="el" href="#abaad3262b2bcb9217a2406748f210723" title="Shows where a replay is, from the status of a snapshot: moves the position slider there,...">showReplayStatus()</a>); paused, it sends one only when something changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00554">554</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00628">628</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_live_engine_8h_source.html#l00115">gnss::LiveSnapshot::acq</a>, <a class="el" href="_live_engine_8h_source.html#l00120">gnss::LiveSnapshot::channels</a>, <a class="el" href="_live_engine_8h_source.html#l00114">gnss::LiveSnapshot::hasAcq</a>, <a class="el" href="_main_window_8h_source.html#l00251">havePendingAcq_</a>, <a class="el" href="_main_window_8h_source.html#l00249">live_</a>, <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>, <a class="el" href="_main_window_8h_source.html#l00250">pendingAcq_</a>, <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>, <a class="el" href="_live_engine_8h_source.html#l00069">gnss::LiveStatus::running</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_live_engine_8h_source.html#l00124">gnss::LiveSnapshot::stage</a>, <a class="el" href="_live_engine_8h_source.html#l00121">gnss::LiveSnapshot::status</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_live_engine_8h_source.html#l00131">gnss::LiveSnapshot::acq</a>, <a class="el" href="_live_engine_8h_source.html#l00136">gnss::LiveSnapshot::channels</a>, <a class="el" href="_live_engine_8h_source.html#l00130">gnss::LiveSnapshot::hasAcq</a>, <a class="el" href="_main_window_8h_source.html#l00284">havePendingAcq_</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, <a class="el" href="_main_window_8h_source.html#l00283">pendingAcq_</a>, <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>, <a class="el" href="_live_engine_8h_source.html#l00107">gnss::LiveStatus::replay</a>, <a class="el" href="_main_window_8h_source.html#l00288">replayMode_</a>, <a class="el" href="_live_engine_8h_source.html#l00074">gnss::LiveStatus::running</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, <a class="el" href="_live_engine_8h_source.html#l00140">gnss::LiveSnapshot::stage</a>, <a class="el" href="_live_engine_8h_source.html#l00137">gnss::LiveSnapshot::status</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_a6cff5247ac2691ab84077d0aaf97764b_cgraph.svg" width="100%" height="427"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_a6cff5247ac2691ab84077d0aaf97764b_cgraph.svg" width="100%" height="519"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1201,20 +1216,118 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00604">604</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00680">680</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00616">leaveLive()</a>, <a class="el" href="_main_window_8h_source.html#l00249">live_</a>, <a class="el" href="_main_window_8h_source.html#l00252">liveReason_</a>, <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_main_window_8h_source.html#l00285">liveReason_</a>, <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_adf8aa70ed7e40fa92440cd5bda4ff5ab_cgraph.svg" width="100%" height="582"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_adf8aa70ed7e40fa92440cd5bda4ff5ab_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_adf8aa70ed7e40fa92440cd5bda4ff5ab_icgraph.svg" width="227" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7d88f6acb3100269eb086c9de32eb2c1" name="a7d88f6acb3100269eb086c9de32eb2c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d88f6acb3100269eb086c9de32eb2c1">&#9670;&#160;</a></span>setReplayPaused</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::MainWindow::setReplayPaused </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>paused</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pauses the replay, or plays it on (the Play and Pause buttons of the live panel). </p>
+<p>Paused, the recording stops where it is and the pages become usable; playing, they follow the receiver again and are read-only. Playing on from the end of the recording starts it again from the beginning (LiveEngine::setPaused()). Ignored unless a replay is running. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">paused</td><td>True to pause, false to play. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00692">692</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8h_source.html#l00288">replayMode_</a>, <a class="el" href="_main_window_8cpp_source.html#l00692">setReplayPaused()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00692">setReplayPaused()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_a7d88f6acb3100269eb086c9de32eb2c1_cgraph.svg" width="592" height="119"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_a7d88f6acb3100269eb086c9de32eb2c1_icgraph.svg" width="199" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa13519b3cf29ee987807bd8210f37399" name="aa13519b3cf29ee987807bd8210f37399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa13519b3cf29ee987807bd8210f37399">&#9670;&#160;</a></span>onPositionChosen</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::MainWindow::onPositionChosen </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>ms</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moves the replay to the position chosen with the slider: by dragging it, clicking on it, the keyboard or the step buttons. </p>
+<p>Connected to the slider's valueChanged, which the program's own updates of the slider do not emit (<a class="el" href="#abaad3262b2bcb9217a2406748f210723" title="Shows where a replay is, from the status of a snapshot: moves the position slider there,...">showReplayStatus()</a> blocks it). The receiver goes there at once, also while the slider is still being dragged, and the pages follow as it arrives (LiveEngine::seek()). Ignored unless a replay is running. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ms</td><td>The new position, in milliseconds from the start of the recording. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00701">701</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00289">lastSeek_</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00701">onPositionChosen()</a>, <a class="el" href="_main_window_8h_source.html#l00288">replayMode_</a>, and <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00701">onPositionChosen()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_aa13519b3cf29ee987807bd8210f37399_cgraph.svg" width="456" height="136"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_aa13519b3cf29ee987807bd8210f37399_icgraph.svg" width="202" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1255,11 +1368,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00421">421</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00478">478</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8h_source.html#l00260">overallBar_</a>, <a class="el" href="_main_window_8h_source.html#l00262">overallText_</a>, <a class="el" href="_main_window_8h_source.html#l00259">progressPanel_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00255">runTarget_</a>, <a class="el" href="_main_window_8h_source.html#l00254">runTimer_</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00027">gui::setWorkerRunning()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageAcquired</a>, <a class="el" href="_main_window_8h_source.html#l00261">stageBar_</a>, <a class="el" href="_main_window_8h_source.html#l00263">stageCaption_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageDecoded</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, <a class="el" href="_receiver_8cpp_source.html#l00116">gnss::Receiver::stageName()</a>, <a class="el" href="_main_window_8h_source.html#l00264">stageText_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageTracked</a>, <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8h_source.html#l00299">overallBar_</a>, <a class="el" href="_main_window_8h_source.html#l00301">overallText_</a>, <a class="el" href="_main_window_8h_source.html#l00298">progressPanel_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00294">runTarget_</a>, <a class="el" href="_main_window_8h_source.html#l00293">runTimer_</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00027">gui::setWorkerRunning()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageAcquired</a>, <a class="el" href="_main_window_8h_source.html#l00300">stageBar_</a>, <a class="el" href="_main_window_8h_source.html#l00302">stageCaption_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageDecoded</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, <a class="el" href="_receiver_8cpp_source.html#l00116">gnss::Receiver::stageName()</a>, <a class="el" href="_main_window_8h_source.html#l00303">stageText_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageTracked</a>, <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1304,11 +1417,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00628">628</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00755">755</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00265">pages_</a>, and <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00304">pages_</a>, and <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00489">onStageCompleted()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00546">onStageCompleted()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1346,13 +1459,13 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Enables the menu and toolbar actions to suit the state: nothing that changes the receiver while a batch or live run goes on, the batch stages only with a recording open (not a live stream), Stop only while something runs and the exports only with a position solution. </p>
-<p>Ticks the GNSS menu's items to match the settings and enables them only while nothing runs. Also updates the page access (<a class="el" href="#ade6d56c059e258a576922fda7c092398" title="Shows the Freeze Pages panel only in live mode, names the button after its state and makes the pages ...">updatePageAccess()</a>). </p>
+<p>Ticks the GNSS menu's items to match the settings and enables them only while nothing runs. Also updates the page access (<a class="el" href="#ade6d56c059e258a576922fda7c092398" title="Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio,...">updatePageAccess()</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00637">637</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00764">764</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, <a class="el" href="_main_window_8cpp_source.html#l00671">updatePageAccess()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::readableStage()</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00616">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1392,11 +1505,11 @@ Here is the caller graph for this function:</div>
 <p>Refreshes only the pages in view, and shows how long that took in the status bar: the page on the current tab, and the page of each plot open in a window of its own (<a class="el" href="classgui_1_1_pop_out_window.html" title="A top-level window holding one plot taken out of its page, until it is closed.">PopOutWindow</a>). </p>
 <p>In live mode only these follow the snapshots; another page is refreshed when its tab is chosen. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00585">585</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00661">661</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00716">pageAt()</a>, <a class="el" href="classgui_1_1_page_base.html#a5ce318df76b8fd489d7d1592f520bd7f">gui::PageBase::refresh()</a>, <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>, <a class="el" href="_main_window_8h_source.html#l00256">stageLabel_</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00858">pageAt()</a>, <a class="el" href="classgui_1_1_page_base.html#a5ce318df76b8fd489d7d1592f520bd7f">gui::PageBase::refresh()</a>, <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>, <a class="el" href="_main_window_8h_source.html#l00295">stageLabel_</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00616">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1435,11 +1548,11 @@ Here is the caller graph for this function:</div>
 
 <p>Leaves live mode: plots auto-scale again on refill, the Live page's Start and Settings buttons work again (Stop does not), Freeze Pages is released, the current page is refreshed and the actions and page access are updated (the pages become interactive). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00616">616</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00735">735</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00616">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00061">gui::PlotWidget::setKeepUserView()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00033">gui::setLiveMode()</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>, <a class="el" href="_main_window_8h_source.html#l00288">replayMode_</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00061">gui::PlotWidget::setKeepUserView()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00033">gui::setLiveMode()</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00616">leaveLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1476,14 +1589,14 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Shows the Freeze Pages panel only in live mode, names the button after its state and makes the pages interactive unless a live run updates them. </p>
-<p>Connected to the Freeze Pages button's toggled signal. </p>
+<p>Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio, or Play, Pause, the step buttons and the position for a replay, whose Play and Pause are enabled to suit its state. </p>
+<p>Names the Freeze Pages and Stop buttons, and makes the pages interactive unless a live run updates them: in live mode only while frozen or, for a replay, paused. Connected to the Freeze Pages button's toggled signal. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00671">671</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00800">800</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8h_source.html#l00265">pages_</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00671">updatePageAccess()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8h_source.html#l00304">pages_</a>, <a class="el" href="_main_window_8h_source.html#l00288">replayMode_</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00671">updatePageAccess()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00692">setReplayPaused()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1493,6 +1606,98 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_ade6d56c059e258a576922fda7c092398_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="abaad3262b2bcb9217a2406748f210723" name="abaad3262b2bcb9217a2406748f210723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abaad3262b2bcb9217a2406748f210723">&#9670;&#160;</a></span>showReplayStatus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::MainWindow::showReplayStatus </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structgnss_1_1_live_status.html">gnss::LiveStatus</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>status</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shows where a replay is, from the status of a snapshot: moves the position slider there, unless the user holds it or the snapshot is from before the last move asked for (it would pull the slider back to the old place), writes the position label, and follows a pause the engine made itself at the end of the recording. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">status</td><td>Status of the snapshot; its replay fields are used. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00709">709</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_live_engine_8h_source.html#l00116">gnss::LiveStatus::arriving</a>, <a class="el" href="_live_engine_8h_source.html#l00089">gnss::LiveStatus::lagMs</a>, <a class="el" href="_main_window_8h_source.html#l00289">lastSeek_</a>, <a class="el" href="_main_window_8h_source.html#l00282">live_</a>, <a class="el" href="_main_window_8h_source.html#l00291">replayLagSec_</a>, <a class="el" href="_live_engine_8h_source.html#l00113">gnss::LiveStatus::seeksDone</a>, <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, <a class="el" href="_live_engine_8h_source.html#l00082">gnss::LiveStatus::streamSec</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_abaad3262b2bcb9217a2406748f210723_cgraph.svg" width="614" height="152"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_abaad3262b2bcb9217a2406748f210723_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a0e29f6fb7658196ea8cf639aa5533a78" name="a0e29f6fb7658196ea8cf639aa5533a78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e29f6fb7658196ea8cf639aa5533a78">&#9670;&#160;</a></span>showPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::MainWindow::showPosition </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the position label of the live panel from the slider: the position and the length of the recording and, while the receiver is still tracking up to a position it was moved to, how far it has to go. </p>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00724">724</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_main_window_8h_source.html#l00291">replayLagSec_</a>, <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00701">onPositionChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_a0e29f6fb7658196ea8cf639aa5533a78_cgraph.svg" width="219" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_main_window_a0e29f6fb7658196ea8cf639aa5533a78_icgraph.svg" width="100%" height="544"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1528,11 +1733,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00785">785</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00927">927</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00785">openHelp()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00927">openHelp()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00785">openHelp()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00927">openHelp()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1582,11 +1787,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00400">400</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00457">457</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_settings_8h_source.html#l00141">gnss::ReceiverSettings::format</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_settings_8cpp_source.html#l00137">gnss::ReceiverSettings::save()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_settings_8h_source.html#l00146">gnss::ReceiverSettings::skipBytes</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, and <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_settings_8h_source.html#l00141">gnss::ReceiverSettings::format</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_settings_8cpp_source.html#l00137">gnss::ReceiverSettings::save()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00025">gui::setReadableStage()</a>, <a class="el" href="_settings_8h_source.html#l00146">gnss::ReceiverSettings::skipBytes</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageNone</a>, and <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00351">onSettings()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00408">onSettings()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1631,11 +1836,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00359">359</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00416">416</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_settings_8h_source.html#l00148">gnss::ReceiverSettings::constellations</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GalileoOnly</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GlonassOnly</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GpsGalileo</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GpsOnly</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>, <a class="el" href="_main_window_8h_source.html#l00246">rx_</a>, <a class="el" href="_main_window_8h_source.html#l00243">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00253">worker_</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_settings_8h_source.html#l00148">gnss::ReceiverSettings::constellations</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GalileoOnly</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GlonassOnly</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GpsGalileo</a>, <a class="el" href="_settings_8h_source.html#l00054">gnss::GpsOnly</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>, <a class="el" href="_main_window_8h_source.html#l00279">rx_</a>, <a class="el" href="_main_window_8h_source.html#l00276">ui</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, and <a class="el" href="_main_window_8h_source.html#l00292">worker_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1681,11 +1886,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The page widget, or nullptr if there is no such tab. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00716">716</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00858">858</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00716">pageAt()</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00858">pageAt()</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00716">pageAt()</a>, <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00723">showPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00858">pageAt()</a>, <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00865">showPage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1730,11 +1935,11 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00723">723</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8cpp_source.html#l00865">865</a> of file <a class="el" href="_main_window_8cpp_source.html">MainWindow.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00716">pageAt()</a>, <a class="el" href="_main_window_8cpp_source.html#l00723">showPage()</a>, and <a class="el" href="_main_window_8h_source.html#l00243">ui</a>.</p>
+<p class="reference">References <a class="el" href="_main_window_8cpp_source.html#l00858">pageAt()</a>, <a class="el" href="_main_window_8cpp_source.html#l00865">showPage()</a>, and <a class="el" href="_main_window_8h_source.html#l00276">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00703">selectPrnEverywhere()</a>, <a class="el" href="_main_window_8cpp_source.html#l00723">showPage()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00845">selectPrnEverywhere()</a>, <a class="el" href="_main_window_8cpp_source.html#l00865">showPage()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1771,9 +1976,9 @@ Here is the caller graph for this function:</div>
 
 <p>Widgets of <a class="el" href="#a8682deb203079f8f3f5d5df705e60703" title="Widgets of MainWindow.ui; owned, deleted in the destructor.">MainWindow.ui</a>; owned, deleted in the destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00243">243</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00276">276</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00616">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00682">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00489">onStageCompleted()</a>, <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00716">pageAt()</a>, <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00703">selectPrnEverywhere()</a>, <a class="el" href="_main_window_8cpp_source.html#l00723">showPage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>, <a class="el" href="_main_window_8cpp_source.html#l00671">updatePageAccess()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00260">~MainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00824">onLog()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00546">onStageCompleted()</a>, <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00858">pageAt()</a>, <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00845">selectPrnEverywhere()</a>, <a class="el" href="_main_window_8cpp_source.html#l00865">showPage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>, <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00317">~MainWindow()</a>.</p>
 
 </div>
 </div>
@@ -1800,9 +2005,9 @@ Here is the caller graph for this function:</div>
 <p>The batch receiver: settings, signal source and every result the pages show. </p>
 <p>Its stages run on worker_; in live mode it holds the latest snapshot. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00246">246</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00279">279</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00400">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00847">closeEvent()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00317">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00351">onSettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00457">applySettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00989">closeEvent()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00374">onOpen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00408">onSettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>.</p>
 
 </div>
 </div>
@@ -1829,9 +2034,9 @@ Here is the caller graph for this function:</div>
 <p>The real-time receiver. </p>
 <p>While running it reads rx_.source from its own threads; being declared after rx_, it is destroyed (and its threads stopped) first. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00249">249</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00282">282</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00847">closeEvent()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00546">stopLive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00989">closeEvent()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00701">onPositionChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00692">setReplayPaused()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00620">stopLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
 
 </div>
 </div>
@@ -1857,9 +2062,9 @@ Here is the caller graph for this function:</div>
 
 <p>Live acquisition results that arrived while the pages were frozen. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00250">250</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00283">283</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>.</p>
 
 </div>
 </div>
@@ -1885,9 +2090,9 @@ Here is the caller graph for this function:</div>
 
 <p>pendingAcq_ holds results not yet shown. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00251">251</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00284">284</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00554">onLiveSnapshot()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>.</p>
 
 </div>
 </div>
@@ -1913,9 +2118,94 @@ Here is the caller graph for this function:</div>
 
 <p>Why the last live run ended (set by <a class="el" href="#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,...">onLiveFinished()</a>; not read). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00252">252</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00285">285</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>.</p>
+
+</div>
+</div>
+<a id="afd34a619274910a6547bd67b9e473096" name="afd34a619274910a6547bd67b9e473096"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd34a619274910a6547bd67b9e473096">&#9670;&#160;</a></span>replayMode_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gui::MainWindow::replayMode_ = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The live run replays the open recording: the live panel shows the player's controls instead of Freeze Pages. </p>
+<p>Set by <a class="el" href="#a3c3cfe51d79d6716092e7a229d43393f" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa...">startLive()</a>, cleared by <a class="el" href="#a656e05a8e237e04d8b073a6fd271f487" title="Leaves live mode: plots auto-scale again on refill, the Live page&#39;s Start and Settings buttons work a...">leaveLive()</a>; kept here because the engine forgets its input as soon as it stops. </p>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00288">288</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00735">leaveLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">onLiveSnapshot()</a>, <a class="el" href="_main_window_8cpp_source.html#l00701">onPositionChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00692">setReplayPaused()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
+
+</div>
+</div>
+<a id="afa2b7dce31410f53fd65693edd8835bb" name="afa2b7dce31410f53fd65693edd8835bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa2b7dce31410f53fd65693edd8835bb">&#9670;&#160;</a></span>lastSeek_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int gui::MainWindow::lastSeek_ = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Number LiveEngine::seek() gave the last move asked for; 0 before any. </p>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00289">289</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00701">onPositionChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>.</p>
+
+</div>
+</div>
+<a id="a43f7058c9e06b84dc32c7ad2440690ec" name="a43f7058c9e06b84dc32c7ad2440690ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43f7058c9e06b84dc32c7ad2440690ec">&#9670;&#160;</a></span>replayLagSec_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double gui::MainWindow::replayLagSec_ = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How far the receiver still had to track to the place it was moved to, in the last snapshot (s); 0 once there. </p>
+
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00291">291</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00724">showPosition()</a>, <a class="el" href="_main_window_8cpp_source.html#l00709">showReplayStatus()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>.</p>
 
 </div>
 </div>
@@ -1941,9 +2231,9 @@ Here is the caller graph for this function:</div>
 
 <p>Thread of the batch run going on; nullptr when none runs. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00253">253</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00292">292</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00729">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00847">closeEvent()</a>, <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00351">onSettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00359">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00637">updateActions()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00871">captureScreenshots()</a>, <a class="el" href="_main_window_8cpp_source.html#l00989">closeEvent()</a>, <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00408">onSettings()</a>, <a class="el" href="_main_window_8cpp_source.html#l00416">onSystemChosen()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00764">updateActions()</a>.</p>
 
 </div>
 </div>
@@ -1969,9 +2259,9 @@ Here is the caller graph for this function:</div>
 
 <p>Started with a batch run, for its duration in the status line. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00254">254</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00293">293</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -1997,9 +2287,9 @@ Here is the caller graph for this function:</div>
 
 <p>The stage (Receiver::Stage) the batch run in progress is to reach. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00255">255</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00294">294</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2025,9 +2315,9 @@ Here is the caller graph for this function:</div>
 
 <p>Status line while nothing runs (and the live display refresh time). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00256">256</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00295">295</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00604">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00298">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00585">refreshVisiblePage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00498">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00680">onLiveFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, <a class="el" href="_main_window_8cpp_source.html#l00355">openFile()</a>, <a class="el" href="_main_window_8cpp_source.html#l00661">refreshVisiblePage()</a>, <a class="el" href="_main_window_8cpp_source.html#l00555">startLive()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2053,9 +2343,9 @@ Here is the caller graph for this function:</div>
 
 <p>Progress panel of the status bar, shown instead of stageLabel_ while a batch run goes on: the whole run on one row, the stage being worked on and what it is doing on the other. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00259">259</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00298">298</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00466">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00523">onRunFinished()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2081,9 +2371,9 @@ Here is the caller graph for this function:</div>
 
 <p>Share of the whole run done (percent). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00260">260</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00299">299</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2109,9 +2399,9 @@ Here is the caller graph for this function:</div>
 
 <p>Share of the current stage done (percent). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00261">261</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00300">300</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2137,9 +2427,9 @@ Here is the caller graph for this function:</div>
 
 <p>Step n of m, stage name, elapsed and estimated remaining time. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00262">262</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00301">301</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2165,9 +2455,9 @@ Here is the caller graph for this function:</div>
 
 <p>Name of the stage being worked on, left of stageBar_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00263">263</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00302">302</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2193,9 +2483,9 @@ Here is the caller graph for this function:</div>
 
 <p>What the stage is doing right now (also its tooltip). </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00264">264</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00303">303</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00688">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00421">startRun()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00830">onProgress()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00478">startRun()</a>.</p>
 
 </div>
 </div>
@@ -2221,9 +2511,9 @@ Here is the caller graph for this function:</div>
 
 <p>Every page, in tab order. </p>
 
-<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00265">265</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_main_window_8h_source.html#l00304">304</a> of file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00329">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00078">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00628">refreshPages()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00671">updatePageAccess()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00386">closeRecording()</a>, <a class="el" href="_main_window_8cpp_source.html#l00113">MainWindow()</a>, <a class="el" href="_main_window_8cpp_source.html#l00755">refreshPages()</a>, and <a class="el" href="_main_window_8cpp_source.html#l00800">updatePageAccess()</a>.</p>
 
 </div>
 </div>

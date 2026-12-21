@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['waitfor_0',['waitFor',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#ac279d52c81da4c2238e8de9b249aabcc',1,'anonymous_namespace{test_gui.cpp}']]],
+  ['waitfor_0',['waitFor',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#ac279d52c81da4c2238e8de9b249aabcc',1,'anonymous_namespace{test_gui.cpp}::waitFor()'],['../test__replay_8cpp.html#a3a4ca7cfde86232f9633cf075ab9082d',1,'waitFor():&#160;test_replay.cpp']]],
   ['warncolor_1',['warnColor',['../namespacegui.html#a1f61358684623eebf6fc2a96386e2988',1,'gui']]],
   ['watch_2',['watch',['../classgnss_1_1_hack_rf_input.html#a962c8e66675f7f59be52d77ed0cdebee',1,'gnss::HackRfInput']]],
   ['welchpsd_3',['welchPsd',['../namespacegnss_1_1analysis.html#a86b151d21d8a92ae78d905bc2281ad0a',1,'gnss::analysis']]],
@@ -15,5 +15,6 @@ var searchData=
   ['wrappi_12',['wrapPi',['../namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a89a1eb7c2c55ec92152fa6a3babf5d8a',1,'anonymous_namespace{add_galileo.cpp}']]],
   ['write_13',['write',['../classgnss_1_1_live_ring.html#ac7e40ed239b8a011855a19fdf9237d68',1,'gnss::LiveRing']]],
   ['writecsv_14',['writeCsv',['../main__cli_8cpp.html#a75ade75239d94aec2fb0ad72e5812bcc',1,'main_cli.cpp']]],
-  ['writezeros_15',['writeZeros',['../classgnss_1_1_live_ring.html#a455747cfab3ee4ed0c131dc99b431ea1',1,'gnss::LiveRing']]]
+  ['writegps_15',['writeGps',['../namespacesynth.html#af635106aff46ff839b6f807919ce6b68',1,'synth']]],
+  ['writezeros_16',['writeZeros',['../classgnss_1_1_live_ring.html#a455747cfab3ee4ed0c131dc99b431ea1',1,'gnss::LiveRing']]]
 ];

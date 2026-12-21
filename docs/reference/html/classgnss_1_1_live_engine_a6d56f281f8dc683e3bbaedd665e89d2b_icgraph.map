@@ -1,9 +1,26 @@
 <map id="gnss::LiveEngine::start" name="gnss::LiveEngine::start">
-<area shape="rect" id="Node000001" title="Starts a live run: opens the input chosen in settings.live.source, creates the sample ring for it,..." alt="" coords="269,29,424,56"/>
-<area shape="rect" id="Node000002" href="$main__cli_8cpp.html#abed99ed43235c9521be23a01d1779cd0" title="Runs the receiver live, printing one status line per update, until the source ends or seconds have pa..." alt="" coords="158,29,221,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="251,43,221,45,221,40,256,43"/>
-<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="210,14,203,10,189,8,176,10,169,14,167,20,171,30,166,28,162,21,165,11,174,5,189,3,206,5,215,15"/>
-<area shape="rect" id="Node000003" href="$main__cli_8cpp.html#a218fa132e859c930c4106c56d2fcf3e4" title="Entry point of gnss_cli: reads the command line, then processes a recording as a batch or runs the re..." alt="" coords="5,29,110,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="140,43,110,45,110,40,145,42"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="78,14,72,10,57,8,44,10,37,14,35,20,39,29,34,29,30,21,33,11,42,5,58,3,74,5,83,14"/>
+<area shape="rect" id="Node000001" title="Starts a live run: opens the input chosen in settings.live.source, creates the sample ring for it,..." alt="" coords="885,53,1040,80"/>
+<area shape="rect" id="Node000002" href="$classgnss_1_1_live_engine.html#ac478d8ef434b087c885545253cf1fdcc" title="Acquisition thread: once 0.2 s of samples are there, runs the GPS, Galileo and GLONASS searches the s..." alt="" coords="617,53,837,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="866,76,837,78,837,73,872,75"/>
+<area shape="rect" id="Node000005" href="$main__cli_8cpp.html#abed99ed43235c9521be23a01d1779cd0" title="Runs the receiver live, printing one status line per update, until the source ends or seconds have pa..." alt="" coords="229,80,292,107"/>
+<area shape="poly" id="edge15_Node000001_Node000005" title=" " alt="" coords="892,83,837,95,676,105,519,106,292,98,292,93,519,101,676,100,836,89,887,84"/>
+<area shape="rect" id="Node000007" href="$test__replay_8cpp.html#af85073ef476d978adf7a70a9ad536edd" title="Tests LiveEngine with a replay that is paused and moved (see the file header for what is checked)." alt="" coords="219,155,302,181"/>
+<area shape="poly" id="edge16_Node000001_Node000007" title=" " alt="" coords="916,85,837,112,684,139,532,156,399,166,303,170,302,164,398,160,531,151,683,134,836,107,910,86"/>
+<area shape="poly" id="edge14_Node000002_Node000001" title=" " alt="" coords="852,55,887,58,882,58,853,60"/>
+<area shape="rect" id="Node000003" href="$classgnss_1_1_live_engine.html#a3b82c5bc78eef50d074eb51dfbf9dfbc" title="Emitted once on the pipeline thread as a run ends, after the last snapshot: stop() was called (&quot;Stopp..." alt="" coords="395,53,569,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="599,67,570,69,569,64,604,66"/>
+<area shape="rect" id="Node000004" href="$classgnss_1_1_live_engine.html#a647953254ecebf145c34b0da30347551" title="Pipeline thread: adopts new acquisitions and advances the channels in a loop, publishing a snapshot o..." alt="" coords="174,5,347,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="377,54,295,35,295,30,383,53"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="377,80,293,92,292,87,382,78"/>
+<area shape="poly" id="edge10_Node000003_Node000007" title=" " alt="" coords="440,87,293,157,291,152,434,87"/>
+<area shape="poly" id="edge5_Node000004_Node000001" title=" " alt="" coords="362,15,581,19,709,27,837,39,905,53,900,53,836,44,709,32,580,25,362,20"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="362,29,450,52,445,53,362,34"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="292,65,282,61,260,59,240,61,229,65,227,71,232,80,227,79,221,71,225,62,239,55,260,53,284,56,297,65"/>
+<area shape="rect" id="Node000006" href="$main__cli_8cpp.html#a218fa132e859c930c4106c56d2fcf3e4" title="Entry point of gnss_cli: reads the command line, then processes a recording as a batch or runs the re..." alt="" coords="13,80,118,107"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="211,95,119,96,118,91,215,92"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="97,66,87,61,65,59,45,61,34,65,32,71,37,79,32,80,26,71,30,62,44,55,66,53,89,56,102,64"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="292,139,282,136,260,133,240,135,229,140,227,145,232,155,227,153,221,146,225,136,239,130,260,128,284,131,297,140"/>
+<area shape="rect" id="Node000008" href="$test__replay_8cpp.html#a0b0e89b4038469ab71e063fce5559ad9" title="Writes the recording and runs the tests (see the file header)." alt="" coords="5,155,126,181"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="200,168,126,171,126,165,206,168"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="97,140,87,136,65,133,45,135,34,140,32,145,37,154,32,154,26,146,30,136,44,130,66,128,89,131,103,139"/>
 </map>

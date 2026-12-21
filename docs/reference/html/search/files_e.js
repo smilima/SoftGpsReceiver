@@ -12,5 +12,6 @@ var searchData=
   ['signalsource_2eh_9',['SignalSource.h',['../_signal_source_8h.html',1,'']]],
   ['skyplotwidget_2ecpp_10',['SkyPlotWidget.cpp',['../_sky_plot_widget_8cpp.html',1,'']]],
   ['skyplotwidget_2eh_11',['SkyPlotWidget.h',['../_sky_plot_widget_8h.html',1,'']]],
-  ['sminput_2ecpp_12',['SmInput.cpp',['../_sm_input_8cpp.html',1,'']]]
+  ['sminput_2ecpp_12',['SmInput.cpp',['../_sm_input_8cpp.html',1,'']]],
+  ['synth_5fgps_2eh_13',['synth_gps.h',['../synth__gps_8h.html',1,'']]]
 ];

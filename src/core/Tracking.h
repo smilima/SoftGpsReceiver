@@ -113,6 +113,10 @@ struct TrackingChannel
     /// Drops the oldest n entries of every array (live mode rolling window). numMs is not updated: call summarise().
     /// @param n entries to drop; clamped to the number held, nothing happens when it is 0 or less
     void trimFront(int n);
+    /// Keeps the oldest n entries of every array and drops the newer ones: a channel taken back to an earlier code
+    /// period (ChannelTracker::restore()) loses what it tracked after it. numMs is not updated: call summarise().
+    /// @param n entries to keep; nothing happens when the arrays hold no more than that, and less than 0 counts as 0
+    void truncate(int n);
     /// Sets numMs and valid from the arrays, and computes the statistics meanCn0, lockFraction and finalDoppler
     /// (the fields above). The statistics skip the pull-in transient before s.bitSyncStartMs.
     /// @param s receiver settings: bitSyncStartMs (ms) and ifFreq (Hz) are used
@@ -148,6 +152,49 @@ class ChannelTracker
     ///@}
 
 public:
+    /// Everything step() carries from one code period to the next: the loops between two code periods.
+    ///
+    /// state() takes it and restore() puts it back, after which step() gives the very results it gave the first
+    /// time, as it reads the same samples with the same loops. LiveEngine keeps one every half second of signal for
+    /// each channel of a replayed recording, so that moving the replay back takes its channels back with it (see
+    /// LiveEngine::seek()). The replica tables and the loop coefficients are not part of it: they never change.
+    struct State
+    {
+        qint64 pos = 0;               ///< sample index of the next block
+        long long epoch = 0;          ///< code periods processed so far
+        long long fllUntil = 0;       ///< the FLL assists the PLL before this epoch
+        int unlocked = 0;             ///< epochs in a row without phase lock, after pull-in
+        /// Carrier NCO frequency (Hz) and code NCO frequency (chips/s)
+        ///@{
+        double carrFreq = 0, codeFreq = 0;
+        ///@}
+        /// Code phase (chips) and carrier phase (cycles) at the next block start
+        ///@{
+        double remCode = 0, remCarr = 0;
+        ///@}
+        /// Loop filter integrators: carrier (rad/s) and code (chips/s)
+        ///@{
+        double carrInteg = 0, codeInteg = 0;
+        ///@}
+        /// Accumulated Doppler (cycles) and the low-pass filtered prompt powers I^2 and Q^2 of the lock indicator
+        ///@{
+        double adr = 0, sI2 = 0, sQ2 = 0;
+        ///@}
+        /// Prompt I and Q of the previous code period, and the latest C/N0 estimate (dB-Hz)
+        ///@{
+        float prevI = 0, prevQ = 0, cn0 = 0;
+        ///@}
+        /// Galileo bump jumping counters
+        ///@{
+        int bumpEarly = 0, bumpLate = 0;
+        ///@}
+        std::vector<double> pwr;      ///< the ring of prompt powers of the C/N0 estimator
+        /// TrackingChannel::sidePeakJumps and TrackingChannel::carrierPullIns, which step() counts in the record
+        ///@{
+        int sidePeakJumps = 0, carrierPullIns = 0;
+        ///@}
+    };
+
     /// Sets up the loops for the satellite found by acquisition and writes the channel's constant fields (prn,
     /// startSample, initCarrFreq, periodMs, codeLength and the loop parameters) into ch.
     /// @param s receiver settings: sampling frequency, IF, loop bandwidths and damping, DLL spacing, FLL assist time,
@@ -169,6 +216,18 @@ public:
     /// Returns the sample index at which the next code period (the next step()) starts.
     /// @return sample index in the source
     qint64 nextSample() const { return pos_; }
+    /// Returns the number of code periods processed so far: the number of entries appended to the channel since it
+    /// started, including any its owner has trimmed since.
+    /// @return code periods
+    long long epoch() const { return epoch_; }
+    /// Returns the loops as they stand between two code periods, to go back to later with restore().
+    /// @return the state after epoch() code periods
+    State state() const;
+    /// Takes the loops back to an earlier state and drops what the channel recorded after it, so that the next
+    /// step() tracks the code period that followed that state again.
+    /// @param state a state taken from this tracker with state()
+    /// @param entries entries the channel keeps: state.epoch less the entries trimmed from its front since it started
+    void restore(const State& state, int entries);
 
 private:
     TrackingChannel& ch_;                 ///< the record each step appends to (owned by the caller)

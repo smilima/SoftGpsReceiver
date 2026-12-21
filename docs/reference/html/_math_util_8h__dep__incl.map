@@ -1,145 +1,148 @@
 <map id="src/core/MathUtil.h" name="src/core/MathUtil.h">
-<area shape="rect" id="Node000001" title="Small linear&#45;algebra helpers: a 3&#45;vector, a dense matrix with inversion, and GPS week wrapping." alt="" coords="824,5,956,32"/>
-<area shape="rect" id="Node000002" href="$_ephemeris_8h.html" title="Satellite position, velocity and clock from the broadcast ephemeris, and from the almanac." alt="" coords="1175,80,1320,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="968,33,1188,79,1182,80,968,38"/>
-<area shape="rect" id="Node000004" href="$_pvt_8h.html" title="Position, velocity and time (PVT): pseudoranges, corrections and the least&#45;squares solution." alt="" coords="1103,155,1206,181"/>
-<area shape="poly" id="edge88_Node000001_Node000004" title=" " alt="" coords="927,37,1135,154,1129,154,926,42"/>
-<area shape="rect" id="Node000049" href="$_geodesy_8h.html" title="Coordinate frames, atmosphere models and time conversions used by the position solution." alt="" coords="670,80,804,107"/>
-<area shape="poly" id="edge75_Node000001_Node000049" title=" " alt="" coords="847,40,765,82,763,77,852,38"/>
-<area shape="rect" id="Node000051" href="$_globe_widget_8h.html" title="Globe of the earth with the receiver and the satellites where they are in space." alt="" coords="328,304,479,331"/>
-<area shape="poly" id="edge89_Node000001_Node000051" title=" " alt="" coords="806,32,740,49,663,74,586,109,550,131,517,157,481,195,451,237,412,305,408,302,446,234,477,191,514,153,547,127,584,104,662,69,739,44,811,30"/>
-<area shape="rect" id="Node000003" href="$_ephemeris_8cpp.html" title="Orbit and clock evaluation: Keplerian broadcast ephemeris, GLONASS state integration and almanac posi..." alt="" coords="4095,155,4254,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1335,93,2654,109,3473,127,3817,138,4076,152,4097,156,4091,156,4075,157,3816,144,3473,132,2654,114,1335,98"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="1222,115,1172,157,1169,152,1217,118"/>
-<area shape="rect" id="Node000027" href="$_globe_page_8cpp.html" title="Implementation of the &quot;Globe&quot; tab (gui::GlobePage)." alt="" coords="562,453,715,480"/>
-<area shape="poly" id="edge70_Node000002_Node000027" title=" " alt="" coords="1199,112,1091,157,1041,184,990,203,944,214,864,228,826,237,789,250,751,272,711,306,682,343,662,384,650,424,642,455,639,451,645,422,657,382,678,340,707,302,748,268,787,246,825,232,862,223,943,209,988,198,1039,179,1089,152,1194,113"/>
-<area shape="rect" id="Node000042" href="$_satellites_page_8cpp.html" title="Implementation of the &quot;Satellites&quot; tab (gui::SatellitesPage)." alt="" coords="3920,453,4093,480"/>
-<area shape="poly" id="edge71_Node000002_Node000042" title=" " alt="" coords="1336,92,1947,97,2839,108,3653,125,3920,138,3998,144,4033,152,4051,171,4059,192,4060,241,4060,319,4055,359,4043,397,4015,455,4012,451,4038,395,4050,358,4054,319,4054,241,4054,193,4047,174,4030,157,3997,150,3919,143,3653,131,2839,113,1947,102,1336,98"/>
-<area shape="rect" id="Node000046" href="$add__galileo_8cpp.html" title="add_galileo: adds simulated Galileo E1 satellites to a GPS recording, to try the Galileo path on it." alt="" coords="1993,304,2137,331"/>
-<area shape="poly" id="edge72_Node000002_Node000046" title=" " alt="" coords="1309,109,2021,303,2016,304,1308,114"/>
-<area shape="rect" id="Node000047" href="$gen__glonass_8cpp.html" title="gen_glonass: writes a simulated GLONASS L1OF recording of made&#45;up satellites, to try the GLONASS path..." alt="" coords="876,155,1028,181"/>
-<area shape="poly" id="edge73_Node000002_Node000047" title=" " alt="" coords="1178,112,1004,157,1003,151,1183,110"/>
-<area shape="rect" id="Node000048" href="$test__glonass_8cpp.html" title="test_glonass: the GLONASS L1OF chain (code, ids, band splitter, orbit, message, acquisition and track..." alt="" coords="3866,155,4019,181"/>
-<area shape="poly" id="edge74_Node000002_Node000048" title=" " alt="" coords="1336,93,2550,110,3297,128,3610,139,3847,152,3868,156,3863,156,3846,157,3610,144,3297,133,2550,115,1336,98"/>
-<area shape="rect" id="Node000005" href="$_live_engine_8h.html" title="The real&#45;time receiver: acquisition, tracking, decoding and position on samples as they arrive." alt="" coords="915,229,1063,256"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1114,187,1019,231,1017,226,1109,189"/>
-<area shape="rect" id="Node000015" href="$_pvt_8cpp.html" title="Measurement epochs, pseudorange corrections, least&#45;squares position and Doppler velocity." alt="" coords="1297,229,1414,256"/>
-<area shape="poly" id="edge16_Node000004_Node000015" title=" " alt="" coords="1204,184,1323,229,1318,229,1203,190"/>
-<area shape="rect" id="Node000016" href="$_receiver_8h.html" title="The batch pipeline: owns the open recording and the results of every stage, and runs the stages." alt="" coords="1087,229,1222,256"/>
-<area shape="poly" id="edge17_Node000004_Node000016" title=" " alt="" coords="1156,195,1156,231,1152,227,1153,199"/>
-<area shape="rect" id="Node000006" href="$main__cli_8cpp.html" title="gnss_cli: the command&#45;line front end, which runs the receiver on a recording or live and prints the r..." alt="" coords="721,304,854,331"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="942,261,824,306,822,301,937,262"/>
-<area shape="rect" id="Node000007" href="$_live_engine_8cpp.html" title="LiveEngine: starting and stopping a live run, and the acquisition, recorder and pipeline threads." alt="" coords="930,304,1091,331"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="998,269,1009,305,1004,302,996,273"/>
-<area shape="rect" id="Node000008" href="$_receiver_8cpp.html" title="The batch pipeline&#39;s run functions, progress reporting and time estimates." alt="" coords="1289,304,1438,331"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1070,257,1301,303,1295,304,1070,262"/>
-<area shape="rect" id="Node000009" href="$_live_page_8h.html" title="The Live tab: controls and dashboard of the real&#45;time receiver (gnss::LiveEngine)." alt="" coords="722,379,851,405"/>
-<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="962,264,805,381,802,376,957,266"/>
-<area shape="rect" id="Node000013" href="$_main_window_8h.html" title="Main window of the GUI program: menus, toolbar, page tabs, processing log and status bar." alt="" coords="1116,304,1265,331"/>
-<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="1039,259,1158,303,1152,303,1038,264"/>
+<area shape="rect" id="Node000001" title="Small linear&#45;algebra helpers: a 3&#45;vector, a dense matrix with inversion, and GPS week wrapping." alt="" coords="838,5,970,32"/>
+<area shape="rect" id="Node000002" href="$_ephemeris_8h.html" title="Satellite position, velocity and clock from the broadcast ephemeris, and from the almanac." alt="" coords="2308,80,2454,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="985,21,2309,86,2307,91,986,27"/>
+<area shape="rect" id="Node000004" href="$_pvt_8h.html" title="Position, velocity and time (PVT): pseudoranges, corrections and the least&#45;squares solution." alt="" coords="1077,155,1181,181"/>
+<area shape="poly" id="edge90_Node000001_Node000004" title=" " alt="" coords="936,38,1113,154,1107,154,935,43"/>
+<area shape="rect" id="Node000050" href="$_geodesy_8h.html" title="Coordinate frames, atmosphere models and time conversions used by the position solution." alt="" coords="587,80,722,107"/>
+<area shape="poly" id="edge77_Node000001_Node000050" title=" " alt="" coords="843,38,699,82,697,77,848,36"/>
+<area shape="rect" id="Node000052" href="$_globe_widget_8h.html" title="Globe of the earth with the receiver and the satellites where they are in space." alt="" coords="299,304,450,331"/>
+<area shape="poly" id="edge91_Node000001_Node000052" title=" " alt="" coords="819,30,707,49,577,75,516,92,462,111,420,132,392,156,382,174,375,194,369,235,370,274,374,305,369,302,365,275,363,235,370,192,377,172,388,153,417,128,460,106,514,87,575,70,706,44,824,28"/>
+<area shape="rect" id="Node000003" href="$_ephemeris_8cpp.html" title="Orbit and clock evaluation: Keplerian broadcast ephemeris, GLONASS state integration and almanac posi..." alt="" coords="4064,155,4223,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2469,93,2736,96,3125,105,3580,123,4045,152,4066,156,4061,156,4045,157,3580,128,3125,111,2736,101,2470,98"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="2291,101,1181,166,1181,161,2295,98"/>
+<area shape="rect" id="Node000028" href="$_globe_page_8cpp.html" title="Implementation of the &quot;Globe&quot; tab (gui::GlobePage)." alt="" coords="562,453,715,480"/>
+<area shape="poly" id="edge72_Node000002_Node000028" title=" " alt="" coords="2290,95,2076,99,1772,107,1421,125,1241,139,1065,157,986,159,905,152,756,131,695,131,670,136,648,145,630,160,617,180,609,207,606,241,606,319,610,357,617,395,636,454,631,452,612,396,604,358,601,319,601,241,604,206,613,178,626,156,645,141,668,131,695,126,757,126,906,146,986,154,1065,152,1241,134,1421,120,1772,102,2076,94,2295,94"/>
+<area shape="rect" id="Node000043" href="$_satellites_page_8cpp.html" title="Implementation of the &quot;Satellites&quot; tab (gui::SatellitesPage)." alt="" coords="3914,453,4088,480"/>
+<area shape="poly" id="edge73_Node000002_Node000043" title=" " alt="" coords="2469,95,2856,112,3376,142,3624,162,3831,185,3912,197,3974,210,4014,224,4025,232,4029,241,4029,319,4027,358,4021,396,4006,455,4003,451,4015,395,4021,357,4024,319,4024,242,4021,236,4011,229,3973,216,3911,203,3831,190,3623,167,3375,148,2856,117,2469,101"/>
+<area shape="rect" id="Node000047" href="$add__galileo_8cpp.html" title="add_galileo: adds simulated Galileo E1 satellites to a GPS recording, to try the Galileo path on it." alt="" coords="2136,304,2280,331"/>
+<area shape="poly" id="edge74_Node000002_Node000047" title=" " alt="" coords="2402,117,2418,149,2420,166,2415,182,2400,206,2381,227,2337,262,2290,288,2248,306,2246,301,2287,283,2334,258,2377,223,2396,203,2411,180,2415,165,2413,150,2400,121"/>
+<area shape="rect" id="Node000048" href="$gen__glonass_8cpp.html" title="gen_glonass: writes a simulated GLONASS L1OF recording of made&#45;up satellites, to try the GLONASS path..." alt="" coords="2249,155,2401,181"/>
+<area shape="poly" id="edge75_Node000002_Node000048" title=" " alt="" coords="2364,118,2336,157,2333,152,2360,120"/>
+<area shape="rect" id="Node000049" href="$test__glonass_8cpp.html" title="test_glonass: the GLONASS L1OF chain (code, ids, band splitter, orbit, message, acquisition and track..." alt="" coords="2476,155,2630,181"/>
+<area shape="poly" id="edge76_Node000002_Node000049" title=" " alt="" coords="2425,110,2525,154,2520,154,2424,116"/>
+<area shape="rect" id="Node000005" href="$_live_engine_8h.html" title="The real&#45;time receiver: acquisition, tracking, decoding and position on samples as they arrive." alt="" coords="1055,229,1203,256"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1131,195,1131,231,1127,227,1127,199"/>
+<area shape="rect" id="Node000015" href="$test__replay_8cpp.html" title="test_replay: pausing a replayed recording and moving it forwards and backwards (ReplayInput,..." alt="" coords="691,304,834,331"/>
+<area shape="poly" id="edge71_Node000004_Node000015" title=" " alt="" coords="1086,187,794,306,793,301,1081,188"/>
+<area shape="rect" id="Node000016" href="$_pvt_8cpp.html" title="Measurement epochs, pseudorange corrections, least&#45;squares position and Doppler velocity." alt="" coords="1404,229,1521,256"/>
+<area shape="poly" id="edge17_Node000004_Node000016" title=" " alt="" coords="1196,181,1407,229,1401,229,1196,186"/>
+<area shape="rect" id="Node000017" href="$_receiver_8h.html" title="The batch pipeline: owns the open recording and the results of every stage, and runs the stages." alt="" coords="1244,229,1379,256"/>
+<area shape="poly" id="edge18_Node000004_Node000017" title=" " alt="" coords="1175,185,1282,229,1277,229,1175,190"/>
+<area shape="rect" id="Node000006" href="$main__cli_8cpp.html" title="gnss_cli: the command&#45;line front end, which runs the receiver on a recording or live and prints the r..." alt="" coords="857,304,990,331"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1081,261,960,306,959,301,1076,262"/>
+<area shape="rect" id="Node000007" href="$_live_engine_8cpp.html" title="LiveEngine: starting and stopping a live run, and the acquisition, recorder and pipeline threads." alt="" coords="1239,304,1400,331"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="1177,259,1289,304,1284,303,1176,265"/>
+<area shape="rect" id="Node000008" href="$_receiver_8cpp.html" title="The batch pipeline&#39;s run functions, progress reporting and time estimates." alt="" coords="1425,304,1574,331"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="1209,257,1437,303,1432,303,1209,262"/>
+<area shape="rect" id="Node000009" href="$_live_page_8h.html" title="The Live tab: controls and dashboard of the real&#45;time receiver (gnss::LiveEngine)." alt="" coords="863,379,992,405"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="1156,264,1171,280,1181,297,1184,315,1178,332,1153,345,1107,358,993,382,992,377,1105,353,1151,340,1174,329,1179,315,1176,299,1166,283,1155,269"/>
+<area shape="rect" id="Node000013" href="$_main_window_8h.html" title="Main window of the GUI program: menus, toolbar, page tabs, processing log and status bar." alt="" coords="1014,304,1164,331"/>
+<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="1117,268,1097,306,1094,301,1112,271"/>
+<area shape="poly" id="edge16_Node000005_Node000015" title=" " alt="" coords="1047,260,827,306,826,301,1053,259"/>
 <area shape="rect" id="Node000010" href="$_live_page_8cpp.html" title="Implementation of the Live tab." alt="" coords="5,453,149,480"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="704,400,463,424,161,456,149,457,149,452,161,451,462,419,709,399"/>
-<area shape="rect" id="Node000011" href="$_main_window_8cpp.html" title="Implementation of MainWindow: wiring of actions and pages, batch runs on a worker thread,..." alt="" coords="1978,453,2141,480"/>
-<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="867,403,1034,417,1176,424,1418,429,1659,432,1800,439,1967,451,1980,455,1975,454,1966,456,1800,444,1659,438,1418,434,1176,430,1034,422,867,408"/>
-<area shape="rect" id="Node000012" href="$test__gui_8cpp.html" title="test_gui: tests that drive the real widgets of the GUI (MainWindow, its pages and LivePage)." alt="" coords="1094,453,1220,480"/>
-<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="867,406,1097,453,1091,453,866,412"/>
-<area shape="poly" id="edge13_Node000013_Node000011" title=" " alt="" coords="1280,328,1668,340,1885,352,1964,363,2010,376,2029,393,2043,414,2059,455,2054,452,2039,416,2025,397,2008,381,1963,368,1885,358,1668,345,1280,333"/>
-<area shape="poly" id="edge15_Node000013_Node000012" title=" " alt="" coords="1103,333,1065,353,1049,365,1037,380,1032,392,1032,402,1038,412,1048,421,1077,438,1112,453,1106,452,1074,442,1045,426,1034,415,1027,404,1026,391,1032,377,1046,361,1062,349,1098,334"/>
-<area shape="rect" id="Node000014" href="$main_8cpp.html" title="Entry point of the GUI program SoftGpsReceiver." alt="" coords="876,379,972,405"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1132,335,971,381,970,375,1127,336"/>
-<area shape="poly" id="edge18_Node000016_Node000006" title=" " alt="" coords="1073,260,852,306,851,301,1078,259"/>
-<area shape="poly" id="edge19_Node000016_Node000007" title=" " alt="" coords="1118,263,1036,306,1035,301,1113,264"/>
-<area shape="poly" id="edge20_Node000016_Node000008" title=" " alt="" coords="1205,259,1330,303,1324,303,1205,264"/>
-<area shape="poly" id="edge68_Node000016_Node000013" title=" " alt="" coords="1169,268,1187,305,1182,302,1166,272"/>
-<area shape="rect" id="Node000017" href="$_gui_util_8h.html" title="Base class of the pages, the GUI&#45;thread state shared by MainWindow and the pages, and small GUI helpe..." alt="" coords="1854,304,1969,331"/>
-<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="1237,253,1241,253,1589,288,1856,312,1851,312,1588,293,1241,259,1238,258"/>
-<area shape="poly" id="edge69_Node000016_Node000046" title=" " alt="" coords="1237,253,1241,253,1449,270,1611,277,1773,284,1981,301,1995,305,1990,305,1981,307,1773,290,1611,282,1449,275,1241,259,1238,258"/>
-<area shape="poly" id="edge40_Node000017_Node000009" title=" " alt="" coords="1836,321,1424,339,1146,357,864,381,852,383,851,377,863,376,1146,351,1423,334,1841,320"/>
-<area shape="poly" id="edge41_Node000017_Node000011" title=" " alt="" coords="1985,330,2024,348,2041,361,2055,377,2064,396,2068,417,2064,455,2061,451,2062,417,2059,398,2051,380,2037,365,2021,353,1984,336"/>
-<area shape="poly" id="edge67_Node000017_Node000012" title=" " alt="" coords="1836,320,1757,327,1658,337,1551,355,1446,381,1421,394,1395,408,1305,437,1221,456,1220,451,1303,431,1393,403,1418,389,1444,376,1550,349,1657,332,1756,322,1841,320"/>
-<area shape="rect" id="Node000018" href="$_acquisition_page_8h.html" title="The Acquisition tab: results of the satellite search and its correlation surface for one satellite." alt="" coords="1827,379,1996,405"/>
-<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="1914,345,1914,380,1910,376,1910,348"/>
-<area shape="rect" id="Node000020" href="$_bit_sync_page_8h.html" title="&quot;Bit sync&quot; tab: bit synchronisation, soft bits and preamble search of one channel." alt="" coords="2123,379,2274,405"/>
-<area shape="poly" id="edge26_Node000017_Node000020" title=" " alt="" coords="1977,332,2151,378,2145,378,1976,338"/>
-<area shape="rect" id="Node000022" href="$_ca_code_page_8h.html" title="The C/A codes tab: the GPS L1 C/A Gold codes, their generation and correlation properties." alt="" coords="2298,379,2451,405"/>
-<area shape="poly" id="edge29_Node000017_Node000022" title=" " alt="" coords="1985,329,2300,379,2294,379,1985,334"/>
-<area shape="rect" id="Node000024" href="$_ephemeris_page_8h.html" title="&quot;Ephemeris&quot; tab: broadcast ephemerides, almanac, health and system parameters." alt="" coords="2475,379,2642,405"/>
-<area shape="poly" id="edge32_Node000017_Node000024" title=" " alt="" coords="1985,328,2120,345,2226,354,2464,376,2477,380,2472,380,2463,381,2225,359,2119,350,1985,334"/>
-<area shape="rect" id="Node000026" href="$_globe_page_8h.html" title="&quot;Globe&quot; tab: the position fix and the satellites on a globe of the earth, to scale." alt="" coords="1457,379,1596,405"/>
-<area shape="poly" id="edge35_Node000017_Node000026" title=" " alt="" coords="1841,332,1594,381,1594,375,1836,333"/>
-<area shape="rect" id="Node000028" href="$_globe_widget_8cpp.html" title="Implementation of GlobeWidget: the orthographic view, the earth&#39;s image, the land data and the mouse." alt="" coords="431,379,595,405"/>
-<area shape="poly" id="edge38_Node000017_Node000028" title=" " alt="" coords="1838,325,709,381,596,388,595,383,709,376,1838,319"/>
-<area shape="rect" id="Node000029" href="$_gui_util_8cpp.html" title="PageBase&#39;s record and restore of the empty form, the GUI&#45;thread global state and the GUI helpers." alt="" coords="2666,379,2795,405"/>
-<area shape="poly" id="edge39_Node000017_Node000029" title=" " alt="" coords="1985,328,2174,346,2321,353,2468,359,2655,376,2668,380,2663,380,2654,381,2468,365,2321,358,2173,351,1985,334"/>
-<area shape="rect" id="Node000030" href="$_measurements_page_8h.html" title="&quot;Measurements&quot; tab: pseudoranges, their corrections and Doppler, per satellite and epoch." alt="" coords="3223,379,3414,405"/>
-<area shape="poly" id="edge42_Node000017_Node000030" title=" " alt="" coords="1985,328,2171,345,2329,354,2598,358,2867,359,3025,365,3211,376,3225,380,3220,380,3210,381,3025,370,2867,365,2598,363,2329,359,2171,350,1985,334"/>
-<area shape="rect" id="Node000032" href="$_nav_message_page_8h.html" title="&quot;Navigation message&quot; tab: decoded subframes, words, bits and fields of one channel." alt="" coords="1620,379,1803,405"/>
-<area shape="poly" id="edge45_Node000017_Node000032" title=" " alt="" coords="1865,336,1747,381,1746,375,1860,337"/>
-<area shape="rect" id="Node000034" href="$_overview_page_8h.html" title="The Overview tab: the recording, the progress of the pipeline, every satellite and the position." alt="" coords="1046,379,1206,405"/>
-<area shape="poly" id="edge49_Node000017_Node000034" title=" " alt="" coords="1836,324,1566,348,1219,381,1207,383,1207,377,1218,376,1565,343,1841,324"/>
-<area shape="rect" id="Node000036" href="$_pop_out_window_8cpp.html" title="Implementation of PopOutWindow: moving a plot between its page and a window of its own." alt="" coords="2819,379,2999,405"/>
-<area shape="poly" id="edge52_Node000017_Node000036" title=" " alt="" coords="1985,328,2216,349,2397,356,2578,361,2808,376,2822,380,2816,380,2807,381,2578,366,2397,361,2216,354,1985,334"/>
-<area shape="rect" id="Node000037" href="$_position_page_8h.html" title="&quot;Position&quot; tab: the position solution, its statistics, every fix and the least&#45;squares detail." alt="" coords="1230,379,1382,405"/>
-<area shape="poly" id="edge53_Node000017_Node000037" title=" " alt="" coords="1841,327,1401,381,1383,384,1383,378,1401,376,1836,327"/>
-<area shape="rect" id="Node000039" href="$_raw_signal_page_8h.html" title="The Raw signal tab: time samples, histogram, statistics, power spectrum and spectrogram of the input." alt="" coords="3438,379,3606,405"/>
-<area shape="poly" id="edge57_Node000017_Node000039" title=" " alt="" coords="1985,328,2204,347,2390,356,2554,358,2706,357,3023,356,3208,362,3427,376,3440,380,3435,380,3426,381,3208,368,3023,362,2707,363,2554,364,2390,361,2204,352,1985,334"/>
-<area shape="rect" id="Node000041" href="$_satellites_page_8h.html" title="&quot;Satellites&quot; tab: sky plot, elevation and ground tracks, satellite states and the orbit computation." alt="" coords="3809,379,3969,405"/>
-<area shape="poly" id="edge60_Node000017_Node000041" title=" " alt="" coords="1985,328,2260,350,2494,360,2700,361,2892,358,3084,354,3289,353,3522,359,3797,376,3811,380,3806,380,3797,381,3522,365,3289,358,3084,359,2892,363,2700,367,2494,365,2260,355,1985,333"/>
-<area shape="rect" id="Node000043" href="$_sky_plot_widget_8cpp.html" title="Implementation of SkyPlotWidget: the polar projection, drawing and the mouse read&#45;out." alt="" coords="3022,379,3198,405"/>
-<area shape="poly" id="edge63_Node000017_Node000043" title=" " alt="" coords="1985,328,2141,343,2273,351,2499,356,2724,360,2855,365,3011,376,3025,380,3019,380,3010,381,2855,370,2723,365,2499,362,2273,356,2141,348,1985,334"/>
-<area shape="rect" id="Node000044" href="$_tracking_page_8h.html" title="The Tracking tab: the carrier and code loops of every channel, epoch by epoch." alt="" coords="3630,379,3785,405"/>
-<area shape="poly" id="edge64_Node000017_Node000044" title=" " alt="" coords="1985,328,2233,348,2444,358,2629,359,2802,357,2975,354,3161,354,3371,360,3619,376,3632,380,3627,380,3618,381,3371,365,3161,359,2975,359,2803,362,2629,365,2444,363,2233,354,1985,334"/>
-<area shape="poly" id="edge24_Node000018_Node000011" title=" " alt="" coords="1952,410,2036,453,2031,452,1950,415"/>
-<area shape="poly" id="edge25_Node000018_Node000012" title=" " alt="" coords="1814,405,1474,441,1220,463,1220,458,1474,436,1809,406"/>
-<area shape="rect" id="Node000019" href="$_acquisition_page_8cpp.html" title="Implementation of the Acquisition tab." alt="" coords="1771,453,1954,480"/>
-<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="1897,417,1872,455,1870,451,1892,420"/>
-<area shape="poly" id="edge28_Node000020_Node000011" title=" " alt="" coords="2163,412,2085,455,2083,450,2158,413"/>
-<area shape="rect" id="Node000021" href="$_bit_sync_page_8cpp.html" title="Implementation of the &quot;Bit sync&quot; tab (gui::BitSyncPage)." alt="" coords="2165,453,2330,480"/>
-<area shape="poly" id="edge27_Node000020_Node000021" title=" " alt="" coords="2217,416,2242,454,2237,452,2214,421"/>
-<area shape="poly" id="edge31_Node000022_Node000011" title=" " alt="" coords="2307,409,2115,455,2114,450,2302,410"/>
-<area shape="rect" id="Node000023" href="$_ca_code_page_8cpp.html" title="Implementation of the C/A codes tab." alt="" coords="2355,453,2522,480"/>
-<area shape="poly" id="edge30_Node000022_Node000023" title=" " alt="" coords="2397,415,2430,454,2425,452,2395,420"/>
-<area shape="poly" id="edge34_Node000024_Node000011" title=" " alt="" coords="2462,407,2142,456,2142,451,2457,408"/>
-<area shape="rect" id="Node000025" href="$_ephemeris_page_8cpp.html" title="Implementation of the &quot;Ephemeris&quot; tab (gui::EphemerisPage)." alt="" coords="2546,453,2728,480"/>
-<area shape="poly" id="edge33_Node000024_Node000025" title=" " alt="" coords="2584,414,2626,454,2621,452,2582,419"/>
-<area shape="poly" id="edge37_Node000026_Node000011" title=" " alt="" coords="1611,403,1980,455,1975,455,1611,408"/>
-<area shape="poly" id="edge36_Node000026_Node000027" title=" " alt="" coords="1444,401,1395,408,716,462,715,457,1394,403,1438,401"/>
-<area shape="poly" id="edge43_Node000030_Node000011" title=" " alt="" coords="3210,405,2910,425,2678,430,2448,437,2153,456,2142,457,2141,452,2153,451,2447,431,2678,425,2910,420,3205,406"/>
-<area shape="rect" id="Node000031" href="$_measurements_page_8cpp.html" title="Implementation of the &quot;Measurements&quot; tab (gui::MeasurementsPage)." alt="" coords="3202,453,3408,480"/>
-<area shape="poly" id="edge44_Node000030_Node000031" title=" " alt="" coords="3315,419,3309,455,3306,451,3311,422"/>
-<area shape="poly" id="edge46_Node000032_Node000011" title=" " alt="" coords="1788,406,2001,453,1996,453,1787,412"/>
-<area shape="poly" id="edge48_Node000032_Node000012" title=" " alt="" coords="1608,407,1220,460,1220,454,1602,407"/>
-<area shape="rect" id="Node000033" href="$_nav_message_page_8cpp.html" title="Implementation of the &quot;Navigation message&quot; tab (gui::NavMessagePage)." alt="" coords="1551,453,1747,480"/>
-<area shape="poly" id="edge47_Node000032_Node000033" title=" " alt="" coords="1693,416,1661,455,1659,451,1688,418"/>
-<area shape="poly" id="edge50_Node000034_Node000011" title=" " alt="" coords="1222,403,1432,419,1596,427,1759,434,1967,451,1980,455,1975,454,1966,456,1758,440,1595,432,1432,425,1222,408"/>
-<area shape="rect" id="Node000035" href="$_overview_page_8cpp.html" title="Implementation of the Overview tab." alt="" coords="172,453,347,480"/>
-<area shape="poly" id="edge51_Node000034_Node000035" title=" " alt="" coords="1033,401,984,408,672,430,360,456,348,457,347,452,359,451,671,425,983,403,1028,402"/>
-<area shape="poly" id="edge54_Node000037_Node000011" title=" " alt="" coords="1398,399,1967,451,1980,455,1975,454,1966,456,1398,404"/>
-<area shape="poly" id="edge56_Node000037_Node000012" title=" " alt="" coords="1269,412,1184,455,1183,450,1264,413"/>
-<area shape="rect" id="Node000038" href="$_position_page_8cpp.html" title="Implementation of the &quot;Position&quot; tab (gui::PositionPage)." alt="" coords="371,453,538,480"/>
-<area shape="poly" id="edge55_Node000037_Node000038" title=" " alt="" coords="1217,405,1027,424,881,433,735,441,549,456,538,457,538,452,549,451,734,435,880,427,1027,419,1212,406"/>
-<area shape="poly" id="edge58_Node000039_Node000011" title=" " alt="" coords="3425,405,3229,421,3065,428,2786,432,2508,435,2345,442,2153,456,2142,457,2141,452,2153,451,2345,437,2508,430,2786,426,3065,423,3229,416,3420,406"/>
-<area shape="rect" id="Node000040" href="$_raw_signal_page_8cpp.html" title="Implementation of the Raw signal tab." alt="" coords="3431,453,3614,480"/>
-<area shape="poly" id="edge59_Node000039_Node000040" title=" " alt="" coords="3524,419,3524,455,3520,451,3520,423"/>
-<area shape="poly" id="edge61_Node000041_Node000011" title=" " alt="" coords="3796,405,3544,424,3332,432,2972,432,2612,433,2402,440,2153,456,2142,457,2141,452,2153,451,2401,435,2612,427,2972,427,3332,426,3544,419,3791,406"/>
-<area shape="poly" id="edge62_Node000041_Node000042" title=" " alt="" coords="3923,411,3988,453,3983,452,3921,416"/>
-<area shape="poly" id="edge65_Node000044_Node000011" title=" " alt="" coords="3618,405,3392,423,3204,431,2883,433,2562,434,2374,441,2153,456,2142,457,2141,452,2153,451,2374,436,2562,429,2882,427,3203,425,3392,418,3612,406"/>
-<area shape="rect" id="Node000045" href="$_tracking_page_8cpp.html" title="Implementation of the Tracking tab." alt="" coords="3638,453,3807,480"/>
-<area shape="poly" id="edge66_Node000044_Node000045" title=" " alt="" coords="3715,419,3722,455,3718,451,3712,423"/>
-<area shape="poly" id="edge78_Node000049_Node000004" title=" " alt="" coords="819,106,1105,157,1100,158,819,112"/>
-<area shape="poly" id="edge76_Node000049_Node000006" title=" " alt="" coords="747,119,758,154,777,239,788,305,783,302,772,240,753,155,745,124"/>
-<area shape="poly" id="edge81_Node000049_Node000010" title=" " alt="" coords="652,99,537,107,401,118,275,134,224,145,186,157,148,172,116,187,104,196,95,208,90,222,88,241,88,319,81,453,76,452,82,319,82,241,84,221,91,205,101,192,113,182,146,167,184,152,223,140,274,129,401,112,536,101,657,97"/>
-<area shape="poly" id="edge87_Node000049_Node000012" title=" " alt="" coords="732,120,717,189,702,274,697,353,701,383,711,404,736,422,775,436,823,447,878,455,994,463,1096,467,1091,467,993,468,878,460,822,452,773,441,734,426,707,407,696,385,692,353,697,273,711,188,728,124"/>
-<area shape="poly" id="edge79_Node000049_Node000027" title=" " alt="" coords="652,106,544,126,425,154,373,172,332,193,304,216,297,228,294,242,294,318,299,349,313,369,335,386,364,403,398,417,449,431,564,454,558,454,447,436,397,422,361,408,332,390,309,373,294,351,289,319,289,241,292,227,300,213,329,188,371,167,424,149,543,120,657,104"/>
-<area shape="poly" id="edge80_Node000049_Node000028" title=" " alt="" coords="652,100,624,108,593,119,564,135,540,156,523,183,512,213,505,245,503,277,506,336,512,379,508,377,500,337,498,277,500,244,507,212,518,181,536,153,561,130,591,114,622,103,657,98"/>
-<area shape="poly" id="edge82_Node000049_Node000035" title=" " alt="" coords="652,99,505,112,420,122,336,136,260,155,198,178,175,192,157,207,146,224,142,242,142,318,145,341,153,361,178,399,210,429,241,453,236,453,207,433,174,402,148,364,140,342,137,319,137,241,141,222,153,204,172,188,196,174,259,150,335,131,419,117,505,106,657,97"/>
-<area shape="poly" id="edge83_Node000049_Node000038" title=" " alt="" coords="652,106,468,133,387,146,342,157,304,173,272,187,260,196,251,208,246,222,244,241,244,318,248,345,259,368,276,388,297,405,348,432,401,453,396,453,346,437,294,410,272,392,254,371,243,346,238,319,238,241,241,221,247,205,257,193,270,183,302,168,340,152,386,141,467,127,657,103"/>
-<area shape="poly" id="edge84_Node000049_Node000042" title=" " alt="" coords="820,97,1505,137,2539,208,3056,249,3504,293,3685,314,3830,335,3931,356,3963,366,3983,377,3997,394,4005,415,4009,455,4005,451,4000,416,3992,397,3979,381,3961,371,3929,361,3829,341,3684,319,3503,298,3055,255,2538,213,1504,143,820,102"/>
-<area shape="poly" id="edge85_Node000049_Node000046" title=" " alt="" coords="762,114,809,149,865,179,918,196,965,204,1048,206,1132,206,1180,213,1235,227,1261,241,1286,254,1388,278,1477,292,1555,297,1629,297,1784,292,1875,293,1981,301,1995,305,1990,305,1981,307,1875,299,1784,297,1629,302,1555,302,1476,297,1387,284,1284,258,1258,245,1233,232,1179,218,1131,212,1048,211,965,209,917,201,863,184,806,153,761,120"/>
-<area shape="poly" id="edge86_Node000049_Node000047" title=" " alt="" coords="789,109,917,154,911,154,788,115"/>
-<area shape="rect" id="Node000050" href="$_geodesy_8cpp.html" title="WGS&#45;84 frame conversions, the Saastamoinen and Klobuchar delay models, UTM and GPS time." alt="" coords="551,155,699,181"/>
-<area shape="poly" id="edge77_Node000049_Node000050" title=" " alt="" coords="707,114,646,156,643,152,703,117"/>
-<area shape="poly" id="edge92_Node000051_Node000012" title=" " alt="" coords="402,344,406,377,411,391,420,403,433,411,455,418,521,431,711,448,924,458,1097,465,1091,465,924,463,711,454,520,436,454,423,431,416,417,407,406,394,400,378,399,348"/>
-<area shape="poly" id="edge90_Node000051_Node000027" title=" " alt="" coords="386,342,372,375,371,390,376,403,399,415,445,427,564,453,558,453,444,432,397,420,372,407,365,391,366,374,382,345"/>
-<area shape="poly" id="edge91_Node000051_Node000028" title=" " alt="" coords="436,337,496,378,491,378,435,342"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="845,401,800,408,480,429,341,439,161,456,149,457,149,452,161,451,340,434,480,424,799,403,850,401"/>
+<area shape="rect" id="Node000011" href="$_main_window_8cpp.html" title="Implementation of MainWindow: wiring of actions and pages, batch runs on a worker thread,..." alt="" coords="1910,453,2073,480"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1008,399,1056,403,1293,417,1477,424,1662,433,1899,451,1912,455,1907,454,1898,456,1662,438,1477,430,1292,423,1055,408,1008,404"/>
+<area shape="rect" id="Node000012" href="$test__gui_8cpp.html" title="test_gui: tests that drive the real widgets of the GUI (MainWindow, its pages and LivePage)." alt="" coords="916,453,1041,480"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="946,416,972,454,967,452,944,420"/>
+<area shape="poly" id="edge13_Node000013_Node000011" title=" " alt="" coords="1179,324,1228,328,1611,333,1736,338,1847,346,1932,358,1962,366,1980,377,1992,395,1998,416,1996,455,1992,451,1992,416,1987,397,1977,381,1960,371,1931,363,1846,351,1736,343,1611,339,1228,333,1179,329"/>
+<area shape="poly" id="edge15_Node000013_Node000012" title=" " alt="" coords="1010,334,910,359,872,371,854,381,848,392,849,402,854,412,865,421,895,438,932,453,927,452,893,442,862,425,850,415,844,403,843,391,850,377,870,366,908,354,1005,335"/>
+<area shape="rect" id="Node000014" href="$main_8cpp.html" title="Entry point of the GUI program SoftGpsReceiver." alt="" coords="692,379,788,405"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1015,334,789,383,788,378,1010,335"/>
+<area shape="poly" id="edge19_Node000017_Node000006" title=" " alt="" coords="1232,259,991,306,990,301,1226,260"/>
+<area shape="poly" id="edge20_Node000017_Node000007" title=" " alt="" coords="1316,269,1320,305,1316,302,1313,274"/>
+<area shape="poly" id="edge21_Node000017_Node000008" title=" " alt="" coords="1359,259,1469,304,1464,303,1358,265"/>
+<area shape="poly" id="edge69_Node000017_Node000013" title=" " alt="" coords="1261,261,1129,306,1127,301,1256,262"/>
+<area shape="rect" id="Node000018" href="$_gui_util_8h.html" title="Base class of the pages, the GUI&#45;thread state shared by MainWindow and the pages, and small GUI helpe..." alt="" coords="1997,304,2112,331"/>
+<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="1395,254,1740,289,1999,312,1993,312,1740,294,1395,259"/>
+<area shape="poly" id="edge70_Node000017_Node000047" title=" " alt="" coords="1395,254,1600,271,1761,278,1921,285,2124,301,2138,305,2132,305,2123,307,1920,290,1761,283,1600,276,1395,259"/>
+<area shape="poly" id="edge41_Node000018_Node000009" title=" " alt="" coords="1979,321,1569,341,1293,358,1012,381,993,383,992,378,1011,376,1292,352,1569,335,1984,321"/>
+<area shape="poly" id="edge42_Node000018_Node000011" title=" " alt="" coords="2048,344,2025,406,2000,455,1997,450,2020,404,2043,347"/>
+<area shape="poly" id="edge68_Node000018_Node000012" title=" " alt="" coords="1979,320,1757,328,1468,338,1205,356,1111,367,1057,381,1034,396,1014,416,986,455,984,451,1010,413,1030,392,1055,376,1110,362,1204,351,1468,333,1757,322,1984,320"/>
+<area shape="rect" id="Node000019" href="$_acquisition_page_8h.html" title="The Acquisition tab: results of the satellite search and its correlation surface for one satellite." alt="" coords="1591,379,1760,405"/>
+<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="1984,332,1742,381,1742,375,1979,333"/>
+<area shape="rect" id="Node000021" href="$_bit_sync_page_8h.html" title="&quot;Bit sync&quot; tab: bit synchronisation, soft bits and preamble search of one channel." alt="" coords="2092,379,2243,405"/>
+<area shape="poly" id="edge27_Node000018_Node000021" title=" " alt="" coords="2087,337,2150,379,2145,377,2086,342"/>
+<area shape="rect" id="Node000023" href="$_ca_code_page_8h.html" title="The C/A codes tab: the GPS L1 C/A Gold codes, their generation and correlation properties." alt="" coords="2267,379,2420,405"/>
+<area shape="poly" id="edge30_Node000018_Node000023" title=" " alt="" coords="2120,332,2296,378,2290,378,2119,337"/>
+<area shape="rect" id="Node000025" href="$_ephemeris_page_8h.html" title="&quot;Ephemeris&quot; tab: broadcast ephemerides, almanac, health and system parameters." alt="" coords="2444,379,2611,405"/>
+<area shape="poly" id="edge33_Node000018_Node000025" title=" " alt="" coords="2128,329,2446,379,2441,379,2127,334"/>
+<area shape="rect" id="Node000027" href="$_globe_page_8h.html" title="&quot;Globe&quot; tab: the position fix and the satellites on a globe of the earth, to scale." alt="" coords="1427,379,1567,405"/>
+<area shape="poly" id="edge36_Node000018_Node000027" title=" " alt="" coords="1984,327,1580,381,1567,383,1567,378,1579,376,1979,328"/>
+<area shape="rect" id="Node000029" href="$_globe_widget_8cpp.html" title="Implementation of GlobeWidget: the orthographic view, the earth&#39;s image, the land data and the mouse." alt="" coords="402,379,566,405"/>
+<area shape="poly" id="edge39_Node000018_Node000029" title=" " alt="" coords="1978,322,1440,346,680,381,566,388,566,383,680,376,1439,341,1983,321"/>
+<area shape="rect" id="Node000030" href="$_gui_util_8cpp.html" title="PageBase&#39;s record and restore of the empty form, the GUI&#45;thread global state and the GUI helpers." alt="" coords="3227,379,3356,405"/>
+<area shape="poly" id="edge40_Node000018_Node000030" title=" " alt="" coords="2128,328,2293,343,2434,350,2673,353,2912,355,3051,362,3216,376,3229,380,3224,380,3215,381,3051,368,2911,361,2673,358,2433,356,2293,348,2128,334"/>
+<area shape="rect" id="Node000031" href="$_measurements_page_8h.html" title="&quot;Measurements&quot; tab: pseudoranges, their corrections and Doppler, per satellite and epoch." alt="" coords="2636,379,2827,405"/>
+<area shape="poly" id="edge43_Node000018_Node000031" title=" " alt="" coords="2127,328,2267,345,2377,355,2624,376,2638,380,2633,380,2623,381,2376,360,2267,350,2127,334"/>
+<area shape="rect" id="Node000033" href="$_nav_message_page_8h.html" title="&quot;Navigation message&quot; tab: decoded subframes, words, bits and fields of one channel." alt="" coords="1784,379,1967,405"/>
+<area shape="poly" id="edge46_Node000018_Node000033" title=" " alt="" coords="2012,336,1908,381,1906,375,2007,337"/>
+<area shape="rect" id="Node000035" href="$_overview_page_8h.html" title="The Overview tab: the recording, the progress of the pipeline, every satellite and the position." alt="" coords="1068,379,1228,405"/>
+<area shape="poly" id="edge50_Node000018_Node000035" title=" " alt="" coords="1979,323,1659,346,1240,381,1229,383,1228,377,1239,376,1659,341,1984,322"/>
+<area shape="rect" id="Node000037" href="$_pop_out_window_8cpp.html" title="Implementation of PopOutWindow: moving a plot between its page and a window of its own." alt="" coords="3381,379,3560,405"/>
+<area shape="poly" id="edge53_Node000018_Node000037" title=" " alt="" coords="2128,328,2316,345,2477,354,2749,357,3022,358,3181,364,3369,376,3383,380,3378,380,3369,381,3181,369,3021,364,2749,363,2476,359,2316,350,2128,334"/>
+<area shape="rect" id="Node000038" href="$_position_page_8h.html" title="&quot;Position&quot; tab: the position solution, its statistics, every fix and the least&#45;squares detail." alt="" coords="1252,379,1404,405"/>
+<area shape="poly" id="edge54_Node000018_Node000038" title=" " alt="" coords="1984,324,1731,349,1416,381,1405,383,1404,377,1415,376,1730,344,1978,325"/>
+<area shape="rect" id="Node000040" href="$_raw_signal_page_8h.html" title="The Raw signal tab: time samples, histogram, statistics, power spectrum and spectrogram of the input." alt="" coords="2852,379,3020,405"/>
+<area shape="poly" id="edge58_Node000018_Node000040" title=" " alt="" coords="2128,328,2328,347,2485,355,2641,361,2840,376,2854,380,2848,380,2839,381,2641,366,2485,360,2328,352,2128,334"/>
+<area shape="rect" id="Node000042" href="$_satellites_page_8h.html" title="&quot;Satellites&quot; tab: sky plot, elevation and ground tracks, satellite states and the orbit computation." alt="" coords="3044,379,3203,405"/>
+<area shape="poly" id="edge61_Node000018_Node000042" title=" " alt="" coords="2128,328,2265,341,2382,349,2581,355,2779,359,3032,376,3046,380,3041,380,3031,381,2779,365,2581,360,2382,355,2265,347,2127,334"/>
+<area shape="rect" id="Node000044" href="$_sky_plot_widget_8cpp.html" title="Implementation of SkyPlotWidget: the polar projection, drawing and the mouse read&#45;out." alt="" coords="3584,379,3760,405"/>
+<area shape="poly" id="edge64_Node000018_Node000044" title=" " alt="" coords="2128,328,2347,347,2533,356,2697,359,2850,358,3167,357,3353,363,3572,376,3586,380,3581,380,3571,381,3353,368,3167,362,2850,363,2697,364,2533,361,2347,352,2128,334"/>
+<area shape="rect" id="Node000045" href="$_tracking_page_8h.html" title="The Tracking tab: the carrier and code loops of every channel, epoch by epoch." alt="" coords="3783,379,3939,405"/>
+<area shape="poly" id="edge65_Node000018_Node000045" title=" " alt="" coords="2128,328,2378,348,2590,358,2776,359,2950,357,3125,354,3311,354,3523,360,3772,376,3786,380,3780,380,3771,381,3522,365,3311,359,3125,359,2951,362,2776,365,2589,363,2377,354,2128,334"/>
+<area shape="poly" id="edge25_Node000019_Node000011" title=" " alt="" coords="1746,407,1939,453,1934,453,1746,412"/>
+<area shape="poly" id="edge26_Node000019_Node000012" title=" " alt="" coords="1579,406,1042,462,1041,457,1573,406"/>
+<area shape="rect" id="Node000020" href="$_acquisition_page_8cpp.html" title="Implementation of the Acquisition tab." alt="" coords="1483,453,1666,480"/>
+<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="1648,414,1593,455,1591,450,1643,415"/>
+<area shape="poly" id="edge29_Node000021_Node000011" title=" " alt="" coords="2126,411,2023,455,2022,450,2120,412"/>
+<area shape="rect" id="Node000022" href="$_bit_sync_page_8cpp.html" title="Implementation of the &quot;Bit sync&quot; tab (gui::BitSyncPage)." alt="" coords="2097,453,2262,480"/>
+<area shape="poly" id="edge28_Node000021_Node000022" title=" " alt="" coords="2174,419,2180,455,2176,451,2171,423"/>
+<area shape="poly" id="edge32_Node000023_Node000011" title=" " alt="" coords="2270,409,2054,455,2053,450,2264,409"/>
+<area shape="rect" id="Node000024" href="$_ca_code_page_8cpp.html" title="Implementation of the C/A codes tab." alt="" coords="2287,453,2454,480"/>
+<area shape="poly" id="edge31_Node000023_Node000024" title=" " alt="" coords="2355,418,2368,454,2364,451,2352,422"/>
+<area shape="poly" id="edge35_Node000025_Node000011" title=" " alt="" coords="2432,406,2074,457,2074,452,2427,407"/>
+<area shape="rect" id="Node000026" href="$_ephemeris_page_8cpp.html" title="Implementation of the &quot;Ephemeris&quot; tab (gui::EphemerisPage)." alt="" coords="2478,453,2660,480"/>
+<area shape="poly" id="edge34_Node000025_Node000026" title=" " alt="" coords="2544,417,2564,454,2560,452,2541,421"/>
+<area shape="poly" id="edge38_Node000027_Node000011" title=" " alt="" coords="1582,403,1912,453,1907,453,1581,408"/>
+<area shape="poly" id="edge37_Node000027_Node000028" title=" " alt="" coords="1415,406,1016,444,715,464,715,459,1016,439,1409,406"/>
+<area shape="poly" id="edge44_Node000031_Node000011" title=" " alt="" coords="2623,405,2351,431,2085,456,2074,457,2073,452,2085,451,2351,426,2618,406"/>
+<area shape="rect" id="Node000032" href="$_measurements_page_8cpp.html" title="Implementation of the &quot;Measurements&quot; tab (gui::MeasurementsPage)." alt="" coords="2684,453,2889,480"/>
+<area shape="poly" id="edge45_Node000031_Node000032" title=" " alt="" coords="2752,416,2779,454,2775,452,2749,420"/>
+<area shape="poly" id="edge47_Node000033_Node000011" title=" " alt="" coords="1910,411,1974,453,1969,452,1908,417"/>
+<area shape="poly" id="edge49_Node000033_Node000012" title=" " alt="" coords="1772,406,1350,443,1041,464,1041,459,1350,438,1766,406"/>
+<area shape="rect" id="Node000034" href="$_nav_message_page_8cpp.html" title="Implementation of the &quot;Navigation message&quot; tab (gui::NavMessagePage)." alt="" coords="1690,453,1886,480"/>
+<area shape="poly" id="edge48_Node000033_Node000034" title=" " alt="" coords="1851,415,1804,455,1802,450,1846,416"/>
+<area shape="poly" id="edge51_Node000035_Node000011" title=" " alt="" coords="1243,403,1428,419,1572,427,1716,435,1899,451,1912,455,1907,454,1898,456,1716,440,1572,432,1428,424,1243,408"/>
+<area shape="rect" id="Node000036" href="$_overview_page_8cpp.html" title="Implementation of the Overview tab." alt="" coords="172,453,347,480"/>
+<area shape="poly" id="edge52_Node000035_Node000036" title=" " alt="" coords="1055,401,1005,408,682,430,360,456,348,457,347,452,359,451,682,425,1005,403,1049,402"/>
+<area shape="poly" id="edge55_Node000038_Node000011" title=" " alt="" coords="1419,403,1660,427,1899,451,1912,455,1907,455,1898,456,1660,433,1419,408"/>
+<area shape="poly" id="edge57_Node000038_Node000012" title=" " alt="" coords="1254,409,1040,455,1039,450,1249,409"/>
+<area shape="rect" id="Node000039" href="$_position_page_8cpp.html" title="Implementation of the &quot;Position&quot; tab (gui::PositionPage)." alt="" coords="371,453,538,480"/>
+<area shape="poly" id="edge56_Node000038_Node000039" title=" " alt="" coords="1238,405,1042,425,891,433,741,440,549,456,538,457,538,452,549,451,740,435,891,427,1042,419,1233,406"/>
+<area shape="poly" id="edge59_Node000040_Node000011" title=" " alt="" coords="2839,405,2624,424,2459,432,2295,440,2085,456,2074,457,2073,452,2085,451,2294,434,2459,426,2624,419,2833,406"/>
+<area shape="rect" id="Node000041" href="$_raw_signal_page_8cpp.html" title="Implementation of the Raw signal tab." alt="" coords="2912,453,3095,480"/>
+<area shape="poly" id="edge60_Node000040_Node000041" title=" " alt="" coords="2959,415,2994,454,2989,452,2957,419"/>
+<area shape="poly" id="edge62_Node000042_Node000011" title=" " alt="" coords="3031,405,2763,426,2555,432,2349,438,2085,456,2074,457,2073,452,2085,451,2348,433,2555,427,2762,421,3026,406"/>
+<area shape="poly" id="edge63_Node000042_Node000043" title=" " alt="" coords="3219,403,3412,419,3562,427,3712,435,3903,451,3917,455,3911,454,3902,456,3712,441,3562,433,3412,424,3219,408"/>
+<area shape="poly" id="edge66_Node000045_Node000011" title=" " alt="" coords="3771,405,3512,425,3295,433,3103,434,2925,433,2556,432,2340,440,2085,456,2074,457,2073,452,2085,451,2340,434,2556,427,2925,427,3103,429,3295,427,3512,420,3765,406"/>
+<area shape="rect" id="Node000046" href="$_tracking_page_8cpp.html" title="Implementation of the Tracking tab." alt="" coords="3720,453,3890,480"/>
+<area shape="poly" id="edge67_Node000045_Node000046" title=" " alt="" coords="3844,417,3816,455,3813,451,3840,419"/>
+<area shape="poly" id="edge80_Node000050_Node000004" title=" " alt="" coords="737,105,1079,158,1074,160,737,110"/>
+<area shape="poly" id="edge78_Node000050_Node000006" title=" " alt="" coords="682,114,911,303,906,304,680,119"/>
+<area shape="poly" id="edge83_Node000050_Node000010" title=" " alt="" coords="570,104,347,129,247,144,191,157,160,173,135,189,119,210,113,242,113,319,110,358,102,396,84,454,79,452,97,395,105,357,108,319,108,241,114,208,131,185,157,169,189,152,246,138,347,124,574,101"/>
+<area shape="poly" id="edge89_Node000050_Node000012" title=" " alt="" coords="656,120,657,241,657,319,659,366,666,385,681,403,698,414,721,423,782,439,918,460,912,460,781,444,719,428,695,419,678,407,661,387,653,367,652,319,652,241,653,124"/>
+<area shape="poly" id="edge81_Node000050_Node000028" title=" " alt="" coords="570,110,476,132,375,161,331,179,296,198,273,219,267,230,265,242,265,318,270,349,284,369,305,386,334,403,366,413,423,426,564,453,558,453,422,431,364,418,332,408,302,390,280,373,265,351,260,319,260,241,262,228,269,216,293,194,329,174,373,156,474,126,574,107"/>
+<area shape="poly" id="edge82_Node000050_Node000029" title=" " alt="" coords="569,105,473,125,432,139,407,156,398,172,407,187,430,224,464,303,484,379,479,377,458,305,425,226,402,189,393,172,403,153,429,135,471,120,574,102"/>
+<area shape="poly" id="edge84_Node000050_Node000036" title=" " alt="" coords="570,106,379,132,295,145,249,157,215,173,188,189,170,210,165,224,164,241,164,319,166,340,172,360,194,397,221,428,246,453,241,452,217,432,190,400,167,362,161,341,158,319,158,241,160,222,165,207,184,185,212,169,247,152,294,140,379,126,574,103"/>
+<area shape="poly" id="edge85_Node000050_Node000039" title=" " alt="" coords="569,106,433,129,369,143,323,157,247,187,233,195,223,206,217,221,214,241,214,318,219,346,230,369,248,390,271,407,325,433,383,453,378,453,323,438,268,412,244,394,226,372,213,347,209,319,209,241,212,220,219,204,230,191,244,182,321,152,367,138,432,124,574,104"/>
+<area shape="poly" id="edge86_Node000050_Node000043" title=" " alt="" coords="737,97,1429,141,2478,215,3003,257,3459,299,3793,340,3897,359,3952,376,3970,393,3984,413,4000,454,3995,451,3980,416,3966,396,3949,381,3896,364,3792,345,3459,305,3003,262,2477,220,1429,146,737,102"/>
+<area shape="poly" id="edge87_Node000050_Node000047" title=" " alt="" coords="737,100,945,122,1193,152,1467,191,1736,234,2139,303,2133,303,1735,239,1466,197,1193,157,944,127,737,105"/>
+<area shape="poly" id="edge88_Node000050_Node000048" title=" " alt="" coords="737,93,989,96,1358,106,1790,123,2231,152,2251,156,2246,156,2230,157,1789,129,1358,111,989,102,738,98"/>
+<area shape="rect" id="Node000051" href="$_geodesy_8cpp.html" title="WGS&#45;84 frame conversions, the Saastamoinen and Klobuchar delay models, UTM and GPS time." alt="" coords="418,155,566,181"/>
+<area shape="poly" id="edge79_Node000050_Node000051" title=" " alt="" coords="610,115,521,156,519,152,615,112"/>
+<area shape="poly" id="edge94_Node000052_Node000012" title=" " alt="" coords="373,344,376,377,382,391,391,403,412,410,459,417,604,433,918,461,913,461,604,439,458,423,410,415,387,408,377,394,371,378,369,348"/>
+<area shape="poly" id="edge92_Node000052_Node000028" title=" " alt="" coords="356,342,342,375,341,390,347,403,374,416,428,429,564,455,559,455,427,434,372,421,343,407,336,391,337,374,352,345"/>
+<area shape="poly" id="edge93_Node000052_Node000029" title=" " alt="" coords="407,337,467,378,462,378,406,342"/>
 </map>

@@ -27,10 +27,11 @@ digraph live_threads {
     subgraph cluster_pipe {
         label="Pipeline thread (high priority)"; style="rounded"; color="#c77700"; fontsize=11;
         loop    [label="pipeline()\nloop until stop or end of input"];
+        steer   [label="steerReplay() (a replay only)\npause or play, and the newest move asked for:\nmoveTo() -> track on, rewindTo() or restartAt()"];
         adopt   [label="adoptAcquisitions()\nnew channel + ChannelTracker"];
-        advance [label="advanceChannels(head)\nChannelTracker::step() for every channel\n(own thread pool pool_)"];
+        advance [label="advanceChannels(head)\nChannelTracker::step() for every channel,\nhalf a second of signal at most per pass\n(own thread pool pool_)"];
         publish [label="publish(head) once per update period:\nnav::decodeChannel on the rolling window,\nnav::collectGlobal / mergeGlobal,\nupdateChannels() (drop lost / false locks),\npvt::LiveSolver::update(), measureLevel()"];
-        loop -> adopt -> advance -> publish;
+        loop -> steer -> adopt -> advance -> publish;
         publish -> loop [label="next pass"];
     }
     snap [label="latest_ LiveSnapshot\n(guarded by snapMutex_)", shape=note, fillcolor="#f1f3f4", color="#80868b"];
@@ -56,5 +57,6 @@ digraph live_threads {
     snap -> gui [label="snapshotReady\n(queued signal)"];
     loop -> gui [label="finished(reason)", style=dashed];
     gui -> stop [label="Stop, Stop Live\nor window closed"];
+    gui -> steer [style=dashed, constraint=false, label="LiveEngine::setPaused(), seek()\n(Play, Pause, the position)"];
     stop -> loop [lhead=cluster_pipe, style=dashed, label="stop_ flag"];
 }

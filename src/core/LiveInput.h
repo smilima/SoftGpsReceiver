@@ -13,7 +13,8 @@
 /// settings it really gives, from which LiveEngine sizes the LiveRing; setRing() hands them the ring; start() starts
 /// the stream. Each then writes samples into the ring from a thread of its own (for the HackRF, a thread of
 /// libhackrf), filling samples lost on the way with zeros so that every later sample keeps the index that matches its
-/// time. ReplayInput has no ring: it moves a limit that SignalSource::setVisibleLimit() applies to the open file.
+/// time. ReplayInput has no ring: it moves a limit that SignalSource::setVisibleLimit() applies to the open file, and
+/// it alone can be paused and moved to another place in its data.
 ///
 /// Threading: open(), setRing(), start() and stop() run on the thread that starts and stops LiveEngine (the GUI
 /// thread). The input's thread writes the ring and the atomic status in LiveInput; LiveEngine's pipeline,
@@ -25,6 +26,8 @@
 #include "Settings.h"
 #include "SignalSource.h"
 
+#include <QElapsedTimer>
+#include <QMutex>
 #include <QString>
 #include <atomic>
 #include <memory>
@@ -98,9 +101,18 @@ protected:
 /// Plays the open recording at its real sample rate (or a multiple of it), so that everything downstream sees what
 /// it would see from a radio: lets the live mode be tried without any hardware.
 ///
-/// It copies no samples. Its thread raises a limit with the time elapsed (seconds x sample rate x speed), and
+/// It copies no samples. Its thread raises a limit with the time played (seconds x sample rate x speed), and
 /// SignalSource::setVisibleLimit() shows only the samples below that limit, so SignalSource::numSamples() grows as if
 /// the recording were arriving. LiveEngine creates no ring for a replay.
+///
+/// Unlike a radio, a replay can be paused and moved. setPaused() holds the limit where it is, and seek() puts it
+/// anywhere in the recording, from where it plays on, or stays while paused. The limit only says how much of the
+/// recording is visible: taking the receiver's channels to the new place is LiveEngine's part, so its pipeline thread
+/// makes both calls (LiveEngine::seek(), LiveEngine::setPaused()). With setHoldAtEnd() the replay waits at the end of
+/// the recording instead of finishing, so that it can be moved back from there.
+///
+/// Threading: setPaused(), isPaused() and seek() may be called from any thread while the replay runs; they share the
+/// position with the replay thread under a mutex. position() and totalSamples() only read.
 class ReplayInput : public LiveInput
 {
 public:
@@ -117,15 +129,42 @@ public:
     /// Joins the replay thread and makes the whole recording visible again.
     void stop() override;
 
+    /// Chooses what the end of the recording does: the input finishes, which ends the live run (the default), or
+    /// the replay waits there, still running, until it is moved or stopped. Call before start().
+    /// @param hold true to wait at the end
+    void setHoldAtEnd(bool hold) { holdAtEnd_ = hold; }
+    /// Pauses the replay where it is, or lets it play on from there. Nothing happens if it already is as asked.
+    /// @param paused true to pause, false to play
+    void setPaused(bool paused);
+    /// Returns whether the replay is paused.
+    bool isPaused() const;
+    /// Moves the replay: only the samples before 'sample' are visible from now on, and it plays on from there
+    /// unless it is paused.
+    /// @param sample the new position, a sample index; brought into 0..totalSamples()
+    void seek(qint64 sample);
+    /// Returns the position: the number of samples visible, which is the index of the next one to arrive.
+    qint64 position() const { return limit_.load(std::memory_order_acquire); }
+    /// Returns the length of the recording in samples. Valid once start() has succeeded.
+    qint64 totalSamples() const { return total_; }
+
 private:
-    /// Replay thread: raises limit_ every 2 ms until the end of the recording or stop(), then marks the input
-    /// finished.
+    /// Replay thread: raises limit_ every 2 ms to the position played to, until stop() or, unless it waits there,
+    /// the end of the recording; then marks the input finished.
     void run();
+    /// Returns the position played to: where the replay was paused or last moved, plus what has played since.
+    /// @note mutex_ must be held.
+    qint64 playedTo() const;
 
     SignalSource* source_;               ///< the source holding the recording (not owned)
     double fs_;                          ///< Hz, sample rate of the recording
     double speed_;                       ///< replay speed, a multiple of real time (at least 0.01)
-    std::atomic<qint64> limit_{0};       ///< samples visible so far; written by the replay thread, read by source_
+    qint64 total_ = 0;                   ///< samples in the recording; set by start(), read-only after
+    bool holdAtEnd_ = false;             ///< wait at the end of the recording instead of finishing
+    mutable QMutex mutex_;               ///< guards base_, clock_ and paused_
+    qint64 base_ = 0;                    ///< position when clock_ was started: at the last start, pause, play or move
+    QElapsedTimer clock_;                ///< time played since base_ (not read while paused)
+    bool paused_ = false;                ///< paused: the position stays at base_
+    std::atomic<qint64> limit_{0};       ///< samples visible so far; written under mutex_, read by source_
     std::atomic<bool> stop_{false};      ///< asks the replay thread to end
     QThread* thread_ = nullptr;          ///< the replay thread, from start() to stop()
 };
