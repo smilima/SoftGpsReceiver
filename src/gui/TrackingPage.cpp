@@ -50,8 +50,9 @@ TrackingPage::TrackingPage(QWidget* parent) : PageBase(parent), ui(new Ui::Track
                                   tr("RMS PLL error (deg)"), tr("RMS DLL error (chips)"), tr("Processing time (s)")});
     ui->loopTable->setColumns({tr("Loop"), tr("Parameter"), tr("Value"), tr("Comment")});
 
-    // ---- correlator tab: compute when asked, when the epoch slider is let go and when an epoch has been typed (the
-    // form ties slider and spin box together). A new channel limits the epoch to its length in ms
+    // ---- correlator tab: compute when asked, when the epoch slider is let go, when an epoch has been typed (the
+    // form ties slider and spin box together) and when a channel is chosen. A new channel limits the epoch to its
+    // length in ms
     connect(ui->computeButton, &QPushButton::clicked, this, &TrackingPage::computeShape);
     connect(ui->shapeMsSlider, &QSlider::sliderReleased, this, &TrackingPage::computeShape);
     connect(ui->shapeMsSpin, &QSpinBox::editingFinished, this, &TrackingPage::computeShape);
@@ -61,6 +62,10 @@ TrackingPage::TrackingPage(QWidget* parent) : PageBase(parent), ui(new Ui::Track
         ui->shapeMsSlider->setRange(0, std::max(0, n - 1));
         ui->shapeMsSpin->setRange(0, std::max(0, n - 1));
     });
+    // activated(), not currentIndexChanged(): only the user's choice computes, not the refills of refresh() or a
+    // channel selected from another page, which fillTabsInView() draws when the tab is on view. Choosing the channel
+    // already shown computes again, like Compute.
+    connect(ui->shapeChannelCombo, &QComboBox::activated, this, &TrackingPage::computeShape);
     // ---- a double-click on a summary row (its key is the channel index) shows that channel in "Channel detail"
     connect(ui->summaryTable, &QTableWidget::cellDoubleClicked, this, [this](int r, int) {
         const QVariant k = ui->summaryTable->keyOfRow(r);
@@ -366,6 +371,7 @@ void TrackingPage::computeShape()
         ui->shapePlot->clear();
         ui->shapeTable->beginFill(0);
         ui->shapeTable->endFill();
+        ui->shapeInfoLabel->clear();   // it described the channel shown before
         return;
     }
     const int ms = std::clamp(ui->shapeMsSpin->value() / t.periodMs, 0, t.numMs - 1);   // tracking index

@@ -63,8 +63,9 @@ private slots:
     /// the constellation skip spin box and refresh().
     void showChannel();
     /// Re-computes the correlation function around the prompt for the channel and epoch of the "Correlator shape" tab
-    /// and draws it with the tracking loop's own early, prompt and late values. Triggered by Compute, by releasing the
-    /// epoch slider, by finishing an edit of the epoch spin box, and by refresh().
+    /// and draws it with the tracking loop's own early, prompt and late values. Triggered by Compute, by choosing a
+    /// channel in its selector, by releasing the epoch slider, by finishing an edit of the epoch spin box, and by
+    /// refresh().
     void computeShape();
 
 private:

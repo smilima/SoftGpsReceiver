@@ -31,7 +31,9 @@
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
 /// file about):
 /// - testBatch(): processes the recording, closes it, and checks that the window is as fresh, the memory and the file
-///   are released, a second run gives identical fixes, and settings changed with nothing open bring nothing back.
+///   are released, a second run gives identical fixes, and settings changed with nothing open bring nothing back. On
+///   the way, the Tracking page draws only the tabs in view, and a channel chosen on its Correlator shape tab is
+///   computed at once.
 /// - testNextStart(): a program started after a close opens nothing, while a first start still finds a recording.
 /// - testReplay(): replays the recording live until a fix; checks the read-only pages, the disabled GNSS menu, Freeze
 ///   Pages, a plot in a window of its own following the run, Stop Live, the reserved processor, and closing after
@@ -430,7 +432,9 @@ void runAll(MainWindow& w)
 
 /// Tests File > Close recording after processing a recording.
 ///
-/// Processes the recording, then closes it and checks that: the window matches a fresh one (also after every page has
+/// Processes the recording and checks that the Tracking page draws only the tabs in view, and that choosing a channel
+/// on its Correlator shape tab computes that channel's shape, while a channel set by the program does not. Then it
+/// closes the recording and checks that: the window matches a fresh one (also after every page has
 /// been looked at), the private memory falls back to within a quarter of what processing added, the file is released
 /// (Windows holds an open file, so it can be renamed only once closed), and an empty "lastFile" is remembered, so the
 /// next start opens nothing. It then opens and processes the file again, which must give the very same solutions
@@ -471,6 +475,26 @@ void testBatch(const QString& path, const QStringList& fresh)
     tracking->refresh();
     check(!allCn0->isEmpty(), QStringLiteral("and a tab whose plot is in a window of its own at once"));
     if (allOut) allOut->close();
+    // On the Correlator shape tab, choosing a channel computes its shape, as Compute does. A channel set by the
+    // program (a refresh, a satellite chosen on another page) is not computed until the tab is drawn. Channels whose
+    // tracking gave nothing have no shape, so the next one with a shape is chosen.
+    auto* shapeCombo = tracking->findChild<QComboBox*>(QStringLiteral("shapeChannelCombo"));
+    auto* shapeInfo = tracking->findChild<QLabel*>(QStringLiteral("shapeInfoLabel"));
+    trackingTabs->setCurrentWidget(tracking->findChild<QWidget*>(QStringLiteral("shapeTab")));
+    const QString shapeBefore = shapeInfo->text();
+    bool shapeWaited = true;
+    const auto shapeShown = [&] { return !shapeInfo->text().isEmpty() && shapeInfo->text() != shapeBefore; };
+    for (int k = 1; k < shapeCombo->count() && !shapeShown(); ++k) {
+        const int other = (shapeCombo->currentIndex() + 1) % shapeCombo->count();
+        const QString was = shapeInfo->text();
+        shapeCombo->setCurrentIndex(other);
+        shapeWaited = shapeWaited && shapeInfo->text() == was;
+        emit shapeCombo->activated(other);
+    }
+    check(!shapeBefore.isEmpty() && shapeWaited && shapeShown(),
+          QStringLiteral("choosing a channel on the Correlator shape tab computes its shape (%1)")
+              .arg(shapeCombo->currentText()));
+    trackingTabs->setCurrentWidget(tracking->findChild<QWidget*>(QStringLiteral("channelTab")));
     const QString first = widget<DataTable>(w, "solutionsTable")->toCsv(false);
     check(first.count(QLatin1Char('\n')) > 10, QStringLiteral("%1 lines of solutions").arg(first.count(QLatin1Char('\n'))));
     // The Globe page, seen by visitPages(), shows a fix: the receiver and at least the four satellites it needed
