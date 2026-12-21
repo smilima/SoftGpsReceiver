@@ -1,80 +1,83 @@
 <map id="gnss::geo::ecefToGeodetic" name="gnss::geo::ecefToGeodetic">
-<area shape="rect" id="Node000001" title="Converts an ECEF position to geodetic latitude, longitude and height on WGS&#45;84." alt="" coords="969,513,1146,540"/>
-<area shape="poly" id="edge24_Node000001_Node000001" title=" " alt="" coords="1097,498,1085,494,1057,492,1032,494,1019,499,1016,504,1022,514,1017,512,1010,505,1015,495,1031,489,1057,487,1086,489,1102,499"/>
-<area shape="rect" id="Node000002" href="$namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd" title="Computes azimuth and elevation of a satellite seen from a receiver (rad)." alt="" coords="727,316,914,343"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1026,503,837,346,839,340,1031,503"/>
+<area shape="rect" id="Node000001" title="Converts an ECEF position to geodetic latitude, longitude and height on WGS&#45;84." alt="" coords="969,465,1146,492"/>
+<area shape="poly" id="edge24_Node000001_Node000001" title=" " alt="" coords="1097,451,1085,446,1057,444,1032,446,1019,451,1016,456,1022,465,1017,464,1010,457,1015,447,1031,441,1057,439,1086,441,1102,450"/>
+<area shape="rect" id="Node000002" href="$namespacegnss_1_1geo.html#aeed639c3e3dc8b94c41b04d94fb5e7fd" title="Computes azimuth and elevation of a satellite seen from a receiver (rad)." alt="" coords="727,339,914,365"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1015,458,848,369,848,363,1020,457"/>
 <area shape="rect" id="Node000006" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a4eb42adb3cefc6de996872b2e16bd8ea" title="Evaluates corrections, residuals and design matrix at position x / bias b." alt="" coords="503,75,655,133"/>
-<area shape="poly" id="edge25_Node000001_Node000006" title=" " alt="" coords="1044,498,1027,455,1000,397,964,337,919,282,856,230,787,188,717,155,656,131,655,125,719,150,789,184,860,226,923,278,968,333,1004,395,1031,452,1049,500"/>
+<area shape="poly" id="edge25_Node000001_Node000006" title=" " alt="" coords="1037,452,988,383,955,342,919,305,852,251,780,205,710,166,650,136,649,131,713,161,783,200,855,247,922,301,959,339,993,379,1042,453"/>
 <area shape="rect" id="Node000007" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a32425568e57b5769fc805892e478692d" title="Solves the position and clock bias of one epoch by iterative least squares, then DOP and residuals." alt="" coords="261,29,413,88"/>
-<area shape="poly" id="edge45_Node000001_Node000007" title=" " alt="" coords="1048,497,1033,440,1007,362,970,278,946,237,919,200,862,138,811,97,751,68,672,41,605,29,536,27,471,33,415,42,412,38,471,28,536,22,606,24,673,36,753,63,814,92,866,134,923,197,950,235,974,275,1012,360,1038,439,1053,500"/>
-<area shape="rect" id="Node000015" href="$classgui_1_1_satellites_page.html#af40907ec784e6592ed67c684f88425ac" title="Draws elevationPlot and groundPlot from all valid fixes." alt="" coords="755,505,886,548"/>
-<area shape="poly" id="edge26_Node000001_Node000015" title=" " alt="" coords="951,527,887,529,886,524,956,526"/>
-<area shape="rect" id="Node000016" href="$classgui_1_1_globe_widget.html#ac8035874e40a18d2f0024eda35b99972" title="Turns the globe while the left button is down; otherwise shows the tooltip of a satellite or the rece..." alt="" coords="720,605,921,648"/>
-<area shape="poly" id="edge28_Node000001_Node000016" title=" " alt="" coords="1012,545,874,607,872,602,1007,547"/>
-<area shape="rect" id="Node000024" href="$classgui_1_1_position_page.html#aff19381ca24aa97406abba2f60799442" title="Fills the least&#45;squares tab for the fix selected by the epoch spin box." alt="" coords="755,700,886,743"/>
-<area shape="poly" id="edge46_Node000001_Node000024" title=" " alt="" coords="1036,550,986,606,922,662,863,702,861,697,919,658,982,602,1031,553"/>
-<area shape="rect" id="Node000027" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a19e8673cd34a41e5893aeba7950f6fef" title="Mean position, scatter and clock statistics over out.sols." alt="" coords="744,791,897,849"/>
-<area shape="poly" id="edge50_Node000001_Node000027" title=" " alt="" coords="1047,552,1000,649,964,705,923,757,878,793,875,788,919,753,960,702,995,647,1043,556"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="860,301,848,297,820,295,796,297,782,301,779,307,786,316,780,315,774,307,778,297,794,291,821,289,849,292,865,301"/>
+<area shape="poly" id="edge45_Node000001_Node000007" title=" " alt="" coords="1044,450,1025,404,998,344,962,280,919,220,861,155,810,108,752,72,672,41,605,28,537,25,471,31,415,41,412,37,471,26,537,20,606,22,673,36,754,68,813,104,864,151,923,217,967,277,1003,342,1030,402,1049,451"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_satellites_page.html#af40907ec784e6592ed67c684f88425ac" title="Draws elevationPlot and groundPlot from all valid fixes." alt="" coords="755,457,886,500"/>
+<area shape="poly" id="edge26_Node000001_Node000015" title=" " alt="" coords="951,479,887,481,885,476,956,478"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_globe_widget.html#ac8035874e40a18d2f0024eda35b99972" title="Turns the globe while the left button is down; otherwise shows the tooltip of a satellite or the rece..." alt="" coords="720,524,921,567"/>
+<area shape="poly" id="edge28_Node000001_Node000016" title=" " alt="" coords="990,498,900,526,898,521,995,496"/>
+<area shape="rect" id="Node000024" href="$classgui_1_1_position_page.html#aff19381ca24aa97406abba2f60799442" title="Fills the least&#45;squares tab for the fix selected by the epoch spin box." alt="" coords="755,615,886,657"/>
+<area shape="poly" id="edge46_Node000001_Node000024" title=" " alt="" coords="1029,501,922,581,863,616,861,612,919,576,1024,503"/>
+<area shape="rect" id="Node000027" href="$namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a19e8673cd34a41e5893aeba7950f6fef" title="Mean position, scatter and clock statistics over out.sols." alt="" coords="744,705,897,764"/>
+<area shape="poly" id="edge53_Node000001_Node000027" title=" " alt="" coords="1043,504,994,585,961,630,922,671,876,707,873,702,919,667,956,626,990,582,1039,507"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="860,324,848,320,820,317,796,319,782,324,779,329,786,338,780,338,774,330,778,320,794,314,821,312,849,315,865,323"/>
 <area shape="rect" id="Node000003" href="$namespaceanonymous__namespace_02add__galileo_8cpp_03.html#aeac86a73a736550f48b0c5f88799d038" title="Computes where one satellite&#39;s code and carrier are at a sample of the file." alt="" coords="498,181,660,240"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="775,309,641,243,640,238,780,308"/>
-<area shape="rect" id="Node000005" href="$add__galileo_8cpp.html#a20241edd99996a1ed174cac45bed677b" title="Writes the recording with Galileo satellites added (see the file header for the options and the metho..." alt="" coords="36,229,157,256"/>
-<area shape="poly" id="edge13_Node000002_Node000005" title=" " alt="" coords="727,314,672,307,384,272,158,250,157,245,384,267,673,301,732,312"/>
-<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="797,303,726,213,671,147,655,136,655,131,674,143,730,209,802,304"/>
-<area shape="rect" id="Node000008" href="$gen__glonass_8cpp.html#a2268da2cc9d23aa34ae7ed8740dd617f" title="Generates the recording (see the file header for the options and what is simulated)." alt="" coords="514,459,644,485"/>
-<area shape="poly" id="edge14_Node000002_Node000008" title=" " alt="" coords="784,353,674,425,609,460,606,456,671,420,788,350"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_globe_page.html#a07049036f5950a8b138cd5d10a202a9c" title="Shows the selected fix: the info label, the receiver and the satellites." alt="" coords="486,316,672,343"/>
-<area shape="poly" id="edge16_Node000002_Node000009" title=" " alt="" coords="709,330,674,332,672,327,714,328"/>
-<area shape="rect" id="Node000012" href="$classgui_1_1_satellites_page.html#ac77fcb352155062b319aa12f3138953b" title="Shows the selected epoch: the info label, the sky plot, the state table and then the orbit computatio..." alt="" coords="514,368,644,411"/>
-<area shape="poly" id="edge20_Node000002_Node000012" title=" " alt="" coords="747,348,646,376,644,371,751,346"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="787,330,734,294,671,254,651,243,650,238,674,250,737,289,792,329"/>
+<area shape="rect" id="Node000005" href="$add__galileo_8cpp.html#a20241edd99996a1ed174cac45bed677b" title="Writes the recording with Galileo satellites added (see the file header for the options and the metho..." alt="" coords="36,243,157,269"/>
+<area shape="poly" id="edge13_Node000002_Node000005" title=" " alt="" coords="710,348,602,341,486,329,306,301,158,271,156,266,307,295,486,324,603,336,714,346"/>
+<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="798,326,724,219,670,147,656,136,655,131,674,143,728,216,804,326"/>
+<area shape="rect" id="Node000008" href="$gen__glonass_8cpp.html#a2268da2cc9d23aa34ae7ed8740dd617f" title="Generates the recording (see the file header for the options and what is simulated)." alt="" coords="514,288,644,315"/>
+<area shape="poly" id="edge14_Node000002_Node000008" title=" " alt="" coords="736,336,645,318,644,312,741,334"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_globe_page.html#a07049036f5950a8b138cd5d10a202a9c" title="Shows the selected fix: the info label, the receiver and the satellites." alt="" coords="486,389,672,416"/>
+<area shape="poly" id="edge16_Node000002_Node000009" title=" " alt="" coords="736,370,647,391,645,386,741,368"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_satellites_page.html#ac77fcb352155062b319aa12f3138953b" title="Shows the selected epoch: the info label, the sky plot, the state table and then the orbit computatio..." alt="" coords="514,464,644,507"/>
+<area shape="poly" id="edge20_Node000002_Node000012" title=" " alt="" coords="779,375,621,466,618,461,783,372"/>
 <area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="617,168,603,163,579,160,558,162,544,167,538,173,537,182,532,180,533,171,541,162,557,157,579,155,605,157,622,166"/>
-<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02add__galileo_8cpp_03.html#af61d5cf14b8b239762c4936c4616fcf2" title="Adds one satellite&#39;s signal to a block of samples." alt="" coords="256,180,418,239"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="480,212,420,212,417,207,484,209"/>
-<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="374,167,361,161,337,159,316,161,302,165,295,172,295,180,290,179,291,169,299,161,315,155,337,153,362,156,379,165"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="238,225,159,236,156,232,242,221"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="137,216,124,210,96,208,71,210,57,215,54,220,61,228,56,230,49,221,54,211,70,205,97,203,126,205,142,213"/>
+<area shape="rect" id="Node000004" href="$namespaceanonymous__namespace_02add__galileo_8cpp_03.html#af61d5cf14b8b239762c4936c4616fcf2" title="Adds one satellite&#39;s signal to a block of samples." alt="" coords="256,193,418,252"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="480,217,420,221,417,216,484,214"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="374,180,361,175,337,172,316,174,302,179,295,185,295,194,290,193,291,183,299,174,315,169,337,167,362,169,379,178"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="238,238,159,250,156,246,242,234"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="137,229,124,224,96,221,71,223,57,228,54,233,61,241,56,243,49,234,54,224,70,218,97,216,126,219,142,227"/>
 <area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="617,61,603,56,579,53,558,55,544,60,538,66,537,75,532,74,533,64,541,55,557,50,579,48,605,51,622,60"/>
 <area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="485,88,415,75,412,70,490,86"/>
 <area shape="poly" id="edge12_Node000007_Node000007" title=" " alt="" coords="374,16,361,11,337,8,316,10,302,15,295,21,295,30,290,29,291,19,299,10,315,5,337,3,362,5,379,14"/>
-<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="620,444,607,440,579,437,554,439,540,444,537,449,543,458,538,458,531,450,536,440,553,434,579,432,608,435,625,444"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_globe_page.html#a1cd876ff161151d2567f01989fb402f0" title="Builds the form and connects the epoch selector, the check boxes, the button and the globe." alt="" coords="5,705,188,732"/>
-<area shape="poly" id="edge17_Node000009_Node000010" title=" " alt="" coords="486,348,329,381,266,395,237,405,217,432,207,458,204,485,206,512,209,570,204,602,190,636,175,658,157,677,121,707,117,703,153,674,171,655,185,633,199,601,204,570,201,512,199,485,202,457,212,429,234,401,264,390,328,375,490,344"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_globe_page.html#a993be24990ff0db003bc37e7dd286732" title="Sets the epoch range and shows the selected fix, or empties the globe (keeping its view) when the pos..." alt="" coords="258,313,416,340"/>
-<area shape="poly" id="edge19_Node000009_Node000011" title=" " alt="" coords="468,329,417,330,415,325,473,327"/>
-<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="137,691,124,686,96,684,71,686,57,691,54,696,61,704,56,706,49,697,54,687,70,681,97,679,126,681,142,690"/>
-<area shape="rect" id="Node000013" href="$classgui_1_1_satellites_page.html#ac9377f86b7269f5e32ba0224fe8b9869" title="Clears the page and, once the position stage is readable and has fixes, refills the satellite selecto..." alt="" coords="272,505,402,548"/>
-<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="498,415,488,425,472,442,465,459,456,477,440,495,404,514,401,510,436,491,452,474,460,457,468,439,484,421,502,412"/>
-<area shape="rect" id="Node000014" href="$classgui_1_1_satellites_page.html#ae89efe9caec253b1555b40cddc0e405f" title="Builds the form, sets the table columns and connects the epoch selector, the satellite selector,..." alt="" coords="272,439,402,481"/>
-<area shape="poly" id="edge22_Node000012_Node000014" title=" " alt="" coords="497,414,404,443,401,439,501,411"/>
-<area shape="poly" id="edge23_Node000014_Node000014" title=" " alt="" coords="374,424,361,420,337,417,314,419,300,424,295,430,297,438,291,438,290,429,297,420,313,414,337,412,362,414,379,422"/>
-<area shape="poly" id="edge27_Node000015_Node000013" title=" " alt="" coords="738,528,403,529,402,524,742,525"/>
-<area shape="rect" id="Node000017" href="$classgui_1_1_globe_widget.html#a7d40a3a2eab3ece49a6c3c7e1b4ff54b" title="Emitted when the orbits, the lines of sight or the predicted satellites are switched on or off,..." alt="" coords="494,639,664,681"/>
-<area shape="poly" id="edge29_Node000016_Node000017" title=" " alt="" coords="702,643,665,651,664,646,707,642"/>
-<area shape="poly" id="edge30_Node000017_Node000010" title=" " alt="" coords="476,664,362,673,236,688,148,707,145,702,235,683,361,668,481,662"/>
-<area shape="rect" id="Node000018" href="$classgui_1_1_globe_widget.html#aa56c1653adc8c65afbc58ff90c61f8ba" title="Draws the satellites&#39; orbits or not, and emits displayChanged()." alt="" coords="246,831,428,873"/>
-<area shape="poly" id="edge31_Node000017_Node000018" title=" " alt="" coords="491,689,488,695,476,710,469,725,465,757,460,788,453,805,440,821,424,833,421,828,436,817,448,802,455,787,460,756,464,724,471,708,484,692,487,692"/>
-<area shape="rect" id="Node000020" href="$classgui_1_1_globe_widget.html#ac7843041017b7618d04c475aba79d43b" title="Draws the hollow (predicted) satellites or not, and emits displayChanged()." alt="" coords="236,697,438,740"/>
-<area shape="poly" id="edge35_Node000017_Node000020" title=" " alt="" coords="476,685,429,699,427,694,481,683"/>
-<area shape="rect" id="Node000021" href="$classgui_1_1_globe_widget.html#a59c747110f97b8183789feef99262ea4" title="Draws the lines of sight from the receiver or not, and emits displayChanged()." alt="" coords="248,764,426,807"/>
-<area shape="poly" id="edge38_Node000017_Node000021" title=" " alt="" coords="495,688,488,695,473,710,464,724,455,739,440,754,419,766,416,761,436,750,451,736,460,721,469,706,484,691,490,690"/>
-<area shape="rect" id="Node000022" href="$test__gui_8cpp.html#a9e9d1b9bfd8111d2701081b9a3f5ee18" title="Tests the globe of the Globe page (GlobeWidget), and the page in the window." alt="" coords="298,596,376,623"/>
-<area shape="poly" id="edge41_Node000017_Node000022" title=" " alt="" coords="476,640,376,620,376,615,481,638"/>
-<area shape="poly" id="edge34_Node000018_Node000010" title=" " alt="" coords="245,824,234,821,116,735,117,730,237,816,250,824"/>
-<area shape="rect" id="Node000019" href="$classgui_1_1_globe_widget.html#a60d7a6e8e594ac1c96a6b66e75405bbb" title="Shows the right&#45;click menu: centre the receiver, whole view, orbits, lines of sight,..." alt="" coords="10,797,183,840"/>
-<area shape="poly" id="edge32_Node000018_Node000019" title=" " alt="" coords="228,838,183,833,183,828,233,837"/>
-<area shape="poly" id="edge33_Node000019_Node000017" title=" " alt="" coords="144,846,208,879,246,894,285,905,326,912,365,911,402,902,436,883,455,863,464,841,465,818,463,794,461,769,461,743,467,717,484,692,497,683,502,680,488,695,472,719,466,744,466,768,469,793,471,818,469,842,460,866,440,887,404,907,366,917,325,917,284,910,244,899,206,884,143,851"/>
-<area shape="poly" id="edge37_Node000020_Node000010" title=" " alt="" coords="218,720,189,721,187,716,222,717"/>
-<area shape="poly" id="edge36_Node000020_Node000019" title=" " alt="" coords="249,747,237,754,141,799,138,794,235,750,254,745"/>
-<area shape="poly" id="edge40_Node000021_Node000010" title=" " alt="" coords="241,761,148,735,147,730,245,758"/>
-<area shape="poly" id="edge39_Node000021_Node000019" title=" " alt="" coords="230,801,184,809,183,804,235,799"/>
-<area shape="poly" id="edge44_Node000022_Node000022" title=" " alt="" coords="377,582,365,577,337,575,312,577,298,581,295,587,301,596,296,596,289,587,294,577,310,571,337,569,366,572,382,581"/>
-<area shape="rect" id="Node000023" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="45,596,148,623"/>
-<area shape="poly" id="edge42_Node000022_Node000023" title=" " alt="" coords="281,611,149,612,147,607,285,607"/>
-<area shape="poly" id="edge43_Node000023_Node000023" title=" " alt="" coords="137,582,124,577,96,575,71,577,57,581,54,587,61,595,56,596,49,587,54,577,70,571,97,569,126,572,142,580"/>
-<area shape="rect" id="Node000025" href="$classgui_1_1_position_page.html#a43d9d7290bbc1b1f3390a2f5d743be4d" title="Builds the form, makes the summary values wrap and selectable, sets the table columns and connects th..." alt="" coords="514,729,645,772"/>
-<area shape="poly" id="edge47_Node000024_Node000025" title=" " alt="" coords="737,732,646,745,645,740,742,731"/>
-<area shape="rect" id="Node000026" href="$classgui_1_1_position_page.html#a688d23cbc826be8a4bf71bfb545556e9" title="Clears the page, fills the summary and, once the position stage is readable with at least one valid f..." alt="" coords="514,796,645,839"/>
-<area shape="poly" id="edge49_Node000024_Node000026" title=" " alt="" coords="743,745,722,757,698,772,674,786,646,798,645,793,671,782,695,767,719,752,738,747"/>
-<area shape="poly" id="edge48_Node000025_Node000025" title=" " alt="" coords="617,714,604,710,579,708,556,710,542,715,537,721,538,730,534,727,532,719,539,710,555,705,579,703,605,705,622,714"/>
-<area shape="poly" id="edge51_Node000027_Node000027" title=" " alt="" coords="857,776,844,772,820,769,800,771,786,776,780,782,779,792,775,789,775,780,783,771,799,766,821,764,846,767,862,777"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="620,274,607,269,579,267,554,269,540,273,537,279,543,287,538,288,531,279,536,269,553,263,579,261,608,264,625,273"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_globe_page.html#a1cd876ff161151d2567f01989fb402f0" title="Builds the form and connects the epoch selector, the check boxes, the button and the globe." alt="" coords="5,656,188,683"/>
+<area shape="poly" id="edge17_Node000009_Node000010" title=" " alt="" coords="482,388,425,387,360,390,296,404,266,415,237,430,207,454,181,482,160,514,142,548,117,611,103,657,98,655,111,609,137,545,155,512,177,479,204,450,234,426,263,410,295,398,360,385,425,381,486,386"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_globe_page.html#a993be24990ff0db003bc37e7dd286732" title="Sets the epoch range and shows the selected fix, or empties the globe (keeping its view) when the pos..." alt="" coords="258,339,416,365"/>
+<area shape="poly" id="edge19_Node000009_Node000011" title=" " alt="" coords="494,387,405,368,403,363,499,384"/>
+<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="137,642,124,637,96,635,71,637,57,641,54,647,61,655,56,656,49,647,54,637,70,631,97,629,126,632,142,640"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_satellites_page.html#ac9377f86b7269f5e32ba0224fe8b9869" title="Clears the page and, once the position stage is readable and has fixes, refills the satellite selecto..." alt="" coords="272,531,402,573"/>
+<area shape="poly" id="edge21_Node000012_Node000013" title=" " alt="" coords="497,509,404,536,401,532,501,506"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_satellites_page.html#ae89efe9caec253b1555b40cddc0e405f" title="Builds the form, sets the table columns and connects the epoch selector, the satellite selector,..." alt="" coords="272,464,402,507"/>
+<area shape="poly" id="edge22_Node000012_Node000014" title=" " alt="" coords="496,487,404,488,402,483,501,484"/>
+<area shape="poly" id="edge23_Node000014_Node000014" title=" " alt="" coords="374,449,361,445,337,443,314,445,300,449,295,455,297,464,291,463,290,454,297,445,313,439,337,437,362,440,379,448"/>
+<area shape="poly" id="edge27_Node000015_Node000013" title=" " alt="" coords="738,504,673,521,528,541,403,551,401,546,527,536,672,516,743,502"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_globe_widget.html#a7d40a3a2eab3ece49a6c3c7e1b4ff54b" title="Emitted when the orbits, the lines of sight or the predicted satellites are switched on or off,..." alt="" coords="494,715,664,757"/>
+<area shape="poly" id="edge29_Node000016_Node000017" title=" " alt="" coords="726,575,722,581,682,613,647,650,596,716,592,713,643,646,678,609,719,576,730,573"/>
+<area shape="poly" id="edge30_Node000017_Node000010" title=" " alt="" coords="543,704,496,668,467,651,437,639,397,629,356,625,273,628,197,642,139,658,136,653,196,636,272,623,356,619,398,624,439,633,470,646,499,664,548,704"/>
+<area shape="rect" id="Node000018" href="$classgui_1_1_globe_widget.html#aa56c1653adc8c65afbc58ff90c61f8ba" title="Draws the satellites&#39; orbits or not, and emits displayChanged()." alt="" coords="246,715,428,757"/>
+<area shape="poly" id="edge31_Node000017_Node000018" title=" " alt="" coords="476,737,429,739,428,733,481,735"/>
+<area shape="rect" id="Node000020" href="$classgui_1_1_globe_widget.html#ac7843041017b7618d04c475aba79d43b" title="Draws the hollow (predicted) satellites or not, and emits displayChanged()." alt="" coords="236,781,438,824"/>
+<area shape="poly" id="edge35_Node000017_Node000020" title=" " alt="" coords="482,763,418,783,416,778,487,761"/>
+<area shape="rect" id="Node000021" href="$classgui_1_1_globe_widget.html#a59c747110f97b8183789feef99262ea4" title="Draws the lines of sight from the receiver or not, and emits displayChanged()." alt="" coords="248,648,426,691"/>
+<area shape="poly" id="edge38_Node000017_Node000021" title=" " alt="" coords="482,711,418,694,417,689,487,709"/>
+<area shape="rect" id="Node000022" href="$test__gui_8cpp.html#a9e9d1b9bfd8111d2701081b9a3f5ee18" title="Tests the globe of the Globe page (GlobeWidget), and the page in the window." alt="" coords="298,923,376,949"/>
+<area shape="poly" id="edge41_Node000017_Node000022" title=" " alt="" coords="553,768,502,826,440,882,404,906,369,925,367,920,401,901,436,878,499,822,548,771"/>
+<area shape="poly" id="edge34_Node000018_Node000010" title=" " alt="" coords="241,712,148,686,147,681,245,709"/>
+<area shape="rect" id="Node000019" href="$classgui_1_1_globe_widget.html#a60d7a6e8e594ac1c96a6b66e75405bbb" title="Shows the right&#45;click menu: centre the receiver, whole view, orbits, lines of sight,..." alt="" coords="10,748,183,791"/>
+<area shape="poly" id="edge32_Node000018_Node000019" title=" " alt="" coords="228,752,184,760,182,755,233,749"/>
+<area shape="poly" id="edge33_Node000019_Node000017" title=" " alt="" coords="145,796,189,818,236,833,293,846,338,851,382,848,437,833,472,818,504,798,554,759,559,757,507,803,474,823,439,839,383,853,338,856,292,851,235,839,187,822,145,801"/>
+<area shape="poly" id="edge37_Node000020_Node000010" title=" " alt="" coords="245,776,234,772,116,686,117,680,237,767,250,774"/>
+<area shape="poly" id="edge36_Node000020_Node000019" title=" " alt="" coords="218,788,184,784,182,779,222,785"/>
+<area shape="poly" id="edge40_Node000021_Node000010" title=" " alt="" coords="230,671,189,672,187,667,235,668"/>
+<area shape="poly" id="edge39_Node000021_Node000019" title=" " alt="" coords="249,698,237,705,141,750,138,745,235,700,254,695"/>
+<area shape="poly" id="edge44_Node000022_Node000022" title=" " alt="" coords="377,908,365,904,337,901,312,903,298,908,295,913,301,923,296,922,289,914,294,904,310,898,337,896,366,899,382,908"/>
+<area shape="rect" id="Node000023" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="45,960,148,987"/>
+<area shape="poly" id="edge42_Node000022_Node000023" title=" " alt="" coords="281,946,149,968,148,963,285,942"/>
+<area shape="poly" id="edge43_Node000023_Node000023" title=" " alt="" coords="137,946,124,941,96,939,71,941,57,945,54,951,61,959,56,960,49,951,54,941,70,935,97,933,126,936,142,945"/>
+<area shape="poly" id="edge52_Node000024_Node000024" title=" " alt="" coords="857,599,845,596,820,593,798,595,784,600,779,606,781,615,776,613,774,605,781,596,797,590,821,588,846,590,863,599"/>
+<area shape="rect" id="Node000025" href="$classgui_1_1_position_page.html#a688d23cbc826be8a4bf71bfb545556e9" title="Clears the page, fills the summary and, once the position stage is readable with at least one valid f..." alt="" coords="514,897,645,940"/>
+<area shape="poly" id="edge47_Node000024_Node000025" title=" " alt="" coords="743,654,722,671,703,694,694,716,687,741,675,771,597,899,593,895,670,768,682,739,689,714,698,691,719,667,739,657"/>
+<area shape="poly" id="edge48_Node000025_Node000025" title=" " alt="" coords="617,882,604,878,579,876,556,878,542,883,537,889,538,898,534,895,532,887,539,878,555,873,579,871,605,873,622,882"/>
+<area shape="rect" id="Node000026" href="$test__gui_8cpp.html#a1e3be6163426a0331b8edb5890d5a81a" title="Tests the date and time on the Position page&#39;s summary, in the chosen time zone and GPS week." alt="" coords="277,997,396,1024"/>
+<area shape="poly" id="edge49_Node000025_Node000026" title=" " alt="" coords="509,946,375,999,374,994,504,946"/>
+<area shape="poly" id="edge50_Node000026_Node000023" title=" " alt="" coords="260,1000,148,984,148,979,264,998"/>
+<area shape="poly" id="edge51_Node000026_Node000026" title=" " alt="" coords="377,982,365,978,337,976,312,978,298,983,295,988,301,998,296,996,289,989,294,979,310,973,337,971,366,973,382,983"/>
+<area shape="poly" id="edge54_Node000027_Node000027" title=" " alt="" coords="857,691,844,687,820,684,800,686,786,691,780,697,779,707,774,704,775,695,783,686,799,681,821,679,846,681,862,691"/>
 </map>

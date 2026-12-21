@@ -32,6 +32,7 @@ var test__gui_8cpp =
     [ "testPopOut", "test__gui_8cpp.html#ae210dd61f658ff3fbf977476b617d02c", null ],
     [ "testPlotRedraw", "test__gui_8cpp.html#ac1578a3695661a993be7bbfd025547cc", null ],
     [ "testGlobe", "test__gui_8cpp.html#a9e9d1b9bfd8111d2701081b9a3f5ee18", null ],
+    [ "testPositionTime", "test__gui_8cpp.html#a1e3be6163426a0331b8edb5890d5a81a", null ],
     [ "testCoreReservation", "test__gui_8cpp.html#ab7c9ac95c281f00874c15c4873ecb792", null ],
     [ "main_test_gui", "test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116", null ],
     [ "anonymous_namespace{test_gui.cpp}::failures", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a6f2a68190116bc8a00a7c2dfa2f6973d", null ]

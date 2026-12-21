@@ -161,6 +161,8 @@ Public Member Functions</h2></td></tr>
 Private Slots</h2></td></tr>
 <tr class="memitem:aff19381ca24aa97406abba2f60799442" id="r_aff19381ca24aa97406abba2f60799442"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aff19381ca24aa97406abba2f60799442">showEpoch</a> ()</td></tr>
 <tr class="memdesc:aff19381ca24aa97406abba2f60799442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the least-squares tab for the fix selected by the epoch spin box.  <br /></td></tr>
+<tr class="memitem:ac878f3bf63fbf90e12a4cdd4f8f20370" id="r_ac878f3bf63fbf90e12a4cdd4f8f20370"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac878f3bf63fbf90e12a4cdd4f8f20370">showTimes</a> ()</td></tr>
+<tr class="memdesc:ac878f3bf63fbf90e12a4cdd4f8f20370"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the run's time in the chosen zone, for the chosen GPS week: the date and time of the first and last valid fixes, the zone and its offset from UTC, the week and how it was found, and on the time axes of the plots clock time (with milliseconds when a value has them) under the label "Time (zone)".  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -168,6 +170,12 @@ Private Member Functions</h2></td></tr>
 <tr class="memdesc:a129d29d30fb61d49fc5371f0b291b605"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the summary form from the statistics in Receiver::pvt, or shows the solver's error (or "-") in every value when there is no valid fix.  <br /></td></tr>
 <tr class="memitem:a7eac8cf3b84de080cf116e48301cbab9" id="r_a7eac8cf3b84de080cf116e48301cbab9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7eac8cf3b84de080cf116e48301cbab9">fillPlots</a> ()</td></tr>
 <tr class="memdesc:a7eac8cf3b84de080cf116e48301cbab9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the seven plots of the summary tab from the valid fixes.  <br /></td></tr>
+<tr class="memitem:a0cad4cd8182535e3bf034708c6c2608f" id="r_a0cad4cd8182535e3bf034708c6c2608f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0cad4cd8182535e3bf034708c6c2608f">fillWeeks</a> ()</td></tr>
+<tr class="memdesc:a0cad4cd8182535e3bf034708c6c2608f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the GPS week selector with the full weeks the run's 10-bit week can stand for, or leaves it empty when there is no valid fix, no week was decoded or the fixes are on GLONASS time.  <br /></td></tr>
+<tr class="memitem:a3db43d5219901abfc29dfc601193ed2f" id="r_a3db43d5219901abfc29dfc601193ed2f"><td class="memItemLeft">QTimeZone&#160;</td><td class="memItemRight"><a class="el" href="#a3db43d5219901abfc29dfc601193ed2f">timeZone</a> () const</td></tr>
+<tr class="memdesc:a3db43d5219901abfc29dfc601193ed2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time zone chosen in the time zone selector: UTC, the computer's own zone, or a named one.  <br /></td></tr>
+<tr class="memitem:a06f0c993044b82690691c14e082149f2" id="r_a06f0c993044b82690691c14e082149f2"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a06f0c993044b82690691c14e082149f2">utcShift</a> () const</td></tr>
+<tr class="memdesc:a06f0c993044b82690691c14e082149f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds taken off GPS time of week on the plots' time axes: GPS - UTC (the leap seconds at the first fix in the chosen week) once there is a week, so that round values, and the ticks, fall on whole UTC seconds; 0 without one, when the axes show GPS time of week.  <br /></td></tr>
 <tr class="memitem:a5895ab1094692cfba9ab7d10aa52b7c6" id="r_a5895ab1094692cfba9ab7d10aa52b7c6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5895ab1094692cfba9ab7d10aa52b7c6">fillSolutions</a> ()</td></tr>
 <tr class="memdesc:a5895ab1094692cfba9ab7d10aa52b7c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the solutions table with every fix, valid or not; the row key is the fix's index in PvtOutput::sols.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -175,6 +183,10 @@ Private Member Functions</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:aa360a599444c3c02689d9640d8c54a7d" id="r_aa360a599444c3c02689d9640d8c54a7d"><td class="memItemLeft">Ui::PositionPage *&#160;</td><td class="memItemRight"><a class="el" href="#aa360a599444c3c02689d9640d8c54a7d">ui</a></td></tr>
 <tr class="memdesc:aa360a599444c3c02689d9640d8c54a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widgets of the Designer form; owned, deleted in the destructor.  <br /></td></tr>
+<tr class="memitem:a6e4487557eec9658c94ccd62a67b05d1" id="r_a6e4487557eec9658c94ccd62a67b05d1"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#a6e4487557eec9658c94ccd62a67b05d1">weekBasis_</a></td></tr>
+<tr class="memdesc:a6e4487557eec9658c94ccd62a67b05d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the GPS week was found, or why there is none (set by <a class="el" href="#a0cad4cd8182535e3bf034708c6c2608f" title="Fills the GPS week selector with the full weeks the run&#39;s 10-bit week can stand for,...">fillWeeks()</a>).  <br /></td></tr>
+<tr class="memitem:a19f5376879641c16ba7810e5a6670389" id="r_a19f5376879641c16ba7810e5a6670389"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#a19f5376879641c16ba7810e5a6670389">towLabel_</a></td></tr>
+<tr class="memdesc:a19f5376879641c16ba7810e5a6670389"><td class="mdescLeft">&#160;</td><td class="mdescRight">The time axes' label in the form, for GPS time of week.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -189,13 +201,13 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Presentation page for the position solution. </p>
 <p>Reads <a class="el" href="classgnss_1_1_receiver.html#a714ad70d66e5adbbc26cf717e2d00308" title="Position solution (stage StageSolved).">gnss::Receiver::pvt</a> (<a class="el" href="structgnss_1_1_pvt_output.html" title="Everything the PVT stage produces: the solution of every epoch and statistics over the valid ones.">gnss::PvtOutput</a>: the fixes with their least-squares iterations and observations, and the statistics over all valid fixes) and the nominal IF from <a class="el" href="classgnss_1_1_receiver.html#ae9577944bbb2f96d6a08186f91365078" title="Settings every stage reads.">gnss::Receiver::settings</a>. Inner tabs (<a class="el" href="#aa360a599444c3c02689d9640d8c54a7d" title="Widgets of the Designer form; owned, deleted in the destructor.">PositionPage.ui</a>):</p>
 <ul>
-<li>"Summary &amp; plots": the summary form (mean latitude, longitude and ellipsoidal height, ECEF, UTM, standard deviations E/N/U, CEP50/2DRMS/SEP50, mean satellites/PDOP/HDOP, mean velocity, clock bias drift and the Galileo-GPS bias, Doppler clock drift, effective IF, Doppler sign, GPS week and time), the buttons "Show on OpenStreetMap", "Export solutions to CSV..." and "Export track to KML...", and the plots horizontalPlot (fixes East/North about the mean position, m, with the CEP50 and 2DRMS circles), enuPlot (E/N/U offsets from the mean, m, against GPS time of week, s), biasPlot (receiver clock bias, m, with its fitted slope), driftPlot (receiver clock drift from Doppler, m/s), dopPlot (GDOP, PDOP, HDOP, VDOP, TDOP), satsPlot (satellites used and residual RMS, m) and velocityPlot (vE, vN, vU, m/s).</li>
+<li>"Summary &amp; plots": the summary form (mean latitude, longitude and ellipsoidal height, ECEF, UTM, standard deviations E/N/U, CEP50/2DRMS/SEP50, mean satellites/PDOP/HDOP, mean velocity, clock bias drift and the Galileo-GPS bias, Doppler clock drift, effective IF, Doppler sign, GPS week and time), the time zone and GPS week selectors and the date and time of the first and last fixes in that zone (see <a class="el" href="#ac878f3bf63fbf90e12a4cdd4f8f20370" title="Shows the run&#39;s time in the chosen zone, for the chosen GPS week: the date and time of the first and ...">showTimes()</a>), the buttons "Show on OpenStreetMap", "Export solutions to CSV..." and "Export track to KML...", and the plots horizontalPlot (fixes East/North about the mean position, m, with the CEP50 and 2DRMS circles), enuPlot (E/N/U offsets from the mean, m, against time), biasPlot (receiver clock bias, m, with its fitted slope), driftPlot (receiver clock drift from Doppler, m/s), dopPlot (GDOP, PDOP, HDOP, VDOP, TDOP), satsPlot (satellites used and residual RMS, m) and velocityPlot (vE, vN, vU, m/s). Their time axes run on GPS time of week in seconds, or once the GPS week is known on UTC seconds of the week, labelled as clock time in the chosen zone.</li>
 <li>"Solutions": solutionsTable, one row per fix: index, validity (or why it failed), GPS time and receiver clock (s), satellites, latitude/longitude (deg) and height (m), ECEF X/Y/Z (m), E/N/U from the mean (m), clock bias (m) and drift (m/s), the five DOPs, vE/vN/vU (m/s), residual RMS (m) and number of iterations. Double-clicking a row opens that fix on the least-squares tab.</li>
 <li>"Least-squares detail": an epoch selector; iterTable with each Gauss-Newton iteration (satellites, position and bias, their corrections, the step length |dx|, the pre-fit residual RMS and the position as latitude, longitude, height); designTable with the rows of the design matrix H at the final position (unit vector components, clock and Galileo bias columns), the residual, weight and elevation of each satellite used; cofactorTable with Q in the local E/N/U/clock frame; convergencePlot with log10 |dx| per iteration and the 0.1 mm convergence threshold.</li>
 </ul>
 <p>The base class <a class="el" href="classgui_1_1_page_base.html#abab1a12009ba92a2be28746f12e09de7" title="While a live run updates the pages they are read-only, unless they are frozen (see MainWindow).">setInteractive()</a> disables the page while a live run updates it. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00048">48</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00053">53</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a43d9d7290bbc1b1f3390a2f5d743be4d" name="a43d9d7290bbc1b1f3390a2f5d743be4d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a43d9d7290bbc1b1f3390a2f5d743be4d">&#9670;&#160;</a></span>PositionPage()</h2>
@@ -228,15 +240,15 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00028">28</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00030">30</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_position_page_8cpp_source.html#l00339">exportCsv()</a>, <a class="el" href="_position_page_8cpp_source.html#l00353">exportKml()</a>, <a class="el" href="_gui_util_8h_source.html#l00044">gui::PageBase::PageBase()</a>, <a class="el" href="_position_page_8cpp_source.html#l00028">PositionPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">showEpoch()</a>, and <a class="el" href="_position_page_8h_source.html#l00098">ui</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00044">gui::PageBase::PageBase()</a>, <a class="el" href="_position_page_8cpp_source.html#l00030">PositionPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>, <a class="el" href="_position_page_8h_source.html#l00133">towLabel_</a>, and <a class="el" href="_position_page_8h_source.html#l00131">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00028">PositionPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00030">PositionPage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a43d9d7290bbc1b1f3390a2f5d743be4d_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a43d9d7290bbc1b1f3390a2f5d743be4d_cgraph.svg" width="100%" height="517"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -271,9 +283,21 @@ Here is the caller graph for this function:</div>
 
 <p>Deletes the form. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00073">73</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00103">103</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_position_page_8h_source.html#l00098">ui</a>.</p>
+<p class="reference">References <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, and <a class="el" href="_position_page_8cpp_source.html#l00103">~PositionPage()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00103">~PositionPage()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a0f800f023fcf363f60bf0e70cf313f66_cgraph.svg" width="143" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a0f800f023fcf363f60bf0e70cf313f66_icgraph.svg" width="143" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -306,13 +330,20 @@ Here is the caller graph for this function:</div>
 
 <p>Implements <a class="el" href="classgui_1_1_page_base.html#a5ce318df76b8fd489d7d1592f520bd7f">gui::PageBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00078">78</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00108">108</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_position_page_8cpp_source.html#l00149">fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00205">fillSolutions()</a>, <a class="el" href="_position_page_8cpp_source.html#l00101">fillSummary()</a>, <a class="el" href="_pvt_8h_source.html#l00153">gnss::PvtOutput::nValid</a>, <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00166">gui::setEpochRange()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">showEpoch()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, and <a class="el" href="_position_page_8h_source.html#l00098">ui</a>.</p>
+<p class="reference">References <a class="el" href="_position_page_8cpp_source.html#l00184">fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00375">fillSolutions()</a>, <a class="el" href="_position_page_8cpp_source.html#l00136">fillSummary()</a>, <a class="el" href="_position_page_8cpp_source.html#l00242">fillWeeks()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00166">gui::setEpochRange()</a>, <a class="el" href="_position_page_8cpp_source.html#l00417">showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, and <a class="el" href="_position_page_8h_source.html#l00131">ui</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>, and <a class="el" href="test__gui_8cpp_source.html#l01353">testPositionTime()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a688d23cbc826be8a4bf71bfb545556e9_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a688d23cbc826be8a4bf71bfb545556e9_icgraph.svg" width="460" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -344,7 +375,7 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classgui_1_1_page_base.html#a77579b05096a147e73657527f8e880b7">gui::PageBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00065">65</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00070">70</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
 
 <p class="reference">References <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>.</p>
 
@@ -376,11 +407,11 @@ Here is the call graph for this function:</div>
 <p>Asks for a file name and writes the solutions table to it as CSV (all rows, as shown). </p>
 <p>Triggered by the "Export solutions to CSV..." button and by <a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a>'s File menu action. Does nothing before the position stage is readable or when the dialog is cancelled; a file that cannot be opened is reported in a message box. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00339">339</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00509">509</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, and <a class="el" href="_position_page_8h_source.html#l00098">ui</a>.</p>
+<p class="reference">References <a class="el" href="_position_page_8cpp_source.html#l00509">exportCsv()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, and <a class="el" href="_position_page_8h_source.html#l00131">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00028">PositionPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00509">exportCsv()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -389,7 +420,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_ae590a880dbc8af4875198b48724020e8_icgraph.svg" width="322" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_ae590a880dbc8af4875198b48724020e8_icgraph.svg" width="143" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -421,11 +452,11 @@ Here is the caller graph for this function:</div>
 <p>Each fix becomes a placemark named by its index, with its GPS time of week and PDOP as the description and longitude, latitude (deg) and ellipsoidal height (m) as coordinates. Triggered by the "Export track to
 KML..." button and by <a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a>'s File menu action. Does nothing before the position stage is readable or when the dialog is cancelled; a file that cannot be opened is reported in a message box. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00353">353</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00523">523</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00155">gnss::PvtOutput::meanLlh</a>, <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, and <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>.</p>
+<p class="reference">References <a class="el" href="_position_page_8cpp_source.html#l00523">exportKml()</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00155">gnss::PvtOutput::meanLlh</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, and <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00028">PositionPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00523">exportKml()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -434,7 +465,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_adefc2755ab84f260cd67c00824ac4ee1_icgraph.svg" width="322" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_adefc2755ab84f260cd67c00824ac4ee1_icgraph.svg" width="143" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -465,11 +496,11 @@ Here is the caller graph for this function:</div>
 <p>Fills the least-squares tab for the fix selected by the epoch spin box. </p>
 <p>Triggered when the epoch spin box (or the slider linked to it) changes, by a double-click on the solutions table, and called by <a class="el" href="#a688d23cbc826be8a4bf71bfb545556e9" title="Clears the page, fills the summary and, once the position stage is readable with at least one valid f...">refresh()</a>. The iterations and the convergence plot are shown for any fix; the design and cofactor matrices only for a valid one. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00247">247</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00417">417</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_data_table_8cpp_source.html#l00064">gui::DataTable::beginFill()</a>, <a class="el" href="_pvt_8h_source.html#l00097">gnss::LsqIteration::bias</a>, <a class="el" href="_pvt_8h_source.html#l00099">gnss::LsqIteration::dbias</a>, <a class="el" href="_pvt_8h_source.html#l00098">gnss::LsqIteration::dpos</a>, <a class="el" href="_geodesy_8cpp_source.html#l00017">gnss::geo::ecefToGeodetic()</a>, <a class="el" href="_data_table_8cpp_source.html#l00072">gui::DataTable::endFill()</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::gdop</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_pvt_8h_source.html#l00095">gnss::LsqIteration::iter</a>, <a class="el" href="_pvt_8h_source.html#l00141">gnss::NavSolution::iterations</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::LinesPoints</a>, <a class="el" href="_pvt_8h_source.html#l00142">gnss::NavSolution::message</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGps</a>, <a class="el" href="_math_util_8h_source.html#l00065">gnss::Vec3::norm()</a>, <a class="el" href="_pvt_8h_source.html#l00103">gnss::LsqIteration::nSats</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00140">gnss::NavSolution::obs</a>, <a class="el" href="_pvt_8h_source.html#l00096">gnss::LsqIteration::pos</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_pvt_8h_source.html#l00133">gnss::NavSolution::qEnu</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_pvt_8h_source.html#l00102">gnss::LsqIteration::rms</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00092">gui::satLabel()</a>, <a class="el" href="_data_table_8cpp_source.html#l00097">gui::DataTable::setNum()</a>, <a class="el" href="_data_table_8cpp_source.html#l00107">gui::DataTable::setSci()</a>, <a class="el" href="_data_table_8cpp_source.html#l00089">gui::DataTable::setText()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_pvt_8h_source.html#l00101">gnss::LsqIteration::stepNorm</a>, <a class="el" href="_position_page_8h_source.html#l00098">ui</a>, <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, and <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>.</p>
+<p class="reference">References <a class="el" href="_data_table_8cpp_source.html#l00064">gui::DataTable::beginFill()</a>, <a class="el" href="_pvt_8h_source.html#l00097">gnss::LsqIteration::bias</a>, <a class="el" href="_pvt_8h_source.html#l00099">gnss::LsqIteration::dbias</a>, <a class="el" href="_pvt_8h_source.html#l00098">gnss::LsqIteration::dpos</a>, <a class="el" href="_geodesy_8cpp_source.html#l00017">gnss::geo::ecefToGeodetic()</a>, <a class="el" href="_data_table_8cpp_source.html#l00072">gui::DataTable::endFill()</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::gdop</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_pvt_8h_source.html#l00095">gnss::LsqIteration::iter</a>, <a class="el" href="_pvt_8h_source.html#l00141">gnss::NavSolution::iterations</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::LinesPoints</a>, <a class="el" href="_pvt_8h_source.html#l00142">gnss::NavSolution::message</a>, <a class="el" href="_math_util_8h_source.html#l00065">gnss::Vec3::norm()</a>, <a class="el" href="_pvt_8h_source.html#l00103">gnss::LsqIteration::nSats</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00140">gnss::NavSolution::obs</a>, <a class="el" href="_pvt_8h_source.html#l00096">gnss::LsqIteration::pos</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_pvt_8h_source.html#l00133">gnss::NavSolution::qEnu</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_pvt_8h_source.html#l00102">gnss::LsqIteration::rms</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00092">gui::satLabel()</a>, <a class="el" href="_data_table_8cpp_source.html#l00097">gui::DataTable::setNum()</a>, <a class="el" href="_data_table_8cpp_source.html#l00107">gui::DataTable::setSci()</a>, <a class="el" href="_data_table_8cpp_source.html#l00089">gui::DataTable::setText()</a>, <a class="el" href="_position_page_8cpp_source.html#l00417">showEpoch()</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_pvt_8h_source.html#l00101">gnss::LsqIteration::stepNorm</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, and <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00028">PositionPage()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00078">refresh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00417">showEpoch()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -478,7 +509,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_aff19381ca24aa97406abba2f60799442_icgraph.svg" width="322" height="144"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_aff19381ca24aa97406abba2f60799442_icgraph.svg" width="639" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -508,11 +539,11 @@ Here is the caller graph for this function:</div>
 
 <p>Fills the summary form from the statistics in Receiver::pvt, or shows the solver's error (or "-") in every value when there is no valid fix. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00101">101</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00136">136</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_geodesy_8h_source.html#l00033">gnss::Utm::band</a>, <a class="el" href="_pvt_8h_source.html#l00172">gnss::PvtOutput::biasDrift</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::cep50</a>, <a class="el" href="_pvt_8h_source.html#l00175">gnss::PvtOutput::commonFreqOffset</a>, <a class="el" href="_pvt_8h_source.html#l00177">gnss::PvtOutput::dopplerSign</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::drms2</a>, <a class="el" href="_geodesy_8h_source.html#l00036">gnss::Utm::easting</a>, <a class="el" href="_pvt_8h_source.html#l00176">gnss::PvtOutput::effectiveIf</a>, <a class="el" href="_pvt_8h_source.html#l00182">gnss::PvtOutput::error</a>, <a class="el" href="_pvt_8h_source.html#l00181">gnss::PvtOutput::firstGpsTime</a>, <a class="el" href="_geodesy_8cpp_source.html#l00203">gnss::geo::formatDms()</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_settings_8h_source.html#l00145">gnss::ReceiverSettings::ifFreq</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_constants_8h_source.html#l00020">gnss::kSpeedOfLight</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00173">gnss::PvtOutput::meanDrift</a>, <a class="el" href="_pvt_8h_source.html#l00162">gnss::PvtOutput::meanHdop</a>, <a class="el" href="_pvt_8h_source.html#l00169">gnss::PvtOutput::meanIsb</a>, <a class="el" href="_pvt_8h_source.html#l00155">gnss::PvtOutput::meanLlh</a>, <a class="el" href="_pvt_8h_source.html#l00162">gnss::PvtOutput::meanPdop</a>, <a class="el" href="_pvt_8h_source.html#l00154">gnss::PvtOutput::meanPos</a>, <a class="el" href="_pvt_8h_source.html#l00162">gnss::PvtOutput::meanSats</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGalileo</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGps</a>, <a class="el" href="_geodesy_8h_source.html#l00036">gnss::Utm::northing</a>, <a class="el" href="_pvt_8h_source.html#l00153">gnss::PvtOutput::nValid</a>, <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::sep50</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_pvt_8h_source.html#l00179">gnss::PvtOutput::signAuto</a>, <a class="el" href="_pvt_8h_source.html#l00178">gnss::PvtOutput::signRms</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageDecoded</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_pvt_8h_source.html#l00158">gnss::PvtOutput::stdE</a>, <a class="el" href="_pvt_8h_source.html#l00158">gnss::PvtOutput::stdN</a>, <a class="el" href="_pvt_8h_source.html#l00158">gnss::PvtOutput::stdU</a>, <a class="el" href="_nav_message_8cpp_source.html#l00685">gnss::nav::towText()</a>, <a class="el" href="_position_page_8h_source.html#l00098">ui</a>, <a class="el" href="_pvt_8h_source.html#l00156">gnss::PvtOutput::utm</a>, <a class="el" href="_pvt_8h_source.html#l00180">gnss::PvtOutput::weekNumber</a>, <a class="el" href="_gui_util_8cpp_source.html#l00026">gui::workerRunning()</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>, and <a class="el" href="_geodesy_8h_source.html#l00032">gnss::Utm::zone</a>.</p>
+<p class="reference">References <a class="el" href="_geodesy_8h_source.html#l00033">gnss::Utm::band</a>, <a class="el" href="_pvt_8h_source.html#l00172">gnss::PvtOutput::biasDrift</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::cep50</a>, <a class="el" href="_pvt_8h_source.html#l00175">gnss::PvtOutput::commonFreqOffset</a>, <a class="el" href="_pvt_8h_source.html#l00177">gnss::PvtOutput::dopplerSign</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::drms2</a>, <a class="el" href="_geodesy_8h_source.html#l00036">gnss::Utm::easting</a>, <a class="el" href="_pvt_8h_source.html#l00176">gnss::PvtOutput::effectiveIf</a>, <a class="el" href="_position_page_8cpp_source.html#l00136">fillSummary()</a>, <a class="el" href="_pvt_8h_source.html#l00181">gnss::PvtOutput::firstGpsTime</a>, <a class="el" href="_geodesy_8cpp_source.html#l00203">gnss::geo::formatDms()</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_constants_8h_source.html#l00020">gnss::kSpeedOfLight</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00173">gnss::PvtOutput::meanDrift</a>, <a class="el" href="_pvt_8h_source.html#l00162">gnss::PvtOutput::meanHdop</a>, <a class="el" href="_pvt_8h_source.html#l00169">gnss::PvtOutput::meanIsb</a>, <a class="el" href="_pvt_8h_source.html#l00155">gnss::PvtOutput::meanLlh</a>, <a class="el" href="_pvt_8h_source.html#l00162">gnss::PvtOutput::meanPdop</a>, <a class="el" href="_pvt_8h_source.html#l00154">gnss::PvtOutput::meanPos</a>, <a class="el" href="_pvt_8h_source.html#l00162">gnss::PvtOutput::meanSats</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGalileo</a>, <a class="el" href="_pvt_8h_source.html#l00171">gnss::PvtOutput::nGps</a>, <a class="el" href="_geodesy_8h_source.html#l00036">gnss::Utm::northing</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::sep50</a>, <a class="el" href="_pvt_8h_source.html#l00179">gnss::PvtOutput::signAuto</a>, <a class="el" href="_pvt_8h_source.html#l00178">gnss::PvtOutput::signRms</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageDecoded</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_pvt_8h_source.html#l00158">gnss::PvtOutput::stdE</a>, <a class="el" href="_pvt_8h_source.html#l00158">gnss::PvtOutput::stdN</a>, <a class="el" href="_pvt_8h_source.html#l00158">gnss::PvtOutput::stdU</a>, <a class="el" href="_nav_message_8cpp_source.html#l00685">gnss::nav::towText()</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, <a class="el" href="_pvt_8h_source.html#l00156">gnss::PvtOutput::utm</a>, <a class="el" href="_pvt_8h_source.html#l00180">gnss::PvtOutput::weekNumber</a>, <a class="el" href="_gui_util_8cpp_source.html#l00026">gui::workerRunning()</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>, and <a class="el" href="_geodesy_8h_source.html#l00032">gnss::Utm::zone</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00078">refresh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00136">fillSummary()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -521,7 +552,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a129d29d30fb61d49fc5371f0b291b605_icgraph.svg" width="322" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a129d29d30fb61d49fc5371f0b291b605_icgraph.svg" width="639" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -551,20 +582,195 @@ Here is the caller graph for this function:</div>
 
 <p>Draws the seven plots of the summary tab from the valid fixes. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00149">149</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00184">184</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00130">gui::PlotWidget::addCircle()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00124">gui::PlotWidget::addHLine()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00099">gui::PlotWidget::addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00118">gui::PlotWidget::addVLine()</a>, <a class="el" href="_pvt_8h_source.html#l00172">gnss::PvtOutput::biasDrift</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::cep50</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::drms2</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Lines</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::LinesPoints</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Points</a>, <a class="el" href="_plot_widget_8h_source.html#l00078">gui::PlotWidget::Series::pointSize</a>, <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00107">gui::PlotWidget::series()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_plot_widget_8h_source.html#l00081">gui::PlotWidget::Series::sorted</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Steps</a>, and <a class="el" href="_position_page_8h_source.html#l00098">ui</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00130">gui::PlotWidget::addCircle()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00124">gui::PlotWidget::addHLine()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00099">gui::PlotWidget::addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00118">gui::PlotWidget::addVLine()</a>, <a class="el" href="_pvt_8h_source.html#l00172">gnss::PvtOutput::biasDrift</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::cep50</a>, <a class="el" href="_pvt_8h_source.html#l00160">gnss::PvtOutput::drms2</a>, <a class="el" href="_position_page_8cpp_source.html#l00184">fillPlots()</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Lines</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::LinesPoints</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Points</a>, <a class="el" href="_plot_widget_8h_source.html#l00078">gui::PlotWidget::Series::pointSize</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_plot_widget_8h_source.html#l00107">gui::PlotWidget::series()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_plot_widget_8h_source.html#l00081">gui::PlotWidget::Series::sorted</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Steps</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, and <a class="el" href="_position_page_8cpp_source.html#l00308">utcShift()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00078">refresh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00184">fillPlots()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a7eac8cf3b84de080cf116e48301cbab9_cgraph.svg" width="100%" height="480"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a7eac8cf3b84de080cf116e48301cbab9_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a7eac8cf3b84de080cf116e48301cbab9_icgraph.svg" width="322" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a7eac8cf3b84de080cf116e48301cbab9_icgraph.svg" width="639" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a0cad4cd8182535e3bf034708c6c2608f" name="a0cad4cd8182535e3bf034708c6c2608f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cad4cd8182535e3bf034708c6c2608f">&#9670;&#160;</a></span>fillWeeks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::PositionPage::fillWeeks </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Fills the GPS week selector with the full weeks the run's 10-bit week can stand for, or leaves it empty when there is no valid fix, no week was decoded or the fixes are on GLONASS time. </p>
+<p>The broadcast week repeats every 1024 weeks (19.6 years). The full week is settled, and the selector holds only it and is off, by the first of: a Galileo ephemeris among the usable channels (its 12-bit GST week counts from GPS week 1024); the GPS - UTC leap seconds of subframe 4 page 18, when exactly one candidate had that many; or, live from a radio, the computer's clock. Otherwise the selector lists every candidate up to the latest not in the future, starting at the number of rollovers chosen last ("position/weekRollovers" in QSettings), or at the latest. weekBasis_ says which. </p>
+
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00242">242</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_nav_message_8h_source.html#l00369">gnss::NavChannel::eph</a>, <a class="el" href="_position_page_8cpp_source.html#l00242">fillWeeks()</a>, <a class="el" href="_pvt_8h_source.html#l00181">gnss::PvtOutput::firstGpsTime</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::GpsSim</a>, <a class="el" href="_geodesy_8cpp_source.html#l00180">gnss::geo::gpsToDateTime()</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_constants_8h_source.html#l00076">gnss::isGlonass()</a>, <a class="el" href="_geodesy_8cpp_source.html#l00188">gnss::geo::leapSeconds()</a>, <a class="el" href="_nav_message_8h_source.html#l00321">gnss::NavChannel::prn</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_settings_8h_source.html#l00071">gnss::Replay</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, <a class="el" href="_pvt_8h_source.html#l00152">gnss::PvtOutput::usableChannels</a>, <a class="el" href="_position_page_8h_source.html#l00132">weekBasis_</a>, <a class="el" href="_nav_message_8h_source.html#l00187">gnss::Ephemeris::weekNumber</a>, and <a class="el" href="_pvt_8h_source.html#l00180">gnss::PvtOutput::weekNumber</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00242">fillWeeks()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a0cad4cd8182535e3bf034708c6c2608f_cgraph.svg" width="100%" height="552"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a0cad4cd8182535e3bf034708c6c2608f_icgraph.svg" width="639" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a3db43d5219901abfc29dfc601193ed2f" name="a3db43d5219901abfc29dfc601193ed2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3db43d5219901abfc29dfc601193ed2f">&#9670;&#160;</a></span>timeZone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QTimeZone gui::PositionPage::timeZone </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The time zone chosen in the time zone selector: UTC, the computer's own zone, or a named one. </p>
+
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00314">314</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_position_page_8cpp_source.html#l00314">timeZone()</a>, and <a class="el" href="_position_page_8h_source.html#l00131">ui</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00314">timeZone()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a3db43d5219901abfc29dfc601193ed2f_cgraph.svg" width="143" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a3db43d5219901abfc29dfc601193ed2f_icgraph.svg" width="100%" height="426"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a06f0c993044b82690691c14e082149f2" name="a06f0c993044b82690691c14e082149f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06f0c993044b82690691c14e082149f2">&#9670;&#160;</a></span>utcShift()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double gui::PositionPage::utcShift </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seconds taken off GPS time of week on the plots' time axes: GPS - UTC (the leap seconds at the first fix in the chosen week) once there is a week, so that round values, and the ticks, fall on whole UTC seconds; 0 without one, when the axes show GPS time of week. </p>
+
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00308">308</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_geodesy_8cpp_source.html#l00180">gnss::geo::gpsToDateTime()</a>, <a class="el" href="_geodesy_8cpp_source.html#l00188">gnss::geo::leapSeconds()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, and <a class="el" href="_position_page_8cpp_source.html#l00308">utcShift()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00184">fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00308">utcShift()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a06f0c993044b82690691c14e082149f2_cgraph.svg" width="100%" height="440"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a06f0c993044b82690691c14e082149f2_icgraph.svg" width="100%" height="426"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac878f3bf63fbf90e12a4cdd4f8f20370" name="ac878f3bf63fbf90e12a4cdd4f8f20370"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac878f3bf63fbf90e12a4cdd4f8f20370">&#9670;&#160;</a></span>showTimes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::PositionPage::showTimes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel slot">slot</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shows the run's time in the chosen zone, for the chosen GPS week: the date and time of the first and last valid fixes, the zone and its offset from UTC, the week and how it was found, and on the time axes of the plots clock time (with milliseconds when a value has them) under the label "Time (zone)". </p>
+<p>GPS time becomes UTC by the leap seconds in force at the first fix (geo::leapSeconds()).</p>
+<p>Without a week the axes go back to GPS time of week in seconds, and the date tells why. Called by <a class="el" href="#a688d23cbc826be8a4bf71bfb545556e9" title="Clears the page, fills the summary and, once the position stage is readable with at least one valid f...">refresh()</a> and when either selector changes. </p>
+
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00322">322</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_pvt_8h_source.html#l00181">gnss::PvtOutput::firstGpsTime</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_geodesy_8cpp_source.html#l00180">gnss::geo::gpsToDateTime()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_position_page_8cpp_source.html#l00314">timeZone()</a>, <a class="el" href="_position_page_8h_source.html#l00133">towLabel_</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, <a class="el" href="_position_page_8cpp_source.html#l00308">utcShift()</a>, <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>, and <a class="el" href="_position_page_8h_source.html#l00132">weekBasis_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00030">PositionPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_ac878f3bf63fbf90e12a4cdd4f8f20370_cgraph.svg" width="100%" height="517"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_ac878f3bf63fbf90e12a4cdd4f8f20370_icgraph.svg" width="639" height="168"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -594,11 +800,11 @@ Here is the caller graph for this function:</div>
 
 <p>Fills the solutions table with every fix, valid or not; the row key is the fix's index in PvtOutput::sols. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00205">205</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8cpp_source.html#l00375">375</a> of file <a class="el" href="_position_page_8cpp_source.html">PositionPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00122">gui::badColor()</a>, <a class="el" href="_data_table_8cpp_source.html#l00064">gui::DataTable::beginFill()</a>, <a class="el" href="_pvt_8h_source.html#l00121">gnss::NavSolution::bias</a>, <a class="el" href="_pvt_8h_source.html#l00138">gnss::NavSolution::drift</a>, <a class="el" href="_data_table_8cpp_source.html#l00072">gui::DataTable::endFill()</a>, <a class="el" href="_pvt_8h_source.html#l00124">gnss::NavSolution::enu</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::gdop</a>, <a class="el" href="_gui_util_8cpp_source.html#l00121">gui::goodColor()</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::hdop</a>, <a class="el" href="_pvt_8h_source.html#l00114">gnss::NavSolution::index</a>, <a class="el" href="_pvt_8h_source.html#l00141">gnss::NavSolution::iterations</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_pvt_8h_source.html#l00123">gnss::NavSolution::llh</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00142">gnss::NavSolution::message</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::pdop</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_pvt_8h_source.html#l00134">gnss::NavSolution::rms</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00116">gnss::NavSolution::rxTime</a>, <a class="el" href="_data_table_8cpp_source.html#l00116">gui::DataTable::setKey()</a>, <a class="el" href="_data_table_8cpp_source.html#l00097">gui::DataTable::setNum()</a>, <a class="el" href="_data_table_8cpp_source.html#l00089">gui::DataTable::setText()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::tdop</a>, <a class="el" href="_position_page_8h_source.html#l00098">ui</a>, <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::vdop</a>, <a class="el" href="_pvt_8h_source.html#l00137">gnss::NavSolution::velEnu</a>, <a class="el" href="_pvt_8h_source.html#l00135">gnss::NavSolution::velValid</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, and <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00122">gui::badColor()</a>, <a class="el" href="_data_table_8cpp_source.html#l00064">gui::DataTable::beginFill()</a>, <a class="el" href="_pvt_8h_source.html#l00121">gnss::NavSolution::bias</a>, <a class="el" href="_pvt_8h_source.html#l00138">gnss::NavSolution::drift</a>, <a class="el" href="_data_table_8cpp_source.html#l00072">gui::DataTable::endFill()</a>, <a class="el" href="_pvt_8h_source.html#l00124">gnss::NavSolution::enu</a>, <a class="el" href="_position_page_8cpp_source.html#l00375">fillSolutions()</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::gdop</a>, <a class="el" href="_gui_util_8cpp_source.html#l00121">gui::goodColor()</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::hdop</a>, <a class="el" href="_pvt_8h_source.html#l00114">gnss::NavSolution::index</a>, <a class="el" href="_pvt_8h_source.html#l00141">gnss::NavSolution::iterations</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_pvt_8h_source.html#l00123">gnss::NavSolution::llh</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00142">gnss::NavSolution::message</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::pdop</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_pvt_8h_source.html#l00134">gnss::NavSolution::rms</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00116">gnss::NavSolution::rxTime</a>, <a class="el" href="_data_table_8cpp_source.html#l00116">gui::DataTable::setKey()</a>, <a class="el" href="_data_table_8cpp_source.html#l00097">gui::DataTable::setNum()</a>, <a class="el" href="_data_table_8cpp_source.html#l00089">gui::DataTable::setText()</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::tdop</a>, <a class="el" href="_position_page_8h_source.html#l00131">ui</a>, <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>, <a class="el" href="_pvt_8h_source.html#l00126">gnss::NavSolution::vdop</a>, <a class="el" href="_pvt_8h_source.html#l00137">gnss::NavSolution::velEnu</a>, <a class="el" href="_pvt_8h_source.html#l00135">gnss::NavSolution::velValid</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, and <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00078">refresh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00375">fillSolutions()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -607,7 +813,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a5895ab1094692cfba9ab7d10aa52b7c6_icgraph.svg" width="322" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_position_page_a5895ab1094692cfba9ab7d10aa52b7c6_icgraph.svg" width="639" height="78"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -635,9 +841,65 @@ Here is the caller graph for this function:</div>
 
 <p>Widgets of the Designer form; owned, deleted in the destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00098">98</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00131">131</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00339">exportCsv()</a>, <a class="el" href="_position_page_8cpp_source.html#l00149">fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00205">fillSolutions()</a>, <a class="el" href="_position_page_8cpp_source.html#l00101">fillSummary()</a>, <a class="el" href="_position_page_8cpp_source.html#l00028">PositionPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00078">refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00247">showEpoch()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00073">~PositionPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00509">exportCsv()</a>, <a class="el" href="_position_page_8cpp_source.html#l00184">fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00375">fillSolutions()</a>, <a class="el" href="_position_page_8cpp_source.html#l00136">fillSummary()</a>, <a class="el" href="_position_page_8cpp_source.html#l00242">fillWeeks()</a>, <a class="el" href="_position_page_8cpp_source.html#l00030">PositionPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00417">showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>, <a class="el" href="_position_page_8cpp_source.html#l00314">timeZone()</a>, <a class="el" href="_position_page_8cpp_source.html#l00308">utcShift()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00103">~PositionPage()</a>.</p>
+
+</div>
+</div>
+<a id="a6e4487557eec9658c94ccd62a67b05d1" name="a6e4487557eec9658c94ccd62a67b05d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e4487557eec9658c94ccd62a67b05d1">&#9670;&#160;</a></span>weekBasis_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString gui::PositionPage::weekBasis_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How the GPS week was found, or why there is none (set by <a class="el" href="#a0cad4cd8182535e3bf034708c6c2608f" title="Fills the GPS week selector with the full weeks the run&#39;s 10-bit week can stand for,...">fillWeeks()</a>). </p>
+
+<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00132">132</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00242">fillWeeks()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>.</p>
+
+</div>
+</div>
+<a id="a19f5376879641c16ba7810e5a6670389" name="a19f5376879641c16ba7810e5a6670389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19f5376879641c16ba7810e5a6670389">&#9670;&#160;</a></span>towLabel_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString gui::PositionPage::towLabel_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The time axes' label in the form, for GPS time of week. </p>
+
+<p class="definition">Definition at line <a class="el" href="_position_page_8h_source.html#l00133">133</a> of file <a class="el" href="_position_page_8h_source.html">PositionPage.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_position_page_8cpp_source.html#l00030">PositionPage()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00322">showTimes()</a>.</p>
 
 </div>
 </div>

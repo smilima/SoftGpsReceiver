@@ -1,5 +1,17 @@
 var NAVTREEINDEX11 =
 {
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#a9a3ad7a8ddbb8815a93207f52c514b1e":[1,0,2,1,2],
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#a9a3ad7a8ddbb8815a93207f52c514b1e":[2,0,1,1,2],
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#aa40b64b5a0fde41e8421a2fe11fcf83a":[1,0,2,1,3],
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#aa40b64b5a0fde41e8421a2fe11fcf83a":[2,0,1,1,3],
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#aa54ea36be6e736f06ec21e85b5e32009":[1,0,2,1,1],
+"structanonymous__namespace_02fake__uhd_8cpp_03_1_1_metadata.html#aa54ea36be6e736f06ec21e85b5e32009":[2,0,1,1,1],
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html":[1,0,3,0],
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html":[2,0,2,0],
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a1f7387c73bf2724955625a24bb7975d4":[1,0,3,0,0],
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a1f7387c73bf2724955625a24bb7975d4":[2,0,2,0,0],
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a5273636d9951d5013843450316816e89":[1,0,3,0,4],
+"structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a5273636d9951d5013843450316816e89":[2,0,2,0,4],
 "structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a777e41f059c3d4da02d813bda9de7b41":[1,0,3,0,2],
 "structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#a777e41f059c3d4da02d813bda9de7b41":[2,0,2,0,2],
 "structanonymous__namespace_02gen__glonass_8cpp_03_1_1_sat.html#abaa260e5d78028e9b49153269aad52eb":[1,0,3,0,3],
@@ -237,17 +249,5 @@ var NAVTREEINDEX11 =
 "structgnss_1_1_galileo_global.html#a11228d4440f74400d98a1a1fa7c1ecd9":[1,0,7,30,8],
 "structgnss_1_1_galileo_global.html#a11228d4440f74400d98a1a1fa7c1ecd9":[2,0,4,20,8],
 "structgnss_1_1_galileo_global.html#a36a907648763345daee981dd4ab5caa2":[1,0,7,30,1],
-"structgnss_1_1_galileo_global.html#a36a907648763345daee981dd4ab5caa2":[2,0,4,20,1],
-"structgnss_1_1_galileo_global.html#a44a89e13c6548e5dd74ccb34e8de1288":[1,0,7,30,6],
-"structgnss_1_1_galileo_global.html#a44a89e13c6548e5dd74ccb34e8de1288":[2,0,4,20,6],
-"structgnss_1_1_galileo_global.html#a474fb90d61855f1f1337ba0d155deccf":[1,0,7,30,4],
-"structgnss_1_1_galileo_global.html#a474fb90d61855f1f1337ba0d155deccf":[2,0,4,20,4],
-"structgnss_1_1_galileo_global.html#a53958016c4f4629984a903393ae15b77":[1,0,7,30,3],
-"structgnss_1_1_galileo_global.html#a53958016c4f4629984a903393ae15b77":[2,0,4,20,3],
-"structgnss_1_1_galileo_global.html#a61345651c74e299612baee36a4850a65":[1,0,7,30,5],
-"structgnss_1_1_galileo_global.html#a61345651c74e299612baee36a4850a65":[2,0,4,20,5],
-"structgnss_1_1_galileo_global.html#a6e12189b72c6b4abf35be7d3bad2548a":[1,0,7,30,9],
-"structgnss_1_1_galileo_global.html#a6e12189b72c6b4abf35be7d3bad2548a":[2,0,4,20,9],
-"structgnss_1_1_galileo_global.html#a77ed6b1e2049b1b736cd51739e236798":[1,0,7,30,17],
-"structgnss_1_1_galileo_global.html#a77ed6b1e2049b1b736cd51739e236798":[2,0,4,20,17]
+"structgnss_1_1_galileo_global.html#a36a907648763345daee981dd4ab5caa2":[2,0,4,20,1]
 };

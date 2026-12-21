@@ -4,7 +4,7 @@
 /// Lays out gnss::PvtOutput: the summary statistics computed by the solver over all valid fixes, the time series of
 /// the fixes, every fix in a table, and for one fix the record of its weighted least-squares (Gauss-Newton)
 /// iterations. Also writes the fixes to CSV (the solutions table as shown) and KML, and opens the mean position on
-/// openstreetmap.org in the system browser.
+/// openstreetmap.org in the system browser, and shows the run's date and time in a time zone of the user's choice.
 
 #include "PositionPage.h"
 #include "ui_PositionPage.h"
@@ -17,6 +17,8 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QSettings>
+#include <QSignalBlocker>
 #include <QTextStream>
 #include <QUrl>
 #include <cmath>
@@ -50,6 +52,34 @@ PositionPage::PositionPage(QWidget* parent) : PageBase(parent), ui(new Ui::Posit
     ui->designTable->setColumns({tr("PRN"), tr("dr/dX"), tr("dr/dY"), tr("dr/dZ"), tr("dr/db"), tr("Residual (m)"),
                                  tr("Weight"), tr("Elevation"), tr("dr/d(Galileo bias)")});
     ui->cofactorTable->setColumns({QString(), tr("E"), tr("N"), tr("U"), tr("clock")});
+    // Time zones: UTC, the computer's own, then every zone the system knows by its IANA name; the last choice is
+    // remembered
+    towLabel_ = ui->enuPlot->xLabel();
+    ui->timeZoneCombo->addItem(tr("UTC"), QByteArray("UTC"));
+    ui->timeZoneCombo->addItem(tr("Local time (%1)").arg(QString::fromUtf8(QTimeZone::systemTimeZoneId())),
+                               QByteArray("local"));
+    for (const QByteArray& id : QTimeZone::availableTimeZoneIds())
+        if (!id.startsWith("UTC")) ui->timeZoneCombo->addItem(QString::fromUtf8(id), id);
+    const QByteArray saved = QSettings().value("position/timeZone", QByteArray("UTC")).toByteArray();
+    ui->timeZoneCombo->setCurrentIndex(std::max(ui->timeZoneCombo->findData(saved), 0));
+    ui->timeZoneCombo->setMaxVisibleItems(20);
+    connect(ui->timeZoneCombo, &QComboBox::currentIndexChanged, this, [this] {
+        QSettings().setValue("position/timeZone", ui->timeZoneCombo->currentData().toByteArray());
+        showTimes();
+    });
+    // A week the user chose is remembered as its number of rollovers, for the next recording that leaves it open. Its
+    // leap seconds move the time axes, so the plots are drawn again.
+    connect(ui->weekCombo, &QComboBox::currentIndexChanged, this, [this] {
+        if (ui->weekCombo->isEnabled() && ui->weekCombo->currentIndex() >= 0)
+            QSettings().setValue("position/weekRollovers", ui->weekCombo->currentData().toInt() / 1024);
+        if (readable(Receiver::StageSolved) && rx_->pvt.nValid > 0) {
+            for (PlotWidget* p : {ui->horizontalPlot, ui->enuPlot, ui->biasPlot, ui->driftPlot, ui->dopPlot,
+                                  ui->satsPlot, ui->velocityPlot})
+                p->clear();
+            fillPlots();
+        }
+        showTimes();
+    });
     // The slider and the spin box are linked in the form; the spin box drives the least-squares tab
     connect(ui->epochSpin, &QSpinBox::valueChanged, this, &PositionPage::showEpoch);
     connect(ui->exportCsvButton, &QPushButton::clicked, this, &PositionPage::exportCsv);
@@ -89,8 +119,13 @@ void PositionPage::refresh()
     for (QPushButton* b : {ui->mapButton, ui->exportCsvButton, ui->exportKmlButton}) b->setEnabled(ok);
     // The summary is filled either way: without a fix it shows why
     fillSummary();
-    if (!ok) return;
+    fillWeeks();
+    if (!ok) {
+        showTimes();
+        return;
+    }
     fillPlots();
+    showTimes();
     fillSolutions();
     const int n = int(rx_->pvt.sols.size());
     setEpochRange(ui->epochSpin, ui->epochSlider, n);
@@ -102,7 +137,7 @@ void PositionPage::fillSummary()
 {
     QList<QLabel*> vals = {ui->latValue, ui->lonValue, ui->heightValue, ui->ecefValue, ui->utmValue, ui->stdValue,
                            ui->cepValue, ui->dopValue, ui->velValue, ui->biasValue, ui->driftValue, ui->ifValue,
-                           ui->signValue, ui->timeValue};
+                           ui->signValue, ui->timeValue, ui->dateValue};
     // No valid fix: show the solver's error once decoding is done and no stage is running, otherwise "-"
     if (!readable(Receiver::StageSolved) || rx_->pvt.nValid == 0) {
         const QString msg = readable(Receiver::StageDecoded) && !workerRunning() && !rx_->pvt.error.isEmpty()
@@ -149,17 +184,19 @@ void PositionPage::fillSummary()
 void PositionPage::fillPlots()
 {
     const PvtOutput& p = rx_->pvt;
-    // Time series over the valid fixes; the velocity and drift series only where the velocity is valid (time tv)
+    // Time series over the valid fixes; the velocity and drift series only where the velocity is valid (time tv).
+    // Time is GPS time of week, or UTC seconds of the week once the week is known (see utcShift()).
+    const double shift = utcShift();
     QVector<double> t, e, n, u, b, d, gd, pd, hd, vd, td, ns, rms, ve, vn, vu, tv;
     for (const auto& s : p.sols) {
         if (!s.valid) continue;
-        t << s.gpsTime;
+        t << s.gpsTime - shift;
         e << s.enu.x; n << s.enu.y; u << s.enu.z;
         b << s.bias;
         gd << s.gdop; pd << s.pdop; hd << s.hdop; vd << s.vdop; td << s.tdop;
         ns << s.nUsed;
         rms << s.rms;
-        if (s.velValid) { tv << s.gpsTime; d << s.drift; ve << s.velEnu.x; vn << s.velEnu.y; vu << s.velEnu.z; }
+        if (s.velValid) { tv << s.gpsTime - shift; d << s.drift; ve << s.velEnu.x; vn << s.velEnu.y; vu << s.velEnu.z; }
     }
     // Horizontal scatter: North against East about the mean position, with the CEP50 and 2DRMS circles and axes
     // through the mean
@@ -200,6 +237,139 @@ void PositionPage::fillPlots()
     ui->velocityPlot->addSeries(tr("vN"), tv, vn, PlotWidget::LinesPoints, QColor(44, 160, 44), 1.2);
     ui->velocityPlot->addSeries(tr("vU"), tv, vu, PlotWidget::LinesPoints, QColor(214, 39, 40), 1.2);
     for (int i = 0; i < 3; ++i) ui->velocityPlot->series(i).pointSize = 2;
+}
+
+void PositionPage::fillWeeks()
+{
+    const QSignalBlocker block(ui->weekCombo);
+    ui->weekCombo->clear();
+    ui->weekCombo->setEnabled(false);
+    weekBasis_.clear();
+    if (!readable(Receiver::StageSolved) || rx_->pvt.nValid == 0) return;
+    const PvtOutput& p = rx_->pvt;
+    bool glonass = false;
+    for (int ch : p.usableChannels) glonass |= isGlonass(rx_->nav[size_t(ch)].prn);
+    if (glonass) {
+        weekBasis_ = tr("not shown: the fixes are on GLONASS time");
+        return;
+    }
+    if (p.weekNumber < 0) {
+        weekBasis_ = tr("unknown: no GPS week was decoded");
+        return;
+    }
+    // Every full week the 10-bit week can stand for, up to the latest whose first fix is not in the future
+    const QDateTime now = QDateTime::currentDateTimeUtc().addDays(1);
+    QVector<int> weeks;
+    for (int w = p.weekNumber % 1024; weeks.isEmpty() || geo::gpsToDateTime(w, p.firstGpsTime) <= now; w += 1024)
+        weeks << w;
+    const auto utcOf = [&p](int week) {
+        const QDateTime gps = geo::gpsToDateTime(week, p.firstGpsTime);
+        return gps.addSecs(-geo::leapSeconds(gps));
+    };
+    // What settles it: a Galileo week, then the leap seconds GPS broadcasts, then the clock when live from a radio
+    int settled = -1;
+    for (int ch : p.usableChannels) {
+        const NavChannel& n = rx_->nav[size_t(ch)];
+        if (isGalileo(n.prn) && n.eph.weekNumber > 0 && n.eph.weekNumber % 1024 == p.weekNumber % 1024) {
+            settled = n.eph.weekNumber + 1024;
+            weekBasis_ = tr("from the Galileo week");
+            break;
+        }
+    }
+    if (settled < 0 && rx_->gnav.ionoUtc.valid) {
+        QVector<int> match;
+        for (int w : weeks)
+            if (geo::leapSeconds(geo::gpsToDateTime(w, p.firstGpsTime)) == rx_->gnav.ionoUtc.dtls) match << w;
+        if (match.size() == 1) {
+            settled = match.first();
+            weekBasis_ = tr("from the %1 leap seconds GPS broadcasts").arg(rx_->gnav.ionoUtc.dtls);
+        }
+    }
+    const LiveSourceKind source = rx_->settings.live.source;
+    if (settled < 0 && rx_->source.isLive() && source != LiveSourceKind::Replay && source != LiveSourceKind::GpsSim) {
+        settled = weeks.last();
+        weekBasis_ = tr("from the computer's clock");
+    }
+    if (settled >= 0) {
+        ui->weekCombo->addItem(tr("%1 (%2)").arg(settled).arg(utcOf(settled).toString("yyyy-MM-dd")), settled);
+        return;
+    }
+    // Left open: the user chooses, starting at the rollovers chosen last, or at the latest
+    for (int w : weeks) ui->weekCombo->addItem(tr("%1 (%2)").arg(w).arg(utcOf(w).toString("yyyy-MM-dd")), w);
+    const int last = QSettings().value("position/weekRollovers", -1).toInt();
+    int pick = int(weeks.size()) - 1;
+    for (int i = 0; i < weeks.size(); ++i)
+        if (weeks[i] / 1024 == last) pick = i;
+    ui->weekCombo->setCurrentIndex(pick);
+    ui->weekCombo->setEnabled(true);
+    weekBasis_ = tr("chosen above, as the recording does not say which");
+}
+
+double PositionPage::utcShift() const
+{
+    if (ui->weekCombo->count() == 0 || !readable(Receiver::StageSolved)) return 0;
+    return geo::leapSeconds(geo::gpsToDateTime(ui->weekCombo->currentData().toInt(), rx_->pvt.firstGpsTime));
+}
+
+QTimeZone PositionPage::timeZone() const
+{
+    const QByteArray id = ui->timeZoneCombo->currentData().toByteArray();
+    if (id == "local") return QTimeZone::systemTimeZone();
+    const QTimeZone zone(id);
+    return id == "UTC" || !zone.isValid() ? QTimeZone(QTimeZone::UTC) : zone;
+}
+
+void PositionPage::showTimes()
+{
+    const QList<PlotWidget*> timePlots = {ui->enuPlot, ui->biasPlot, ui->driftPlot, ui->dopPlot, ui->satsPlot,
+                                          ui->velocityPlot};
+    // No fix: fillSummary() has said why. No week: GPS time of week on the axes, and the reason as the date.
+    const bool fix = readable(Receiver::StageSolved) && rx_->pvt.nValid > 0;
+    if (!fix || ui->weekCombo->count() == 0) {
+        for (PlotWidget* plot : timePlots) {
+            plot->setXTickText({});
+            plot->setXLabel(towLabel_);
+        }
+        if (fix) ui->dateValue->setText(weekBasis_);
+        return;
+    }
+    const PvtOutput& p = rx_->pvt;
+    const int week = ui->weekCombo->currentData().toInt();
+    // The time axes count UTC seconds from the start of the GPS week (fillPlots()): GPS time of week less the leap
+    // seconds of the first fix
+    const QDateTime weekStart = geo::gpsToDateTime(week, 0);
+    const double shift = utcShift();
+    const QTimeZone zone = timeZone();
+    const auto at = [weekStart, zone](double utcSeconds) {
+        return weekStart.addMSecs(qint64(std::llround(utcSeconds * 1000))).toTimeZone(zone);
+    };
+    double lastTow = p.firstGpsTime;
+    for (const NavSolution& s : p.sols)
+        if (s.valid) lastTow = s.gpsTime;
+    const QDateTime first = at(p.firstGpsTime - shift), last = at(lastTow - shift);
+    // The zone: UTC, or its name and its offset from UTC at the first fix
+    QString zoneText = QStringLiteral("UTC");
+    if (zone.timeSpec() != Qt::UTC) {
+        const int off = first.offsetFromUtc();
+        zoneText = QStringLiteral("%1, UTC%2%3:%4").arg(QString::fromUtf8(zone.id())).arg(off < 0 ? '-' : '+')
+                       .arg(std::abs(off) / 3600, 2, 10, QLatin1Char('0'))
+                       .arg(std::abs(off) % 3600 / 60, 2, 10, QLatin1Char('0'));
+    }
+    const QString span = first.date() == last.date()
+                             ? tr("%1 %2 to %3").arg(first.toString("yyyy-MM-dd"), first.toString("hh:mm:ss"),
+                                                     last.toString("hh:mm:ss"))
+                             : tr("%1 to %2").arg(first.toString("yyyy-MM-dd hh:mm:ss"),
+                                                  last.toString("yyyy-MM-dd hh:mm:ss"));
+    ui->dateValue->setText(tr("%1 (%2)\nGPS week %3, %4").arg(span, zoneText).arg(week).arg(weekBasis_));
+    // The time axes show clock time; values between whole seconds (the hover read-out) keep their milliseconds
+    const QString label = tr("Time (%1)").arg(zoneText);
+    for (PlotWidget* plot : timePlots) {
+        plot->setXTickText([at](double utcSeconds) {
+            const QDateTime t = at(utcSeconds);
+            return t.toString(t.time().msec() ? QStringLiteral("hh:mm:ss.zzz") : QStringLiteral("hh:mm:ss"));
+        });
+        plot->setXLabel(label);
+    }
 }
 
 void PositionPage::fillSolutions()

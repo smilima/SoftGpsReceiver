@@ -1,78 +1,82 @@
 <map id="gui::setReadableStage" name="gui::setReadableStage">
-<area shape="rect" id="Node000001" title="Sets the highest readable stage." alt="" coords="1166,365,1319,392"/>
-<area shape="poly" id="edge49_Node000001_Node000001" title=" " alt="" coords="1282,350,1269,346,1242,344,1217,346,1204,351,1201,356,1207,366,1202,364,1195,357,1200,347,1216,341,1242,339,1271,341,1287,351"/>
-<area shape="rect" id="Node000002" href="$classgui_1_1_main_window.html#a726aa46c2031b30497584ec7ac87d83e" title="Takes new receiver settings: saves them at once and clears the results, which no longer match them." alt="" coords="902,80,1111,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1232,349,1217,305,1194,247,1160,187,1140,160,1116,135,1094,120,1071,110,1071,105,1097,116,1119,131,1144,156,1165,184,1199,244,1222,303,1237,352"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1_main_window.html#a6042652bbc7b4aa2d9819e9aa85aee18" title="Closes the recording or the live stream: frees the live engine&#39;s buffers and the receiver&#39;s samples a..." alt="" coords="364,135,583,161"/>
-<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="1225,351,1208,322,1183,288,1153,254,1116,228,1051,197,981,173,909,157,837,146,700,137,584,140,582,135,700,132,838,140,910,152,983,168,1053,192,1119,223,1156,250,1187,284,1212,319,1230,352"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1_main_window.html#a6cff5247ac2691ab84077d0aaf97764b" title="Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapsh..." alt="" coords="895,747,1118,773"/>
-<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="1239,405,1228,467,1206,546,1171,630,1148,670,1120,706,1088,731,1053,749,1051,743,1085,727,1116,702,1143,667,1166,627,1201,544,1223,466,1235,409"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_main_window.html#a4571d152ce7262c8c1d781dfa1606f9f" title="Tidies up after a batch run; connected to the worker thread&#39;s QThread::finished." alt="" coords="898,315,1115,341"/>
-<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="1159,362,1072,345,1072,339,1164,361"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_main_window.html#ac39386f9364b209f1992108eb0771a56" title="Starts a batch run of the stages up to targetStage on a new worker thread (the Run actions)." alt="" coords="384,335,563,361"/>
-<area shape="poly" id="edge51_Node000001_Node000010" title=" " alt="" coords="1148,377,564,354,563,349,1152,373"/>
-<area shape="rect" id="Node000013" href="$classgui_1_1_main_window.html#a1fcdb5e8dbcf523bc209751a6ebb52b8" title="Makes the results of a stage that has just completed readable, refreshes the pages that show that sta..." alt="" coords="918,821,1095,864"/>
-<area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="1241,406,1235,481,1216,581,1200,635,1179,689,1153,740,1120,787,1097,808,1071,823,1069,818,1094,803,1116,784,1148,737,1174,686,1195,633,1210,579,1229,480,1238,410"/>
-<area shape="rect" id="Node000014" href="$classgui_1_1_main_window.html#a0c38d25b75653364e71a9bce38ef6961" title="Opens a recorded sample file for batch processing (or for a later real&#45;time replay)." alt="" coords="917,440,1096,467"/>
-<area shape="poly" id="edge26_Node000001_Node000014" title=" " alt="" coords="1181,398,1052,442,1050,437,1186,396"/>
-<area shape="rect" id="Node000016" href="$classgui_1_1_main_window.html#a3c3cfe51d79d6716092e7a229d43393f" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa..." alt="" coords="384,260,563,287"/>
-<area shape="poly" id="edge50_Node000001_Node000016" title=" " alt="" coords="1216,354,1173,317,1145,297,1116,281,1048,252,988,230,933,217,881,210,828,209,770,213,631,231,568,244,513,262,510,257,566,239,630,225,770,208,827,204,881,205,934,212,989,225,1050,247,1119,276,1148,293,1176,313,1221,355"/>
-<area shape="rect" id="Node000022" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a8384dfbe1044a8e99b5c59c82a3c2ce7" title="Tests that Galileo satellites are told apart from GPS satellites of the same number,..." alt="" coords="386,656,560,715"/>
-<area shape="poly" id="edge52_Node000001_Node000022" title=" " alt="" coords="1220,402,1160,462,1073,535,1022,572,966,607,908,638,848,663,774,682,698,692,625,695,561,695,561,689,625,690,698,686,773,676,846,657,906,633,964,602,1019,568,1070,530,1157,458,1215,404"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1046,66,1034,61,1006,59,982,61,968,65,965,71,972,80,966,79,960,71,965,61,980,55,1006,53,1035,56,1051,65"/>
+<area shape="rect" id="Node000001" title="Sets the highest readable stage." alt="" coords="1166,435,1319,461"/>
+<area shape="poly" id="edge49_Node000001_Node000001" title=" " alt="" coords="1282,420,1269,416,1242,413,1217,415,1204,420,1201,425,1207,435,1202,434,1195,426,1200,416,1216,410,1242,408,1271,411,1287,420"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_main_window.html#a726aa46c2031b30497584ec7ac87d83e" title="Takes new receiver settings: saves them at once and clears the results, which no longer match them." alt="" coords="902,88,1111,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1235,418,1224,362,1202,288,1186,249,1167,211,1144,175,1116,143,1096,128,1074,118,1073,113,1098,124,1119,139,1148,172,1172,208,1191,247,1207,286,1229,361,1240,420"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_main_window.html#a6042652bbc7b4aa2d9819e9aa85aee18" title="Closes the recording or the live stream: frees the live engine&#39;s buffers and the receiver&#39;s samples a..." alt="" coords="364,127,583,153"/>
+<area shape="poly" id="edge9_Node000001_Node000006" title=" " alt="" coords="1225,420,1183,354,1152,318,1116,288,1052,250,983,220,912,195,840,177,701,153,584,144,583,139,702,148,841,172,913,190,985,215,1055,245,1119,283,1156,314,1187,351,1230,422"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_main_window.html#a6cff5247ac2691ab84077d0aaf97764b" title="Takes the newest snapshot from the live engine and shows it; connected (queued) to LiveEngine::snapsh..." alt="" coords="895,789,1118,816"/>
+<area shape="poly" id="edge12_Node000001_Node000007" title=" " alt="" coords="1238,475,1226,532,1203,604,1168,680,1146,716,1119,749,1088,774,1052,791,1051,786,1085,769,1116,745,1141,713,1164,677,1198,602,1221,531,1234,478"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_main_window.html#a4571d152ce7262c8c1d781dfa1606f9f" title="Tidies up after a batch run; connected to the worker thread&#39;s QThread::finished." alt="" coords="631,397,847,424"/>
+<area shape="poly" id="edge16_Node000001_Node000009" title=" " alt="" coords="1148,439,1117,439,848,420,847,414,1118,433,1153,438"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_main_window.html#ac39386f9364b209f1992108eb0771a56" title="Starts a batch run of the stages up to targetStage on a new worker thread (the Run actions)." alt="" coords="384,327,563,353"/>
+<area shape="poly" id="edge51_Node000001_Node000010" title=" " alt="" coords="1184,430,1117,412,983,382,847,364,697,351,564,345,563,340,698,346,848,359,984,377,1118,407,1190,429"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_main_window.html#a1fcdb5e8dbcf523bc209751a6ebb52b8" title="Makes the results of a stage that has just completed readable, refreshes the pages that show that sta..." alt="" coords="918,864,1095,907"/>
+<area shape="poly" id="edge24_Node000001_Node000013" title=" " alt="" coords="1241,475,1233,546,1212,639,1197,689,1176,739,1151,786,1120,830,1097,850,1070,866,1069,861,1094,846,1116,826,1146,784,1171,736,1192,687,1207,637,1227,545,1237,479"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_main_window.html#a0c38d25b75653364e71a9bce38ef6961" title="Opens a recorded sample file for batch processing (or for a later real&#45;time replay)." alt="" coords="917,472,1096,499"/>
+<area shape="poly" id="edge26_Node000001_Node000014" title=" " alt="" coords="1148,463,1096,474,1094,469,1153,462"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_main_window.html#a3c3cfe51d79d6716092e7a229d43393f" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa..." alt="" coords="384,252,563,279"/>
+<area shape="poly" id="edge50_Node000001_Node000016" title=" " alt="" coords="1209,425,1148,383,1061,328,957,276,902,255,847,239,804,231,760,228,672,230,592,241,528,254,525,249,591,235,672,225,760,222,805,226,848,233,904,250,959,271,1063,323,1151,378,1214,425"/>
+<area shape="rect" id="Node000022" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a8384dfbe1044a8e99b5c59c82a3c2ce7" title="Tests that Galileo satellites are told apart from GPS satellites of the same number,..." alt="" coords="919,589,1094,648"/>
+<area shape="poly" id="edge52_Node000001_Node000022" title=" " alt="" coords="1212,470,1050,591,1047,587,1207,472"/>
+<area shape="rect" id="Node000023" href="$test__gui_8cpp.html#a1e3be6163426a0331b8edb5890d5a81a" title="Tests the date and time on the Position page&#39;s summary, in the chosen time zone and GPS week." alt="" coords="414,739,533,765"/>
+<area shape="poly" id="edge55_Node000001_Node000023" title=" " alt="" coords="1235,474,1221,519,1197,570,1164,621,1143,643,1119,662,1072,685,1006,703,928,718,843,730,670,745,534,753,533,747,670,740,842,724,927,713,1005,698,1070,680,1116,658,1139,639,1159,617,1193,568,1216,517,1231,478"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1046,74,1034,69,1006,67,982,69,968,73,965,79,972,88,966,87,960,79,965,69,980,63,1006,61,1035,64,1051,73"/>
 <area shape="rect" id="Node000003" href="$classgui_1_1_main_window.html#acdc6bba046bf676fe555ea67c128af08" title="Shows the settings dialog (File &gt; Settings, or Settings on the Live page) and, on OK,..." alt="" coords="378,29,569,56"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="960,74,908,55,847,39,775,30,702,27,571,33,568,29,702,22,775,25,848,33,909,50,965,73"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1_main_window.html#ab2b10cbfcf2d5bc38f9f0fb50f5e71a8" title="Applies a click on an item of the GNSS menu (GPS L1 C/A, Galileo E1, GLONASS L1OF),..." alt="" coords="645,72,833,115"/>
-<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="884,94,835,96,833,91,889,92"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="960,82,908,63,847,47,775,37,702,34,571,37,569,32,702,28,775,32,848,41,909,58,965,81"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_main_window.html#ab2b10cbfcf2d5bc38f9f0fb50f5e71a8" title="Applies a click on an item of the GNSS menu (GPS L1 C/A, Galileo E1, GLONASS L1OF),..." alt="" coords="645,80,833,123"/>
+<area shape="poly" id="edge7_Node000002_Node000005" title=" " alt="" coords="884,102,835,104,833,99,889,100"/>
 <area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="517,15,503,10,473,8,446,10,431,15,427,20,435,29,429,29,422,21,427,11,445,5,473,3,505,5,522,14"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_main_window.html#a4768a94c7f3d669197b7c6c9af52e4d3" title="Builds the window: wraps every page in a scroll area, attaches the receiver to the pages,..." alt="" coords="111,160,316,187"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="429,66,244,161,240,157,432,61"/>
-<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="242,146,233,141,213,139,195,141,186,145,183,151,188,159,183,160,178,151,182,142,194,136,213,133,234,136,247,144"/>
-<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="781,57,766,53,739,51,714,53,698,57,692,63,694,72,689,71,687,62,695,53,713,47,739,45,767,48,786,56"/>
-<area shape="poly" id="edge11_Node000006_Node000004" title=" " alt="" coords="346,162,318,166,315,161,350,159"/>
-<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="517,121,503,116,473,113,446,115,431,120,427,125,435,134,429,134,422,126,427,116,445,110,473,108,505,111,522,119"/>
-<area shape="poly" id="edge15_Node000007_Node000007" title=" " alt="" coords="1046,731,1034,728,1006,725,982,727,968,732,965,737,971,747,967,745,960,738,965,728,980,722,1006,720,1035,723,1051,732"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_main_window.html#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,..." alt="" coords="631,747,847,773"/>
-<area shape="poly" id="edge13_Node000007_Node000008" title=" " alt="" coords="877,760,848,763,847,757,882,760"/>
-<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="784,732,770,728,739,725,711,727,696,732,692,737,699,747,694,745,687,738,692,728,710,722,739,720,771,723,789,732"/>
-<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="1046,300,1034,296,1006,293,982,295,968,300,965,305,972,315,966,314,960,306,965,296,980,290,1006,288,1035,291,1051,300"/>
-<area shape="poly" id="edge18_Node000009_Node000010" title=" " alt="" coords="880,334,564,347,563,342,885,331"/>
-<area shape="poly" id="edge23_Node000010_Node000010" title=" " alt="" coords="517,320,503,316,473,313,446,315,431,320,427,325,435,334,429,334,422,326,427,316,445,310,473,308,505,311,522,319"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_main_window.html#a752c84a4a2ce1bb25f78cd037e275fdd" title="Runs the whole pipeline synchronously and saves a PNG of every page and sub&#45;tab into &#39;dir&#39; (command l..." alt="" coords="127,323,300,365"/>
-<area shape="poly" id="edge19_Node000010_Node000011" title=" " alt="" coords="365,348,301,348,299,343,370,345"/>
-<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="240,308,231,304,213,301,197,303,187,308,184,314,185,322,180,322,178,313,184,304,196,298,213,296,232,298,245,306"/>
-<area shape="rect" id="Node000012" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Starts the GUI program: parses the command line, shows the main window and runs the Qt event loop." alt="" coords="14,360,63,387"/>
-<area shape="poly" id="edge21_Node000011_Node000012" title=" " alt="" coords="111,363,66,371,62,367,114,359"/>
-<area shape="poly" id="edge22_Node000012_Node000012" title=" " alt="" coords="69,350,61,342,39,339,20,341,10,346,9,352,16,361,11,363,4,353,6,343,18,336,39,333,64,337,74,348"/>
-<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="1043,805,1030,802,1006,800,984,802,970,807,965,813,966,822,962,819,960,811,967,802,983,797,1006,795,1032,797,1048,806"/>
-<area shape="poly" id="edge35_Node000014_Node000014" title=" " alt="" coords="1046,425,1034,421,1006,419,982,421,968,425,965,431,972,440,966,439,960,431,965,421,980,415,1006,413,1035,416,1051,425"/>
-<area shape="rect" id="Node000015" href="$classgui_1_1_main_window.html#a30293b3154e431d338ea362270c2e820" title="Asks for a recording in a file dialog (starting in the folder last used) and opens it with openFile()..." alt="" coords="652,264,826,291"/>
-<area shape="poly" id="edge27_Node000014_Node000015" title=" " alt="" coords="969,432,761,294,762,289,974,431"/>
-<area shape="rect" id="Node000017" href="$classgui_1_1_main_window.html#a1593c687168ae805452ce443674ebd77" title="Opens the recording to show at start&#45;up." alt="" coords="634,440,844,467"/>
-<area shape="poly" id="edge36_Node000014_Node000017" title=" " alt="" coords="899,454,845,456,844,451,904,453"/>
-<area shape="rect" id="Node000020" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a06dbdd21aee28f9f5a75ae134227aa0e" title="Tests File &gt; Close recording after processing a recording." alt="" coords="655,515,823,557"/>
-<area shape="poly" id="edge43_Node000014_Node000020" title=" " alt="" coords="944,473,812,517,810,512,949,471"/>
-<area shape="rect" id="Node000021" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#aedc18a7ccaf5746afbe591db35fd58e8" title="Tests a live run that replays the recording in real time, and closing it afterwards." alt="" coords="651,605,827,648"/>
-<area shape="poly" id="edge46_Node000014_Node000021" title=" " alt="" coords="979,475,919,523,849,572,785,607,783,602,846,567,916,519,974,478"/>
-<area shape="poly" id="edge28_Node000015_Node000004" title=" " alt="" coords="687,259,638,243,582,227,444,200,317,184,315,179,445,195,584,221,640,238,693,257"/>
-<area shape="poly" id="edge34_Node000015_Node000010" title=" " alt="" coords="669,297,528,336,525,332,673,294"/>
-<area shape="poly" id="edge29_Node000015_Node000015" title=" " alt="" coords="784,250,770,245,739,243,711,245,696,250,692,255,700,264,694,263,687,255,692,245,710,239,739,237,771,240,789,249"/>
-<area shape="poly" id="edge30_Node000015_Node000016" title=" " alt="" coords="634,277,564,277,562,272,639,275"/>
-<area shape="poly" id="edge32_Node000016_Node000004" title=" " alt="" coords="420,255,251,190,250,185,424,253"/>
-<area shape="poly" id="edge31_Node000016_Node000011" title=" " alt="" coords="393,292,364,301,285,324,282,320,363,296,397,289"/>
-<area shape="poly" id="edge33_Node000016_Node000016" title=" " alt="" coords="517,246,503,241,473,239,446,241,431,246,427,251,435,259,429,260,422,251,427,241,445,235,473,233,505,236,522,245"/>
-<area shape="poly" id="edge37_Node000017_Node000012" title=" " alt="" coords="641,438,583,431,277,397,65,378,63,373,277,391,583,425,646,436"/>
-<area shape="poly" id="edge38_Node000017_Node000017" title=" " alt="" coords="784,425,770,421,739,419,711,421,696,426,692,431,700,440,694,439,687,431,692,421,710,415,739,413,771,416,789,425"/>
-<area shape="rect" id="Node000018" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a7a458dba04df997c03c5b34612968f78" title="Tests what a new start of the program opens after the user closed a recording." alt="" coords="378,464,568,507"/>
-<area shape="poly" id="edge39_Node000017_Node000018" title=" " alt="" coords="617,469,570,476,568,471,622,467"/>
-<area shape="poly" id="edge42_Node000018_Node000018" title=" " alt="" coords="514,449,500,445,473,443,449,445,433,449,427,455,429,464,424,463,422,454,431,445,448,439,473,437,501,440,519,448"/>
-<area shape="rect" id="Node000019" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="162,556,265,583"/>
-<area shape="poly" id="edge40_Node000018_Node000019" title=" " alt="" coords="388,514,259,558,256,553,392,510"/>
-<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="242,541,233,537,213,535,195,537,186,541,183,547,188,555,183,556,178,547,182,538,194,532,213,529,234,532,247,540"/>
-<area shape="poly" id="edge44_Node000020_Node000019" title=" " alt="" coords="638,545,266,569,265,564,640,540"/>
-<area shape="poly" id="edge45_Node000020_Node000020" title=" " alt="" coords="781,499,766,496,739,493,714,495,698,500,692,506,694,515,689,513,687,505,695,496,713,490,739,488,767,490,786,499"/>
-<area shape="poly" id="edge47_Node000021_Node000019" title=" " alt="" coords="634,618,265,578,265,572,638,613"/>
-<area shape="poly" id="edge48_Node000021_Node000021" title=" " alt="" coords="781,590,766,586,739,584,714,586,698,591,692,597,694,606,689,604,687,595,695,586,713,581,739,579,767,581,786,590"/>
-<area shape="poly" id="edge53_Node000022_Node000019" title=" " alt="" coords="390,650,246,586,246,581,394,648"/>
-<area shape="poly" id="edge54_Node000022_Node000022" title=" " alt="" coords="514,642,499,637,473,635,451,637,436,641,428,648,427,657,423,654,424,645,433,637,449,631,473,629,501,632,519,642"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_main_window.html#a4768a94c7f3d669197b7c6c9af52e4d3" title="Builds the window: wraps every page in a scroll area, attaches the receiver to the pages,..." alt="" coords="111,152,316,179"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="424,65,365,93,243,153,240,150,362,88,427,61"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="242,138,233,133,213,131,195,133,186,137,183,143,188,151,183,152,178,143,182,134,194,128,213,125,234,128,247,136"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="781,65,766,61,739,59,714,61,698,65,692,71,694,80,689,79,687,70,695,61,713,55,739,53,767,56,786,64"/>
+<area shape="poly" id="edge11_Node000006_Node000004" title=" " alt="" coords="346,154,318,158,315,153,350,151"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="517,113,503,108,473,105,446,107,431,112,427,117,435,126,429,127,422,118,427,108,445,102,473,100,505,103,522,111"/>
+<area shape="poly" id="edge15_Node000007_Node000007" title=" " alt="" coords="1046,774,1034,770,1006,768,982,770,968,775,965,780,971,790,967,788,960,781,965,771,980,765,1006,763,1035,765,1051,775"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_main_window.html#adf8aa70ed7e40fa92440cd5bda4ff5ab" title="Ends live mode once the engine has finished, after stopLive() or by itself (end of the recording,..." alt="" coords="631,789,847,816"/>
+<area shape="poly" id="edge13_Node000007_Node000008" title=" " alt="" coords="877,803,848,805,847,800,882,802"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="784,774,770,771,739,768,711,770,696,775,692,780,699,790,694,788,687,781,692,771,710,765,739,763,771,765,789,775"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="784,383,770,379,739,376,711,378,696,383,692,388,700,397,694,397,687,389,692,379,710,373,739,371,771,373,789,382"/>
+<area shape="poly" id="edge18_Node000009_Node000010" title=" " alt="" coords="669,394,527,357,526,351,674,392"/>
+<area shape="poly" id="edge23_Node000010_Node000010" title=" " alt="" coords="517,313,503,308,473,305,446,307,431,312,427,317,435,326,429,326,422,318,427,308,445,302,473,300,505,303,522,311"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_main_window.html#a752c84a4a2ce1bb25f78cd037e275fdd" title="Runs the whole pipeline synchronously and saves a PNG of every page and sub&#45;tab into &#39;dir&#39; (command l..." alt="" coords="127,315,300,357"/>
+<area shape="poly" id="edge19_Node000010_Node000011" title=" " alt="" coords="366,340,301,340,299,335,370,337"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="240,300,231,296,213,293,197,295,187,300,184,306,185,314,180,314,178,305,184,296,196,290,213,288,232,290,245,298"/>
+<area shape="rect" id="Node000012" href="$main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Starts the GUI program: parses the command line, shows the main window and runs the Qt event loop." alt="" coords="14,352,63,379"/>
+<area shape="poly" id="edge21_Node000011_Node000012" title=" " alt="" coords="111,355,66,363,62,359,114,351"/>
+<area shape="poly" id="edge22_Node000012_Node000012" title=" " alt="" coords="69,342,61,334,39,331,20,333,10,338,9,344,16,353,11,355,4,345,6,335,18,328,39,325,64,329,74,340"/>
+<area shape="poly" id="edge25_Node000013_Node000013" title=" " alt="" coords="1043,848,1030,845,1006,843,984,845,970,849,965,855,966,865,962,862,960,854,967,845,983,839,1006,837,1032,840,1048,849"/>
+<area shape="poly" id="edge35_Node000014_Node000014" title=" " alt="" coords="1046,457,1034,453,1006,451,982,453,968,457,965,463,972,472,966,471,960,463,965,453,980,447,1006,445,1035,448,1051,457"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_main_window.html#a30293b3154e431d338ea362270c2e820" title="Asks for a recording in a file dialog (starting in the folder last used) and opens it with openFile()..." alt="" coords="652,272,826,299"/>
+<area shape="poly" id="edge27_Node000014_Node000015" title=" " alt="" coords="974,462,846,363,760,302,761,296,849,359,979,462"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_main_window.html#a1593c687168ae805452ce443674ebd77" title="Opens the recording to show at start&#45;up." alt="" coords="634,472,844,499"/>
+<area shape="poly" id="edge36_Node000014_Node000017" title=" " alt="" coords="899,486,845,488,844,483,904,485"/>
+<area shape="rect" id="Node000020" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a06dbdd21aee28f9f5a75ae134227aa0e" title="Tests File &gt; Close recording after processing a recording." alt="" coords="389,547,557,589"/>
+<area shape="poly" id="edge43_Node000014_Node000020" title=" " alt="" coords="901,502,848,513,559,558,557,553,847,508,906,501"/>
+<area shape="rect" id="Node000021" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#aedc18a7ccaf5746afbe591db35fd58e8" title="Tests a live run that replays the recording in real time, and closing it afterwards." alt="" coords="651,597,827,640"/>
+<area shape="poly" id="edge46_Node000014_Node000021" title=" " alt="" coords="967,505,785,599,783,594,962,507"/>
+<area shape="poly" id="edge28_Node000015_Node000004" title=" " alt="" coords="697,265,644,241,582,219,514,202,444,189,317,174,315,169,445,184,515,197,584,213,646,236,702,264"/>
+<area shape="poly" id="edge34_Node000015_Node000010" title=" " alt="" coords="654,304,543,328,540,324,658,301"/>
+<area shape="poly" id="edge29_Node000015_Node000015" title=" " alt="" coords="784,258,770,253,739,251,711,253,696,258,692,263,700,272,694,271,687,263,692,253,710,247,739,245,771,248,789,257"/>
+<area shape="poly" id="edge30_Node000015_Node000016" title=" " alt="" coords="634,279,564,275,562,270,639,277"/>
+<area shape="poly" id="edge32_Node000016_Node000004" title=" " alt="" coords="420,247,251,182,250,177,424,245"/>
+<area shape="poly" id="edge31_Node000016_Node000011" title=" " alt="" coords="393,284,364,293,285,316,282,312,363,288,397,281"/>
+<area shape="poly" id="edge33_Node000016_Node000016" title=" " alt="" coords="517,238,503,233,473,231,446,233,431,238,427,243,435,251,429,252,422,243,427,233,445,227,473,225,505,228,522,236"/>
+<area shape="poly" id="edge37_Node000017_Node000012" title=" " alt="" coords="692,466,632,441,582,423,472,404,320,389,65,369,63,364,320,383,473,399,584,417,634,436,697,465"/>
+<area shape="poly" id="edge38_Node000017_Node000017" title=" " alt="" coords="784,457,770,453,739,451,711,453,696,458,692,463,700,472,694,471,687,463,692,453,710,447,739,445,771,448,789,457"/>
+<area shape="rect" id="Node000018" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a7a458dba04df997c03c5b34612968f78" title="Tests what a new start of the program opens after the user closed a recording." alt="" coords="378,456,568,499"/>
+<area shape="poly" id="edge39_Node000017_Node000018" title=" " alt="" coords="616,483,569,483,568,478,621,481"/>
+<area shape="poly" id="edge42_Node000018_Node000018" title=" " alt="" coords="514,441,500,437,473,435,449,437,433,441,427,447,429,456,424,455,422,446,431,437,448,431,473,429,501,432,519,440"/>
+<area shape="rect" id="Node000019" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="162,613,265,640"/>
+<area shape="poly" id="edge40_Node000018_Node000019" title=" " alt="" coords="373,507,365,513,324,538,287,566,231,615,227,611,283,561,321,533,362,508,378,503"/>
+<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="242,599,233,594,213,592,195,594,186,599,183,604,188,613,183,613,178,605,182,595,194,589,213,587,234,589,247,597"/>
+<area shape="poly" id="edge44_Node000020_Node000019" title=" " alt="" coords="372,592,266,618,264,613,376,589"/>
+<area shape="poly" id="edge45_Node000020_Node000020" title=" " alt="" coords="514,531,500,528,473,525,449,527,433,532,427,538,429,547,424,545,422,537,431,528,448,522,473,520,501,522,519,531"/>
+<area shape="poly" id="edge47_Node000021_Node000019" title=" " alt="" coords="634,622,266,629,265,623,637,618"/>
+<area shape="poly" id="edge48_Node000021_Node000021" title=" " alt="" coords="781,582,766,578,739,576,714,578,698,583,692,589,694,598,689,596,687,587,695,578,713,573,739,571,767,573,786,582"/>
+<area shape="poly" id="edge53_Node000022_Node000019" title=" " alt="" coords="901,644,848,655,765,661,680,663,515,659,371,648,265,636,264,631,371,643,516,654,680,658,765,656,847,649,907,643"/>
+<area shape="poly" id="edge54_Node000022_Node000022" title=" " alt="" coords="1043,575,1030,571,1006,568,986,570,972,575,966,581,965,591,961,587,961,579,970,570,985,565,1006,563,1032,565,1048,575"/>
+<area shape="poly" id="edge56_Node000023_Node000019" title=" " alt="" coords="428,733,243,643,244,638,432,730"/>
+<area shape="poly" id="edge57_Node000023_Node000023" title=" " alt="" coords="517,724,503,720,473,717,446,719,431,724,427,729,435,739,429,738,422,730,427,720,445,714,473,712,505,715,522,724"/>
 </map>

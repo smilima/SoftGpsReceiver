@@ -24,6 +24,8 @@
 /// - testPlotRedraw(): a plot is drawn again after every kind of change, though repaints copy a kept image.
 /// - testGlobe(): the Globe page's globe: the continents, the view to scale and the right way round, turning and
 ///   zooming with the mouse, clicks on satellites, the receiver, redrawing, speed, and the page's place.
+/// - testPositionTime(): the Position page's date and time in the chosen time zone, the GPS week offered, chosen,
+///   remembered or settled by the recording, and the plots' time axes.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
@@ -60,9 +62,11 @@
 #include "NavMessagePage.h"
 #include "PlotWidget.h"
 #include "PopOutWindow.h"
+#include "PositionPage.h"
 #include "SkyPlotWidget.h"
 #include "core/Constants.h"
 #include "core/CoreReservation.h"
+#include "core/Geodesy.h"
 
 #include <QAction>
 #include <QApplication>
@@ -90,6 +94,7 @@
 #include <QTabWidget>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QTimeZone>
 #include <QTimer>
 #include <QWheelEvent>
 
@@ -1334,6 +1339,112 @@ void testGlobe()
           QStringLiteral("a read-only Globe page switches off only its epoch selector"));
 }
 
+/// Tests the date and time on the Position page's summary, in the chosen time zone and GPS week.
+///
+/// With two made-up fixes 60 s apart in week 297 (mod 1024) and nothing to settle the week, the GPS week selector
+/// must offer weeks 297, 1321 and 2345 (1985, 2005 and 2024) and start at the latest; the date must be the fixes'
+/// GPS time less that week's leap seconds, and the plots' time axes must read "Time (UTC)". A week chosen must be
+/// remembered for the next refresh, a time zone must convert the times and label the axes with its name and offset,
+/// and redraw them. Then the week must be settled, with the selector off, by the GPS leap seconds and by a Galileo
+/// week; GLONASS time and a missing week must give no date and GPS time of week on the axes; and a cleared page
+/// must show nothing.
+/// @note Sets readableStage() by hand and resets it to StageNone at the end, and removes the "position" settings
+///       group before and after. Defined outside the anonymous namespace; it needs no recording.
+void testPositionTime()
+{
+    note(QStringLiteral("Date and time on the Position page"));
+    QSettings().remove(QStringLiteral("position"));
+    Receiver rx;
+    setReadableStage(Receiver::StageSolved);
+    PvtOutput& p = rx.pvt;
+    p.weekNumber = 297;
+    p.firstGpsTime = 6 * 86400 + 19 * 3600 + 10 * 60 + 30.5;   // Saturday 19:10:30.5 GPS time
+    NavSolution a, b;
+    a.valid = b.valid = true;
+    a.nUsed = b.nUsed = 4;
+    a.gpsTime = p.firstGpsTime;
+    b.gpsTime = p.firstGpsTime + 60;
+    p.sols = {a, b};
+    p.nValid = 2;
+    PositionPage page;
+    page.setReceiver(&rx);
+    page.resize(1400, 900);
+    page.setAttribute(Qt::WA_DontShowOnScreen);
+    page.show();
+    page.refresh();
+    auto* weeks = page.findChild<QComboBox*>(QStringLiteral("weekCombo"));
+    auto* zones = page.findChild<QComboBox*>(QStringLiteral("timeZoneCombo"));
+    auto* date = page.findChild<QLabel*>(QStringLiteral("dateValue"));
+    auto* enu = page.findChild<PlotWidget*>(QStringLiteral("enuPlot"));
+    // The first fix's UTC time in a week, and in a zone
+    const auto utc = [&p](int week) {
+        const QDateTime gps = geo::gpsToDateTime(week, p.firstGpsTime);
+        return gps.addSecs(-geo::leapSeconds(gps));
+    };
+    QStringList offered;
+    for (int i = 0; i < weeks->count(); ++i) offered << QString::number(weeks->itemData(i).toInt());
+    check(offered.join(QLatin1Char(' ')) == QLatin1String("297 1321 2345") && weeks->isEnabled()
+              && weeks->currentData().toInt() == 2345,
+          QStringLiteral("an open week offers %1 and starts at the latest").arg(offered.join(QStringLiteral(", "))));
+    const QString start = utc(2345).toString(QStringLiteral("yyyy-MM-dd hh:mm:ss"));
+    check(date->text().startsWith(start + QStringLiteral(" to ")) && date->text().contains(QLatin1String("(UTC)"))
+              && enu->xLabel() == QLatin1String("Time (UTC)"),
+          QStringLiteral("in UTC from %1, with the plots' time axes in UTC").arg(start));
+    weeks->setCurrentIndex(weeks->findData(1321));
+    page.refresh();
+    const QString start2005 = utc(1321).toString(QStringLiteral("yyyy-MM-dd hh:mm:ss"));
+    check(weeks->currentData().toInt() == 1321 && date->text().startsWith(start2005)
+              && QSettings().value(QStringLiteral("position/weekRollovers")).toInt() == 1,
+          QStringLiteral("a week chosen is remembered: %1, 13 leap seconds then").arg(start2005));
+    // A time zone converts the times and names the axes
+    const int ny = zones->findData(QByteArray("America/New_York"));
+    const QImage before = enu->grab().toImage();
+    if (ny >= 0) zones->setCurrentIndex(ny);
+    const QDateTime local = utc(1321).toTimeZone(QTimeZone("America/New_York"));
+    check(ny >= 0 && date->text().contains(local.toString(QStringLiteral("hh:mm:ss")))
+              && date->text().contains(QLatin1String("America/New_York, UTC-04:00"))
+              && enu->xLabel() == QLatin1String("Time (America/New_York, UTC-04:00)") && enu->grab().toImage() != before
+              && QSettings().value(QStringLiteral("position/timeZone")).toByteArray() == "America/New_York",
+          QStringLiteral("a time zone converts the times (%1 in New York) and the axes, and is remembered")
+              .arg(local.toString(QStringLiteral("hh:mm:ss"))));
+    zones->setCurrentIndex(0);
+    // Settled weeks: by the leap seconds GPS broadcasts, then by a Galileo week (GST week 297 is GPS week 1321)
+    rx.gnav.ionoUtc.valid = true;
+    rx.gnav.ionoUtc.dtls = 13;
+    page.refresh();
+    const bool byLeap = weeks->count() == 1 && !weeks->isEnabled() && weeks->currentData().toInt() == 1321
+                        && date->text().contains(QLatin1String("from the 13 leap seconds GPS broadcasts"));
+    rx.gnav.ionoUtc.valid = false;
+    NavChannel galileo;
+    galileo.prn = kGalileoIdBase + 5;
+    galileo.eph.weekNumber = 297;
+    rx.nav = {galileo};
+    p.usableChannels = {0};
+    page.refresh();
+    check(byLeap && weeks->count() == 1 && !weeks->isEnabled() && weeks->currentData().toInt() == 1321
+              && date->text().contains(QLatin1String("from the Galileo week")),
+          QStringLiteral("the GPS leap seconds or a Galileo week settle the week"));
+    // GLONASS time, or no week: no date, and GPS time of week on the axes
+    rx.nav[0].prn = kGlonassIdBase + 8;
+    page.refresh();
+    const bool glonass = weeks->count() == 0 && date->text().contains(QLatin1String("GLONASS"))
+                         && enu->xLabel() == QLatin1String("GPS time of week (s)");
+    rx.nav.clear();
+    p.usableChannels.clear();
+    p.weekNumber = -1;
+    page.refresh();
+    check(glonass && weeks->count() == 0 && date->text().contains(QLatin1String("no GPS week"))
+              && enu->xLabel() == QLatin1String("GPS time of week (s)"),
+          QStringLiteral("GLONASS time or a missing week give no date, and GPS time of week on the axes"));
+    // Nothing to show
+    rx.pvt = PvtOutput();
+    page.clearContents();
+    page.refresh();
+    check(weeks->count() == 0 && date->text() == QLatin1String("-"), QStringLiteral("a cleared page shows no date"));
+    setReadableStage(Receiver::StageNone);
+    QSettings().remove(QStringLiteral("position"));
+}
+
 /// Tests CoreReservation on its own, from the GUI thread.
 ///
 /// Live mode keeps every thread but the GUI's off one processor, so that the window stays responsive. On a single
@@ -1388,6 +1499,7 @@ int main(int argc, char** argv)
     testPopOut();
     testPlotRedraw();
     testGlobe();
+    testPositionTime();
     testCoreReservation();
 
     if (argc >= 2) {

@@ -478,7 +478,11 @@ code-minus-carrier, measured vs predicted Doppler, tropospheric delay and satell
 
 ### Position
 **Summary & plots:** mean position, accuracy statistics, horizontal scatter with CEP/2DRMS circles, E/N/U
-error, receiver clock bias and drift, DOP, satellites used, and Doppler velocity.
+error, receiver clock bias and drift, DOP, satellites used, and Doppler velocity. The date and time of the fixes are
+shown in UTC or any time zone chosen in the summary (remembered between runs), and the plots' time axes follow it.
+GPS sends the week number modulo 1024, so the date repeats every 19.6 years. A Galileo week, the leap seconds of GPS
+subframe 4 page 18 or, live from a radio, the computer's clock settle it; otherwise choose the week in the summary,
+and the choice is kept for the next recording.
 
 ![Position - summary and plots](docs/screenshots/17_Position_Summary__plots.png)
 

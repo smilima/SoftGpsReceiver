@@ -76,7 +76,8 @@ var searchData=
   ['usrp_5flast_5ferror_73',['usrp_last_error',['../structgnss_1_1_uhd_input_1_1_api.html#a60503a2acdf4ccd2d1ccbe33ed093b2c',1,'gnss::UhdInput::Api']]],
   ['usrp_5fmake_74',['usrp_make',['../structgnss_1_1_uhd_input_1_1_api.html#ac47f7031d84746262fd0302a684d84a9',1,'gnss::UhdInput::Api']]],
   ['usrphandle_75',['UsrpHandle',['../namespacegnss_1_1anonymous__namespace_02_uhd_input_8cpp_03.html#ab8fe6810585f5f18ee6f58792bdf56e0',1,'gnss::anonymous_namespace{UhdInput.cpp}']]],
-  ['utcvalid_76',['utcValid',['../structgnss_1_1_galileo_global.html#a61345651c74e299612baee36a4850a65',1,'gnss::GalileoGlobal']]],
-  ['utm_77',['Utm',['../structgnss_1_1_utm.html',1,'gnss']]],
-  ['utm_78',['utm',['../structgnss_1_1_pvt_output.html#a18b19fc5991440a88d951ce91a802c6d',1,'gnss::PvtOutput']]]
+  ['utcshift_76',['utcShift',['../classgui_1_1_position_page.html#a06f0c993044b82690691c14e082149f2',1,'gui::PositionPage']]],
+  ['utcvalid_77',['utcValid',['../structgnss_1_1_galileo_global.html#a61345651c74e299612baee36a4850a65',1,'gnss::GalileoGlobal']]],
+  ['utm_78',['Utm',['../structgnss_1_1_utm.html',1,'gnss']]],
+  ['utm_79',['utm',['../structgnss_1_1_pvt_output.html#a18b19fc5991440a88d951ce91a802c6d',1,'gnss::PvtOutput']]]
 ];

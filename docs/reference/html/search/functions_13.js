@@ -44,5 +44,6 @@ var searchData=
   ['usage_41',['usage',['../namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a03e9baaf384153c6a25516b1328f54bd',1,'anonymous_namespace{add_galileo.cpp}']]],
   ['usegalileo_42',['useGalileo',['../structgnss_1_1_receiver_settings.html#ab740b8068c7c125303deb4df21f0714a',1,'gnss::ReceiverSettings']]],
   ['useglonass_43',['useGlonass',['../structgnss_1_1_receiver_settings.html#ad9c14c4786bf175968f94c733a19915f',1,'gnss::ReceiverSettings']]],
-  ['usegps_44',['useGps',['../structgnss_1_1_receiver_settings.html#af50a217c5b16d27380eb68d81e644efb',1,'gnss::ReceiverSettings']]]
+  ['usegps_44',['useGps',['../structgnss_1_1_receiver_settings.html#af50a217c5b16d27380eb68d81e644efb',1,'gnss::ReceiverSettings']]],
+  ['utcshift_45',['utcShift',['../classgui_1_1_position_page.html#a06f0c993044b82690691c14e082149f2',1,'gui::PositionPage']]]
 ];

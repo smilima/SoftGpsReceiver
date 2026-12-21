@@ -1,5 +1,17 @@
 var NAVTREEINDEX14 =
 {
+"structgnss_1_1_nav_channel.html#ae2ca27d8eb7e3a9006d1ba13c55d5d63":[1,0,7,50,23],
+"structgnss_1_1_nav_channel.html#ae2ca27d8eb7e3a9006d1ba13c55d5d63":[2,0,4,40,23],
+"structgnss_1_1_nav_channel.html#af7580d0b6b6722911ab393f2032df14f":[1,0,7,50,19],
+"structgnss_1_1_nav_channel.html#af7580d0b6b6722911ab393f2032df14f":[2,0,4,40,19],
+"structgnss_1_1_nav_channel.html#af8ccad41662919f819b879c2b5dc0dfe":[1,0,7,50,7],
+"structgnss_1_1_nav_channel.html#af8ccad41662919f819b879c2b5dc0dfe":[2,0,4,40,7],
+"structgnss_1_1_nav_field_def.html":[1,0,7,51],
+"structgnss_1_1_nav_field_def.html":[2,0,4,41],
+"structgnss_1_1_nav_field_def.html#a01cd4549914c68ee60ca7b5aff0b8a29":[1,0,7,51,9],
+"structgnss_1_1_nav_field_def.html#a01cd4549914c68ee60ca7b5aff0b8a29":[2,0,4,41,9],
+"structgnss_1_1_nav_field_def.html#a13751fc14bf2836255682f74ecf7e2a5":[1,0,7,51,10],
+"structgnss_1_1_nav_field_def.html#a13751fc14bf2836255682f74ecf7e2a5":[2,0,4,41,10],
 "structgnss_1_1_nav_field_def.html#a307cae5fbda3e92b9698c205fad376b1":[1,0,7,51,0],
 "structgnss_1_1_nav_field_def.html#a307cae5fbda3e92b9698c205fad376b1":[2,0,4,41,0],
 "structgnss_1_1_nav_field_def.html#a55773f29e6f29abbaafb0a65dd0db783":[1,0,7,51,7],
@@ -237,17 +249,5 @@ var NAVTREEINDEX14 =
 "structgnss_1_1_receiver_settings.html#a3ff6d40a17685cd1e3a2a3da94a0a905":[1,0,7,59,11],
 "structgnss_1_1_receiver_settings.html#a3ff6d40a17685cd1e3a2a3da94a0a905":[2,0,4,49,11],
 "structgnss_1_1_receiver_settings.html#a48a9923eedab6844ce2c8a16c9626b3a":[1,0,7,59,20],
-"structgnss_1_1_receiver_settings.html#a48a9923eedab6844ce2c8a16c9626b3a":[2,0,4,49,20],
-"structgnss_1_1_receiver_settings.html#a4caf29240e1cd5f427bb82f37c5c05c8":[1,0,7,59,44],
-"structgnss_1_1_receiver_settings.html#a4caf29240e1cd5f427bb82f37c5c05c8":[2,0,4,49,44],
-"structgnss_1_1_receiver_settings.html#a4d5f6dca342841d93412e454640e0d9c":[1,0,7,59,32],
-"structgnss_1_1_receiver_settings.html#a4d5f6dca342841d93412e454640e0d9c":[2,0,4,49,32],
-"structgnss_1_1_receiver_settings.html#a4ed096af9be30b6e13d83c56b70bbc9f":[1,0,7,59,36],
-"structgnss_1_1_receiver_settings.html#a4ed096af9be30b6e13d83c56b70bbc9f":[2,0,4,49,36],
-"structgnss_1_1_receiver_settings.html#a5e04117a8ef5b890807e587818566fde":[1,0,7,59,14],
-"structgnss_1_1_receiver_settings.html#a5e04117a8ef5b890807e587818566fde":[2,0,4,49,14],
-"structgnss_1_1_receiver_settings.html#a5e1a95f0d43e61c7284cced024ff153b":[1,0,7,59,21],
-"structgnss_1_1_receiver_settings.html#a5e1a95f0d43e61c7284cced024ff153b":[2,0,4,49,21],
-"structgnss_1_1_receiver_settings.html#a6778b698eaae6972f8eff04bab3131b0":[1,0,7,59,52],
-"structgnss_1_1_receiver_settings.html#a6778b698eaae6972f8eff04bab3131b0":[2,0,4,49,52]
+"structgnss_1_1_receiver_settings.html#a48a9923eedab6844ce2c8a16c9626b3a":[2,0,4,49,20]
 };
