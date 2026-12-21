@@ -7,10 +7,15 @@
 #include "GuiUtil.h"
 #include "DataTable.h"
 #include "PlotWidget.h"
+#include "PopOutWindow.h"
 #include "SkyPlotWidget.h"
 #include "core/Constants.h"
 
+#include <QApplication>
+#include <QComboBox>
+#include <QSignalBlocker>
 #include <QVBoxLayout>
+#include <algorithm>
 #include <cmath>
 
 namespace gui {
@@ -61,6 +66,7 @@ void PageBase::clearContents()
         c.table->beginFill(0);
         c.table->setColumns(c.headers);
         c.table->endFill();
+        c.table->forgetScroll();
     }
     // Sky plots have no texts to restore, only satellites, tracks and the mask to drop
     for (SkyPlotWidget* s : skyPlots_) {
@@ -69,17 +75,58 @@ void PageBase::clearContents()
     }
     for (const LabelText& l : labelTexts_) l.label->setText(l.text);
     for (const GroupTitle& g : groupTitles_) g.group->setTitle(g.title);
-    // The epoch selector, on the pages that have one, by its object name in the .ui form
-    if (auto* spin = findChild<QSpinBox*>(QStringLiteral("epochSpin")))
-        setEpochRange(spin, findChild<QSlider*>(QStringLiteral("epochSlider")), 0);
+    setEpochs({});
+}
+
+bool PageBase::onView() const
+{
+    bool view = isVisible();
+    for (const PlotLabels& l : plotLabels_) view = view || PopOutWindow::of(l.plot);
+    for (const SkyPlotWidget* s : skyPlots_) view = view || PopOutWindow::of(s);
+    return view;
+}
+
+void PageBase::setPlotsLocked(bool on)
+{
+    // The recorded plots, not the page's children: one in a window of its own is no longer a child
+    for (const PlotLabels& l : plotLabels_) l.plot->setLocked(on);
+}
+
+void PageBase::setEpochs(const std::vector<gnss::NavSolution>& sols)
+{
+    // By their object names in the .ui form
+    auto* spin = findChild<QSpinBox*>(QStringLiteral("epochSpin"));
+    auto* slider = findChild<QSlider*>(QStringLiteral("epochSlider"));
+    if (!spin || !slider) return;
+    const int last = std::max(0, int(sols.size()) - 1);
+    const int old = spin->value();
+    int value = std::min(old, last);
+    if (g_liveMode && !sols.empty()) {
+        if (epochFixes_.isEmpty() || old >= spin->maximum()) {
+            value = last;                                   // the first fixes, or at the newest one: stay there
+        } else if (old < epochFixes_.size()) {
+            // The first fix not older than the one selected. The indices grow along the list.
+            const auto it = std::lower_bound(sols.begin(), sols.end(), epochFixes_[old],
+                                             [](const gnss::NavSolution& s, int index) { return s.index < index; });
+            value = std::min(int(it - sols.begin()), last);
+        }
+    }
+    epochFixes_.resize(int(sols.size()));
+    for (int i = 0; i < epochFixes_.size(); ++i) epochFixes_[i] = sols[size_t(i)].index;
+
+    const QSignalBlocker a(spin), b(slider);
+    const bool typing = isHalfTyped(spin);
+    spin->setRange(0, last);
+    if (!typing && spin->value() != value) spin->setValue(value);
+    slider->setRange(0, last);
+    slider->setValue(spin->value());
 }
 
 QColor seriesColor(int i)
 {
-    // matplotlib's tab10 (blue, orange, green, red, purple, brown, pink, grey, olive, cyan), then navy and olive
-    static const QColor c[] = {QColor(31, 119, 180), QColor(255, 127, 14), QColor(44, 160, 44), QColor(214, 39, 40),
-                               QColor(148, 103, 189), QColor(140, 86, 75), QColor(227, 119, 194), QColor(127, 127, 127),
-                               QColor(188, 189, 34), QColor(23, 190, 207), QColor(0, 0, 128), QColor(128, 128, 0)};
+    // The colours in the order that keeps neighbours apart, then navy and olive
+    static const QColor c[] = {ink::blue, ink::orange, ink::aqua, ink::yellow, ink::magenta, ink::green, ink::violet,
+                               ink::red, ink::brown, ink::grey, QColor(0, 0, 128), QColor(128, 128, 0)};
     const int n = int(sizeof(c) / sizeof(c[0]));
     return c[((i % n) + n) % n];      // the C++ remainder of a negative i is negative: brought into 0 .. n-1
 }
@@ -163,13 +210,35 @@ QLabel* valueLabel()
     return l;
 }
 
-void setEpochRange(QSpinBox* spin, QSlider* slider, int count)
+bool isHalfTyped(const QSpinBox* spin)
 {
-    // Read before the range changes: was the selector on the newest epoch?
-    const bool atEnd = spin->value() >= spin->maximum();
-    slider->setRange(0, count - 1);
-    spin->setRange(0, count - 1);
-    if (g_liveMode && atEnd) spin->setValue(count - 1);
+    bool number = false;
+    const int typed = spin->locale().toInt(spin->cleanText(), &number);
+    return spin->hasFocus() && (!number || typed != spin->value());
+}
+
+bool fillCombo(QComboBox* combo, const QVector<ComboItem>& items)
+{
+    bool same = combo->count() == items.size();
+    for (int i = 0; same && i < items.size(); ++i)
+        same = combo->itemText(i) == items[i].text && combo->itemData(i) == items[i].data;
+    if (same) return false;
+    // The open list is a popup window that belongs to the selector
+    for (QWidget* w = QApplication::activePopupWidget(); w; w = w->parentWidget()) {
+        if (w != combo) continue;
+        if (!items.isEmpty()) return false;
+        combo->hidePopup();
+        break;
+    }
+    const QVariant chosen = combo->currentData();
+    const int old = combo->currentIndex();
+    const QSignalBlocker block(combo);
+    combo->clear();
+    for (const ComboItem& i : items) combo->addItem(i.text, i.data);
+    int now = chosen.isValid() ? combo->findData(chosen) : -1;
+    if (now < 0) now = std::min(std::max(old, 0), combo->count() - 1);      // -1 for an empty list
+    combo->setCurrentIndex(now);
+    return combo->currentData() != chosen;
 }
 
 QString channelLabel(const gnss::TrackingChannel& ch)

@@ -39,7 +39,8 @@ namespace gui {
 /// Coordinates: everything added is in data units; the view (vx0_ .. vx1_, vy0_ .. vy1_) maps onto plotRect(), the
 /// frame inside the margins for the tick labels, axis labels, title and colour bar. The right-click menu also opens
 /// the plot in a window of its own and puts it back (PopOutWindow), resets the view, toggles the legend and the grid,
-/// and copies, saves or exports the plot (image or CSV).
+/// and copies, saves or exports the plot (image or CSV). While a live run draws the plot afresh its view can be locked
+/// (setLocked()): it can then be read, popped out, copied and exported, but not zoomed, panned or changed.
 class PlotWidget : public QWidget
 {
     Q_OBJECT
@@ -96,7 +97,8 @@ public:
     /// @param x X values in data units. Copied; only as many points as the shorter of x and y are kept.
     /// @param y Y values in data units; a NaN breaks a line.
     /// @param style How to draw it.
-    /// @param color Colour; an invalid QColor takes the next colour of the default palette.
+    /// @param color Colour in the light theme, as every colour given to a plot (Theme::mark()); an invalid QColor takes
+    ///        the next colour of the default palette.
     /// @param width Pen width in pixels.
     /// @return Index of the new series, for series().
     int addSeries(const QString& name, const QVector<double>& x, const QVector<double>& y,
@@ -132,7 +134,7 @@ public:
     /// @param x Data x.
     /// @param y Data y.
     /// @param text The text.
-    /// @param c Colour; invalid for the palette's text colour.
+    /// @param c Colour; invalid for the theme's text colour.
     void addText(double x, double y, const QString& text, const QColor& c = QColor());
     /// Adds a shaded band over an x range, across the whole plot height (e.g. to mark an interval). It does not
     /// affect the scale.
@@ -223,6 +225,13 @@ public:
     /// view) returns a plot to the automatic scale.
     /// @param on true to keep the user's views.
     static void setKeepUserView(bool on);
+    /// Locks the plot's view: the wheel, drags and double clicks no longer change it and the menu offers no legend, grid
+    /// or view items. The hover read-out, a click (clicked()) and the rest of the menu, the window of its own above all,
+    /// still work. A drag in progress ends. The wheel is left to the page, which scrolls.
+    /// @param on true to lock, false to unlock.
+    void setLocked(bool on);
+    /// Tells whether the view is locked.
+    bool isLocked() const { return locked_; }
     /// Returns the left end of the visible x range, in data units.
     double viewX0() const { return vx0_; }
     /// Returns the right end of the visible x range, in data units.
@@ -264,7 +273,7 @@ protected:
     /// Copies the image of the plot (drawing it first with drawPlot() if it changed or the size or screen did), then
     /// draws the zoom box while dragging and the hover read-out on top.
     void paintEvent(QPaintEvent*) override;
-    /// Starts a box zoom (left button) or a pan (right or middle button).
+    /// Starts a box zoom (left button) or a pan (right or middle button), or on a locked plot only a click.
     void mousePressEvent(QMouseEvent* e) override;
     /// Moves the hover read-out, pans the view while panning (emitting xViewChanged()) and stretches the zoom box.
     void mouseMoveEvent(QMouseEvent* e) override;
@@ -375,7 +384,9 @@ private:
     static void drawDots(QPainter& p, const QVector<QPointF>& pts, const QColor& c, double radius, const QRect& r);
     /// Draws the visible part of the heat map, one image pixel per cell or fewer (max-pooled), and the colour bar.
     void drawHeatmap(QPainter& p, const QRect& r) const;
-    /// Draws the grid, tick marks and labels, the frame, the axis labels and the title.
+    /// Draws the grid: a line at every tick of both axes. It goes under the data.
+    void drawGrid(QPainter& p, const QRect& r) const;
+    /// Draws the axes with their tick marks and labels, the axis labels and the title.
     void drawAxes(QPainter& p, const QRect& r) const;
     /// Draws the legend box in the top right corner of the frame, for up to 16 named series.
     void drawLegend(QPainter& p, const QRect& r) const;
@@ -452,8 +463,10 @@ private:
     bool userView_ = false;         ///< The user zoomed or panned (or setXView() was called) since the last reset.
 
     // interaction
-    /// Kinds of mouse drag: None, Zoom (left button, box zoom) or Pan (right or middle button).
-    enum Drag { None, Zoom, Pan } drag_ = None;   ///< The drag in progress.
+    /// Kinds of mouse drag: None, Zoom (left button, box zoom), Pan (right or middle button) or Click (any button on a
+    /// locked plot: nothing moves).
+    enum Drag { None, Zoom, Pan, Click } drag_ = None;   ///< The drag in progress.
+    bool locked_ = false;           ///< The view is locked (setLocked()).
     /// Where the button went down, and the last position seen while dragging (widget pixels).
     ///@{
     QPoint pressPos_, lastPos_;

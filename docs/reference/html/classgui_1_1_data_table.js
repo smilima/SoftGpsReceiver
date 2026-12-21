@@ -4,6 +4,7 @@ var classgui_1_1_data_table =
     [ "setColumns", "classgui_1_1_data_table.html#ae0c84bead46e0e6d5aec42372da7a8f6", null ],
     [ "beginFill", "classgui_1_1_data_table.html#acb995a5a9ac8108e5010d04c79df6ace", null ],
     [ "endFill", "classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b", null ],
+    [ "forgetScroll", "classgui_1_1_data_table.html#a7e8f0015e5f571ac2178a0bed10cec30", null ],
     [ "setText", "classgui_1_1_data_table.html#a1beb1f06e4828093473fd39af64f45df", null ],
     [ "setNum", "classgui_1_1_data_table.html#a3696f3e3b3ae3828e574207700e75a94", null ],
     [ "setSci", "classgui_1_1_data_table.html#a720f7a4d36b4098c0d51276833f0dbec", null ],
@@ -17,5 +18,6 @@ var classgui_1_1_data_table =
     [ "keyPressEvent", "classgui_1_1_data_table.html#a04c855ab07822153cfae509027af37d0", null ],
     [ "contextMenuEvent", "classgui_1_1_data_table.html#ad9dd5d24eb402a9c91ab976423319261", null ],
     [ "item_", "classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113", null ],
-    [ "sortable_", "classgui_1_1_data_table.html#a9d2d16850e5642965dc31e8d6690d3f1", null ]
+    [ "sortable_", "classgui_1_1_data_table.html#a9d2d16850e5642965dc31e8d6690d3f1", null ],
+    [ "scroll_", "classgui_1_1_data_table.html#a2df994e3d735531c357362866a6f56b6", null ]
 ];

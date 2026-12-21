@@ -35,8 +35,8 @@ namespace gui {
 ///   hollow, the GPS satellites with a valid almanac that are not tracked, wherever they are. Clicking a satellite
 ///   marks it, and clicking it again unmarks it.
 ///
-/// While a live run updates the page, only the epoch selector is switched off (setInteractive()): the globe can be
-/// turned and zoomed meanwhile, and the view stays as the fixes come in.
+/// Everything on the page stays usable while a live run updates it: the globe can be turned and zoomed, and its view
+/// stays as the fixes come in.
 class GlobePage : public PageBase
 {
     Q_OBJECT
@@ -49,16 +49,13 @@ public:
     /// Sets the epoch range and shows the selected fix, or empties the globe (keeping its view) when the position
     /// stage is not readable or has no fixes.
     ///
-    /// In live mode an epoch selector left at the newest fix follows the new fixes (see setEpochRange()).
+    /// In live mode an epoch selector left at the newest fix follows the new fixes and any other keeps its fix (see setEpochs()).
     void refresh() override;
     /// Returns Receiver::StageSolved: the page shows the position solution's results.
     int stage() const override { return gnss::Receiver::StageSolved; }
     /// Clears the page as PageBase does, then empties the globe and puts its view back to the start, so the next
     /// receiver is turned to the centre.
     void clearContents() override;
-    /// Switches only the epoch selector on or off; the globe and its options stay usable during a live run.
-    /// @param on true to let the user choose the epoch.
-    void setInteractive(bool on) override;
 
 public slots:
     /// Marks a satellite on the globe; 0 for none.

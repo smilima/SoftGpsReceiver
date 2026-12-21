@@ -22,15 +22,20 @@
 ///   reference finds the documentation generated from the code.
 /// - testGnssMenu(): the GNSS menu's ticks choose the systems searched for, with GLONASS on its own.
 /// - testPopOut(): every plot opens in a window of its own and goes back to the same place when it closes.
+/// - testPlotLock(): a locked plot can be read, clicked, copied and popped out, but its view does not change.
+/// - testLiveChoices(): the satellite, the channel, the time and the subframe chosen on a page stay chosen while a
+///   live run refreshes it.
 /// - testPlotRedraw(): a plot is drawn again after every kind of change, though repaints copy a kept image.
 /// - testGlobe(): the Globe page's globe: the continents, the view to scale and the right way round, turning and
 ///   zooming with the mouse, clicks on satellites, the receiver, redrawing, speed, and the page's place.
+/// - testThemes(): the colours of the light and the dark theme, the choices in View > Theme, and the choice saved.
 /// - testPositionTime(): the Position page's date and time in the chosen time zone, the GPS week offered, chosen,
 ///   remembered or settled by the recording, and the plots' time axes.
 /// - testCoreReservation(): CoreReservation keeps the other threads off one processor and releases it (Windows only).
 /// - testPlayer(): the live panel of a replayed recording, on a made-up GPS signal: Play, Pause and Stop in place of
-///   Freeze Pages, the pages usable while paused, the position moved with the step buttons, the slider, a click on
-///   it and the keyboard, the pause at the end of the recording, and a fresh window after closing.
+///   Freeze Pages, the plots locked while it plays, a channel chosen meanwhile, the position moved with the step
+///   buttons, the slider, a click on it and the keyboard, the pause at the end of the recording, and a fresh window
+///   after closing.
 ///
 /// With a recording (main() first copies at most its first 800 MiB into a temporary directory, as the tests move the
 /// file about):
@@ -39,9 +44,9 @@
 ///   the way, the Tracking page draws only the tabs in view, and a channel chosen on its Correlator shape tab is
 ///   computed at once.
 /// - testNextStart(): a program started after a close opens nothing, while a first start still finds a recording.
-/// - testReplay(): replays the recording live until a fix; checks the read-only pages, the disabled GNSS menu, Pause
-///   and Play, the fix kept when the position is moved back and forward, a plot in a window of its own following the
-///   run, Stop, the reserved processor, and closing after the run.
+/// - testReplay(): replays the recording live until a fix; checks the locked plots, a satellite and a time chosen
+///   while it plays, the disabled GNSS menu, Pause and Play, the fix kept when the position is moved back and forward,
+///   a plot in a window of its own following the run, Stop, the reserved processor, and closing after the run.
 /// - testStream(): with uhd.dll (the fake_uhd build) and iq.bin, streams from the stand-in USRP, checks Freeze
 ///   Pages, which a radio has in place of the player, and closes after it.
 ///
@@ -54,7 +59,10 @@
 /// pictures: galileo_live.png and galileo_acquisition.png of the Galileo pages, globe.png of a globe with two
 /// satellites, player_playing.png and player_paused.png of a replay with its player, and `closed_<page>.png` of
 /// five tabs after a recording is closed. The tests keep their QSettings in a temporary directory, away from the
-/// installed program's settings. testPlayer() writes its signal, 80 MB, into a temporary directory of its own.
+/// installed program's settings. Set TEST_GUI_ONLY to a comma-separated list of the names main() gives the tests, such
+/// as "globe,player", to run only those; "recording" stands for everything done with a recording, and "batch", "replay"
+/// and "stream" for its three parts, which do not depend on each other. testPlayer() writes its signal, 80 MB, into a
+/// temporary directory of its own.
 ///
 /// Output and passing: one line per check, "ok" or "FAILED" and what was checked, then the number of failures. The
 /// tests pass when no check fails: the exit code is then 0; it is 1 if any check failed and 2 if the recording could
@@ -71,7 +79,11 @@
 #include "PlotWidget.h"
 #include "PopOutWindow.h"
 #include "PositionPage.h"
+#include "SatellitesPage.h"
 #include "SkyPlotWidget.h"
+#include "Theme.h"
+#include "ThemeStyle.h"
+#include "TrackingPage.h"
 #include "synth_gps.h"
 #include "core/Constants.h"
 #include "core/CoreReservation.h"
@@ -134,6 +146,19 @@ void check(bool ok, const QString& what)
     std::printf("%s  %s\n", ok ? "ok    " : "FAILED", qPrintable(what));
     std::fflush(stdout);
     failures += ok ? 0 : 1;
+}
+
+/// Tells whether every plot of a page is locked, as during a live run, or every one unlocked, and the page usable
+/// either way.
+/// @param page the page
+/// @param locked the state to check for
+/// @return true if every PlotWidget on the page is in that state and the page is enabled
+bool plotsAre(const QWidget* page, bool locked)
+{
+    const QList<PlotWidget*> plots = page->findChildren<PlotWidget*>();
+    bool all = page->isEnabled() && !plots.isEmpty();
+    for (const PlotWidget* p : plots) all = all && p->isLocked() == locked && p->isEnabled();
+    return all;
 }
 
 /// Prints a heading for the group of checks that follows.
@@ -443,8 +468,8 @@ void runAll(MainWindow& w)
 ///
 /// Processes the recording and checks that the Tracking page draws only the tabs in view, and that choosing a channel
 /// on its Correlator shape tab computes that channel's shape, while a channel set by the program does not. Then it
-/// closes the recording and checks that: the window matches a fresh one (also after every page has
-/// been looked at), the private memory falls back to within a quarter of what processing added, the file is released
+/// closes the recording and checks that: the window matches a fresh one (also after every page has been looked at), the
+/// private memory falls back to within a quarter of what processing added to the empty window, the file is released
 /// (Windows holds an open file, so it can be renamed only once closed), and an empty "lastFile" is remembered, so the
 /// next start opens nothing. It then opens and processes the file again, which must give the very same solutions
 /// table, and closes it again. Last, it changes the sample format in the settings dialog with nothing open, which
@@ -455,9 +480,11 @@ void runAll(MainWindow& w)
 void testBatch(const QString& path, const QStringList& fresh)
 {
     note(QStringLiteral("Closing a processed recording"));
-    const double start = privateMb();
     MainWindow w;
     w.show();
+    // Measured with every page drawn once: what the window itself takes is not left over from a recording
+    visitPages(w);
+    const double start = privateMb();
     check(!action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is off with nothing open"));
     check(w.openFile(path), QStringLiteral("opened the recording"));
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on with a file open"));
@@ -632,24 +659,43 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(!freeze->isVisibleTo(&w) && pause->isVisibleTo(&w) && pause->isEnabled() && play->isVisibleTo(&w) && !play->isEnabled()
               && position->isVisibleTo(&w),
           QStringLiteral("a replay has Play, Pause and the position in place of Freeze Pages"));
-    check(!tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
-          QStringLiteral("pages are read-only while it plays, Stop is not"));
+    check(plotsAre(tracking, true) && channels->isEnabled() && stop->isEnabled(),
+          QStringLiteral("plots are locked while it plays, everything else is usable"));
     pause->click();
-    check(tracking->isEnabled() && channels->isEnabled() && play->isEnabled() && !pause->isEnabled(),
-          QStringLiteral("pausing makes the pages usable"));
+    check(plotsAre(tracking, false) && channels->isEnabled() && play->isEnabled() && !pause->isEnabled(),
+          QStringLiteral("pausing unlocks the plots"));
     play->click();
-    check(!tracking->isEnabled() && !channels->isEnabled() && !play->isEnabled() && pause->isEnabled(),
-          QStringLiteral("playing on makes them read-only again"));
-    // On the Globe page only the epoch selector is off: the globe can be turned while the fixes come in
-    QWidget* globePage = w.findChild<QWidget*>(QStringLiteral("globePage"));
-    check(globePage->findChild<GlobeWidget*>()->isEnabled()
-              && !globePage->findChild<QSpinBox*>(QStringLiteral("epochSpin"))->isEnabled(),
-          QStringLiteral("the globe can be turned while live, with its epoch selector off"));
+    check(plotsAre(tracking, true) && channels->isEnabled() && !play->isEnabled() && pause->isEnabled(),
+          QStringLiteral("playing on locks them again"));
     // The Live page reads "Current" while the newest fix is under 3 s old
     QLabel* fix = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("fixValue"));
     check(waitFor([fix] { return fix->text() == QLatin1String("Current"); }, 90000), QStringLiteral("live fix reached"));
+    // The satellite and the time chosen on the Satellites page stay while more fixes come in, and the page follows
+    // them again once the time is back at the end
+    QWidget* satellites = w.findChild<QWidget*>(QStringLiteral("satellitesPage"));
+    auto* pages = w.findChild<QTabWidget*>(QStringLiteral("pages"));
+    QWidget* const onView = pages->currentWidget();
+    pages->setCurrentWidget(w.findChild<QWidget*>(QStringLiteral("satellitesPageArea")));
+    auto* epoch = satellites->findChild<QSpinBox*>(QStringLiteral("epochSpin"));
+    auto* orbitOf = satellites->findChild<QComboBox*>(QStringLiteral("prnCombo"));
+    QLabel* epochInfo = satellites->findChild<QLabel*>(QStringLiteral("epochInfoLabel"));
+    check(waitFor([&] { return epoch->maximum() >= 3 && orbitOf->count() >= 4; }, 20000) && epoch->value() == epoch->maximum(),
+          QStringLiteral("the Satellites page follows the newest of %1 fixes").arg(epoch->maximum() + 1));
+    epoch->setValue(1);
+    orbitOf->setCurrentIndex(2);
+    const int prn = orbitOf->currentData().toInt();
+    const QString time = epochInfo->text();
+    const int fixes = epoch->maximum();
+    check(waitFor([&] { return epoch->maximum() >= fixes + 3; }, 20000) && epochInfo->text() == time
+              && orbitOf->currentData().toInt() == prn,
+          QStringLiteral("a time and a satellite chosen while it plays stay chosen: %1, satellite %2").arg(time).arg(prn));
+    epoch->setValue(epoch->maximum());
+    const int newest = epoch->maximum();
+    check(waitFor([&] { return epoch->maximum() > newest; }, 20000) && epoch->value() == epoch->maximum(),
+          QStringLiteral("back at the newest fix, the page follows again"));
+    pages->setCurrentWidget(onView);
     // A plot in a window of its own keeps up with the run though its page is not on view (the Live page is), and is
-    // read-only like its page. The position plot gains a point with each fix.
+    // locked like the others. The position plot gains a point with each fix.
     auto* enu = w.findChild<QWidget*>(QStringLiteral("positionPage"))
                     ->findChild<PlotWidget*>(QStringLiteral("enuPlot"));
     const auto lastFix = [enu] {
@@ -658,8 +704,8 @@ void testReplay(const QString& path, const QStringList& fresh)
     };
     const QString before = lastFix();
     PopOutWindow* window = PopOutWindow::popOut(enu);
-    check(waitFor([&] { return !lastFix().isEmpty() && lastFix() != before; }, 15000) && !enu->isEnabled(),
-          QStringLiteral("a position plot out of its page follows the run (%1, was %2) and is read-only")
+    check(waitFor([&] { return !lastFix().isEmpty() && lastFix() != before; }, 15000) && enu->isLocked() && enu->isEnabled(),
+          QStringLiteral("a position plot popped out during the run follows it (%1, was %2) and is locked")
               .arg(lastFix(), before.isEmpty() ? QStringLiteral("empty") : before));
     // Paused with a fix, the position is moved back by two seconds and forward again. The receiver goes back with
     // its channels and keeps its fix, and the newest fix on the position plot, still in its own window and so
@@ -679,7 +725,7 @@ void testReplay(const QString& path, const QStringList& fresh)
     stepBack->click();
     stepBack->click();
     check(waitFor([&] { return std::fabs(pausedAt() - (there - 2.0)) < 0.06 && fix->text() == QLatin1String("Current"); }, 20000)
-              && newestFix() < fixThere - 1.0 && newestFix() > fixThere - 3.0 && tracking->isEnabled(),
+              && newestFix() < fixThere - 1.0 && newestFix() > fixThere - 3.0 && plotsAre(tracking, false),
           QStringLiteral("moved back by 2 s: at %1 s with a current fix, the newest %2 s earlier")
               .arg(pausedAt(), 0, 'f', 1).arg(fixThere - newestFix(), 0, 'f', 1));
     stepForward->click();
@@ -705,7 +751,7 @@ void testReplay(const QString& path, const QStringList& fresh)
     check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop stops the run"));
     check(noCoreReserved(), QStringLiteral("stopping gives every thread every processor again"));
     check(!play->isVisibleTo(&w) && !play->isEnabled() && !pause->isEnabled() && !position->isVisibleTo(&w)
-              && tracking->isEnabled() && channels->isEnabled(),
+              && plotsAre(tracking, false) && channels->isEnabled(),
           QStringLiteral("stopping hides the player and leaves the pages usable"));
     check(filledPlots(w) >= 4, QStringLiteral("%1 plots filled").arg(filledPlots(w)));
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on after stopping"));
@@ -749,19 +795,19 @@ void testStream(const QString& dll, const QString& iq, const QStringList& fresh)
     QWidget* tracking = w.findChild<QWidget*>(QStringLiteral("trackingPage"));
     QWidget* channels = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QWidget*>(QStringLiteral("channelsTable"));
     QWidget* stop = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QPushButton*>(QStringLiteral("stopButton"));
-    check(freeze->isVisibleTo(&w) && !tracking->isEnabled() && !channels->isEnabled() && stop->isEnabled(),
-          QStringLiteral("pages are read-only while live, Stop and Freeze Pages are not"));
+    check(freeze->isVisibleTo(&w) && plotsAre(tracking, true) && channels->isEnabled() && stop->isEnabled(),
+          QStringLiteral("plots are locked while live, everything else is usable"));
     check(stopLiveButton->isVisibleTo(&w) && stopLiveButton->text() == QLatin1String("Stop Live")
               && !w.findChild<QWidget*>(QStringLiteral("playButton"))->isVisibleTo(&w)
               && !w.findChild<QWidget*>(QStringLiteral("pauseButton"))->isVisibleTo(&w)
               && !w.findChild<QWidget*>(QStringLiteral("positionSlider"))->isVisibleTo(&w),
           QStringLiteral("a radio has Freeze Pages and Stop Live, and no player"));
     freeze->click();
-    check(tracking->isEnabled() && channels->isEnabled() && freeze->text() == QLatin1String("Pages Freezed"),
-          QStringLiteral("freezing the pages makes them usable"));
+    check(plotsAre(tracking, false) && channels->isEnabled() && freeze->text() == QLatin1String("Pages Freezed"),
+          QStringLiteral("freezing the pages unlocks the plots"));
     freeze->click();
-    check(!tracking->isEnabled() && !channels->isEnabled() && freeze->text() == QLatin1String("Freeze Pages"),
-          QStringLiteral("unfreezing makes them read-only again"));
+    check(plotsAre(tracking, true) && channels->isEnabled() && freeze->text() == QLatin1String("Freeze Pages"),
+          QStringLiteral("unfreezing locks them again"));
     // The label reads "<seconds> s received, <rate> MS/s"; it is refreshed once per update period (1 s by default)
     auto* stream = w.findChild<QWidget*>(QStringLiteral("livePage"))->findChild<QLabel*>(QStringLiteral("streamValue"));
     check(waitFor([stream] { return stream->text().startsWith(QLatin1String("8.")); }, 30000), QStringLiteral("stream running"));
@@ -769,8 +815,8 @@ void testStream(const QString& dll, const QString& iq, const QStringList& fresh)
     freeze->setChecked(true);
     stopLiveButton->click();
     check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop Live stops the run"));
-    check(!freeze->isChecked() && !freeze->isVisibleTo(&w) && tracking->isEnabled() && channels->isEnabled(),
-          QStringLiteral("stopping unfreezes the pages, hides Freeze Pages and makes the pages usable"));
+    check(!freeze->isChecked() && !freeze->isVisibleTo(&w) && plotsAre(tracking, false) && channels->isEnabled(),
+          QStringLiteral("stopping unfreezes the pages, hides Freeze Pages and unlocks the plots"));
     const double full = privateMb();
     check(action(w, "actionClose")->isEnabled(), QStringLiteral("Close recording is on for a stopped stream"));
     action(w, "actionClose")->trigger();
@@ -1117,11 +1163,16 @@ void testPopOut()
     const QString open = menuItem();
     check(open == QLatin1String("Open in its own window") && PopOutWindow::of(plot),
           QStringLiteral("the menu's \"%1\" opens the plot in a window of its own").arg(open));
-    // Read-only with its page, as during a live run
-    tracking->setInteractive(false);
-    const bool offWithPage = !plot->isEnabled();
-    tracking->setInteractive(true);
-    check(offWithPage && plot->isEnabled(), QStringLiteral("a plot out is read-only whenever its page is"));
+    // Locked with its page, as during a live run, and it can come and go all the same
+    tracking->setPlotsLocked(true);
+    const bool lockedOut = plot->isLocked() && plot->isEnabled() && plotsAre(tracking, true);
+    menuItem();
+    const bool lockedIn = !PopOutWindow::of(plot) && plot->isLocked();
+    menuItem();
+    check(lockedOut && lockedIn && PopOutWindow::of(plot) && plot->isLocked(),
+          QStringLiteral("a plot out is locked with its page's, and goes back and out again while locked"));
+    tracking->setPlotsLocked(false);
+    check(!plot->isLocked() && plotsAre(tracking, false), QStringLiteral("and is unlocked with them"));
     const QString back = menuItem();
     check(back == QLatin1String("Put back in the page") && !PopOutWindow::of(plot) && placeOf(plot) == place,
           QStringLiteral("the menu's \"%1\" puts it back").arg(back));
@@ -1164,12 +1215,354 @@ void testPopOut()
     check(true, QStringLiteral("a main window deleted with a plot out goes cleanly"));
 }
 
+/// Tests what a locked plot (PlotWidget::setLocked()) still does.
+///
+/// Locked, as during a live run, the wheel, a box zoom, a pan and a double click must leave the view alone and the
+/// wheel must be passed on to the page; a click must still report its place, and the right-click menu must offer the
+/// window of its own and the copies, but no view, legend or grid items. Locking must end a box zoom under way. Once
+/// unlocked everything must work again.
+/// @note Defined outside the anonymous namespace; it needs no recording.
+void testPlotLock()
+{
+    note(QStringLiteral("Locked plots"));
+    PlotWidget p;
+    p.resize(420, 300);
+    p.setAttribute(Qt::WA_DontShowOnScreen);
+    p.show();
+    p.addSeries(QStringLiteral("a"), {0, 1, 2, 3}, {0, 1, 0, 1});
+    QCoreApplication::processEvents();
+    int clicks = 0, moves = 0;
+    QObject::connect(&p, &PlotWidget::clicked, &p, [&] { ++clicks; });
+    QObject::connect(&p, &PlotWidget::xViewChanged, &p, [&] { ++moves; });
+    const auto mouse = [&p](QEvent::Type type, const QPointF& at, Qt::MouseButton button) {
+        QMouseEvent e(type, at, p.mapToGlobal(at), type == QEvent::MouseMove ? Qt::NoButton : button,
+                      type == QEvent::MouseButtonRelease ? Qt::NoButton : button, Qt::NoModifier);
+        QCoreApplication::sendEvent(&p, &e);
+    };
+    const auto drag = [&](Qt::MouseButton button) {
+        mouse(QEvent::MouseButtonPress, {150, 100}, button);
+        mouse(QEvent::MouseMove, {220, 160}, button);
+        mouse(QEvent::MouseButtonRelease, {220, 160}, button);
+    };
+    const auto wheel = [&p] {
+        QWheelEvent e(QPointF(200, 150), p.mapToGlobal(QPointF(200, 150)), QPoint(), QPoint(0, 120), Qt::NoButton,
+                      Qt::NoModifier, Qt::NoScrollPhase, false);
+        QCoreApplication::sendEvent(&p, &e);
+        return e.isAccepted();
+    };
+    // The texts of the menu a right click opens, which is then closed
+    const auto menu = [&] {
+        QStringList items;
+        QTimer::singleShot(0, &p, [&items] {
+            if (auto* m = qobject_cast<QMenu*>(QApplication::activePopupWidget())) {
+                for (const QAction* a : m->actions())
+                    if (!a->isSeparator() && a->isEnabled()) items << a->text();
+                m->close();
+            }
+        });
+        mouse(QEvent::MouseButtonPress, {200, 150}, Qt::RightButton);
+        mouse(QEvent::MouseButtonRelease, {200, 150}, Qt::RightButton);
+        return items;
+    };
+    const QStringList all = menu();
+    const double x0 = p.viewX0(), x1 = p.viewX1();
+    p.setLocked(true);
+    const bool passedOn = !wheel();
+    drag(Qt::LeftButton);
+    drag(Qt::RightButton);
+    drag(Qt::MiddleButton);
+    mouse(QEvent::MouseButtonDblClick, {200, 150}, Qt::LeftButton);
+    mouse(QEvent::MouseButtonRelease, {200, 150}, Qt::LeftButton);
+    check(passedOn && moves == 0 && p.viewX0() == x0 && p.viewX1() == x1 && clicks == 0,
+          QStringLiteral("the wheel, a box zoom, a pan and a double click leave a locked plot's view alone"));
+    mouse(QEvent::MouseButtonPress, {200, 150}, Qt::LeftButton);
+    mouse(QEvent::MouseButtonRelease, {200, 150}, Qt::LeftButton);
+    check(clicks == 1, QStringLiteral("a click on it still selects"));
+    const QStringList some = menu();
+    check(some.value(0) == QLatin1String("Open in its own window") && some.size() == all.size() - 3
+              && some.filter(QRegularExpression(QStringLiteral("view|legend|grid"))).isEmpty(),
+          QStringLiteral("its menu offers: %1").arg(some.join(QStringLiteral(", "))));
+    p.setLocked(false);
+    mouse(QEvent::MouseButtonPress, {150, 100}, Qt::LeftButton);
+    mouse(QEvent::MouseMove, {220, 160}, Qt::LeftButton);
+    p.setLocked(true);
+    mouse(QEvent::MouseButtonRelease, {220, 160}, Qt::LeftButton);
+    check(moves == 0 && p.viewX0() == x0, QStringLiteral("locking ends a box zoom under way"));
+    p.setLocked(false);
+    const bool taken = wheel();
+    drag(Qt::LeftButton);
+    check(taken && moves == 2 && p.viewX0() > x0 && p.viewX1() < x1 && menu() == all,
+          QStringLiteral("unlocked it zooms again, and has its whole menu"));
+}
+
+/// Tests that what the user chooses on a page stays chosen while a live run refreshes it.
+///
+/// With made-up results in live mode, refreshed as each snapshot does. The epoch selector must follow the newest fix
+/// while it is at the end, and otherwise keep its fix while new ones are added and old ones dropped, take the oldest
+/// left once its own is gone, and follow again when put back at the end. A satellite must stay chosen while others
+/// come and go, also on the Tracking page's two channel selectors, each its own, and a selector must not change while
+/// its list is open. The correlator shape must stay at the moment chosen, and the subframe chosen must stay shown
+/// while older ones are dropped.
+/// @note Defined outside the anonymous namespace; it needs no recording.
+void testLiveChoices()
+{
+    note(QStringLiteral("Choices kept during a live run"));
+    Receiver rx;
+    setLiveMode(true);
+    setReadableStage(Receiver::StageSolved);
+    const auto add = [&rx](int from, int count) {
+        for (int i = from; i < from + count; ++i) {
+            NavSolution s;
+            s.valid = true;
+            s.index = i;
+            s.gpsTime = 1000 + i;
+            rx.pvt.sols.push_back(s);
+        }
+        rx.pvt.nValid = int(rx.pvt.sols.size());
+    };
+    const auto drop = [&rx](int count) { rx.pvt.sols.erase(rx.pvt.sols.begin(), rx.pvt.sols.begin() + count); };
+    // One tracked and decoded channel per satellite, each with 20 s of entries and a subframe every 6 s
+    const auto channels = [&rx](const QVector<int>& prns, int firstMs) {
+        rx.trk.clear();
+        rx.nav.clear();
+        rx.pvt.usableChannels.clear();
+        for (int prn : prns) {
+            TrackingChannel t;
+            t.prn = prn;
+            t.channel = prn;
+            t.numMs = 20000;
+            for (int k = 0; k < t.numMs; ++k) t.blockStart.push_back(qint64(firstMs + k) * 4000);
+            rx.pvt.usableChannels.push_back(int(rx.trk.size()));
+            rx.trk.push_back(t);
+            NavChannel n;
+            n.prn = prn;
+            n.channel = prn;
+            for (int ms = (6000 - firstMs % 6000) % 6000; ms < t.numMs; ms += 6000) {
+                Subframe sf;
+                sf.startMs = ms;
+                sf.towCount = (firstMs + ms) / 6000;
+                n.subframes.push_back(sf);
+            }
+            rx.nav.push_back(n);
+        }
+    };
+
+    channels({3, 7, 12}, 0);
+    add(100, 10);
+    SatellitesPage page;
+    page.setReceiver(&rx);
+    page.refresh();
+    auto* epoch = page.findChild<QSpinBox*>(QStringLiteral("epochSpin"));
+    auto* slider = page.findChild<QSlider*>(QStringLiteral("epochSlider"));
+    auto* prn = page.findChild<QComboBox*>(QStringLiteral("prnCombo"));
+    const auto shown = [&] { return rx.pvt.sols[size_t(epoch->value())].index; };
+    const bool starts = shown() == 109;
+    add(110, 2);
+    page.refresh();
+    check(starts && shown() == 111 && slider->value() == epoch->value(), QStringLiteral("the time follows the newest fix"));
+    slider->setValue(6);
+    add(112, 3);
+    page.refresh();
+    const bool kept = shown() == 106;
+    drop(4);
+    page.refresh();
+    check(kept && shown() == 106 && epoch->value() == 2 && slider->value() == 2 && slider->maximum() == 10,
+          QStringLiteral("a fix chosen stays while fixes are added and old ones dropped"));
+    drop(5);
+    page.refresh();
+    check(shown() == 109 && epoch->value() == 0, QStringLiteral("dropped itself, it gives way to the oldest fix left"));
+    slider->setValue(slider->maximum());
+    add(115, 1);
+    page.refresh();
+    check(shown() == 115, QStringLiteral("back at the end it follows again"));
+
+    // The satellite: by itself, not by its place; and not under the user's hand
+    prn->setCurrentIndex(prn->findData(7));
+    channels({7, 12, 20}, 0);
+    page.refresh();
+    check(prn->currentData().toInt() == 7 && prn->count() == 3 && prn->currentIndex() == 0,
+          QStringLiteral("a satellite chosen stays when the others change"));
+    page.show();
+    prn->showPopup();
+    channels({7, 20}, 0);
+    page.refresh();
+    const bool heldOpen = prn->count() == 3;
+    prn->hidePopup();
+    page.refresh();
+    check(heldOpen && prn->count() == 2 && prn->currentData().toInt() == 7,
+          QStringLiteral("a selector does not change while its list is open"));
+
+    // The Tracking page: two selectors, and the moment of the correlator shape
+    channels({3, 7, 12}, 0);
+    TrackingPage tracking;
+    tracking.setReceiver(&rx);
+    tracking.refresh();
+    auto* detail = tracking.findChild<QComboBox*>(QStringLiteral("channelCombo"));
+    auto* shape = tracking.findChild<QComboBox*>(QStringLiteral("shapeChannelCombo"));
+    auto* moment = tracking.findChild<QSlider*>(QStringLiteral("shapeMsSlider"));
+    const bool behind = moment->value() == 19500;
+    detail->setCurrentIndex(2);
+    shape->setCurrentIndex(1);
+    channels({5, 7, 12}, 2000);
+    tracking.refresh();
+    check(behind && detail->currentData().toInt() == 12 && shape->currentData().toInt() == 7 && moment->value() == 19500,
+          QStringLiteral("each channel selector keeps its satellite, and the correlator shape follows the run"));
+    moment->setValue(12000);
+    channels({5, 7, 12}, 5000);
+    tracking.refresh();
+    const bool held = moment->value() == 9000;
+    shape->setCurrentIndex(0);
+    const bool heldThere = moment->value() == 9000;
+    channels({5, 7, 12}, 20000);
+    tracking.refresh();
+    const bool oldest = moment->value() == 0;
+    moment->setValue(moment->maximum());
+    channels({5, 7, 12}, 21000);
+    tracking.refresh();
+    check(held && heldThere && oldest && moment->value() == 19500,
+          QStringLiteral("a moment chosen for the shape stays, on another channel too, until it is dropped"));
+
+    // The Navigation message page: the subframe, found again by its time
+    channels({3, 7}, 0);
+    NavMessagePage message;
+    message.setReceiver(&rx);
+    message.refresh();
+    auto* list = message.findChild<DataTable*>(QStringLiteral("subframesTable"));
+    auto* of = message.findChild<QComboBox*>(QStringLiteral("channelCombo"));
+    const auto tow = [&] { return rx.nav[size_t(of->currentIndex())].subframes[size_t(list->currentKey().toInt())].towCount; };
+    list->selectRow(2);
+    const int chosen = tow();
+    channels({3, 7}, 7000);
+    message.refresh();
+    const bool same = chosen == 2 && tow() == 2 && list->currentRow() == 0;
+    of->setCurrentIndex(1);
+    check(same && tow() == 2, QStringLiteral("a subframe chosen stays shown as older ones go, and on another channel"));
+    setLiveMode(false);
+    setReadableStage(0);
+}
+
+/// Tests the light and the dark theme.
+///
+/// The colours of both must stand out as WCAG 2.2 asks. The choices of View > Theme must act at once on the plots, in
+/// the window and in one of their own, and on coloured table cells, without a page computing anything again; the choice
+/// must be saved by closing the window and applied by the next one.
+/// @note Defined outside the anonymous namespace; it needs no recording. It leaves the theme that follows the system.
+void testThemes()
+{
+    note(QStringLiteral("Themes"));
+    // ---- The colours themselves: text needs a contrast of 4.5 against what is behind it, everything else 3
+    for (const bool dark : {false, true}) {
+        const Theme& t = Theme::of(dark);
+        const QString name = dark ? QStringLiteral("dark") : QStringLiteral("light");
+        QStringList weak;
+        const auto need = [&weak](const char* what, const QColor& c, const QColor& behind, double least) {
+            const double has = Theme::contrast(c, behind);
+            if (has < least) weak << QStringLiteral("%1 %2").arg(QLatin1String(what)).arg(has, 0, 'f', 2);
+        };
+        for (const QColor& behind : {t.window, t.card, t.hover, t.alternate}) {
+            need("text", t.text, behind, 4.5);
+            need("muted", t.muted, behind, 4.5);
+            need("accent", t.accent, behind, 3);
+        }
+        for (const QColor& c : {t.good, t.warning, t.critical}) need("state", c, t.card, 4.5);
+        for (const QColor& fill : {t.start, t.startHover, t.stop, t.stopHover}) need("button", Qt::white, fill, 4.5);
+        need("chosen row", t.text, t.chosen, 4.5);
+        check(weak.isEmpty(), QStringLiteral("texts and controls of the %1 theme stand out %2").arg(name, weak.join(QStringLiteral(", "))));
+        weak.clear();
+        // Every satellite's colour in both; the fixed plot colours have been chosen for white, and are fitted to dark
+        for (int prn = 1; prn <= 32; ++prn) need("satellite", Theme::mark(prnColor(prn), dark), t.card, 2.99);
+        if (dark)
+            for (int i = 0; i < 12; ++i) need("series", Theme::mark(seriesColor(i), dark), t.card, 2.99);
+        check(weak.isEmpty(), QStringLiteral("plot colours of the %1 theme stand out %2").arg(name, weak.join(QStringLiteral(", "))));
+    }
+    check(Theme::mark(ink::black, true).lightness() > 200 && Theme::mark(ink::black, false) == QColor(ink::black)
+              && Theme::mark(ink::sheer(ink::green, 30), true).alpha() == 30,
+          QStringLiteral("black in a plot is the colour of the text, and translucent colours stay so"));
+
+    // ---- The menu: one choice at a time, which acts at once on the window, its plots and tables, and a pop-out window
+    QSettings().remove(QStringLiteral("window/theme"));
+    const auto choose = [](const MainWindow& w, const char* action) {
+        w.findChild<QAction*>(QLatin1String(action))->trigger();
+        QCoreApplication::processEvents();
+    };
+    // The colour in the middle of the top edge of a widget, just inside: the surface of its card
+    const auto surface = [](QWidget* w) { return w->grab().toImage().pixelColor(w->width() / 2, 4); };
+    {
+        MainWindow w;
+        w.resize(1280, 760);
+        w.setAttribute(Qt::WA_DontShowOnScreen);
+        w.show();
+        const QAction* system = w.findChild<QAction*>(QStringLiteral("actionThemeSystem"));
+        check(system->isChecked() && Theme::choice() == Theme::Choice::System, QStringLiteral("a first start follows the system"));
+        auto* pages = w.findChild<QTabWidget*>(QStringLiteral("pages"));
+        for (int i = 0; i < pages->count(); ++i)
+            if (pages->tabText(i) == QStringLiteral("C/A codes")) pages->setCurrentIndex(i);
+        PlotWidget* plot = pages->currentWidget()->findChildren<PlotWidget*>().value(0);
+        PlotWidget* popped = pages->currentWidget()->findChildren<PlotWidget*>().value(1);
+        auto* table = pages->currentWidget()->findChild<DataTable*>();
+        PopOutWindow::popOut(popped);
+        QCoreApplication::processEvents();
+        choose(w, "actionThemeLight");
+        const QImage light = plot->grab().toImage(), lightTable = table->viewport()->grab().toImage();
+        check(!Theme::isDark() && surface(plot) == Theme::of(false).card && surface(popped) == Theme::of(false).card,
+              QStringLiteral("Light: the plots are light, in the window and out of it"));
+        const auto size = plot->series(0).x.size();
+        choose(w, "actionThemeDark");
+        const QImage dark = plot->grab().toImage(), darkTable = table->viewport()->grab().toImage();
+        check(Theme::isDark() && surface(plot) == Theme::of(true).card && surface(popped) == Theme::of(true).card,
+              QStringLiteral("Dark: the plots are dark, in the window and out of it"));
+        check(dark != light && plot->series(0).x.size() == size && size > 0, QStringLiteral("the same data is drawn in other colours"));
+        // Cells with a background of their own (the code checks are green), in the dark theme
+        const auto brightest = [](const QImage& img) {
+            int cells = 0;
+            for (int y = 0; y < img.height(); y += 2)
+                for (int x = 0; x < img.width(); x += 2)
+                    if (img.pixelColor(x, y) == goodColor()) ++cells;
+            return cells;
+        };
+        check(brightest(lightTable) > 100 && brightest(darkTable) == 0, QStringLiteral("coloured cells turn dark too"));
+        int ticked = 0;
+        for (const char* a : {"actionThemeSystem", "actionThemeLight", "actionThemeDark"})
+            ticked += w.findChild<QAction*>(QLatin1String(a))->isChecked();
+        check(ticked == 1, QStringLiteral("one theme is ticked"));
+        w.close();
+    }
+    check(QSettings().value(QStringLiteral("window/theme")).toString() == QStringLiteral("dark"), QStringLiteral("closing saves the theme"));
+
+    // ---- The next start
+    Theme::choose(Theme::Choice::Light);
+    {
+        MainWindow w;
+        check(Theme::isDark() && w.findChild<QAction*>(QStringLiteral("actionThemeDark"))->isChecked(),
+              QStringLiteral("the next start has the saved theme"));
+        choose(w, "actionThemeSystem");
+        w.close();
+    }
+    check(QSettings().value(QStringLiteral("window/theme")).toString() == QStringLiteral("system"),
+          QStringLiteral("following the system is saved like the others"));
+
+    // ---- Text on coloured cells, whatever colour a page gives them
+    for (const bool dark : {false, true}) {
+        Theme::choose(dark ? Theme::Choice::Dark : Theme::Choice::Light);
+        double least = 21;
+        for (int hue = 0; hue < 360; hue += 10)
+            for (const int value : {130, 190, 230, 255})
+                for (const int saturation : {0, 40, 90, 140}) {
+                    const QColor back = Theme::cell(QColor::fromHsv(hue, saturation, value));
+                    const QColor text = Theme::current().text;
+                    least = std::min(least, Theme::contrast(Theme::contrast(text, back) >= 4.5 ? text : Theme::textOn(back), back));
+                }
+        check(least >= 4.5, QStringLiteral("text on coloured cells can be read, contrast at least %1").arg(least, 0, 'f', 1));
+    }
+    Theme::choose(Theme::Choice::System);
+}
+
 /// Tests that a plot is drawn again whenever what it shows changes.
 ///
 /// PlotWidget keeps an image of the plot and copies it for repaints that only move the hover read-out, so every
 /// change must throw that image away. After each kind of change (a series added or changed, markers, text, a span,
 /// a circle, the title and labels, the legend, the view, a heat map, clearing) the plot as grabbed must differ from
-/// before.
+/// before. Last, a plot with far more marker labels in one place than there is room for must still be drawn quickly.
 /// @note Defined outside the anonymous namespace; it needs no recording.
 void testPlotRedraw()
 {
@@ -1205,6 +1598,19 @@ void testPlotRedraw()
     change(QStringLiteral("clearing"), [&] { p.clear(); });
     check(stale.isEmpty(), QStringLiteral("a plot is drawn again after every kind of change%1")
               .arg(stale.isEmpty() ? QString() : QStringLiteral(" but ") + stale.join(QStringLiteral(", "))));
+
+    // Many labels in one place are moved clear of each other; however crowded it gets, drawing must come to an end
+    p.addSeries(QStringLiteral("a"), {0, 1, 2, 3}, {0, 1, 0, 1});
+    for (int i = 0; i < 60; ++i) {
+        p.addVLine(1.5 + 1e-3 * i, Qt::red, QStringLiteral("vertical %1").arg(i));
+        p.addHLine(0.5 + 1e-3 * i, Qt::darkGreen, QStringLiteral("horizontal %1").arg(i));
+        p.addCircle(1.5, 0.5, 0.1 + 1e-3 * i, Qt::blue, QStringLiteral("circle %1").arg(i));
+    }
+    QElapsedTimer clock;
+    clock.start();
+    const QImage crowded = p.grab().toImage();
+    check(!crowded.isNull() && clock.elapsed() < 2000,
+          QStringLiteral("a plot with 180 labels in one place is drawn in %1 ms").arg(clock.elapsed()));
 }
 
 /// Tests the globe of the Globe page (GlobeWidget), and the page in the window.
@@ -1216,8 +1622,8 @@ void testPlotRedraw()
 /// mask has land and blue where it has sea. Dragging must turn the globe, the wheel zoom it while keeping the point
 /// under the mouse, a click on a satellite report it, the first receiver turn to the centre while a view the user
 /// chose stays, clear() put back the start, and every display option change the picture. A large earth must be
-/// drawn quickly enough to turn. Last, the window must have the Globe tab after Position, and the page must keep the
-/// globe usable when its epoch selector is switched off. Saves globe.png when TEST_GUI_SHOTS names a directory.
+/// drawn quickly enough to turn. Last, the window must have the Globe tab after Position. Saves globe.png when
+/// TEST_GUI_SHOTS names a directory.
 /// @note Defined outside the anonymous namespace; it needs no recording.
 void testGlobe()
 {
@@ -1415,7 +1821,7 @@ void testGlobe()
     const double ms = timer.elapsed() / 5.0;
     check(ms < 500, QStringLiteral("a large earth is drawn in %1 ms").arg(ms, 0, 'f', 0));
 
-    // In the window: the tab after Position, the globe usable while the epoch selector is off
+    // In the window: the tab after Position
     MainWindow w;
     w.setAttribute(Qt::WA_DontShowOnScreen);
     w.show();
@@ -1427,23 +1833,17 @@ void testGlobe()
     }
     check(globeTab >= 0 && globeTab == positionTab + 1 && pages->tabText(globeTab) == QLatin1String("Globe"),
           QStringLiteral("the Globe tab follows the Position tab"));
-    auto* page = w.findChild<PageBase*>(QStringLiteral("globePage"));
-    page->setInteractive(false);
-    const bool usable = page->findChild<GlobeWidget*>()->isEnabled()
-                        && !page->findChild<QSpinBox*>(QStringLiteral("epochSpin"))->isEnabled();
-    page->setInteractive(true);
-    check(usable && page->findChild<QSpinBox*>(QStringLiteral("epochSpin"))->isEnabled(),
-          QStringLiteral("a read-only Globe page switches off only its epoch selector"));
 }
 
 /// Tests the date and time on the Position page's summary, in the chosen time zone and GPS week.
 ///
 /// With two made-up fixes 60 s apart in week 297 (mod 1024) and nothing to settle the week, the GPS week selector
-/// must offer weeks 297, 1321 and 2345 (1985, 2005 and 2024) and start at the latest; the date must be the fixes'
-/// GPS time less that week's leap seconds, and the plots' time axes must read "Time (UTC)". A week chosen must be
-/// remembered for the next refresh, a time zone must convert the times and label the axes with its name and offset,
-/// and redraw them. Then the week must be settled, with the selector off, by the GPS leap seconds and by a Galileo
-/// week; GLONASS time and a missing week must give no date and GPS time of week on the axes; and a cleared page
+/// must offer weeks 297, 1321, 2345 and 3369 (1985, 2005, 2024 and 2044) and start at the latest not in the future; the
+/// date must be the fixes' GPS time less that week's leap seconds, and the plots' time axes must read "Time (UTC)". A
+/// week whose third date is still to come must offer it too, and start at the second. A week chosen, also a future
+/// one, must be remembered for the next refresh, a time zone must convert the times and label the axes with its name
+/// and offset, and redraw them. Then the week must be settled, with the selector off, by 13 GPS leap seconds and by a
+/// Galileo week, while 18, which fit the future too, must leave 2345 and 3369 to choose from; GLONASS time and a missing week must give no date and GPS time of week on the axes; and a cleared page
 /// must show nothing.
 /// @note Sets readableStage() by hand and resets it to StageNone at the end, and removes the "position" settings
 ///       group before and after. Defined outside the anonymous namespace; it needs no recording.
@@ -1478,15 +1878,33 @@ void testPositionTime()
         const QDateTime gps = geo::gpsToDateTime(week, p.firstGpsTime);
         return gps.addSecs(-geo::leapSeconds(gps));
     };
-    QStringList offered;
-    for (int i = 0; i < weeks->count(); ++i) offered << QString::number(weeks->itemData(i).toInt());
-    check(offered.join(QLatin1Char(' ')) == QLatin1String("297 1321 2345") && weeks->isEnabled()
-              && weeks->currentData().toInt() == 2345,
-          QStringLiteral("an open week offers %1 and starts at the latest").arg(offered.join(QStringLiteral(", "))));
+    // The weeks in the list, e.g. "297 1321"
+    const auto offered = [weeks] {
+        QStringList list;
+        for (int i = 0; i < weeks->count(); ++i) list << QString::number(weeks->itemData(i).toInt());
+        return list.join(QLatin1Char(' '));
+    };
+    check(offered() == QLatin1String("297 1321 2345 3369") && weeks->isEnabled() && weeks->currentData().toInt() == 2345,
+          QStringLiteral("an open week offers %1 and starts at the latest not in the future").arg(offered()));
+    // A recording whose week comes round again 40 weeks from now: that date is offered, but not where it starts
+    const int thisWeek = int(QDate(1980, 1, 6).daysTo(QDateTime::currentDateTimeUtc().date()) / 7);
+    p.weekNumber = (thisWeek + 40) % 1024;
+    page.refresh();
+    check(weeks->count() == 4 && weeks->findData(thisWeek + 40) >= 0
+              && weeks->currentData().toInt() == thisWeek + 40 - 1024,
+          QStringLiteral("a week still to come is offered too: %1, starting at %2")
+              .arg(offered()).arg(weeks->currentData().toInt()));
+    p.weekNumber = 297;
+    page.refresh();
     const QString start = utc(2345).toString(QStringLiteral("yyyy-MM-dd hh:mm:ss"));
     check(date->text().startsWith(start + QStringLiteral(" to ")) && date->text().contains(QLatin1String("(UTC)"))
               && enu->xLabel() == QLatin1String("Time (UTC)"),
           QStringLiteral("in UTC from %1, with the plots' time axes in UTC").arg(start));
+    weeks->setCurrentIndex(weeks->findData(3369));
+    page.refresh();
+    check(weeks->currentData().toInt() == 3369 && date->text().startsWith(QLatin1String("2044-08-06 19:10:12"))
+              && QSettings().value(QStringLiteral("position/weekRollovers")).toInt() == 3,
+          QStringLiteral("a date in the future can be chosen: %1").arg(date->text().section(QLatin1Char('\n'), 0, 0)));
     weeks->setCurrentIndex(weeks->findData(1321));
     page.refresh();
     const QString start2005 = utc(1321).toString(QStringLiteral("yyyy-MM-dd hh:mm:ss"));
@@ -1511,6 +1929,12 @@ void testPositionTime()
     page.refresh();
     const bool byLeap = weeks->count() == 1 && !weeks->isEnabled() && weeks->currentData().toInt() == 1321
                         && date->text().contains(QLatin1String("from the 13 leap seconds GPS broadcasts"));
+    // The leap seconds of today fit the future as well: a choice of two, starting at the past one
+    rx.gnav.ionoUtc.dtls = 18;
+    page.refresh();
+    check(offered() == QLatin1String("2345 3369") && weeks->isEnabled() && weeks->currentData().toInt() == 2345
+              && date->text().contains(QLatin1String("fit the 18 leap seconds")),
+          QStringLiteral("18 leap seconds leave %1 to choose from").arg(offered()));
     rx.gnav.ionoUtc.valid = false;
     NavChannel galileo;
     galileo.prn = kGalileoIdBase + 5;
@@ -1622,7 +2046,7 @@ void testPlayer()
           QStringLiteral("playing: Pause is on, Play is off"));
     check(slider->maximum() == 20000 && slider->value() == 0 && label->text() == QLatin1String("0.0 s of 20.0 s"),
           QStringLiteral("the slider spans the recording: \"%1\"").arg(label->text()));
-    check(!tracking->isEnabled() && !table->isEnabled(), QStringLiteral("the pages are read-only while it plays"));
+    check(plotsAre(tracking, true) && table->isEnabled(), QStringLiteral("the plots are locked while it plays, the rest is usable"));
     check(waitFor([&] { return table->rowCount() == 4 && slider->value() > 3000; }, 30000)
               && state->text().startsWith(QLatin1String("Running: 4 GPS")),
           QStringLiteral("it plays: the slider at %1 ms, %2 channels").arg(slider->value()).arg(table->rowCount()));
@@ -1630,8 +2054,8 @@ void testPlayer()
 
     // ---- paused
     pause->click();
-    check(play->isEnabled() && !pause->isEnabled() && tracking->isEnabled() && table->isEnabled(),
-          QStringLiteral("Pause: Play and Pause change places and the pages are usable"));
+    check(play->isEnabled() && !pause->isEnabled() && plotsAre(tracking, false) && table->isEnabled(),
+          QStringLiteral("Pause: Play and Pause change places and the plots are unlocked"));
     check(waitFor([&] { return state->text().startsWith(QLatin1String("Paused at")) && arrived(); }, 10000),
           QStringLiteral("the Live page says so: \"%1\"").arg(state->text().section(QLatin1Char(':'), 0, 0)));
     const int held = slider->value();
@@ -1687,9 +2111,21 @@ void testPlayer()
 
     // ---- playing on, and a move while it plays
     play->click();
-    check(!play->isEnabled() && pause->isEnabled() && !tracking->isEnabled(), QStringLiteral("Play: the pages follow again, read-only"));
+    check(!play->isEnabled() && pause->isEnabled() && plotsAre(tracking, true), QStringLiteral("Play: the pages follow again, plots locked"));
     const int from = slider->value();
     check(waitFor([&] { return slider->value() > from + 1500; }, 10000), QStringLiteral("it plays on from there"));
+    // A channel chosen while it plays stays chosen, and its plots follow the run
+    QWidget* const onView = pages->currentWidget();
+    pages->setCurrentWidget(w.findChild<QWidget*>(QStringLiteral("trackingPageArea")));
+    auto* channel = tracking->findChild<QComboBox*>(QStringLiteral("channelCombo"));
+    auto* cn0 = tracking->findChild<PlotWidget*>(QStringLiteral("cn0Plot"));
+    channel->setCurrentIndex(2);
+    const int prn = channel->currentData().toInt();
+    const qsizetype entries = cn0->seriesCount() ? cn0->series(0).x.size() : 0;
+    check(entries > 0 && waitFor([&] { return cn0->seriesCount() && cn0->series(0).x.size() > entries + 1500; }, 10000)
+              && channel->currentData().toInt() == prn && channel->currentIndex() == 2,
+          QStringLiteral("a channel chosen while it plays stays chosen, and its plots follow: PRN %1").arg(prn));
+    pages->setCurrentWidget(onView);
     slider->setValue(1000);
     check(waitFor([&] { return shownAt() > 1.0 && shownAt() < 4.0 && table->rowCount() == 4; }, 10000) && pause->isEnabled()
               && slider->value() < 6000,
@@ -1698,7 +2134,7 @@ void testPlayer()
     // ---- the end of the recording: paused there, the run still live; Play starts it again
     slider->setValue(19000);
     check(waitFor([&] { return play->isEnabled() && slider->value() == 20000; }, 15000) && !pause->isEnabled()
-              && action(w, "actionStop")->isEnabled() && !action(w, "actionStartLive")->isEnabled() && tracking->isEnabled()
+              && action(w, "actionStop")->isEnabled() && !action(w, "actionStartLive")->isEnabled() && plotsAre(tracking, false)
               && label->text() == QLatin1String("20.0 s of 20.0 s"),
           QStringLiteral("at the end of the recording it pauses, and the run goes on: \"%1\"").arg(label->text()));
     play->click();
@@ -1708,7 +2144,7 @@ void testPlayer()
     // ---- Stop, and closing
     stopButton->click();
     check(waitFor([&w] { return action(w, "actionStartLive")->isEnabled(); }, 30000), QStringLiteral("Stop stops the run"));
-    check(!play->isVisibleTo(&w) && !slider->isVisibleTo(&w) && !play->isEnabled() && !pause->isEnabled() && tracking->isEnabled()
+    check(!play->isVisibleTo(&w) && !slider->isVisibleTo(&w) && !play->isEnabled() && !pause->isEnabled() && plotsAre(tracking, false)
               && label->text().isEmpty() && slider->maximum() == 0,
           QStringLiteral("stopping hides the player, empties it and leaves the pages usable"));
     action(w, "actionClose")->trigger();
@@ -1756,6 +2192,7 @@ void testCoreReservation()
 int main(int argc, char** argv)
 {
     QApplication app(argc, argv);
+    app.setStyle(new ThemeStyle);        // as in main.cpp
     QTemporaryDir temp;
     // Keeps the tests away from the settings of the installed program: INI files in the temporary directory, under
     // an organisation name of their own
@@ -1764,18 +2201,30 @@ int main(int argc, char** argv)
     QCoreApplication::setOrganizationName(QStringLiteral("SoftGpsReceiverTest"));
     QCoreApplication::setApplicationName(QStringLiteral("test_gui"));
 
-    testGalileoLabels();
-    testWindowFits();
-    testHelpMenu();
-    testGnssMenu();
-    testPopOut();
-    testPlotRedraw();
-    testGlobe();
-    testPositionTime();
-    testCoreReservation();
-    testPlayer();
+    // TEST_GUI_ONLY names tests to run instead of all of them, e.g. to run the slow ones side by side
+    const QStringList only = qEnvironmentVariable("TEST_GUI_ONLY").split(QLatin1Char(','), Qt::SkipEmptyParts);
+    const auto run = [&only](const char* name, void (*test)()) {
+        if (only.isEmpty() || only.contains(QLatin1String(name))) test();
+    };
+    run("galileoLabels", testGalileoLabels);
+    run("windowFits", testWindowFits);
+    run("helpMenu", testHelpMenu);
+    run("gnssMenu", testGnssMenu);
+    run("popOut", testPopOut);
+    run("plotLock", testPlotLock);
+    run("liveChoices", testLiveChoices);
+    run("plotRedraw", testPlotRedraw);
+    run("themes", testThemes);
+    run("globe", testGlobe);
+    run("positionTime", testPositionTime);
+    run("coreReservation", testCoreReservation);
+    run("player", testPlayer);
 
-    if (argc >= 2) {
+    // The parts done with a recording: together they are "recording"
+    const auto part = [&only](const char* name) {
+        return only.isEmpty() || only.contains(QLatin1String("recording")) || only.contains(QLatin1String(name));
+    };
+    if (argc >= 2 && (part("batch") || part("replay") || part("stream"))) {
         // What a window shows before anything was opened, to compare with after each close
         QStringList fresh;
         {
@@ -1799,11 +2248,13 @@ int main(int argc, char** argv)
         }
         out.close();
         // In this order: testNextStart() relies on the empty "lastFile" that closing in testBatch() leaves
-        testBatch(copy, fresh);
-        testNextStart(copy);
-        testReplay(copy, fresh);
+        if (part("batch")) {
+            testBatch(copy, fresh);
+            testNextStart(copy);
+        }
+        if (part("replay")) testReplay(copy, fresh);
         // The stream test needs both the stand-in driver and a file for it
-        if (argc >= 4) testStream(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]), fresh);
+        if (argc >= 4 && part("stream")) testStream(QString::fromLocal8Bit(argv[2]), QString::fromLocal8Bit(argv[3]), fresh);
     }
 
     std::printf("\n%d failure(s)\n", failures);

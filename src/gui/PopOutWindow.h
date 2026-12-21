@@ -20,8 +20,8 @@ class PageBase;
 /// A top-level window holding one plot taken out of its page, until it is closed.
 ///
 /// The window belongs to the main window (it stays in front of it and goes with it) and deletes itself when closed,
-/// after putting the plot back. The plot follows its page's enabled state while it is out, so that during a live run
-/// it is read-only just like the page (see PageBase::setInteractive()). MainWindow refreshes the page of every open
+/// after putting the plot back. A plot can go out and come back at any time, also during a live run, which locks its
+/// view in its page and out of it alike (PageBase::setPlotsLocked()). MainWindow refreshes the page of every open
 /// PopOutWindow with each live snapshot, not only the page on view, so that the plot keeps up.
 class PopOutWindow : public QWidget
 {
@@ -60,11 +60,6 @@ protected:
     /// Puts the plot back in its page before the window closes (and deletes itself).
     /// @param e The close event; always accepted.
     void closeEvent(QCloseEvent* e) override;
-    /// Keeps the plot's enabled state equal to the placeholder's, which follows the page's.
-    /// @param watched The placeholder.
-    /// @param e The event; only QEvent::EnabledChange is acted on.
-    /// @return false: the event goes on as usual.
-    bool eventFilter(QObject* watched, QEvent* e) override;
 
 private:
     /// Builds the window around a plot that has just been taken out of its page. Only popOut() makes one.
@@ -74,8 +69,8 @@ private:
     /// @param title The window title.
     /// @param owner The main window, which owns the window.
     PopOutWindow(QWidget* plot, QWidget* placeholder, PageBase* page, const QString& title, QWidget* owner);
-    /// Puts the plot back where the placeholder is, in the same layout cell or splitter slot, enables it to follow
-    /// its page again and deletes the placeholder. Does nothing once the plot is back, or when the placeholder is
+    /// Puts the plot back where the placeholder is, in the same layout cell or splitter slot, and deletes the
+    /// placeholder. Does nothing once the plot is back, or when the placeholder is
     /// gone (the page was deleted first: the plot then goes with this window).
     void putBack();
 

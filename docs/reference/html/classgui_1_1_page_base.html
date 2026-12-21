@@ -153,13 +153,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a77579b05096a147e73657527f8e880b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stage whose results this page shows (refreshed when that stage completes).  <br /></td></tr>
 <tr class="memitem:a7507c7615d115d1f366353d998d36e22" id="r_a7507c7615d115d1f366353d998d36e22"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#a7507c7615d115d1f366353d998d36e22">clearContents</a> ()</td></tr>
 <tr class="memdesc:a7507c7615d115d1f366353d998d36e22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels, group titles, plot titles and table columns that pages rewrite to describe their data.  <br /></td></tr>
-<tr class="memitem:abab1a12009ba92a2be28746f12e09de7" id="r_abab1a12009ba92a2be28746f12e09de7"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="#abab1a12009ba92a2be28746f12e09de7">setInteractive</a> (bool on)</td></tr>
-<tr class="memdesc:abab1a12009ba92a2be28746f12e09de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">While a live run updates the pages they are read-only, unless they are frozen (see <a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a>).  <br /></td></tr>
+<tr class="memitem:a812a61ff729930b5ba06121ad60584e0" id="r_a812a61ff729930b5ba06121ad60584e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a812a61ff729930b5ba06121ad60584e0">setPlotsLocked</a> (bool on)</td></tr>
+<tr class="memdesc:a812a61ff729930b5ba06121ad60584e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a3635101c7485712fa17448c51fdd6e49" id="r_a3635101c7485712fa17448c51fdd6e49"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3635101c7485712fa17448c51fdd6e49">readable</a> (int stage) const</td></tr>
 <tr class="memdesc:a3635101c7485712fa17448c51fdd6e49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the results of a stage may be read now: the receiver is attached and the stage is no later than <a class="el" href="namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread.">readableStage()</a>.  <br /></td></tr>
+<tr class="memitem:adcc2e2b94838fce28377a898fdceeef8" id="r_adcc2e2b94838fce28377a898fdceeef8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adcc2e2b94838fce28377a898fdceeef8">onView</a> () const</td></tr>
+<tr class="memdesc:adcc2e2b94838fce28377a898fdceeef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether anything of the page is on view: the page itself, or one of its plots in a window of its own.  <br /></td></tr>
+<tr class="memitem:a15573d21312e2ed4df384e37f8fabc24" id="r_a15573d21312e2ed4df384e37f8fabc24"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a15573d21312e2ed4df384e37f8fabc24">setEpochs</a> (const std::vector&lt; <a class="el" href="structgnss_1_1_nav_solution.html">gnss::NavSolution</a> &gt; &amp;sols)</td></tr>
+<tr class="memdesc:a15573d21312e2ed4df384e37f8fabc24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the page's epoch selector one step per fix: the spin box <span class="tt">epochSpin</span> and the slider <span class="tt">epochSlider</span> of its form.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
@@ -178,13 +182,15 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:ae2e768fcfa7c656bcd8c6ce5cc4f8fe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every label of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>.  <br /></td></tr>
 <tr class="memitem:a983eb25a9538817f093b9b3f6be4a8cb" id="r_a983eb25a9538817f093b9b3f6be4a8cb"><td class="memItemLeft">QVector&lt; <a class="el" href="structgui_1_1_page_base_1_1_group_title.html">GroupTitle</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a983eb25a9538817f093b9b3f6be4a8cb">groupTitles_</a></td></tr>
 <tr class="memdesc:a983eb25a9538817f093b9b3f6be4a8cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every group box of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>.  <br /></td></tr>
+<tr class="memitem:aa0e6cd10bfefa07d52a73f0a3704860b" id="r_aa0e6cd10bfefa07d52a73f0a3704860b"><td class="memItemLeft">QVector&lt; int &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa0e6cd10bfefa07d52a73f0a3704860b">epochFixes_</a></td></tr>
+<tr class="memdesc:aa0e6cd10bfefa07d52a73f0a3704860b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structgnss_1_1_nav_solution.html#afd1393c7503f03e08280b0bee48e6659" title="Epoch number: index in the batch epoch list, or a running count in live mode.">gnss::NavSolution::index</a> of the fix at each step of the epoch selector.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Base class of every inspection page. </p>
 <p>Pages are laid out in Qt Designer (.ui files) and promoted into <a class="el" href="classgui_1_1_main_window.html#a8682deb203079f8f3f5d5df705e60703" title="Widgets of MainWindow.ui; owned, deleted in the destructor.">MainWindow.ui</a>, so they only take a parent; the receiver is attached afterwards with <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. 'refresh' is called (in the GUI thread) whenever the results it depends on have changed.</p>
 <p>A page reads the receiver's results directly, but only those of stages up to <a class="el" href="namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread.">readableStage()</a> (see <a class="el" href="#a3635101c7485712fa17448c51fdd6e49" title="Tells whether the results of a stage may be read now: the receiver is attached and the stage is no la...">readable()</a>): during a batch run the worker thread is writing the later ones. <a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a> refreshes a page when its <a class="el" href="#a77579b05096a147e73657527f8e880b7" title="Stage whose results this page shows (refreshed when that stage completes).">stage()</a> completes, refreshes every page when the recording or the settings change, and in live mode refreshes the page on view after each snapshot. <a class="el" href="classgui_1_1_page_base.html" title="Base class of every inspection page.">PageBase</a> also remembers the texts of the form, so that <a class="el" href="#a7507c7615d115d1f366353d998d36e22" title="Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels,...">clearContents()</a> can put back the empty page. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00038">38</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00042">42</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aba361a76825159f5ea78598bdd104362" name="aba361a76825159f5ea78598bdd104362"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aba361a76825159f5ea78598bdd104362">&#9670;&#160;</a></span>PageBase()</h2>
@@ -217,9 +223,9 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00044">44</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00048">48</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00022">gui::AcquisitionPage::AcquisitionPage()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00023">gui::BitSyncPage::BitSyncPage()</a>, <a class="el" href="_ca_code_page_8cpp_source.html#l00024">gui::CaCodePage::CaCodePage()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00022">gui::EphemerisPage::EphemerisPage()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00021">gui::GlobePage::GlobePage()</a>, <a class="el" href="_live_page_8cpp_source.html#l00044">gui::LivePage::LivePage()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00022">gui::MeasurementsPage::MeasurementsPage()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00073">gui::NavMessagePage::NavMessagePage()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00026">gui::OverviewPage::OverviewPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00030">gui::PositionPage::PositionPage()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">gui::RawSignalPage::RawSignalPage()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00025">gui::SatellitesPage::SatellitesPage()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00023">gui::TrackingPage::TrackingPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_acquisition_page_8cpp_source.html#l00022">gui::AcquisitionPage::AcquisitionPage()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00023">gui::BitSyncPage::BitSyncPage()</a>, <a class="el" href="_ca_code_page_8cpp_source.html#l00024">gui::CaCodePage::CaCodePage()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00022">gui::EphemerisPage::EphemerisPage()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00021">gui::GlobePage::GlobePage()</a>, <a class="el" href="_live_page_8cpp_source.html#l00044">gui::LivePage::LivePage()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00022">gui::MeasurementsPage::MeasurementsPage()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00099">gui::NavMessagePage::NavMessagePage()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00026">gui::OverviewPage::OverviewPage()</a>, <a class="el" href="_position_page_8cpp_source.html#l00030">gui::PositionPage::PositionPage()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">gui::RawSignalPage::RawSignalPage()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00025">gui::SatellitesPage::SatellitesPage()</a>, and <a class="el" href="_tracking_page_8cpp_source.html#l00025">gui::TrackingPage::TrackingPage()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -252,15 +258,15 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00037">37</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00042">42</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00112">groupTitles_</a>, <a class="el" href="_gui_util_8h_source.html#l00111">labelTexts_</a>, <a class="el" href="_gui_util_8h_source.html#l00106">plotLabels_</a>, <a class="el" href="_gui_util_8h_source.html#l00075">rx_</a>, <a class="el" href="_gui_util_8h_source.html#l00109">skyPlots_</a>, and <a class="el" href="_gui_util_8h_source.html#l00110">tableColumns_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00129">groupTitles_</a>, <a class="el" href="_gui_util_8h_source.html#l00128">labelTexts_</a>, <a class="el" href="_gui_util_8h_source.html#l00123">plotLabels_</a>, <a class="el" href="_gui_util_8h_source.html#l00092">rx_</a>, <a class="el" href="_gui_util_8h_source.html#l00126">skyPlots_</a>, and <a class="el" href="_gui_util_8h_source.html#l00127">tableColumns_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00812">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="test__gui_8cpp_source.html#l01060">testPopOut()</a>, and <a class="el" href="test__gui_8cpp_source.html#l01450">testPositionTime()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l00858">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, <a class="el" href="test__gui_8cpp_source.html#l01307">testLiveChoices()</a>, <a class="el" href="test__gui_8cpp_source.html#l01106">testPopOut()</a>, and <a class="el" href="test__gui_8cpp_source.html#l01850">testPositionTime()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a1af01d828769d2bf88050e1cd0fc6f9a_icgraph.svg" width="568" height="243"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a1af01d828769d2bf88050e1cd0fc6f9a_icgraph.svg" width="568" height="318"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -293,7 +299,7 @@ Here is the caller graph for this function:</div>
 
 <p>Implemented in <a class="el" href="classgui_1_1_acquisition_page.html#a61df4a64143b7a72030081fa6ed3cc6b">gui::AcquisitionPage</a>, <a class="el" href="classgui_1_1_bit_sync_page.html#aa4958ca240d5eb2084a67d1b459b06dc">gui::BitSyncPage</a>, <a class="el" href="classgui_1_1_ca_code_page.html#adfe7076293137e47c8e739b1e75f21de">gui::CaCodePage</a>, <a class="el" href="classgui_1_1_ephemeris_page.html#a1427541371a2c050be5805e53c46b8b0">gui::EphemerisPage</a>, <a class="el" href="classgui_1_1_globe_page.html#a993be24990ff0db003bc37e7dd286732">gui::GlobePage</a>, <a class="el" href="classgui_1_1_live_page.html#a1e9f050b03642ff3886d1f9e8482fa4b">gui::LivePage</a>, <a class="el" href="classgui_1_1_measurements_page.html#abcb5c7fd05279653b0ce191d364bb442">gui::MeasurementsPage</a>, <a class="el" href="classgui_1_1_nav_message_page.html#a018330019a5c233aaf5856a3ade68139">gui::NavMessagePage</a>, <a class="el" href="classgui_1_1_overview_page.html#a86771459779105f8895493cf948420fe">gui::OverviewPage</a>, <a class="el" href="classgui_1_1_position_page.html#a688d23cbc826be8a4bf71bfb545556e9">gui::PositionPage</a>, <a class="el" href="classgui_1_1_raw_signal_page.html#a585947e4f0815c8389f1c11ec926fba8">gui::RawSignalPage</a>, <a class="el" href="classgui_1_1_satellites_page.html#ac9377f86b7269f5e32ba0224fe8b9869">gui::SatellitesPage</a>, and <a class="el" href="classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5">gui::TrackingPage</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00661">gui::MainWindow::refreshVisiblePage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_main_window_8cpp_source.html#l00744">gui::MainWindow::refreshVisiblePage()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -330,13 +336,13 @@ Here is the caller graph for this function:</div>
 
 <p>Implemented in <a class="el" href="classgui_1_1_acquisition_page.html#a42f7ef88a509ac53fa30a0720fdeed86">gui::AcquisitionPage</a>, <a class="el" href="classgui_1_1_bit_sync_page.html#a8ed8d8aa6ae9b480f725b973d60e5283">gui::BitSyncPage</a>, <a class="el" href="classgui_1_1_ca_code_page.html#aac80cb7ebf4cd8844f283570c541279c">gui::CaCodePage</a>, <a class="el" href="classgui_1_1_ephemeris_page.html#abaf536e7651b68ff155e0c7583992e83">gui::EphemerisPage</a>, <a class="el" href="classgui_1_1_globe_page.html#ac386f427dd61daa083bf646d2579e3ce">gui::GlobePage</a>, <a class="el" href="classgui_1_1_live_page.html#ab1cd365f626ade9425a0c31f0e155e43">gui::LivePage</a>, <a class="el" href="classgui_1_1_measurements_page.html#aac27b1a13b789c778fcbe5da2f6fbe1e">gui::MeasurementsPage</a>, <a class="el" href="classgui_1_1_nav_message_page.html#a4cc950a39975387b41a534219c389549">gui::NavMessagePage</a>, <a class="el" href="classgui_1_1_overview_page.html#a3511ad25622891af9405dbef2da3a021">gui::OverviewPage</a>, <a class="el" href="classgui_1_1_position_page.html#a8e1749676694f1f1ad633f262be4a9ea">gui::PositionPage</a>, <a class="el" href="classgui_1_1_raw_signal_page.html#accfc731cc12d067aad339458464dfe64">gui::RawSignalPage</a>, <a class="el" href="classgui_1_1_satellites_page.html#a736523f53d975313cc968a672646ad5e">gui::SatellitesPage</a>, and <a class="el" href="classgui_1_1_tracking_page.html#ae2a2752da3ef086d393020faf4fa9f8d">gui::TrackingPage</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00053">clearContents()</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00081">onView()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00040">readable()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00095">setEpochs()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00089">setPlotsLocked()</a>, and <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00035">readable()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00040">readable()</a>, and <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a77579b05096a147e73657527f8e880b7_cgraph.svg" width="588" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a77579b05096a147e73657527f8e880b7_cgraph.svg" width="100%" height="488"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -371,19 +377,19 @@ Here is the caller graph for this function:</div>
 
 <p>Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels, group titles, plot titles and table columns that pages rewrite to describe their data. </p>
 <p>Follow it with <a class="el" href="#a5ce318df76b8fd489d7d1592f520bd7f" title="Brings the page up to date with the receiver&#39;s results.">refresh()</a>.</p>
-<p>Sky plots lose their satellites and elevation mask; an epoch selector named <span class="tt">epochSpin</span> (with its slider <span class="tt">epochSlider</span>) gets an empty range. Pages override it to clear what they keep themselves, calling this too. </p>
+<p>Sky plots lose their satellites and elevation mask; an epoch selector (see <a class="el" href="#a15573d21312e2ed4df384e37f8fabc24" title="Gives the page&#39;s epoch selector one step per fix: the spin box epochSpin and the slider epochSlider o...">setEpochs()</a>) gets an empty range. Pages override it to clear what they keep themselves, calling this too. </p>
 
 <p>Reimplemented in <a class="el" href="classgui_1_1_ca_code_page.html#a7d23920e8898573f3885345c71b15769">gui::CaCodePage</a>, <a class="el" href="classgui_1_1_globe_page.html#a105b7a6db9f3bd68de6fc24a91d77dd5">gui::GlobePage</a>, <a class="el" href="classgui_1_1_live_page.html#a541c3af5e6be43b6153df9ead08e5bbf">gui::LivePage</a>, and <a class="el" href="classgui_1_1_raw_signal_page.html#aa4254af4e36837510317a38293dcf563">gui::RawSignalPage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00053">53</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00058">58</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00112">groupTitles_</a>, <a class="el" href="_gui_util_8h_source.html#l00111">labelTexts_</a>, <a class="el" href="_gui_util_8h_source.html#l00106">plotLabels_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00166">gui::setEpochRange()</a>, <a class="el" href="_gui_util_8h_source.html#l00109">skyPlots_</a>, and <a class="el" href="_gui_util_8h_source.html#l00110">tableColumns_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00129">groupTitles_</a>, <a class="el" href="_gui_util_8h_source.html#l00128">labelTexts_</a>, <a class="el" href="_gui_util_8h_source.html#l00123">plotLabels_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00095">setEpochs()</a>, <a class="el" href="_gui_util_8h_source.html#l00126">skyPlots_</a>, and <a class="el" href="_gui_util_8h_source.html#l00127">tableColumns_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00069">gui::GlobePage::clearContents()</a>, <a class="el" href="_live_page_8cpp_source.html#l00089">gui::LivePage::clearContents()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00050">gui::RawSignalPage::clearContents()</a>, <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>, <a class="el" href="test__gui_8cpp_source.html#l00455">anonymous_namespace{test_gui.cpp}::testBatch()</a>, <a class="el" href="test__gui_8cpp_source.html#l00812">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, and <a class="el" href="test__gui_8cpp_source.html#l01450">testPositionTime()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00069">gui::GlobePage::clearContents()</a>, <a class="el" href="_live_page_8cpp_source.html#l00083">gui::LivePage::clearContents()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00078">gui::RawSignalPage::clearContents()</a>, <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>, <a class="el" href="test__gui_8cpp_source.html#l00480">anonymous_namespace{test_gui.cpp}::testBatch()</a>, <a class="el" href="test__gui_8cpp_source.html#l00858">anonymous_namespace{test_gui.cpp}::testGalileoLabels()</a>, and <a class="el" href="test__gui_8cpp_source.html#l01850">testPositionTime()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a7507c7615d115d1f366353d998d36e22_cgraph.svg" width="394" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a7507c7615d115d1f366353d998d36e22_cgraph.svg" width="594" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -393,46 +399,38 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="abab1a12009ba92a2be28746f12e09de7" name="abab1a12009ba92a2be28746f12e09de7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abab1a12009ba92a2be28746f12e09de7">&#9670;&#160;</a></span>setInteractive()</h2>
+<a id="a812a61ff729930b5ba06121ad60584e0" name="a812a61ff729930b5ba06121ad60584e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a812a61ff729930b5ba06121ad60584e0">&#9670;&#160;</a></span>setPlotsLocked()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">virtual void gui::PageBase::setInteractive </td>
+          <td class="memname">void gui::PageBase::setPlotsLocked </td>
           <td>(</td>
           <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>While a live run updates the pages they are read-only, unless they are frozen (see <a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a>). </p>
-<p>A page with controls that must stay usable meanwhile overrides this to switch off only the rest. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own. </p>
+<p><a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a> locks them while a live run updates the pages: each refresh draws the plots afresh, so a zoom would not last. The page's selectors and tables stay usable, and a locked plot can still be popped out (<a class="el" href="classgui_1_1_plot_widget.html#abc133c8b5ce714838effa27e8935d9f4" title="Locks the plot&#39;s view: the wheel, drags and double clicks no longer change it and the menu offers no ...">PlotWidget::setLocked()</a>). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">on</td><td>true to let the user work the page's controls; false to switch the page off. </td></tr>
+    <tr><td class="paramname">on</td><td>true to lock the plots. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classgui_1_1_globe_page.html#a69ce810b11b0600b04549346a9242cbb">gui::GlobePage</a>, and <a class="el" href="classgui_1_1_live_page.html#a070dd4b25d0f2805f6a45b5bee1b5079">gui::LivePage</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00089">89</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00067">67</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00123">plotLabels_</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="test__gui_8cpp_source.html#l01222">testGlobe()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_abab1a12009ba92a2be28746f12e09de7_icgraph.svg" width="480" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a812a61ff729930b5ba06121ad60584e0_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -469,20 +467,114 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if the page may read that stage's results. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00035">35</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00040">40</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00019">gui::g_readableStage</a>, <a class="el" href="_gui_util_8h_source.html#l00075">rx_</a>, and <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00024">gui::g_readableStage</a>, <a class="el" href="_gui_util_8h_source.html#l00092">rx_</a>, and <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">gui::GlobePage::currentSolution()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00055">gui::SatellitesPage::currentSolution()</a>, <a class="el" href="_position_page_8cpp_source.html#l00509">gui::PositionPage::exportCsv()</a>, <a class="el" href="_position_page_8cpp_source.html#l00523">gui::PositionPage::exportKml()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_position_page_8cpp_source.html#l00136">gui::PositionPage::fillSummary()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_position_page_8cpp_source.html#l00242">gui::PositionPage::fillWeeks()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00041">gui::BitSyncPage::refresh()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00048">gui::EphemerisPage::refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">gui::GlobePage::refresh()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00043">gui::MeasurementsPage::refresh()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00103">gui::NavMessagePage::refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">gui::PositionPage::refresh()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00064">gui::SatellitesPage::refresh()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00060">gui::BitSyncPage::selectPrn()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00122">gui::NavMessagePage::selectPrn()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00171">gui::TrackingPage::selectPrn()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00154">gui::NavMessagePage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00417">gui::PositionPage::showEpoch()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00270">gui::NavMessagePage::showSubframe()</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">gui::PositionPage::showTimes()</a>, <a class="el" href="_live_page_8cpp_source.html#l00183">gui::LivePage::updatePosition()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00308">gui::PositionPage::utcShift()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00170">gui::NavMessagePage::chosenChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00130">gui::TrackingPage::chosenChannel()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">gui::GlobePage::currentSolution()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00055">gui::SatellitesPage::currentSolution()</a>, <a class="el" href="_position_page_8cpp_source.html#l00535">gui::PositionPage::exportCsv()</a>, <a class="el" href="_position_page_8cpp_source.html#l00549">gui::PositionPage::exportKml()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00283">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_position_page_8cpp_source.html#l00135">gui::PositionPage::fillSummary()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00310">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_position_page_8cpp_source.html#l00241">gui::PositionPage::fillWeeks()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00041">gui::BitSyncPage::refresh()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00048">gui::EphemerisPage::refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">gui::GlobePage::refresh()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00043">gui::MeasurementsPage::refresh()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00129">gui::NavMessagePage::refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">gui::PositionPage::refresh()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00064">gui::SatellitesPage::refresh()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00200">gui::TrackingPage::selectPrn()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00059">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00133">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00443">gui::PositionPage::showEpoch()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, <a class="el" href="_position_page_8cpp_source.html#l00348">gui::PositionPage::showTimes()</a>, <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>, <a class="el" href="_live_page_8cpp_source.html#l00177">gui::LivePage::updatePosition()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00334">gui::PositionPage::utcShift()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a3635101c7485712fa17448c51fdd6e49_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a3635101c7485712fa17448c51fdd6e49_cgraph.svg" width="100%" height="450"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a3635101c7485712fa17448c51fdd6e49_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="adcc2e2b94838fce28377a898fdceeef8" name="adcc2e2b94838fce28377a898fdceeef8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcc2e2b94838fce28377a898fdceeef8">&#9670;&#160;</a></span>onView()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gui::PageBase::onView </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tells whether anything of the page is on view: the page itself, or one of its plots in a window of its own. </p>
+<p>Pages whose <a class="el" href="#a5ce318df76b8fd489d7d1592f520bd7f" title="Brings the page up to date with the receiver&#39;s results.">refresh()</a> is slow skip it otherwise. </p><dl class="section return"><dt>Returns</dt><dd>true if there is something to refresh for. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00081">81</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_pop_out_window_8cpp_source.html#l00113">gui::PopOutWindow::of()</a>, <a class="el" href="_gui_util_8h_source.html#l00123">plotLabels_</a>, and <a class="el" href="_gui_util_8h_source.html#l00126">skyPlots_</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">gui::RawSignalPage::refresh()</a>, and <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_adcc2e2b94838fce28377a898fdceeef8_cgraph.svg" width="100%" height="375"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_adcc2e2b94838fce28377a898fdceeef8_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a15573d21312e2ed4df384e37f8fabc24" name="a15573d21312e2ed4df384e37f8fabc24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15573d21312e2ed4df384e37f8fabc24">&#9670;&#160;</a></span>setEpochs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::PageBase::setEpochs </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structgnss_1_1_nav_solution.html">gnss::NavSolution</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>sols</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gives the page's epoch selector one step per fix: the spin box <span class="tt">epochSpin</span> and the slider <span class="tt">epochSlider</span> of its form. </p>
+<p>Emits nothing, so the page draws the selected epoch itself afterwards.</p>
+<p>In live mode a selector left at the newest fix follows the new ones, and any other keeps its fix, by <a class="el" href="structgnss_1_1_nav_solution.html#afd1393c7503f03e08280b0bee48e6659" title="Epoch number: index in the batch epoch list, or a running count in live mode.">gnss::NavSolution::index</a>, although old fixes leave the front of the list; once that fix is gone it takes the oldest one left. Does nothing on a page without the selector. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sols</td><td>The fixes; empty leaves a range of 0 .. 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="_gui_util_8cpp_source.html#l00095">95</a> of file <a class="el" href="_gui_util_8cpp_source.html">GuiUtil.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00130">epochFixes_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::g_liveMode</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00213">gui::isHalfTyped()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">gui::GlobePage::refresh()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00043">gui::MeasurementsPage::refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">gui::PositionPage::refresh()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00064">gui::SatellitesPage::refresh()</a>, and <a class="el" href="#a77579b05096a147e73657527f8e880b7">stage()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a15573d21312e2ed4df384e37f8fabc24_cgraph.svg" width="351" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_page_base_a15573d21312e2ed4df384e37f8fabc24_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -510,9 +602,9 @@ Here is the caller graph for this function:</div>
 
 <p>The receiver whose results the page shows; nullptr until <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00075">75</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00092">92</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">gui::RawSignalPage::analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00191">gui::RawSignalPage::analyseSpectrogram()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00362">gui::TrackingPage::computeShape()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">gui::GlobePage::currentSolution()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00055">gui::SatellitesPage::currentSolution()</a>, <a class="el" href="_position_page_8cpp_source.html#l00523">gui::PositionPage::exportKml()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00255">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00144">gui::EphemerisPage::fillAlmanac()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00063">gui::EphemerisPage::fillEphemeris()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00180">gui::EphemerisPage::fillHealth()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00219">gui::EphemerisPage::fillIonoAndPages()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00060">gui::MeasurementsPage::fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00184">gui::PositionPage::fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00375">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_position_page_8cpp_source.html#l00136">gui::PositionPage::fillSummary()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00282">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00099">gui::SatellitesPage::fillTimePlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00242">gui::PositionPage::fillWeeks()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">readable()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00041">gui::BitSyncPage::refresh()</a>, <a class="el" href="_ca_code_page_8cpp_source.html#l00048">gui::CaCodePage::refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">gui::GlobePage::refresh()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00043">gui::MeasurementsPage::refresh()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00103">gui::NavMessagePage::refresh()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">gui::PositionPage::refresh()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00040">gui::RawSignalPage::refresh()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00064">gui::SatellitesPage::refresh()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00060">gui::BitSyncPage::selectPrn()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00122">gui::NavMessagePage::selectPrn()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00171">gui::TrackingPage::selectPrn()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00037">setReceiver()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00069">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00154">gui::NavMessagePage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00181">gui::TrackingPage::showChannel()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">gui::GlobePage::showEpoch()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00134">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00417">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00139">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00057">gui::RawSignalPage::showEvent()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00237">gui::SatellitesPage::showKepler()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00270">gui::NavMessagePage::showSubframe()</a>, <a class="el" href="_position_page_8cpp_source.html#l00322">gui::PositionPage::showTimes()</a>, <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>, <a class="el" href="_live_page_8cpp_source.html#l00183">gui::LivePage::updatePosition()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00308">gui::PositionPage::utcShift()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">gui::RawSignalPage::analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00227">gui::RawSignalPage::analyseSpectrogram()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00170">gui::NavMessagePage::chosenChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00130">gui::TrackingPage::chosenChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00390">gui::TrackingPage::computeShape()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">gui::GlobePage::currentSolution()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00055">gui::SatellitesPage::currentSolution()</a>, <a class="el" href="_position_page_8cpp_source.html#l00549">gui::PositionPage::exportKml()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00283">gui::TrackingPage::fillAllChannels()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00144">gui::EphemerisPage::fillAlmanac()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00063">gui::EphemerisPage::fillEphemeris()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00180">gui::EphemerisPage::fillHealth()</a>, <a class="el" href="_ephemeris_page_8cpp_source.html#l00219">gui::EphemerisPage::fillIonoAndPages()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00059">gui::MeasurementsPage::fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00183">gui::PositionPage::fillPlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00401">gui::PositionPage::fillSolutions()</a>, <a class="el" href="_position_page_8cpp_source.html#l00135">gui::PositionPage::fillSummary()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00310">gui::TrackingPage::fillSummary()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00097">gui::SatellitesPage::fillTimePlots()</a>, <a class="el" href="_position_page_8cpp_source.html#l00241">gui::PositionPage::fillWeeks()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00161">gui::TrackingPage::holdShapeEpoch()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00135">gui::TrackingPage::placeShapeEpoch()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00060">gui::RawSignalPage::placeStart()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00040">readable()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00057">gui::AcquisitionPage::refresh()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00041">gui::BitSyncPage::refresh()</a>, <a class="el" href="_ca_code_page_8cpp_source.html#l00048">gui::CaCodePage::refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">gui::GlobePage::refresh()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00043">gui::MeasurementsPage::refresh()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00129">gui::NavMessagePage::refresh()</a>, <a class="el" href="_overview_page_8cpp_source.html#l00072">gui::OverviewPage::refresh()</a>, <a class="el" href="_position_page_8cpp_source.html#l00108">gui::PositionPage::refresh()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">gui::RawSignalPage::refresh()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00064">gui::SatellitesPage::refresh()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00106">gui::TrackingPage::refresh()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00176">gui::NavMessagePage::selectUnit()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00042">setReceiver()</a>, <a class="el" href="_bit_sync_page_8cpp_source.html#l00059">gui::BitSyncPage::showChannel()</a>, <a class="el" href="_tracking_page_8cpp_source.html#l00209">gui::TrackingPage::showChannel()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00080">gui::GlobePage::showEpoch()</a>, <a class="el" href="_measurements_page_8cpp_source.html#l00133">gui::MeasurementsPage::showEpoch()</a>, <a class="el" href="_position_page_8cpp_source.html#l00443">gui::PositionPage::showEpoch()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00137">gui::SatellitesPage::showEpoch()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00092">gui::RawSignalPage::showEvent()</a>, <a class="el" href="_satellites_page_8cpp_source.html#l00235">gui::SatellitesPage::showKepler()</a>, <a class="el" href="_acquisition_page_8cpp_source.html#l00172">gui::AcquisitionPage::showPrn()</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00300">gui::NavMessagePage::showSubframe()</a>, <a class="el" href="_position_page_8cpp_source.html#l00348">gui::PositionPage::showTimes()</a>, <a class="el" href="_ca_code_page_8cpp_source.html#l00114">gui::CaCodePage::updatePlots()</a>, <a class="el" href="_live_page_8cpp_source.html#l00177">gui::LivePage::updatePosition()</a>, and <a class="el" href="_position_page_8cpp_source.html#l00334">gui::PositionPage::utcShift()</a>.</p>
 
 </div>
 </div>
@@ -538,9 +630,9 @@ Here is the caller graph for this function:</div>
 
 <p>Every plot of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00106">106</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00123">123</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00053">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00037">setReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00081">onView()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00089">setPlotsLocked()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00042">setReceiver()</a>.</p>
 
 </div>
 </div>
@@ -567,9 +659,9 @@ Here is the caller graph for this function:</div>
 <p>Every sky plot of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. </p>
 <p>Kept, rather than found when clearing, because a plot open in a window of its own (<a class="el" href="classgui_1_1_pop_out_window.html" title="A top-level window holding one plot taken out of its page, until it is closed.">PopOutWindow</a>) is no longer a child of the page. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00109">109</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00126">126</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00053">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00037">setReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00081">onView()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00042">setReceiver()</a>.</p>
 
 </div>
 </div>
@@ -595,9 +687,9 @@ Here is the caller graph for this function:</div>
 
 <p>Every table of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00110">110</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00127">127</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00053">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00037">setReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00042">setReceiver()</a>.</p>
 
 </div>
 </div>
@@ -623,9 +715,9 @@ Here is the caller graph for this function:</div>
 
 <p>Every label of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00111">111</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00128">128</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00053">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00037">setReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00042">setReceiver()</a>.</p>
 
 </div>
 </div>
@@ -651,9 +743,37 @@ Here is the caller graph for this function:</div>
 
 <p>Every group box of the page, recorded by <a class="el" href="#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00112">112</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00129">129</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00053">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00037">setReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00058">clearContents()</a>, and <a class="el" href="_gui_util_8cpp_source.html#l00042">setReceiver()</a>.</p>
+
+</div>
+</div>
+<a id="aa0e6cd10bfefa07d52a73f0a3704860b" name="aa0e6cd10bfefa07d52a73f0a3704860b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0e6cd10bfefa07d52a73f0a3704860b">&#9670;&#160;</a></span>epochFixes_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVector&lt;int&gt; gui::PageBase::epochFixes_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structgnss_1_1_nav_solution.html#afd1393c7503f03e08280b0bee48e6659" title="Epoch number: index in the batch epoch list, or a running count in live mode.">gnss::NavSolution::index</a> of the fix at each step of the epoch selector. </p>
+
+<p class="definition">Definition at line <a class="el" href="_gui_util_8h_source.html#l00130">130</a> of file <a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_gui_util_8cpp_source.html#l00095">setEpochs()</a>.</p>
 
 </div>
 </div>

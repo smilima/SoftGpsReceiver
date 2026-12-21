@@ -34,7 +34,7 @@ digraph mainwindow_events {
     startLive  [label="startLive()\nLiveEngine::start, show the Live tab,\nFreeze Pages bar or the player"];
     stopLive   [label="stopLive()\nLiveEngine::stop"];
     selPrn     [label="selectPrnEverywhere(prn)\nselectPrn on the pages, showPage"];
-    access     [label="updatePageAccess()\nPageBase::setInteractive on every page"];
+    access     [label="updatePageAccess()\nPageBase::setPlotsLocked on every page"];
     setPaused  [label="setReplayPaused(paused)\nLiveEngine::setPaused"];
     onSeek     [label="onPositionChosen(ms)\nLiveEngine::seek"];
 

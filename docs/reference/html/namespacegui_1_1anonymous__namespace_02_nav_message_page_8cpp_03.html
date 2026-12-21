@@ -123,6 +123,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ac30ae95e1d0d4d422923aa991a64f0da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describes what a GPS subframe carries, for the Content column of the subframes table.  <br /></td></tr>
 <tr class="memitem:a5a0e9662b37a2460b489b04461ab85af" id="r_a5a0e9662b37a2460b489b04461ab85af"><td class="memItemLeft">QColor&#160;</td><td class="memItemRight"><a class="el" href="#a5a0e9662b37a2460b489b04461ab85af">fieldColor</a> (const <a class="el" href="structgnss_1_1_nav_field_def.html">NavFieldDef</a> &amp;f, int idx)</td></tr>
 <tr class="memdesc:a5a0e9662b37a2460b489b04461ab85af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the background colour of a field, used alike in the bit map and the fields table.  <br /></td></tr>
+<tr class="memitem:a48ba84cc7662359fbf4dac9fe864b0a5" id="r_a48ba84cc7662359fbf4dac9fe864b0a5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a48ba84cc7662359fbf4dac9fe864b0a5">unitCount</a> (const <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &amp;n)</td></tr>
+<tr class="memdesc:a48ba84cc7662359fbf4dac9fe864b0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the units a channel has received: GPS subframes, Galileo words or GLONASS strings.  <br /></td></tr>
+<tr class="memitem:a7f0690b0a5cc5099fb27ca1e084573e3" id="r_a7f0690b0a5cc5099fb27ca1e084573e3"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="#a7f0690b0a5cc5099fb27ca1e084573e3">startSample</a> (const <a class="el" href="classgnss_1_1_receiver.html">Receiver</a> &amp;rx, const <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &amp;n, int index)</td></tr>
+<tr class="memdesc:a7f0690b0a5cc5099fb27ca1e084573e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the sample at which a unit starts.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a712568af07cf128ac3cf73f697c09832" name="a712568af07cf128ac3cf73f697c09832"></a>
@@ -154,11 +158,11 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the n binary digits, most significant first. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00032">32</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00034">34</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_nav_message_page_8cpp_source.html#l00032">bin()</a>.</p>
+<p class="reference">References <a class="el" href="_nav_message_page_8cpp_source.html#l00034">bin()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00032">bin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00034">bin()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -196,11 +200,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a short text such as "Ephemeris (part 1)" or "Page 18: ionospheric and UTC parameters". </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00040">40</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00042">42</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_nav_message_page_8cpp_source.html#l00040">contentOf()</a>, <a class="el" href="_nav_message_8h_source.html#l00123">gnss::Subframe::id</a>, <a class="el" href="_nav_message_8h_source.html#l00136">gnss::Subframe::page</a>, <a class="el" href="_nav_message_8cpp_source.html#l00496">gnss::nav::pageDescription()</a>, and <a class="el" href="_nav_message_8h_source.html#l00132">gnss::Subframe::svId</a>.</p>
+<p class="reference">References <a class="el" href="_nav_message_page_8cpp_source.html#l00042">contentOf()</a>, <a class="el" href="_nav_message_8h_source.html#l00123">gnss::Subframe::id</a>, <a class="el" href="_nav_message_8h_source.html#l00136">gnss::Subframe::page</a>, <a class="el" href="_nav_message_8cpp_source.html#l00496">gnss::nav::pageDescription()</a>, and <a class="el" href="_nav_message_8h_source.html#l00132">gnss::Subframe::svId</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00040">contentOf()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00042">contentOf()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -243,11 +247,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the colour. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00060">60</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00062">62</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_nav_message_page_8cpp_source.html#l00060">fieldColor()</a>, <a class="el" href="_nav_message_8h_source.html#l00060">gnss::NavFieldDef::key</a>, <a class="el" href="_nav_message_8h_source.html#l00072">gnss::NavFieldDef::kind</a>, <a class="el" href="_nav_message_8h_source.html#l00051">gnss::Parity</a>, and <a class="el" href="_nav_message_8h_source.html#l00051">gnss::Reserved</a>.</p>
+<p class="reference">References <a class="el" href="_nav_message_page_8cpp_source.html#l00062">fieldColor()</a>, <a class="el" href="_nav_message_8h_source.html#l00060">gnss::NavFieldDef::key</a>, <a class="el" href="_nav_message_8h_source.html#l00072">gnss::NavFieldDef::kind</a>, <a class="el" href="_nav_message_8h_source.html#l00051">gnss::Parity</a>, and <a class="el" href="_nav_message_8h_source.html#l00051">gnss::Reserved</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00060">fieldColor()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00062">fieldColor()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -257,6 +261,101 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03_a5a0e9662b37a2460b489b04461ab85af_icgraph.svg" width="199" height="94"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a48ba84cc7662359fbf4dac9fe864b0a5" name="a48ba84cc7662359fbf4dac9fe864b0a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48ba84cc7662359fbf4dac9fe864b0a5">&#9670;&#160;</a></span>unitCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int gui::anonymous_namespace{NavMessagePage.cpp}::unitCount </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Counts the units a channel has received: GPS subframes, Galileo words or GLONASS strings. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>the channel. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the number of units, which are the rows of the left table. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00076">76</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_nav_message_8h_source.html#l00371">gnss::NavChannel::gloStrings</a>, <a class="el" href="_nav_message_8h_source.html#l00354">gnss::NavChannel::inavWords</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_constants_8h_source.html#l00076">gnss::isGlonass()</a>, <a class="el" href="_nav_message_8h_source.html#l00321">gnss::NavChannel::prn</a>, <a class="el" href="_nav_message_8h_source.html#l00353">gnss::NavChannel::subframes</a>, and <a class="el" href="_nav_message_page_8cpp_source.html#l00076">unitCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00087">startSample()</a>, and <a class="el" href="_nav_message_page_8cpp_source.html#l00076">unitCount()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03_a48ba84cc7662359fbf4dac9fe864b0a5_cgraph.svg" width="362" height="136"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03_a48ba84cc7662359fbf4dac9fe864b0a5_icgraph.svg" width="434" height="94"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7f0690b0a5cc5099fb27ca1e084573e3" name="a7f0690b0a5cc5099fb27ca1e084573e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f0690b0a5cc5099fb27ca1e084573e3">&#9670;&#160;</a></span>startSample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">qint64 gui::anonymous_namespace{NavMessagePage.cpp}::startSample </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classgnss_1_1_receiver.html">Receiver</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Finds the sample at which a unit starts. </p>
+<p>In a live run it names the unit: its place in the list and its tracking entry change as the oldest entries are dropped. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rx</td><td>the receiver. </td></tr>
+    <tr><td class="paramname">n</td><td>the channel, one of rx.nav. </td></tr>
+    <tr><td class="paramname">index</td><td>the unit's position in the channel's list. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the first sample of the unit's first tracking entry, or -1 when there is none. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_nav_message_page_8cpp_source.html#l00087">87</a> of file <a class="el" href="_nav_message_page_8cpp_source.html">NavMessagePage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_gui_util_8h_source.html#l00258">gui::channelIndex()</a>, <a class="el" href="_nav_message_8h_source.html#l00371">gnss::NavChannel::gloStrings</a>, <a class="el" href="_nav_message_8h_source.html#l00354">gnss::NavChannel::inavWords</a>, <a class="el" href="_constants_8h_source.html#l00080">gnss::isGalileo()</a>, <a class="el" href="_constants_8h_source.html#l00076">gnss::isGlonass()</a>, <a class="el" href="_nav_message_8h_source.html#l00321">gnss::NavChannel::prn</a>, <a class="el" href="_nav_message_page_8cpp_source.html#l00087">startSample()</a>, <a class="el" href="_nav_message_8h_source.html#l00353">gnss::NavChannel::subframes</a>, <a class="el" href="_receiver_8h_source.html#l00092">gnss::Receiver::trk</a>, and <a class="el" href="_nav_message_page_8cpp_source.html#l00076">unitCount()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_nav_message_page_8cpp_source.html#l00087">startSample()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03_a7f0690b0a5cc5099fb27ca1e084573e3_cgraph.svg" width="598" height="244"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03_a7f0690b0a5cc5099fb27ca1e084573e3_icgraph.svg" width="199" height="94"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

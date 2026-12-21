@@ -1,13 +1,17 @@
 var searchData=
 [
-  ['tcpinput_2ecpp_0',['TcpInput.cpp',['../_tcp_input_8cpp.html',1,'']]],
-  ['test_5fgalileo_2ecpp_1',['test_galileo.cpp',['../test__galileo_8cpp.html',1,'']]],
-  ['test_5fglonass_2ecpp_2',['test_glonass.cpp',['../test__glonass_8cpp.html',1,'']]],
-  ['test_5fgui_2ecpp_3',['test_gui.cpp',['../test__gui_8cpp.html',1,'']]],
-  ['test_5freplay_2ecpp_4',['test_replay.cpp',['../test__replay_8cpp.html',1,'']]],
-  ['test_5ftracking_2ecpp_5',['test_tracking.cpp',['../test__tracking_8cpp.html',1,'']]],
-  ['tracking_2ecpp_6',['Tracking.cpp',['../_tracking_8cpp.html',1,'']]],
-  ['tracking_2eh_7',['Tracking.h',['../_tracking_8h.html',1,'']]],
-  ['trackingpage_2ecpp_8',['TrackingPage.cpp',['../_tracking_page_8cpp.html',1,'']]],
-  ['trackingpage_2eh_9',['TrackingPage.h',['../_tracking_page_8h.html',1,'']]]
+  ['satellitespage_2ecpp_0',['SatellitesPage.cpp',['../_satellites_page_8cpp.html',1,'']]],
+  ['satellitespage_2eh_1',['SatellitesPage.h',['../_satellites_page_8h.html',1,'']]],
+  ['settings_2ecpp_2',['Settings.cpp',['../_settings_8cpp.html',1,'']]],
+  ['settings_2eh_3',['Settings.h',['../_settings_8h.html',1,'']]],
+  ['settingsdialog_2ecpp_4',['SettingsDialog.cpp',['../_settings_dialog_8cpp.html',1,'']]],
+  ['settingsdialog_2eh_5',['SettingsDialog.h',['../_settings_dialog_8h.html',1,'']]],
+  ['signalanalysis_2ecpp_6',['SignalAnalysis.cpp',['../_signal_analysis_8cpp.html',1,'']]],
+  ['signalanalysis_2eh_7',['SignalAnalysis.h',['../_signal_analysis_8h.html',1,'']]],
+  ['signalsource_2ecpp_8',['SignalSource.cpp',['../_signal_source_8cpp.html',1,'']]],
+  ['signalsource_2eh_9',['SignalSource.h',['../_signal_source_8h.html',1,'']]],
+  ['skyplotwidget_2ecpp_10',['SkyPlotWidget.cpp',['../_sky_plot_widget_8cpp.html',1,'']]],
+  ['skyplotwidget_2eh_11',['SkyPlotWidget.h',['../_sky_plot_widget_8h.html',1,'']]],
+  ['sminput_2ecpp_12',['SmInput.cpp',['../_sm_input_8cpp.html',1,'']]],
+  ['synth_5fgps_2eh_13',['synth_gps.h',['../synth__gps_8h.html',1,'']]]
 ];

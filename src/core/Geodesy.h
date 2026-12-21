@@ -101,6 +101,10 @@ double ionoKlobuchar(const double alpha[4], const double beta[4], double lat, do
 /// @return Zone, band, hemisphere, easting and northing (m).
 Utm toUtm(double latRad, double lonRad);
 
+/// Periods of 1024 weeks offered for the 10-bit week GPS broadcasts, i.e. 0 to 3 rollovers: they begin in January 1980,
+/// August 1999, April 2019 and November 2038, and the last ends in July 2058.
+constexpr int kWeekPeriods = 4;
+
 /// GPS week/time-of-week to calendar time, on the GPS time scale (no leap seconds).
 ///
 /// The result is labelled UTC but runs on GPS time: subtract leapSeconds() to get UTC.
@@ -111,7 +115,7 @@ QDateTime gpsToDateTime(int fullWeek, double tow);
 /// Returns GPS minus UTC in whole seconds (the leap seconds since 1980) at a moment on the GPS time scale.
 ///
 /// From a fixed table that ends with the leap second of 1 January 2017 (18 s); a leap second announced later needs a
-/// new row.
+/// new row. Any later moment, also one in the future, has the 18 s of the last row.
 /// @param gpsTime Moment on the GPS time scale, as returned by gpsToDateTime().
 /// @return Leap seconds in force, 0 before July 1981.
 int leapSeconds(const QDateTime& gpsTime);

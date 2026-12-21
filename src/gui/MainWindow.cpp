@@ -21,6 +21,7 @@
 #include "EphemerisPage.h"
 #include "GlobePage.h"
 #include "GuiUtil.h"
+#include "Icons.h"
 #include "LivePage.h"
 #include "MeasurementsPage.h"
 #include "NavMessagePage.h"
@@ -33,6 +34,7 @@
 #include "SettingsDialog.h"
 #include "TrackingPage.h"
 
+#include <QActionGroup>
 #include <QApplication>
 #include <QCloseEvent>
 #include <QCoreApplication>
@@ -53,12 +55,16 @@
 #include <QScrollArea>
 #include <QSettings>
 #include <QStyle>
+#include <QStyleHints>
+#include <QTabBar>
 #include <QThread>
 #include <QTimer>
 #include <QUrl>
 
 #include <algorithm>
 #include <cmath>
+#include <tuple>
+#include <utility>
 
 using namespace gnss;
 
@@ -95,6 +101,9 @@ QString formatPosition(double sec, bool minutes)
 class JumpSliderStyle : public QProxyStyle
 {
 public:
+    /// Creates the style on top of a Fusion style of its own, as the application's is; by default a proxy takes the
+    /// system's.
+    JumpSliderStyle() : QProxyStyle(QStringLiteral("Fusion")) {}
     /// Answers the style hint that decides which mouse buttons set a slider to the place clicked; everything else is
     /// left to the application's style.
     /// @param hint The hint asked for.
@@ -143,25 +152,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
               ui->positionPage, ui->globePage};
     for (PageBase* p : pages_) p->setReceiver(&rx_);
 
-    // icons from the platform style (no external resources required)
-    QStyle* st = style();
-    ui->actionOpen->setIcon(st->standardIcon(QStyle::SP_DialogOpenButton));
-    ui->actionClose->setIcon(st->standardIcon(QStyle::SP_DialogCloseButton));
-    ui->actionSettings->setIcon(st->standardIcon(QStyle::SP_FileDialogDetailedView));
-    ui->actionRunAll->setIcon(st->standardIcon(QStyle::SP_MediaPlay));
-    ui->actionAcquire->setIcon(st->standardIcon(QStyle::SP_MediaSeekForward));
-    ui->actionTrack->setIcon(st->standardIcon(QStyle::SP_MediaSeekForward));
-    ui->actionDecode->setIcon(st->standardIcon(QStyle::SP_MediaSeekForward));
-    ui->actionSolve->setIcon(st->standardIcon(QStyle::SP_MediaSeekForward));
-    ui->actionStartLive->setIcon(st->standardIcon(QStyle::SP_DriveNetIcon));
-    ui->actionStop->setIcon(st->standardIcon(QStyle::SP_MediaStop));
-    ui->actionAbout->setIcon(st->standardIcon(QStyle::SP_MessageBoxInformation));
-    // The player's controls on the live panel (its Stop gets its icon with its name, in updatePageAccess()). The step
-    // buttons show only their icon; their text is for screen readers
-    ui->playButton->setIcon(st->standardIcon(QStyle::SP_MediaPlay));
-    ui->pauseButton->setIcon(st->standardIcon(QStyle::SP_MediaPause));
-    ui->stepBackButton->setIcon(st->standardIcon(QStyle::SP_MediaSeekBackward));
-    ui->stepForwardButton->setIcon(st->standardIcon(QStyle::SP_MediaSeekForward));
+    setUpWindow();
     // A click on the slider's groove goes to that place. The style belongs to the slider, which does not own it itself.
     auto* jump = new JumpSliderStyle;
     jump->setParent(ui->positionSlider);
@@ -169,6 +160,21 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     // View menu: show or hide the processing log and the toolbar
     ui->menuView->addAction(ui->logDock->toggleViewAction());
     ui->menuView->addAction(ui->toolBar->toggleViewAction());
+
+    // View > Theme: the choice saved by closeEvent() is applied before anything is measured or shown. A choice acts at
+    // once, and "Same as the system" also follows the system from then on.
+    auto* themes = new QActionGroup(this);
+    const QString saved = QSettings().value("window/theme").toString();
+    Theme::Choice wanted = Theme::Choice::System;
+    for (const auto& [item, choice, name] : themeItems()) {
+        themes->addAction(item);
+        connect(item, &QAction::triggered, this, [this, c = choice] { chooseTheme(c); });
+        if (saved == QLatin1String(name)) wanted = choice;
+    }
+    chooseTheme(wanted);
+    connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] {
+        if (Theme::choice() == Theme::Choice::System) chooseTheme(Theme::Choice::System);
+    });
 
     // ---- Status bar: a line of text while nothing runs, which stretches over the bar's width
     stageLabel_ = new QLabel(tr("Ready"));
@@ -317,6 +323,83 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::setUpWindow()
+{
+    using icons::Glyph;
+    const std::pair<QAction*, Glyph> actions[] = {
+        {ui->actionOpen, Glyph::Open},     {ui->actionClose, Glyph::Close},     {ui->actionSettings, Glyph::Settings},
+        {ui->actionRunAll, Glyph::Play},   {ui->actionAcquire, Glyph::Search},  {ui->actionTrack, Glyph::Track},
+        {ui->actionDecode, Glyph::Decode}, {ui->actionSolve, Glyph::Position},  {ui->actionStartLive, Glyph::Live},
+        {ui->actionStop, Glyph::Stop},     {ui->actionAbout, Glyph::About}};
+    for (const auto& [action, glyph] : actions) action->setIcon(icons::icon(glyph));
+    // The style sheet fills Live in green and Stop in red while they can be pressed, so there the icon is white; a
+    // menu would show it white on its own surface, so it does without
+    const std::tuple<QAction*, const char*, Glyph> filled[] = {{ui->actionStartLive, "liveTool", Glyph::Live},
+                                                               {ui->actionStop, "stopTool", Glyph::Stop}};
+    for (const auto& [action, name, glyph] : filled) {
+        action->setIcon(icons::icon(glyph, Qt::white));
+        action->setIconVisibleInMenu(false);
+        ui->toolBar->widgetForAction(action)->setObjectName(QLatin1String(name));
+    }
+    ui->toolBar->setIconSize(QSize(20, 20));
+    // The live panel: Freeze Pages, or the player's controls. The step buttons show only their icon; their text is
+    // for screen readers.
+    ui->freezeButton->setIcon(icons::icon(Glyph::Freeze, Qt::white));
+    ui->playButton->setIcon(icons::icon(Glyph::Play));
+    ui->pauseButton->setIcon(icons::icon(Glyph::Pause));
+    ui->stopLiveButton->setIcon(icons::icon(Glyph::Stop, Qt::white));
+    ui->stepBackButton->setIcon(icons::icon(Glyph::Back));
+    ui->stepForwardButton->setIcon(icons::icon(Glyph::Forward));
+
+    // What the receiver is doing, in words, at the right end of the toolbar
+    auto* gap = new QWidget(ui->toolBar);
+    gap->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    ui->toolBar->addWidget(gap);
+    runState_ = new QLabel(ui->toolBar);
+    runState_->setObjectName(QStringLiteral("runState"));
+    runState_->setAccessibleName(tr("State of the receiver"));
+    ui->toolBar->addWidget(runState_);
+
+    // The mouse chooses a tab without giving it the focus; the keyboard still reaches it
+    for (QTabWidget* tabs : findChildren<QTabWidget*>()) {
+        tabs->tabBar()->setFocusPolicy(Qt::TabFocus);
+        tabs->tabBar()->setDrawBase(false);
+    }
+    ui->centralwidget->setFocus();           // else the tabs, first in the tab order, would start with it
+}
+
+std::array<MainWindow::ThemeItem, 3> MainWindow::themeItems() const
+{
+    return {{{ui->actionThemeSystem, Theme::Choice::System, "system"},
+             {ui->actionThemeLight, Theme::Choice::Light, "light"},
+             {ui->actionThemeDark, Theme::Choice::Dark, "dark"}}};
+}
+
+void MainWindow::chooseTheme(Theme::Choice choice)
+{
+    for (const ThemeItem& t : themeItems())
+        if (t.choice == choice) t.item->setChecked(true);
+    Theme::choose(choice);
+    setStyleSheet(Theme::current().styleSheet());
+}
+
+void MainWindow::showRunState(bool paused, bool frozen)
+{
+    // The words, and the name by which the style sheet colours them
+    const auto show = [this](const QString& text, const char* state) {
+        runState_->setText(text);
+        if (runState_->property("state").toString() == QLatin1String(state)) return;
+        runState_->setProperty("state", QLatin1String(state));
+        runState_->style()->unpolish(runState_);         // a changed property has to be asked for
+        runState_->style()->polish(runState_);
+    };
+    if (worker_) show(tr("Processing"), "busy");
+    else if (paused) show(tr("Paused"), "held");
+    else if (frozen) show(tr("Pages frozen"), "held");
+    else if (liveMode()) show(replayMode_ ? tr("Playing") : tr("Live"), "live");
+    else show(rx_.source.isOpen() ? tr("Ready") : tr("No recording"), "ready");
 }
 
 void MainWindow::openInitialFile(const QString& commandLinePath)
@@ -579,7 +662,7 @@ void MainWindow::startLive()
         updateActions();
         return;
     }
-    // Live mode: pages read-only (updateActions() -> updatePageAccess()), plots keep a view the user zoomed to
+    // Live mode: plots locked (updateActions() -> updatePageAccess()), and they keep a view the user zoomed to
     setLiveMode(true);
     PlotWidget::setKeepUserView(true);
     // A replay gets the player's controls: the slider spans the recording in ms and starts at its beginning. Blocked,
@@ -694,7 +777,7 @@ void MainWindow::setReplayPaused(bool paused)
     if (!liveMode() || !replayMode_) return;
     // The engine's log says where: it pauses a moment after the last position shown here
     live_.setPaused(paused);
-    // Play and Pause change places, and the pages become usable or read-only
+    // Play and Pause change places, and the plots are locked or unlocked
     updatePageAccess();
 }
 
@@ -791,10 +874,11 @@ void MainWindow::updateActions()
     updatePageAccess();
 }
 
-// While a live run updates the pages they are read-only, so nothing can be clicked as it changes. The Freeze Pages
-// button above the tabs, there only during a live run, freezes them and gives their controls back (green: following
-// the receiver, red: frozen); Stop Live beside it ends the run and Refresh every sets how often the pages and the
-// position update. The tabs themselves and the Live tab's Start and Stop stay usable throughout.
+// While a live run updates the pages, their plots are locked: each refresh draws them afresh, so they cannot be
+// examined closely. What the pages show can still be chosen (satellite, channel, time), and a plot opened in its own
+// window. The Freeze Pages button above the tabs, there only during a live run, holds the pages still and unlocks the
+// plots (green: following the receiver, red: frozen); Stop Live beside it ends the run and Refresh every sets how
+// often the pages and the position update.
 // A replayed recording has no Freeze Pages: it can be paused instead, which stops the recording itself, so nothing
 // is missed while the pages are used. Its panel is a player: Play, Pause, Stop, and the position with its slider.
 void MainWindow::updatePageAccess()
@@ -812,13 +896,12 @@ void MainWindow::updatePageAccess()
     // Of Play and Pause, the one that would change nothing is off
     ui->playButton->setEnabled(paused);
     ui->pauseButton->setEnabled(replay && !paused);
-    // Stop is one of the player's three buttons, with an icon like them; beside Freeze Pages it is Stop Live, as before
+    // Stop is one of the player's three buttons; beside Freeze Pages it is Stop Live
     ui->stopLiveButton->setText(replay ? tr("Stop") : tr("Stop Live"));
-    ui->stopLiveButton->setIcon(replay ? style()->standardIcon(QStyle::SP_MediaStop) : QIcon());
-    // The button's style sheet in MainWindow.ui colours it green, and red while checked (frozen)
+    // The theme's style sheet colours the button green, and red while checked (frozen)
     ui->freezeButton->setText(frozen ? tr("Pages Freezed") : tr("Freeze Pages"));
-    // Pages sit in scroll areas that stay enabled, so a read-only page can still be scrolled
-    for (PageBase* p : pages_) p->setInteractive(!live || frozen || paused);
+    for (PageBase* p : pages_) p->setPlotsLocked(live && !frozen && !paused);
+    showRunState(paused, live && frozen);
 }
 
 void MainWindow::onLog(const QString& text)
@@ -1001,6 +1084,8 @@ void MainWindow::closeEvent(QCloseEvent* e)
     QSettings qs;
     qs.setValue("window/geometry", saveGeometry());
     qs.setValue("window/state", saveState());
+    for (const auto& [item, choice, name] : themeItems())
+        if (item->isChecked()) qs.setValue("window/theme", QLatin1String(name));
     rx_.settings.save(qs);
     e->accept();
 }

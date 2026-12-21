@@ -5,6 +5,7 @@ var _gui_util_8h =
     [ "gui::PageBase::TableColumns", "structgui_1_1_page_base_1_1_table_columns.html", "structgui_1_1_page_base_1_1_table_columns" ],
     [ "gui::PageBase::LabelText", "structgui_1_1_page_base_1_1_label_text.html", "structgui_1_1_page_base_1_1_label_text" ],
     [ "gui::PageBase::GroupTitle", "structgui_1_1_page_base_1_1_group_title.html", "structgui_1_1_page_base_1_1_group_title" ],
+    [ "gui::ComboItem", "structgui_1_1_combo_item.html", "structgui_1_1_combo_item" ],
     [ "gui::readableStage", "namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac", null ],
     [ "gui::setReadableStage", "namespacegui.html#a05e054d0c6d77977f433227a60e86c85", null ],
     [ "gui::workerRunning", "namespacegui.html#a3881a169baa2e35a20e5433dd56b569d", null ],
@@ -30,5 +31,7 @@ var _gui_util_8h =
     [ "gui::group", "namespacegui.html#af8b62803de8181ccdee2c3b2ef6bd04f", null ],
     [ "gui::valueLabel", "namespacegui.html#ad7bee7ec079dac62165c6c7045d62828", null ],
     [ "gui::channelLabel", "namespacegui.html#a1975e968d4e4fcee384082d98fcfee2c", null ],
-    [ "gui::setEpochRange", "namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43", null ]
+    [ "gui::isHalfTyped", "namespacegui.html#a9485976ffa93c80a2a1daa2805464d7c", null ],
+    [ "gui::channelIndex", "namespacegui.html#ad696e6faa7f332a759b8f6d90f9d166c", null ],
+    [ "gui::fillCombo", "namespacegui.html#ade8964fe80b69dd5b5a2bfbcbe9ac189", null ]
 ];

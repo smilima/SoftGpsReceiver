@@ -394,9 +394,9 @@ int main(int argc, char** argv)
     out() << QString::asprintf("clock bias drift %.3f m/s, Doppler clock drift %.3f m/s, common freq offset %.1f Hz -> effective IF %.1f Hz\n",
                                p.biasDrift, p.meanDrift, p.commonFreqOffset, p.effectiveIf);
     // The broadcast GPS week number has 10 bits, so it repeats every 1024 weeks: the date of the first fix is printed
-    // for 0, 1 and 2 rollovers, and the reader picks the plausible one
+    // for 0 to 3 rollovers, the last in the future, and the reader picks the plausible one
     if (p.weekNumber >= 0) {
-        for (int k = 0; k < 3; ++k) {
+        for (int k = 0; k < geo::kWeekPeriods; ++k) {
             const QDateTime dt = geo::gpsToDateTime(p.weekNumber + 1024 * k, p.firstGpsTime);
             out() << QString::asprintf("If %d week rollovers: %s (GPS time)\n", k, qPrintable(dt.toString(Qt::ISODate)));
         }

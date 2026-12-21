@@ -7,6 +7,7 @@
 #pragma once
 
 #include <QColor>
+#include <QPoint>
 #include <QStringList>
 #include <QTableWidget>
 #include <QVariant>
@@ -19,6 +20,9 @@ namespace gui {
 /// characters) and reorder the columns. Each row can carry a key, such as a satellite id, so that the page
 /// finds the row again after the user has sorted the table. The right-click menu copies the selected rows or the
 /// whole table (tab-separated, for a spreadsheet), exports it to CSV and fits the columns to their contents.
+///
+/// Background colours are given as the light theme has them; the cells are drawn in the theme in use (Theme::cell()),
+/// with text that can be read on them.
 class DataTable : public QTableWidget
 {
     Q_OBJECT
@@ -28,7 +32,7 @@ public:
     /// @param parent Parent widget.
     explicit DataTable(QWidget* parent = nullptr);
 
-    /// Sets the number of columns and their header texts.
+    /// Sets the number of columns and their header texts; does nothing if the table has them already.
     /// @param headers One header text per column.
     void setColumns(const QStringList& headers);
     /// Starts filling the table: switches sorting off (so that rows do not move while their cells are set), deletes
@@ -36,9 +40,12 @@ public:
     /// @param rows Number of rows the table will have.
     void beginFill(int rows);
     /// Ends filling: optionally fits the columns to their contents, and switches sorting back on, which sorts the
-    /// rows by the column the user chose.
+    /// rows by the column the user chose. The table is scrolled back to where it was before it was refilled, so a page
+    /// that a live run refreshes stays where the user is reading.
     /// @param resizeColumns true to fit every column's width to its contents.
     void endFill(bool resizeColumns = true);
+    /// Makes the next fill start at the top left instead of where the table was scrolled to.
+    void forgetScroll();
 
     /// Sets the text of a cell, creating the cell if needed.
     /// @param r Row.
@@ -102,6 +109,7 @@ private:
     /// Returns the cell at (r, c), creating it (as a cell that sorts numbers by value) if it does not exist yet.
     QTableWidgetItem* item_(int r, int c);
     bool sortable_ = true;      ///< Sorting is switched back on by endFill(); always true at present.
+    QPoint scroll_;             ///< Scroll bar values (horizontal, vertical) from before the last fill.
 };
 
 } // namespace gui

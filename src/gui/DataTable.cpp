@@ -2,6 +2,7 @@
 /// @brief Implementation of DataTable: cells that sort numbers by value, row keys, CSV text, copy and export.
 
 #include "DataTable.h"
+#include "Theme.h"
 
 #include <QApplication>
 #include <QClipboard>
@@ -11,6 +12,8 @@
 #include <QHeaderView>
 #include <QKeyEvent>
 #include <QMenu>
+#include <QScrollBar>
+#include <QStyledItemDelegate>
 #include <QTextStream>
 #include <cmath>
 
@@ -41,6 +44,28 @@ public:
     }
 };
 
+/// Draws the cells: their backgrounds, which pages give for the light theme, in the theme in use, and the text in a
+/// colour that can be read on them.
+class CellDelegate : public QStyledItemDelegate
+{
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+
+protected:
+    /// Sets what the style needs to draw a cell.
+    /// @param option Where to set it.
+    /// @param index The cell.
+    void initStyleOption(QStyleOptionViewItem* option, const QModelIndex& index) const override
+    {
+        QStyledItemDelegate::initStyleOption(option, index);
+        if (option->backgroundBrush.style() == Qt::NoBrush) return;
+        const QColor back = Theme::cell(option->backgroundBrush.color());
+        option->backgroundBrush = back;
+        const QColor text = Theme::current().text;
+        option->palette.setColor(QPalette::Text, Theme::contrast(text, back) >= 4.5 ? text : Theme::textOn(back));
+    }
+};
+
 } // namespace
 
 DataTable::DataTable(QWidget* parent) : QTableWidget(parent)
@@ -53,18 +78,31 @@ DataTable::DataTable(QWidget* parent) : QTableWidget(parent)
     horizontalHeader()->setHighlightSections(false);
     horizontalHeader()->setSectionsMovable(true);   // the user may drag columns into another order
     setWordWrap(false);
+    setItemDelegate(new CellDelegate(this));
 }
 
 void DataTable::setColumns(const QStringList& headers)
 {
+    QStringList old;
+    for (int c = 0; c < columnCount(); ++c)
+        old << (horizontalHeaderItem(c) ? horizontalHeaderItem(c)->text() : QString());
+    if (old == headers) return;
+    forgetScroll();                 // another table: it starts at its top left
     setColumnCount(int(headers.size()));
     setHorizontalHeaderLabels(headers);
+}
+
+void DataTable::forgetScroll()
+{
+    scroll_ = QPoint();
 }
 
 void DataTable::beginFill(int rows)
 {
     // With sorting on, a row would move as soon as its cell in the sort column is set
     setSortingEnabled(false);
+    // An empty table has nothing to scroll, so its position says nothing: pages empty a table before they fill it
+    if (rowCount() > 0) scroll_ = QPoint(horizontalScrollBar()->value(), verticalScrollBar()->value());
     clearContents();
     setRowCount(rows);
 }
@@ -73,6 +111,10 @@ void DataTable::endFill(bool resizeColumns)
 {
     if (resizeColumns) resizeColumnsToContents();
     setSortingEnabled(sortable_);   // sorts the rows again by the column the user chose
+    if (rowCount() == 0 || scroll_.isNull()) return;
+    updateGeometries();             // the scroll bars take their new ranges now, not at the next layout
+    horizontalScrollBar()->setValue(scroll_.x());
+    verticalScrollBar()->setValue(scroll_.y());
 }
 
 QTableWidgetItem* DataTable::item_(int r, int c)

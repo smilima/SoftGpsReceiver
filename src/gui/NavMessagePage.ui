@@ -35,7 +35,7 @@
        </layout>
       </widget>
       <widget class="QGroupBox" name="bitmapGroup">
-       <property name="title"><string>Bit map of source data bits (colour = field, hover for its name, grey = parity, dark = word failed parity)</string></property>
+       <property name="title"><string>Bit map of source data bits (colour = field, hover for its name, grey = parity, stronger colour = word failed parity)</string></property>
        <layout class="QVBoxLayout" name="bitmapLayout">
         <item><widget class="gui::DataTable" name="bitmapTable"/></item>
        </layout>

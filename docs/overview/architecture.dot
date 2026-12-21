@@ -19,7 +19,7 @@ digraph architecture {
         node [fillcolor="#e8f0fe", color="#4a6fa5"];
         mw    [label="MainWindow\nactions, worker thread, live snapshots"];
         pages [label="13 tab pages (PageBase)\nOverview, Live, Raw signal, C/A codes, Acquisition,\nTracking, Bit sync, Navigation message, Ephemeris,\nSatellites, Pseudoranges, Position, Globe"];
-        widgets [label="PlotWidget, SkyPlotWidget, GlobeWidget,\nDataTable, SettingsDialog, GuiUtil"];
+        widgets [label="PlotWidget, SkyPlotWidget, GlobeWidget,\nDataTable, SettingsDialog, GuiUtil, Theme"];
         mw -> pages -> widgets;
     }
 

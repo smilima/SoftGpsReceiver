@@ -35,12 +35,13 @@ var searchData=
   ['livereason_5f_32',['liveReason_',['../classgui_1_1_main_window.html#a2aca3fa5eaaf14d8e3527d9cbd9c8c4a',1,'gui::MainWindow']]],
   ['llh_33',['llh',['../structgnss_1_1_nav_solution.html#ae3106166f027b76e1d1322c5fc775c12',1,'gnss::NavSolution::llh'],['../structanonymous__namespace_02add__galileo_8cpp_03_1_1_scene.html#a5021107ddfb55e95dda39de96aa9a691',1,'anonymous_namespace{add_galileo.cpp}::Scene::llh']]],
   ['lock_34',['lock',['../structgnss_1_1_tracking_channel.html#ae0047d08d9dcd4f84ad1b74882bfc1ad',1,'gnss::TrackingChannel']]],
-  ['lockfraction_35',['lockFraction',['../structgnss_1_1_tracking_channel.html#a87a26482c692666157cb4f36bc60d183',1,'gnss::TrackingChannel']]],
-  ['log_36',['log',['../structgnss_1_1_pvt_output.html#a338fd7357cbba00168c01b99325b5599',1,'gnss::PvtOutput']]],
-  ['lon_37',['lon',['../structgnss_1_1_geodetic.html#a9551611c177c80d7b7cc75a6c579891e',1,'gnss::Geodetic']]],
-  ['lon0_5f_38',['lon0_',['../classgui_1_1_globe_widget.html#a569c2b435a3271bcfdf725225f3d8ac6',1,'gui::GlobeWidget']]],
-  ['looffset_39',['loOffset',['../structgnss_1_1_live_settings.html#ad5338c1b7eda8a2d172d8f9a8d8f1f91',1,'gnss::LiveSettings']]],
-  ['lost_5f_40',['lost_',['../classgnss_1_1_live_input.html#a5d867135a2d2a58daca451479c81e926',1,'gnss::LiveInput']]],
-  ['lostsamples_41',['lostSamples',['../structgnss_1_1_live_status.html#aeded210230277cb3857dc8a3c53a3353',1,'gnss::LiveStatus']]],
-  ['lowdbfs_42',['lowDbfs',['../structgnss_1_1_live_status.html#a36a72775b4a12acac9356def6783c2de',1,'gnss::LiveStatus']]]
+  ['locked_5f_35',['locked_',['../classgui_1_1_plot_widget.html#a5f7534b2858bcb11e29311b691fa6408',1,'gui::PlotWidget']]],
+  ['lockfraction_36',['lockFraction',['../structgnss_1_1_tracking_channel.html#a87a26482c692666157cb4f36bc60d183',1,'gnss::TrackingChannel']]],
+  ['log_37',['log',['../structgnss_1_1_pvt_output.html#a338fd7357cbba00168c01b99325b5599',1,'gnss::PvtOutput']]],
+  ['lon_38',['lon',['../structgnss_1_1_geodetic.html#a9551611c177c80d7b7cc75a6c579891e',1,'gnss::Geodetic']]],
+  ['lon0_5f_39',['lon0_',['../classgui_1_1_globe_widget.html#a569c2b435a3271bcfdf725225f3d8ac6',1,'gui::GlobeWidget']]],
+  ['looffset_40',['loOffset',['../structgnss_1_1_live_settings.html#ad5338c1b7eda8a2d172d8f9a8d8f1f91',1,'gnss::LiveSettings']]],
+  ['lost_5f_41',['lost_',['../classgnss_1_1_live_input.html#a5d867135a2d2a58daca451479c81e926',1,'gnss::LiveInput']]],
+  ['lostsamples_42',['lostSamples',['../structgnss_1_1_live_status.html#aeded210230277cb3857dc8a3c53a3353',1,'gnss::LiveStatus']]],
+  ['lowdbfs_43',['lowDbfs',['../structgnss_1_1_live_status.html#a36a72775b4a12acac9356def6783c2de',1,'gnss::LiveStatus']]]
 ];

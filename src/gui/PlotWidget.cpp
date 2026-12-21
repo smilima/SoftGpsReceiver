@@ -8,6 +8,7 @@
 /// taking the largest cell it covers (max pooling).
 
 #include "PlotWidget.h"
+#include "Theme.h"
 #include "PopOutWindow.h"
 
 #include <QApplication>
@@ -30,14 +31,13 @@ namespace gui {
 
 namespace {
 
-/// Returns the i-th colour of the default series palette (matplotlib's tab10), wrapping after ten.
+/// Returns the i-th colour of the default series palette, wrapping after ten.
 /// @param i Series index, 0 or more.
 /// @return The colour.
 QColor defaultColor(int i)
 {
-    static const QColor c[] = {QColor(31, 119, 180), QColor(255, 127, 14), QColor(44, 160, 44), QColor(214, 39, 40),
-                               QColor(148, 103, 189), QColor(140, 86, 75), QColor(227, 119, 194), QColor(127, 127, 127),
-                               QColor(188, 189, 34), QColor(23, 190, 207)};
+    static const QColor c[] = {ink::blue,  ink::orange, ink::aqua, ink::yellow, ink::magenta,
+                               ink::green, ink::violet, ink::red,  ink::brown,  ink::grey};
     return c[i % 10];
 }
 
@@ -63,10 +63,17 @@ void PlotWidget::setKeepUserView(bool on)
     g_keepUserView = on;
 }
 
+void PlotWidget::setLocked(bool on)
+{
+    if (locked_ == on) return;
+    locked_ = on;
+    drag_ = None;           // a box zoom under way would otherwise go through on release
+    update();
+}
+
 PlotWidget::PlotWidget(QWidget* parent) : QWidget(parent)
 {
     setMouseTracking(true);   // move events without a button too, for the hover read-out
-    setAttribute(Qt::WA_OpaquePaintEvent);   // paintEvent() fills every pixel: Qt need not clear first
     setFocusPolicy(Qt::ClickFocus);
 }
 
@@ -135,7 +142,7 @@ void PlotWidget::addCircle(double cx, double cy, double r, const QColor& c, cons
 
 void PlotWidget::addText(double x, double y, const QString& text, const QColor& c)
 {
-    texts_.push_back({x, y, text, c.isValid() ? c : palette().color(QPalette::Text)});
+    texts_.push_back({x, y, text, c.isValid() ? c : QColor(ink::black)});
     invalidate();
 }
 
@@ -303,12 +310,12 @@ QRect PlotWidget::plotRect() const
     const QVector<double> yt = ticks(vy0_, vy1_, std::max(3, height() / 45), &st);
     int lw = fm.horizontalAdvance(QStringLiteral("0.0"));
     for (double v : yt) lw = std::max(lw, fm.horizontalAdvance(tickLabel(v, st)));
-    const int left = lw + 10 + (yLabel_.isEmpty() ? 0 : fm.height() + 4);
-    // Top: the title line; bottom: the tick labels and the x label; right: 14 px, or 96 px for the colour bar and its
+    const int left = lw + 14 + (yLabel_.isEmpty() ? 0 : fm.height() + 4);
+    // Top: the title line; bottom: the tick labels and the x label; right: 16 px, or 112 px for the colour bar and its
     // labels. The frame keeps at least 10 x 10 pixels.
-    const int top = title_.isEmpty() ? 8 : fm.height() + 10;
-    const int bottom = fm.height() + 8 + (xLabel_.isEmpty() ? 0 : fm.height() + 2);
-    const int right = hz_.isEmpty() ? 14 : 96;
+    const int top = title_.isEmpty() ? 10 : fm.height() + 14;
+    const int bottom = fm.height() + 11 + (xLabel_.isEmpty() ? 0 : fm.height() + 2);
+    const int right = hz_.isEmpty() ? 16 : 112;
     return QRect(left, top, std::max(10, width() - left - right), std::max(10, height() - top - bottom));
 }
 
@@ -390,14 +397,13 @@ void PlotWidget::drawHeatmap(QPainter& p, const QRect& r) const
         p.setPen(colormap(1.0 - double(y) / std::max(1, cb.height() - 1)));
         p.drawLine(cb.left(), cb.top() + y, cb.right(), cb.top() + y);
     }
-    p.setPen(palette().color(QPalette::Text));
-    p.drawRect(cb);
+    p.setPen(Theme::current().muted);
     const QFontMetrics fm(font());
     p.drawText(QPointF(cb.right() + 3, cb.top() + fm.ascent()), QString::number(hmax_, 'g', 3));
     p.drawText(QPointF(cb.right() + 3, cb.bottom()), QString::number(hmin_, 'g', 3));
     if (!hLabel_.isEmpty()) {
         p.save();
-        p.translate(cb.right() + 3 + fm.height(), cb.center().y());
+        p.translate(width() - 6 - fm.height(), cb.center().y());
         p.rotate(90);
         p.drawText(QRectF(-cb.height() / 2.0, -fm.height(), cb.height(), fm.height()), Qt::AlignCenter, hLabel_);
         p.restore();
@@ -420,7 +426,8 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
         i1 = std::min(n, int(std::upper_bound(s.x.begin(), s.x.end(), vx1_) - s.x.begin()) + 1);
     }
     if (i1 <= i0) return;
-    QPen pen(s.color, s.width);
+    const QColor color = Theme::mark(s.color);       // the page's colour, fitted to the light or the dark theme
+    QPen pen(color, s.width);
     pen.setJoinStyle(Qt::RoundJoin);
     p.setPen(pen);
     p.setBrush(Qt::NoBrush);
@@ -466,7 +473,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
                 // A non-finite y leaves a gap: draw the line so far and start a new one
                 if (!std::isfinite(y)) {
                     flush();
-                    strokeLine(p, poly, s.color, s.width, band());
+                    strokeLine(p, poly, color, s.width, band());
                     poly.clear();
                     col = INT_MIN;
                     cols = tall = 0;
@@ -483,13 +490,13 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
                 }
             }
             flush();
-            strokeLine(p, poly, s.color, s.width, band());
+            strokeLine(p, poly, color, s.width, band());
         } else {
             // Every point: a polyline broken at non-finite values. Steps add the horizontal run to each new x first.
             poly.reserve(count * (s.style == Steps ? 2 : 1));
             for (int i = i0; i < i1; ++i) {
                 if (!std::isfinite(s.y[i]) || !std::isfinite(s.x[i])) {
-                    strokeLine(p, poly, s.color, s.width, false);
+                    strokeLine(p, poly, color, s.width, false);
                     poly.clear();
                     continue;
                 }
@@ -500,7 +507,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             // Steps: the last value gets a step as wide as the one before, when the end of the data is in view
             if (s.style == Steps && !poly.isEmpty() && i1 == n && n > 1)
                 poly << QPointF(X(s.x[n - 1] + (s.x[n - 1] - s.x[n - 2])), poly.last().y());
-            strokeLine(p, poly, s.color, s.width, false);
+            strokeLine(p, poly, color, s.width, false);
             // Dots only while fewer than 5000 points are in view: the size of a circle of radius pointSize outlined
             // with the series' pen
             if (s.style == LinesPoints && count < 5000) {
@@ -508,7 +515,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
                 dots.reserve(count);
                 for (int i = i0; i < i1; ++i)
                     if (std::isfinite(s.y[i])) dots << QPointF(X(s.x[i]), Y(s.y[i]));
-                drawDots(p, dots, s.color, s.pointSize + s.width / 2, r);
+                drawDots(p, dots, color, s.pointSize + s.width / 2, r);
             }
         }
         break;
@@ -519,7 +526,7 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
         pts.reserve(i1 - i0);
         for (int i = i0; i < i1; ++i)
             if (std::isfinite(s.x[i]) && std::isfinite(s.y[i])) pts << QPointF(X(s.x[i]), Y(s.y[i]));
-        drawDots(p, pts, s.color, s.pointSize / 2, r);
+        drawDots(p, pts, color, s.pointSize / 2, r);
         break;
     }
     case Bars: {
@@ -530,9 +537,9 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             for (int i = 1; i < n; ++i) md = std::min(md, std::fabs(s.x[i] - s.x[i - 1]));
             bw = (md < std::numeric_limits<double>::max() && md > 0) ? md * 0.8 : 0.8;
         }
-        // Each bar from y = 0 to its value, outlined in a darker shade
-        p.setPen(QPen(s.color.darker(140), 1));
-        p.setBrush(s.color);
+        // Each bar from y = 0 to its value; no outline, which would close the gaps between narrow bars
+        p.setPen(Qt::NoPen);
+        p.setBrush(color);
         for (int i = i0; i < i1; ++i) {
             if (!std::isfinite(s.y[i])) continue;
             const QRectF b(QPointF(X(s.x[i] - bw / 2), Y(s.y[i])), QPointF(X(s.x[i] + bw / 2), Y(0)));
@@ -550,10 +557,10 @@ void PlotWidget::drawSeries(QPainter& p, const Series& s, const QRect& r) const
             sticks << QLineF(QPointF(X(s.x[i]), Y(0)), QPointF(X(s.x[i]), Y(s.y[i])));
             tops << sticks.last().p2();
         }
-        if (s.width * p.device()->devicePixelRatioF() <= 1.25) p.setPen(QPen(s.color, 0));
+        if (s.width * p.device()->devicePixelRatioF() <= 1.25) p.setPen(QPen(color, 0));
         p.drawLines(sticks);
         // A dot on top of each stick while fewer than 600 are in view: a circle of radius 2 outlined with the pen
-        if (i1 - i0 < 600) drawDots(p, tops, s.color, 2.0 + s.width / 2, r);
+        if (i1 - i0 < 600) drawDots(p, tops, color, 2.0 + s.width / 2, r);
         break;
     }
     }
@@ -616,56 +623,68 @@ void PlotWidget::drawDots(QPainter& p, const QVector<QPointF>& pts, const QColor
     }
 }
 
+void PlotWidget::drawGrid(QPainter& p, const QRect& r) const
+{
+    // Thin lines a little off the surface; on a heat map, which would hide those, a trace of the text's colour
+    const Theme& theme = Theme::current();
+    p.setPen(QPen(hz_.isEmpty() ? theme.grid : ink::sheer(theme.text, 40), 1));
+    double step;
+    for (double x : ticks(vx0_, vx1_, std::max(3, r.width() / 95), &step)) {
+        const double px = std::round(toPx(x, 0).x());
+        p.drawLine(QPointF(px, r.top()), QPointF(px, r.bottom()));
+    }
+    for (double y : ticks(vy0_, vy1_, std::max(3, r.height() / 45), &step)) {
+        const double py = std::round(toPx(0, y).y());
+        p.drawLine(QPointF(r.left(), py), QPointF(r.right(), py));
+    }
+}
+
 void PlotWidget::drawAxes(QPainter& p, const QRect& r) const
 {
     const QFontMetrics fm(font());
-    const QColor text = palette().color(QPalette::Text);
-    // Grid: dotted lines in the palette's mid colour, partly transparent
-    QColor gridC = palette().color(QPalette::Mid);
-    gridC.setAlpha(110);
+    const Theme& theme = Theme::current();
     double xs, ys;
     // About one x tick per 95 pixels of frame and one y tick per 45, at least three each
     const QVector<double> xt = ticks(vx0_, vx1_, std::max(3, r.width() / 95), &xs);
     const QVector<double> yt = ticks(vy0_, vy1_, std::max(3, r.height() / 45), &ys);
+    // The axes along the bottom and the left, each with 4-pixel tick marks on its outside
+    p.setPen(theme.axis);
+    p.drawLine(r.bottomLeft(), r.bottomRight());
+    p.drawLine(r.topLeft(), r.bottomLeft());
     for (double x : xt) {
-        // Grid line, 4-pixel tick mark below the frame and the label centred under it
-        const double px = toPx(x, 0).x();
-        if (grid_) { p.setPen(QPen(gridC, 1, Qt::DotLine)); p.drawLine(QPointF(px, r.top()), QPointF(px, r.bottom())); }
-        p.setPen(text);
+        const double px = std::round(toPx(x, 0).x());
         p.drawLine(QPointF(px, r.bottom()), QPointF(px, r.bottom() + 4));
-        const QString lab = xTickText_ ? xTickText_(x) : tickLabel(x, xs);
-        const int w = fm.horizontalAdvance(lab);
-        p.drawText(QPointF(px - w / 2.0, r.bottom() + 5 + fm.ascent()), lab);
     }
     for (double y : yt) {
-        // Grid line, tick mark left of the frame and the label right-aligned before it
-        const double py = toPx(0, y).y();
-        if (grid_) { p.setPen(QPen(gridC, 1, Qt::DotLine)); p.drawLine(QPointF(r.left(), py), QPointF(r.right(), py)); }
-        p.setPen(text);
+        const double py = std::round(toPx(0, y).y());
         p.drawLine(QPointF(r.left() - 4, py), QPointF(r.left(), py));
-        const QString lab = tickLabel(y, ys);
-        const int w = fm.horizontalAdvance(lab);
-        p.drawText(QPointF(r.left() - 6 - w, py + fm.ascent() / 2.0 - 1), lab);
     }
-    p.setPen(text);
-    p.setBrush(Qt::NoBrush);
-    // Frame; x label under the tick labels; y label rotated to read upwards; bold title centred on
-    // the widget
-    p.drawRect(r);
+    // Each tick's label: centred under it on the x axis, right-aligned before it on the y axis
+    p.setPen(theme.muted);
+    for (double x : xt) {
+        const QString lab = xTickText_ ? xTickText_(x) : tickLabel(x, xs);
+        p.drawText(QPointF(toPx(x, 0).x() - fm.horizontalAdvance(lab) / 2.0, r.bottom() + 5 + fm.ascent()), lab);
+    }
+    for (double y : yt) {
+        const QString lab = tickLabel(y, ys);
+        p.drawText(QPointF(r.left() - 6 - fm.horizontalAdvance(lab), toPx(0, y).y() + fm.ascent() / 2.0 - 1), lab);
+    }
+    // x label under the tick labels; y label rotated to read upwards; title in the middle at the top of the widget
     if (!xLabel_.isEmpty())
         p.drawText(QRect(r.left(), r.bottom() + 6 + fm.height(), r.width(), fm.height() + 2), Qt::AlignCenter, xLabel_);
     if (!yLabel_.isEmpty()) {
         p.save();
-        p.translate(3 + fm.ascent(), r.center().y());
+        p.translate(6 + fm.ascent(), r.center().y());
         p.rotate(-90);
         p.drawText(QRectF(-r.height() / 2.0, -fm.ascent(), r.height(), fm.height()), Qt::AlignCenter, yLabel_);
         p.restore();
     }
     if (!title_.isEmpty()) {
         QFont f = font();
-        f.setBold(true);
+        f.setWeight(QFont::DemiBold);
         p.setFont(f);
-        p.drawText(QRect(0, 2, width(), fm.height() + 4), Qt::AlignCenter, title_);
+        p.setPen(theme.text);
+        p.drawText(QRect(0, 5, width(), fm.height() + 4), Qt::AlignCenter, title_);
         p.setFont(font());
     }
 }
@@ -684,25 +703,29 @@ void PlotWidget::drawLegend(QPainter& p, const QRect& r) const
     for (const QString& n : names) w = std::max(w, fm.horizontalAdvance(n));
     const int lh = fm.height();
     // One line per series in a translucent box at the top right of the frame
-    const QRect box(r.right() - w - 34, r.top() + 4, w + 30, lh * int(items.size()) + 6);
-    QColor bg = palette().color(QPalette::Base);
-    bg.setAlpha(210);
-    p.setPen(palette().color(QPalette::Mid));
-    p.setBrush(bg);
-    p.drawRect(box);
+    const QRect box(r.right() - w - 38, r.top() + 4, w + 34, lh * int(items.size()) + 6);
+    const Theme& theme = Theme::current();
+    p.setRenderHint(QPainter::Antialiasing, true);
+    p.setPen(theme.border);
+    p.setBrush(ink::sheer(theme.card, 220));
+    p.drawRoundedRect(QRectF(box).adjusted(0.5, 0.5, -0.5, -0.5), 4, 4);
     for (size_t i = 0; i < items.size(); ++i) {
         const int y = box.top() + 3 + int(i) * lh + lh / 2;
-        p.setPen(QPen(items[i]->color, 2.5));
-        // Swatch: a small box for points and bars, a short line for the others
+        const QColor color = Theme::mark(items[i]->color);
+        // Swatch: a dot for points, a small box for bars, a short line for the others
         if (items[i]->style == Points || items[i]->style == Bars) {
-            p.setBrush(items[i]->color);
-            p.drawRect(box.left() + 7, y - 3, 8, 6);
+            p.setPen(Qt::NoPen);
+            p.setBrush(color);
+            if (items[i]->style == Points) p.drawEllipse(QPointF(box.left() + 14, y), 4, 4);
+            else p.drawRoundedRect(QRectF(box.left() + 9, y - 5, 10, 10), 2, 2);
         } else {
-            p.drawLine(box.left() + 4, y, box.left() + 20, y);
+            p.setPen(QPen(color, 2.5, Qt::SolidLine, Qt::RoundCap));
+            p.drawLine(box.left() + 8, y, box.left() + 21, y);
         }
-        p.setPen(palette().color(QPalette::Text));
-        p.drawText(QPointF(box.left() + 25, y + fm.ascent() / 2.0 - 1), names[int(i)]);
+        p.setPen(theme.text);
+        p.drawText(QPointF(box.left() + 28, y + fm.ascent() / 2.0 - 1), names[int(i)]);
     }
+    p.setRenderHint(QPainter::Antialiasing, false);
 }
 
 QString PlotWidget::hoverText(const QPointF& pos) const
@@ -770,52 +793,76 @@ void PlotWidget::changeEvent(QEvent* e)
 
 void PlotWidget::drawPlot(QPainter& p)
 {
-    // Window colour around the frame, base colour inside
-    p.fillRect(rect(), palette().color(QPalette::Window));
+    const Theme& theme = Theme::current();
+    theme.drawCard(p, rect());
     const QRect r = plotRect();
-    p.fillRect(r, palette().color(QPalette::Base));
     if (!hasView_) autoScale();   // first paint since clear(): fit the view
 
-    // The heat map (an image) without antialiasing; then the data and markers antialiased,
-    // clipped to the inside of the frame line
+    // The heat map (an image) and the grid without antialiasing; then the data and markers antialiased, clipped to the
+    // inside of the axis lines
     drawHeatmap(p, r);
+    if (grid_) drawGrid(p, r);
     p.setRenderHint(QPainter::Antialiasing, true);
     p.save();
     p.setClipRect(r.adjusted(1, 1, 0, 0));
     for (const Span& s : spans_) {
         const double a = toPx(s.x0, 0).x(), b = toPx(s.x1, 0).x();
-        p.fillRect(QRectF(QPointF(a, r.top()), QPointF(b, r.bottom())), s.c);
+        p.fillRect(QRectF(QPointF(a, r.top()), QPointF(b, r.bottom())), Theme::mark(s.c));
     }
     for (const Series& s : series_) drawSeries(p, s, r);
     const QFontMetrics fm(font());
+    // Writes a marker's label in its colour, made strong enough to read, on a strip of the surface that keeps the data
+    // behind it from running into the letters. A label that would lie on an earlier one moves on until it is clear of
+    // them all: along its line, or for a circle upwards; one cut off by the top of the frame starts there and moves
+    // downwards.
+    QVector<QRectF> taken;
+    const auto label = [&](QPointF at, const QString& text, const QColor& c, Qt::Edge towards) {
+        QRectF strip(at.x() - 2, at.y() - fm.ascent(), fm.horizontalAdvance(text) + 4, fm.height());
+        if (towards == Qt::TopEdge && strip.top() < r.top()) {
+            at.ry() += r.top() - strip.top();
+            strip.moveTop(r.top());
+            towards = Qt::BottomEdge;
+        }
+        // Each move goes past at least one label, always the same way, so there are never more moves than labels
+        for (qsizetype moves = taken.size(); moves > 0; --moves) {
+            const auto under = std::find_if(taken.cbegin(), taken.cend(), [&](const QRectF& t) { return strip.intersects(t); });
+            if (under == taken.cend()) break;
+            const QPointF by = towards == Qt::RightEdge    ? QPointF(under->right() + 4 - strip.left(), 0)
+                               : towards == Qt::BottomEdge ? QPointF(0, under->bottom() - strip.top())
+                                                           : QPointF(0, under->top() - strip.bottom());
+            strip.translate(by);
+            at += by;
+        }
+        taken << strip;
+        p.fillRect(strip, ink::sheer(theme.card, 190));
+        p.setPen(Theme::standingOut(QColor(Theme::mark(c).rgb()), theme.card, 4.5));
+        p.drawText(at, text);
+    };
     // Marker lines across the frame, labels at the top (vertical) or the left (horizontal)
     for (const Line& l : lines_) {
-        p.setPen(QPen(l.c, 1.2, l.style));
+        p.setPen(QPen(Theme::mark(l.c), 1.2, l.style));
         if (l.vertical) {
             const double x = toPx(l.v, 0).x();
             p.drawLine(QPointF(x, r.top()), QPointF(x, r.bottom()));
-            if (!l.label.isEmpty()) p.drawText(QPointF(x + 3, r.top() + fm.ascent() + 2), l.label);
+            if (!l.label.isEmpty()) label(QPointF(x + 4, r.top() + fm.ascent() + 2), l.label, l.c, Qt::BottomEdge);
         } else {
             const double y = toPx(0, l.v).y();
             p.drawLine(QPointF(r.left(), y), QPointF(r.right(), y));
-            if (!l.label.isEmpty()) p.drawText(QPointF(r.left() + 4, y - 3), l.label);
+            if (!l.label.isEmpty()) label(QPointF(r.left() + 5, y - 3), l.label, l.c, Qt::RightEdge);
         }
     }
     // Dashed circles with their label centred above
     for (const Circle& c : circles_) {
-        p.setPen(QPen(c.c, 1.5, Qt::DashLine));
+        p.setPen(QPen(Theme::mark(c.c), 1.5, Qt::DashLine));
         p.setBrush(Qt::NoBrush);
         const QPointF a = toPx(c.cx - c.r, c.cy + c.r), b = toPx(c.cx + c.r, c.cy - c.r);
         p.drawEllipse(QRectF(a, b));
-        if (!c.label.isEmpty()) {
-            p.setPen(c.c);
-            const double w = fm.horizontalAdvance(c.label);
-            p.drawText(QPointF(0.5 * (a.x() + b.x()) - w / 2, a.y() - 3), c.label);
-        }
+        if (!c.label.isEmpty())
+            label(QPointF(0.5 * (a.x() + b.x() - fm.horizontalAdvance(c.label)), a.y() - 3), c.label, c.c, Qt::TopEdge);
     }
     // Texts 3 px right of and above their point
     for (const Text& t : texts_) {
-        p.setPen(t.c);
+        p.setPen(Theme::standingOut(Theme::mark(t.c), theme.card, 4.5));
         p.drawText(toPx(t.x, t.y) + QPointF(3, -3), t.text);
     }
     p.restore();
@@ -834,6 +881,7 @@ void PlotWidget::paintEvent(QPaintEvent*)
     if (!cacheValid_ || cache_.size() != pixels || cache_.devicePixelRatio() != dpr) {
         if (cache_.size() != pixels) cache_ = QPixmap(pixels);
         cache_.setDevicePixelRatio(dpr);
+        cache_.fill(Qt::transparent);        // what is behind the widget shows at the card's round corners
         QPainter cp(&cache_);
         cp.setFont(font());   // a painter on a widget takes its font; one on an image does not
         drawPlot(cp);
@@ -859,17 +907,16 @@ void PlotWidget::paintEvent(QPaintEvent*)
         int w = 0;
         for (const QString& l : lines) w = std::max(w, fm.horizontalAdvance(l));
         const QRect box(r.left() + 4, r.top() + 4, w + 10, fm.height() * int(lines.size()) + 6);
-        QColor bg = palette().color(QPalette::ToolTipBase);
-        bg.setAlpha(225);
-        p.setPen(palette().color(QPalette::Mid));
-        p.setBrush(bg);
-        p.drawRect(box);
-        p.setPen(palette().color(QPalette::ToolTipText));
+        const Theme& theme = Theme::current();
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.setPen(theme.control);
+        p.setBrush(ink::sheer(theme.card, 235));
+        p.drawRoundedRect(QRectF(box).adjusted(0.5, 0.5, -0.5, -0.5), 4, 4);
+        p.setRenderHint(QPainter::Antialiasing, false);
+        p.setPen(theme.text);
         for (int i = 0; i < lines.size(); ++i)
             p.drawText(QPointF(box.left() + 5, box.top() + 3 + fm.ascent() + i * fm.height()), lines[i]);
-        QColor cc = palette().color(QPalette::Text);
-        cc.setAlpha(70);
-        p.setPen(QPen(cc, 1, Qt::DotLine));
+        p.setPen(QPen(ink::sheer(theme.text, 90), 1, Qt::DotLine));
         p.drawLine(hover_.x(), r.top(), hover_.x(), r.bottom());
         p.drawLine(r.left(), hover_.y(), r.right(), hover_.y());
     }
@@ -880,7 +927,8 @@ void PlotWidget::mousePressEvent(QMouseEvent* e)
     pressPos_ = lastPos_ = e->pos();
     moved_ = false;
     // Left: box zoom. Right or middle: pan (a right click that does not move opens the menu on release).
-    if (e->button() == Qt::LeftButton) drag_ = Zoom;
+    if (locked_) drag_ = Click;
+    else if (e->button() == Qt::LeftButton) drag_ = Zoom;
     else if (e->button() == Qt::RightButton || e->button() == Qt::MiddleButton) drag_ = Pan;
 }
 
@@ -939,11 +987,22 @@ void PlotWidget::mouseReleaseEvent(QMouseEvent* e)
         update();
         return;
     }
+    if (drag_ == Click && (e->pos() - pressPos_).manhattanLength() <= 5) {
+        // The same clicks as on a plot that is not locked: select, or open the menu
+        if (e->button() == Qt::LeftButton) {
+            const QPointF d = toData(e->pos());
+            emit clicked(d.x(), d.y());
+        } else if (e->button() == Qt::RightButton) {
+            drag_ = None;
+            showMenu(e->globalPosition().toPoint());
+        }
+    }
     drag_ = None;
 }
 
 void PlotWidget::mouseDoubleClickEvent(QMouseEvent*)
 {
+    if (locked_) return;
     userView_ = false;
     autoScale();
     emit xViewChanged(vx0_, vx1_);
@@ -951,6 +1010,7 @@ void PlotWidget::mouseDoubleClickEvent(QMouseEvent*)
 
 void PlotWidget::wheelEvent(QWheelEvent* e)
 {
+    if (locked_) { e->ignore(); return; }       // on to the page's scroll area
     // One wheel notch is 120 units; each zooms in by 0.8 (out by 1 / 0.8 backwards) about the point under the cursor.
     // Shift keeps x (y only), Ctrl keeps y (x only).
     const double steps = e->angleDelta().y() / 120.0;
@@ -979,20 +1039,23 @@ void PlotWidget::showMenu(const QPoint& global)
     QMenu m(this);
     PopOutWindow::addMenuAction(m, this);
     m.addSeparator();
-    m.addAction(tr("Reset view (double-click)"), this, [this] { userView_ = false; autoScale(); emit xViewChanged(vx0_, vx1_); });
-    QAction* lg = m.addAction(tr("Show legend"), this, [this](bool on) { legend_ = on; invalidate(); });
-    lg->setCheckable(true);
-    lg->setChecked(legend_);
-    QAction* gr = m.addAction(tr("Show grid"), this, [this](bool on) { grid_ = on; invalidate(); });
-    gr->setCheckable(true);
-    gr->setChecked(grid_);
-    m.addSeparator();
+    if (!locked_) {
+        m.addAction(tr("Reset view (double-click)"), this, [this] { userView_ = false; autoScale(); emit xViewChanged(vx0_, vx1_); });
+        QAction* lg = m.addAction(tr("Show legend"), this, [this](bool on) { legend_ = on; invalidate(); });
+        lg->setCheckable(true);
+        lg->setChecked(legend_);
+        QAction* gr = m.addAction(tr("Show grid"), this, [this](bool on) { grid_ = on; invalidate(); });
+        gr->setCheckable(true);
+        gr->setChecked(grid_);
+        m.addSeparator();
+    }
     m.addAction(tr("Copy image"), this, &PlotWidget::copyImage);
     m.addAction(tr("Save image as PNG..."), this, &PlotWidget::savePng);
     m.addAction(tr("Export data to CSV..."), this, &PlotWidget::exportCsv);
     m.addSeparator();
-    // A disabled entry that reminds of the mouse controls
-    QAction* help = m.addAction(tr("Wheel: zoom (Ctrl = x only, Shift = y only); left-drag: box zoom; right-drag: pan"));
+    // A disabled entry that reminds of the mouse controls, or says why there are none
+    QAction* help = m.addAction(locked_ ? tr("Zoom and pan are off while the pages follow the receiver")
+                                        : tr("Wheel: zoom (Ctrl = x only, Shift = y only); left-drag: box zoom; right-drag: pan"));
     help->setEnabled(false);
     m.exec(global);
 }

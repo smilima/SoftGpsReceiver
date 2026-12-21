@@ -22,10 +22,11 @@ var searchData=
   ['viewlon_19',['viewLon',['../classgui_1_1_globe_widget.html#ac637d3dbad3d049680b073767c44085e',1,'gui::GlobeWidget']]],
   ['viewx0_20',['viewX0',['../classgui_1_1_plot_widget.html#a653acede5facd1cf7459b4dcffd8cc41',1,'gui::PlotWidget']]],
   ['viewx1_21',['viewX1',['../classgui_1_1_plot_widget.html#a739bd6880bd5f96a3757fab6824360fd',1,'gui::PlotWidget']]],
-  ['visitpages_22',['visitPages',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a3eb030d5e86e8ce7611eae57b2d3e02b',1,'anonymous_namespace{test_gui.cpp}']]],
-  ['viterbi_23',['viterbi',['../namespacegnss_1_1inav.html#aba65b811347cca29ee5bada42bf5fdf6',1,'gnss::inav']]],
-  ['vx0_5f_24',['vx0_',['../classgui_1_1_plot_widget.html#a99048bcae37e90b870e9f48c73666741',1,'gui::PlotWidget']]],
-  ['vx1_5f_25',['vx1_',['../classgui_1_1_plot_widget.html#ac4e1964d8b8dc96f019bc60b84857c22',1,'gui::PlotWidget']]],
-  ['vy0_5f_26',['vy0_',['../classgui_1_1_plot_widget.html#a674f8a9ba2bd22cc2c51e5d794612c5a',1,'gui::PlotWidget']]],
-  ['vy1_5f_27',['vy1_',['../classgui_1_1_plot_widget.html#ad67cd4e3b8f10f6d31a1795f191632fd',1,'gui::PlotWidget']]]
+  ['violet_22',['violet',['../namespacegui_1_1ink.html#a0bc83414fdb58b08d0b18cee95dd5c22',1,'gui::ink']]],
+  ['visitpages_23',['visitPages',['../namespaceanonymous__namespace_02test__gui_8cpp_03.html#a3eb030d5e86e8ce7611eae57b2d3e02b',1,'anonymous_namespace{test_gui.cpp}']]],
+  ['viterbi_24',['viterbi',['../namespacegnss_1_1inav.html#aba65b811347cca29ee5bada42bf5fdf6',1,'gnss::inav']]],
+  ['vx0_5f_25',['vx0_',['../classgui_1_1_plot_widget.html#a99048bcae37e90b870e9f48c73666741',1,'gui::PlotWidget']]],
+  ['vx1_5f_26',['vx1_',['../classgui_1_1_plot_widget.html#ac4e1964d8b8dc96f019bc60b84857c22',1,'gui::PlotWidget']]],
+  ['vy0_5f_27',['vy0_',['../classgui_1_1_plot_widget.html#a674f8a9ba2bd22cc2c51e5d794612c5a',1,'gui::PlotWidget']]],
+  ['vy1_5f_28',['vy1_',['../classgui_1_1_plot_widget.html#ad67cd4e3b8f10f6d31a1795f191632fd',1,'gui::PlotWidget']]]
 ];

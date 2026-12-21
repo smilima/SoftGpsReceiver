@@ -18,6 +18,8 @@
 #include <QFont>
 #include <QHeaderView>
 #include <QLabel>
+#include <QSignalBlocker>
+#include <cstdlib>
 
 using namespace gnss;
 
@@ -68,6 +70,30 @@ QColor fieldColor(const NavFieldDef& f, int idx)
     return QColor::fromHsv((idx * 53) % 360, 70, 250);
 }
 
+/// Counts the units a channel has received: GPS subframes, Galileo words or GLONASS strings.
+/// @param n the channel.
+/// @return the number of units, which are the rows of the left table.
+int unitCount(const NavChannel& n)
+{
+    return int(isGlonass(n.prn) ? n.gloStrings.size() : isGalileo(n.prn) ? n.inavWords.size() : n.subframes.size());
+}
+
+/// Finds the sample at which a unit starts. In a live run it names the unit: its place in the list and its tracking
+/// entry change as the oldest entries are dropped.
+/// @param rx the receiver.
+/// @param n the channel, one of rx.nav.
+/// @param index the unit's position in the channel's list.
+/// @return the first sample of the unit's first tracking entry, or -1 when there is none.
+qint64 startSample(const Receiver& rx, const NavChannel& n, int index)
+{
+    if (index < 0 || index >= unitCount(n)) return -1;
+    const size_t i = size_t(index);
+    const int k = isGlonass(n.prn) ? n.gloStrings[i].startMs : isGalileo(n.prn) ? n.inavWords[i].startMs : n.subframes[i].startMs;
+    const int ch = channelIndex(rx.trk, n.prn);
+    if (ch < 0 || k < 0 || k >= int(rx.trk[size_t(ch)].blockStart.size())) return -1;
+    return rx.trk[size_t(ch)].blockStart[size_t(k)];
+}
+
 } // namespace
 
 NavMessagePage::NavMessagePage(QWidget* parent) : PageBase(parent), ui(new Ui::NavMessagePage)
@@ -102,30 +128,20 @@ NavMessagePage::~NavMessagePage()
 }
 void NavMessagePage::refresh()
 {
-    QComboBox* channel_ = ui->channelCombo;
-    // Remember the selection, then rebuild the list without letting each change redraw the page
-    const int keep = channel_->currentIndex();
-    const QString keepName = channel_->currentText();
-    channel_->blockSignals(true);
-    channel_->clear();
+    // The selector keeps its satellite, though channels come and go on a live stream
+    QVector<ComboItem> channels;
     if (readable(Receiver::StageDecoded))
-        for (const auto& n : rx_->nav) channel_->addItem(QStringLiteral("Ch %1 - %2").arg(n.channel).arg(satName(n.prn)));
-    channel_->blockSignals(false);
-    if (channel_->count() > 0) {
-        const int same = channel_->findText(keepName);    // channels come and go on a live stream
-        channel_->setCurrentIndex(same >= 0 ? same : std::clamp(keep, 0, channel_->count() - 1));
-    }
-    // Redraw explicitly: setCurrentIndex emits nothing when the index did not change
+        for (const NavChannel& n : rx_->nav)
+            channels.push_back({QStringLiteral("Ch %1 - %2").arg(n.channel).arg(satName(n.prn)), n.prn});
+    fillCombo(ui->channelCombo, channels);
+    // Draw explicitly: fillCombo() emits nothing
     showChannel();
 }
 
 void NavMessagePage::selectPrn(int prn)
 {
-    QComboBox* channel_ = ui->channelCombo;
-    if (!readable(Receiver::StageDecoded)) return;
-    // The combo box lists Receiver::nav in order, so a channel's index in nav is its index in the combo box
-    for (int i = 0; i < int(rx_->nav.size()); ++i)
-        if (rx_->nav[size_t(i)].prn == prn) channel_->setCurrentIndex(i);
+    const int i = ui->channelCombo->findData(prn);
+    if (i >= 0) ui->channelCombo->setCurrentIndex(i);
 }
 
 void NavMessagePage::setSubframeColumns(bool galileo)
@@ -134,7 +150,7 @@ void NavMessagePage::setSubframeColumns(bool galileo)
         // Galileo I/NAV: one row per 128-bit word (even + odd page part), checked by CRC-24Q
         ui->subframesGroup->setTitle(tr("I/NAV words (select one)"));
         ui->wordsGroup->setTitle(tr("Word: CRC-24Q over the even and odd page parts"));
-        ui->bitmapGroup->setTitle(tr("Bit map of the 128-bit word (colour = field, hover for its name, dark = word failed the CRC)"));
+        ui->bitmapGroup->setTitle(tr("Bit map of the 128-bit word (colour = field, hover for its name, stronger colour = word failed the CRC)"));
         ui->subframesTable->setColumns({tr("#"), tr("Start ms"), tr("Word type"), tr("TOW at start (s)"), tr("Time of week"),
                                         tr("CRC"), tr("Polarity"), tr("Content")});
         ui->wordsTable->setColumns({tr("Type"), tr("Content"), tr("Word bits"), tr("Hex"), tr("Status")});
@@ -142,7 +158,7 @@ void NavMessagePage::setSubframeColumns(bool galileo)
         // GPS LNAV: one row per 300-bit subframe; the words table lists its ten 30-bit words
         ui->subframesGroup->setTitle(tr("Subframes (select one)"));
         ui->wordsGroup->setTitle(tr("Words: parity check per IS-GPS-200 Table 20-XIV (d = D xor D30*)"));
-        ui->bitmapGroup->setTitle(tr("Bit map of source data bits (colour = field, hover for its name, grey = parity, dark = word failed parity)"));
+        ui->bitmapGroup->setTitle(tr("Bit map of source data bits (colour = field, hover for its name, grey = parity, stronger colour = word failed parity)"));
         ui->subframesTable->setColumns({tr("#"), tr("Start ms"), tr("Start bit"), tr("SF ID"), tr("Page"), tr("TOW count"),
                                         tr("TOW at start (s)"), tr("Time of week"), tr("Parity"), tr("Polarity"), tr("Alert"),
                                         tr("A-S"), tr("ISF"), tr("TOW consistent"), tr("Content")});
@@ -151,30 +167,59 @@ void NavMessagePage::setSubframeColumns(bool galileo)
     }
 }
 
+const NavChannel* NavMessagePage::chosenChannel() const
+{
+    const int ci = readable(Receiver::StageDecoded) ? channelIndex(rx_->nav, ui->channelCombo->currentData().toInt()) : -1;
+    return ci < 0 ? nullptr : &rx_->nav[size_t(ci)];
+}
+
+void NavMessagePage::selectUnit(const NavChannel& n)
+{
+    if (unitCount(n) == 0) return;
+    // In live mode the unit shown before the refresh is found again by its samples, and on another channel the one
+    // sent at the same time. Once it has been dropped, the nearest is the oldest.
+    int index = 0;
+    const bool keep = liveMode() && unitSample_ >= 0;
+    if (keep) {
+        qint64 best = -1;
+        for (int i = 0; i < unitCount(n); ++i) {
+            const qint64 s = startSample(*rx_, n, i);
+            if (s < 0) continue;
+            const qint64 d = std::llabs(s - unitSample_);
+            if (best < 0 || d < best) { best = d; index = i; }
+        }
+    }
+    // Silent, as showSubframe() is called here; and in live mode without scrolling to the row, which would take the
+    // table away from where the user has scrolled it
+    DataTable* t = ui->subframesTable;
+    const QSignalBlocker block(t);
+    t->setAutoScroll(!keep);
+    t->selectRow(std::max(0, t->rowOfKey(index)));
+    t->setAutoScroll(true);
+    showSubframe(index);
+}
+
 void NavMessagePage::showChannel()
 {
-    QComboBox* channel_ = ui->channelCombo;
     DataTable* subframes_ = ui->subframesTable;
     DataTable* words_ = ui->wordsTable;
     DataTable* bitmap_ = ui->bitmapTable;
     DataTable* fields_ = ui->fieldsTable;
     QLabel* header_ = ui->headerLabel;
-    // In live mode the row selected before the refresh is selected again (by position)
-    const int keepRow = subframes_->currentRow();
     // Start from empty tables, so that an early return leaves nothing stale on screen
     subframes_->beginFill(0);
     subframes_->endFill();
     for (DataTable* t : {words_, bitmap_, fields_}) { t->beginFill(0); t->endFill(); }
     header_->clear();
-    const int ci = channel_->currentIndex();
-    if (!readable(Receiver::StageDecoded) || ci < 0 || ci >= int(rx_->nav.size())) return;
-    const NavChannel& n = rx_->nav[size_t(ci)];
-    setSubframeColumns(isGalileo(n.prn));
+    const NavChannel* chosen = chosenChannel();
+    if (!chosen) return;
+    const NavChannel& n = *chosen;
+    if (!isGlonass(n.prn)) setSubframeColumns(isGalileo(n.prn));
     if (isGlonass(n.prn)) {
-        // GLONASS: one row per 2 s string; replace the GPS titles and columns set just above
+        // GLONASS: one row per 2 s string, with titles and columns of its own
         ui->subframesGroup->setTitle(tr("Strings (select one)"));
         ui->wordsGroup->setTitle(tr("String: Hamming check over the data bits"));
-        ui->bitmapGroup->setTitle(tr("Bit map of the string, b85 first, 30 to a row (colour = field, hover for its name, dark = failed its check)"));
+        ui->bitmapGroup->setTitle(tr("Bit map of the string, b85 first, 30 to a row (colour = field, hover for its name, stronger colour = failed its check)"));
         subframes_->setColumns({tr("#"), tr("Start ms"), tr("String"), tr("Time (s of day)"), tr("Hamming"), tr("Polarity"), tr("Content")});
         words_->setColumns({tr("Bits b85..b1"), tr("Check bits b8..b1"), tr("Status")});
         header_->setText(tr("   %1: %2 of %3 strings pass the Hamming check. %4")
@@ -194,11 +239,7 @@ void NavMessagePage::showChannel()
             subframes_->setText(i, 6, glo::stringDescription(s.number));
         }
         subframes_->endFill();
-        if (!n.gloStrings.empty()) {
-            const int row = liveMode() ? std::clamp(keepRow, 0, int(n.gloStrings.size()) - 1) : 0;
-            subframes_->selectRow(row);
-            showSubframe(row);
-        }
+        selectUnit(n);
         return;
     }
     if (isGalileo(n.prn)) {
@@ -221,11 +262,7 @@ void NavMessagePage::showChannel()
             subframes_->setText(i, 7, inav::wordDescription(w.type));
         }
         subframes_->endFill();
-        if (!n.inavWords.empty()) {
-            const int row = liveMode() ? std::clamp(keepRow, 0, int(n.inavWords.size()) - 1) : 0;
-            subframes_->selectRow(row);
-            showSubframe(row);
-        }
+        selectUnit(n);
         return;
     }
     // GPS LNAV subframes
@@ -257,30 +294,18 @@ void NavMessagePage::showChannel()
         subframes_->setText(i, 14, contentOf(sf));
     }
     subframes_->endFill();
-    // Select a row and show its subframe (likewise for strings and words above). When the current cell changes,
-    // selectRow() also shows the row through currentCellChanged, by its key; the explicit call then takes the row
-    // position as the subframe index, which matches while the rows are in the order they were filled.
-    if (!n.subframes.empty()) {
-        const int row = liveMode() ? std::clamp(keepRow, 0, int(n.subframes.size()) - 1) : 0;
-        subframes_->selectRow(row);
-        showSubframe(row);
-    }
+    selectUnit(n);
 }
 
 void NavMessagePage::showSubframe(int index)
 {
-    QComboBox* channel_ = ui->channelCombo;
-    DataTable* subframes_ = ui->subframesTable;
     DataTable* words_ = ui->wordsTable;
     DataTable* bitmap_ = ui->bitmapTable;
     DataTable* fields_ = ui->fieldsTable;
-    QLabel* header_ = ui->headerLabel;
-    // Not used here; the casts silence the unused-variable warnings
-    (void)subframes_;
-    (void)header_;
-    const int ci = channel_->currentIndex();
-    if (!readable(Receiver::StageDecoded) || ci < 0 || ci >= int(rx_->nav.size())) return;
-    const NavChannel& n = rx_->nav[size_t(ci)];
+    const NavChannel* chosen = chosenChannel();
+    if (!chosen) return;
+    const NavChannel& n = *chosen;
+    unitSample_ = startSample(*rx_, n, index);
     if (isGlonass(n.prn)) {
         showGlonassString(n, index);
         return;

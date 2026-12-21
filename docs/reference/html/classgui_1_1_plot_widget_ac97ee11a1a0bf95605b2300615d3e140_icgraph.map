@@ -1,31 +1,37 @@
 <map id="gui::PlotWidget::toData" name="gui::PlotWidget::toData">
-<area shape="rect" id="Node000001" title="Converts widget pixels to data coordinates." alt="" coords="1211,209,1368,236"/>
-<area shape="rect" id="Node000002" href="$classgui_1_1_plot_widget.html#a4a5b3d626fef6945f98ee897b1ac0d67" title="Returns the hover read&#45;out for a widget position: the cursor&#39;s data coordinates, the heat map value u..." alt="" coords="988,209,1163,236"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1193,223,1164,225,1163,220,1198,222"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_plot_widget.html#a5673abf88ba6b8d49771f947190e912e" title="Ends a drag: a box zoom (both axes, or x only for a flat box), a click (clicked()),..." alt="" coords="5,47,211,89"/>
-<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="1259,198,1193,147,1147,115,1095,83,1038,54,978,30,915,14,851,8,607,8,501,12,395,22,212,50,210,45,395,17,501,7,607,3,851,3,916,9,979,25,1041,49,1098,78,1150,110,1196,142,1265,199"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0" title="Zooms by 0.8 per wheel notch about the cursor: both axes, x only with Ctrl, y only with Shift." alt="" coords="265,368,451,395"/>
-<area shape="poly" id="edge18_Node000001_Node000011" title=" " alt="" coords="1209,239,1163,251,766,319,450,370,449,365,765,314,1163,245,1204,240"/>
-<area shape="rect" id="Node000003" href="$classgui_1_1_plot_widget.html#a2c75560243d51f3a92ce1676170d242e" title="Copies the image of the plot (drawing it first with drawPlot() if it changed or the size or screen di..." alt="" coords="759,209,940,236"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="969,223,940,225,940,220,974,222"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_plot_widget.html#a29debb2e5e8db89d6158c693841fecdf" title="Emitted when the user changes the x range: pan, box or wheel zoom, double click or Reset view." alt="" coords="505,209,711,236"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="741,223,712,225,712,220,746,222"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1_tracking_page.html#af7bf95939956c366bf643fca9ae04f93" title="Connects the time plots so that zooming or panning one sets the same time range on the others while &quot;..." alt="" coords="291,301,425,344"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="567,242,458,292,426,304,424,299,456,287,562,244"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1_plot_widget.html#a4dbfce6f8ba21e78a822196580b6f53a" title="Returns to the automatic scale, drops the user&#39;s view and emits xViewChanged()." alt="" coords="259,168,457,211"/>
-<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="487,216,457,214,456,209,492,216"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_plot_widget.html#a952e2062900eec79893783496cc111e2" title="Moves the hover read&#45;out, pans the view while panning (emitting xViewChanged()) and stretches the zoo..." alt="" coords="263,235,452,277"/>
-<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="540,240,454,255,453,250,545,239"/>
-<area shape="poly" id="edge11_Node000004_Node000009" title=" " alt="" coords="573,199,521,158,490,137,456,120,395,100,331,88,212,77,210,72,332,82,396,95,458,115,492,132,525,154,578,199"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_plot_widget.html#a80246e1d24d590ea5240b1f69e0a8cf8" title="Shows the right&#45;click menu at a screen position." alt="" coords="267,117,448,144"/>
-<area shape="poly" id="edge13_Node000004_Node000010" title=" " alt="" coords="563,203,456,159,420,147,419,142,458,153,568,202"/>
-<area shape="poly" id="edge15_Node000004_Node000011" title=" " alt="" coords="594,248,538,312,500,344,458,370,452,373,451,368,456,366,497,339,534,308,589,250"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="41,301,175,344"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="273,324,176,325,175,320,278,322"/>
-<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="147,286,133,282,108,280,84,282,70,287,64,293,66,301,61,300,59,291,67,282,83,277,108,275,135,277,152,285"/>
-<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="472,193,561,208,555,209,472,198"/>
-<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="468,230,507,227,502,228,469,235"/>
-<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="225,52,281,54,341,60,401,72,458,91,505,116,547,148,580,181,602,210,597,208,576,184,543,152,502,121,456,96,399,77,340,65,281,59,227,57"/>
-<area shape="poly" id="edge14_Node000010_Node000009" title=" " alt="" coords="285,114,197,93,196,87,289,112"/>
-<area shape="poly" id="edge16_Node000011_Node000004" title=" " alt="" coords="402,361,429,353,456,342,495,316,531,287,586,238,591,235,535,291,498,321,458,346,431,358,403,366"/>
+<area shape="rect" id="Node000001" title="Converts widget pixels to data coordinates." alt="" coords="1211,423,1368,449"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_plot_widget.html#a4a5b3d626fef6945f98ee897b1ac0d67" title="Returns the hover read&#45;out for a widget position: the cursor&#39;s data coordinates, the heat map value u..." alt="" coords="988,324,1163,351"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1242,415,1106,354,1107,349,1247,416"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_plot_widget.html#a5673abf88ba6b8d49771f947190e912e" title="Ends a drag: a box zoom (both axes, or x only for a flat box), a click (clicked()),..." alt="" coords="5,259,211,301"/>
+<area shape="poly" id="edge21_Node000001_Node000009" title=" " alt="" coords="1201,452,1037,478,944,486,851,489,607,489,507,495,426,503,388,503,349,498,306,485,257,464,232,448,209,429,169,385,138,340,119,304,120,299,142,337,173,381,212,425,235,444,260,459,308,480,350,493,389,498,426,498,506,490,607,484,851,484,944,481,1037,472,1196,453"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_plot_widget.html#adbc3e8424b3f42e02946c5124b54c3d0" title="Zooms by 0.8 per wheel notch about the cursor: both axes, x only with Ctrl, y only with Shift." alt="" coords="265,423,451,449"/>
+<area shape="poly" id="edge22_Node000001_Node000013" title=" " alt="" coords="1195,439,452,439,451,433,1196,433"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_plot_widget.html#a2c75560243d51f3a92ce1676170d242e" title="Copies the image of the plot (drawing it first with drawPlot() if it changed or the size or screen di..." alt="" coords="759,295,940,321"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="969,324,940,322,940,317,975,324"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_plot_widget.html#a29debb2e5e8db89d6158c693841fecdf" title="Emitted when the user changes the x range: pan, box or wheel zoom, double click or Reset view." alt="" coords="505,280,711,307"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="741,302,712,302,712,297,746,301"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_tracking_page.html#af7bf95939956c366bf643fca9ae04f93" title="Connects the time plots so that zooming or panning one sets the same time range on the others while &quot;..." alt="" coords="291,97,425,140"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="582,268,527,216,493,187,456,161,422,143,422,138,458,156,496,183,531,212,587,269"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_plot_widget.html#a4dbfce6f8ba21e78a822196580b6f53a" title="Returns to the automatic scale, drops the user&#39;s view and emits xViewChanged()." alt="" coords="259,239,457,281"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="487,287,457,285,456,279,492,286"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_plot_widget.html#a952e2062900eec79893783496cc111e2" title="Moves the hover read&#45;out, pans the view while panning (emitting xViewChanged()) and stretches the zoo..." alt="" coords="263,305,452,348"/>
+<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="540,311,454,325,453,320,545,309"/>
+<area shape="poly" id="edge11_Node000004_Node000009" title=" " alt="" coords="549,273,506,256,456,241,402,231,358,229,314,232,259,241,188,260,186,256,258,236,314,227,358,223,402,226,458,236,507,251,555,273"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_plot_widget.html#a80246e1d24d590ea5240b1f69e0a8cf8" title="Shows the right&#45;click menu at a screen position." alt="" coords="267,372,448,399"/>
+<area shape="poly" id="edge13_Node000004_Node000010" title=" " alt="" coords="568,313,458,363,420,374,419,369,456,357,563,315"/>
+<area shape="rect" id="Node000011" href="$test__gui_8cpp.html#a213cac6eeb05c9d381f424b178e0eb3b" title="Tests what a locked plot (PlotWidget::setLocked()) still does." alt="" coords="311,41,405,68"/>
+<area shape="poly" id="edge15_Node000004_Node000011" title=" " alt="" coords="592,265,571,227,541,179,502,130,455,88,431,74,406,65,405,60,433,69,459,83,506,126,545,176,576,225,597,267"/>
+<area shape="poly" id="edge19_Node000004_Node000013" title=" " alt="" coords="592,318,535,374,498,402,458,425,452,428,450,423,456,420,495,397,532,370,587,320"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="41,104,175,147"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="273,123,177,126,175,121,277,119"/>
+<area shape="poly" id="edge6_Node000006_Node000006" title=" " alt="" coords="147,90,133,85,108,83,84,85,70,89,64,95,66,103,61,104,59,94,67,85,83,79,108,77,135,80,152,87"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="472,264,561,279,555,280,473,269"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="468,300,507,297,502,299,469,306"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="149,249,200,227,258,212,314,203,358,199,402,202,458,212,499,224,538,241,598,279,592,279,536,246,497,229,456,217,402,207,358,205,314,208,259,217,202,232,152,253"/>
+<area shape="poly" id="edge14_Node000010_Node000009" title=" " alt="" coords="277,367,258,362,196,334,144,305,144,299,199,329,260,358,282,367"/>
+<area shape="poly" id="edge18_Node000011_Node000011" title=" " alt="" coords="400,27,387,22,358,20,331,22,317,27,314,32,321,41,315,41,308,33,314,23,330,17,358,15,388,17,405,26"/>
+<area shape="rect" id="Node000012" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="57,29,159,56"/>
+<area shape="poly" id="edge16_Node000011_Node000012" title=" " alt="" coords="293,53,160,48,158,43,297,50"/>
+<area shape="poly" id="edge17_Node000012_Node000012" title=" " alt="" coords="150,16,137,10,108,8,82,10,67,15,64,20,71,28,66,30,59,21,64,11,81,5,108,3,138,5,155,13"/>
+<area shape="poly" id="edge20_Node000013_Node000004" title=" " alt="" coords="401,415,456,396,493,375,528,350,582,308,587,306,531,354,496,379,458,401,402,421"/>
 </map>

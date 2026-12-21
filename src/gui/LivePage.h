@@ -65,9 +65,6 @@ public:
     /// @param channels One entry per tracking channel, in channel order.
     /// @param frozen  True while the user has frozen the pages (Freeze Pages button) during a run.
     void setStatus(const gnss::LiveStatus& status, const std::vector<gnss::LiveChannelStatus>& channels, bool frozen = false);
-    /// Start, Stop and Live settings stay usable; only the dashboard below them is switched off.
-    /// @param on False while a live run updates the pages and they are not frozen.
-    void setInteractive(bool on) override;
 
 signals:
     /// Emitted in the GUI thread when the user clicks "Start live"; MainWindow::startLive() starts the LiveEngine.

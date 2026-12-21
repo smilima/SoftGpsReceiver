@@ -16,7 +16,8 @@ var classgui_1_1_plot_widget =
     [ "Drag", "classgui_1_1_plot_widget.html#a32a55b95a07fe41bfaff025776c298e9", [
       [ "None", "classgui_1_1_plot_widget.html#a32a55b95a07fe41bfaff025776c298e9a7ae8989d2227baf30f838bc07fcf4285", null ],
       [ "Zoom", "classgui_1_1_plot_widget.html#a32a55b95a07fe41bfaff025776c298e9a6b750569f7d62add2a452fbc5ce733db", null ],
-      [ "Pan", "classgui_1_1_plot_widget.html#a32a55b95a07fe41bfaff025776c298e9adaa56cb963a8f04ec861dc13e465d0cf", null ]
+      [ "Pan", "classgui_1_1_plot_widget.html#a32a55b95a07fe41bfaff025776c298e9adaa56cb963a8f04ec861dc13e465d0cf", null ],
+      [ "Click", "classgui_1_1_plot_widget.html#a32a55b95a07fe41bfaff025776c298e9aebc58536a16c4214b7448264b502dbb6", null ]
     ] ],
     [ "PlotWidget", "classgui_1_1_plot_widget.html#a9a7b021938c76a9f4d091adf150111f0", null ],
     [ "clear", "classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e", null ],
@@ -49,6 +50,8 @@ var classgui_1_1_plot_widget =
     [ "setView", "classgui_1_1_plot_widget.html#ae7277ec472ce105a1aad74a8ea4754f7", null ],
     [ "autoScale", "classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c", null ],
     [ "setKeepUserView", "classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f", null ],
+    [ "setLocked", "classgui_1_1_plot_widget.html#abc133c8b5ce714838effa27e8935d9f4", null ],
+    [ "isLocked", "classgui_1_1_plot_widget.html#a32f99b1cb7c500fcb637a8ff53e00cda", null ],
     [ "viewX0", "classgui_1_1_plot_widget.html#a653acede5facd1cf7459b4dcffd8cc41", null ],
     [ "viewX1", "classgui_1_1_plot_widget.html#a739bd6880bd5f96a3757fab6824360fd", null ],
     [ "sizeHint", "classgui_1_1_plot_widget.html#a6c5965979c7e3fdfc27e1689febb1ea9", null ],
@@ -79,6 +82,7 @@ var classgui_1_1_plot_widget =
     [ "strokeLine", "classgui_1_1_plot_widget.html#af9901bbbb67bc3acf6a6432a8187b4c5", null ],
     [ "drawDots", "classgui_1_1_plot_widget.html#a07acf01832e9ece2a6b2e7243a6cf156", null ],
     [ "drawHeatmap", "classgui_1_1_plot_widget.html#a625732a31e6c745c285f5a44a554397e", null ],
+    [ "drawGrid", "classgui_1_1_plot_widget.html#a6991e2b6fa95bb0d718d9b633b043631", null ],
     [ "drawAxes", "classgui_1_1_plot_widget.html#a7ef14a0d455ba14b90dd9404234ec0c0", null ],
     [ "drawLegend", "classgui_1_1_plot_widget.html#a6c26991a1de77f3d5c65d8ff1016024c", null ],
     [ "showMenu", "classgui_1_1_plot_widget.html#a80246e1d24d590ea5240b1f69e0a8cf8", null ],
@@ -123,6 +127,7 @@ var classgui_1_1_plot_widget =
     [ "hasView_", "classgui_1_1_plot_widget.html#a7f1f22219fcfe89d17fc4181b7f9e4d2", null ],
     [ "userView_", "classgui_1_1_plot_widget.html#ad6fb894ddcb50631ac4399cbb24097f5", null ],
     [ "drag_", "classgui_1_1_plot_widget.html#a467e16475be705b516d2eb0b4c00b7e7", null ],
+    [ "locked_", "classgui_1_1_plot_widget.html#a5f7534b2858bcb11e29311b691fa6408", null ],
     [ "pressPos_", "classgui_1_1_plot_widget.html#a683434fb3173fab6f90a68e66a822d87", null ],
     [ "lastPos_", "classgui_1_1_plot_widget.html#a4da604b0007102d54bc6b6cb2783daf6", null ],
     [ "moved_", "classgui_1_1_plot_widget.html#ad4c71cc9d194a51b0558bdc11264498e", null ],

@@ -34,7 +34,7 @@ public:
         ///@{
         double az = 0, el = 0;     ///< Azimuth (clockwise from north) and elevation, both in degrees.
         ///@}
-        QColor color;              ///< Fill colour (outline in a darker shade).
+        QColor color;              ///< Its colour in the light theme (Theme::mark()).
         bool filled = true;        ///< tracked/used (filled) or predicted (hollow)
         QString tip;               ///< Extra tooltip lines, under the name, azimuth and elevation.
     };
@@ -43,7 +43,7 @@ public:
     {
         int prn = 0;               ///< Satellite id.
         QVector<QPointF> azel;     ///< Points as (azimuth, elevation), in degrees.
-        QColor color;              ///< Line colour.
+        QColor color;              ///< Line colour in the light theme.
     };
 
     /// Creates an empty sky plot, at least 240 x 240 pixels, that tracks the mouse for the tooltips.

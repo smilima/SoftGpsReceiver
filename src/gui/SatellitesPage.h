@@ -44,7 +44,8 @@ namespace gui {
 /// - keplerTable: Symbol, Computation, Value, Units of every step from the satellite time of transmission through
 ///   the Keplerian orbit to the ECEF position rotated to the reception epoch.
 ///
-/// The base class setInteractive() disables the page while a live run updates it.
+/// While a live run updates the page the epoch and the satellite can still be chosen; only the views of the plots are
+/// locked (PageBase::setPlotsLocked()).
 class SatellitesPage : public PageBase
 {
     Q_OBJECT
@@ -58,7 +59,7 @@ public:
     /// Clears the page and, once the position stage is readable and has fixes, refills the satellite selector,
     /// sets the epoch range, draws the elevation and ground plots and shows the selected epoch.
     ///
-    /// In live mode an epoch selector left at the newest fix follows the new fixes (see setEpochRange()).
+    /// In live mode an epoch selector left at the newest fix follows the new fixes and any other keeps its fix (see setEpochs()).
     void refresh() override;
     /// Returns Receiver::StageSolved: the page shows the position solution's results.
     int stage() const override { return gnss::Receiver::StageSolved; }

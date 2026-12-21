@@ -127,6 +127,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_nav_message_p
 <code>#include &lt;QFont&gt;</code><br />
 <code>#include &lt;QHeaderView&gt;</code><br />
 <code>#include &lt;QLabel&gt;</code><br />
+<code>#include &lt;QSignalBlocker&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for NavMessagePage.cpp:</div>
 <div class="dyncontent">
@@ -149,6 +151,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:ac30ae95e1d0d4d422923aa991a64f0da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describes what a GPS subframe carries, for the Content column of the subframes table.  <br /></td></tr>
 <tr class="memitem:a5a0e9662b37a2460b489b04461ab85af" id="r_a5a0e9662b37a2460b489b04461ab85af"><td class="memItemLeft">QColor&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a5a0e9662b37a2460b489b04461ab85af">gui::anonymous_namespace{NavMessagePage.cpp}::fieldColor</a> (const <a class="el" href="structgnss_1_1_nav_field_def.html">NavFieldDef</a> &amp;f, int idx)</td></tr>
 <tr class="memdesc:a5a0e9662b37a2460b489b04461ab85af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the background colour of a field, used alike in the bit map and the fields table.  <br /></td></tr>
+<tr class="memitem:a48ba84cc7662359fbf4dac9fe864b0a5" id="r_a48ba84cc7662359fbf4dac9fe864b0a5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a48ba84cc7662359fbf4dac9fe864b0a5">gui::anonymous_namespace{NavMessagePage.cpp}::unitCount</a> (const <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &amp;n)</td></tr>
+<tr class="memdesc:a48ba84cc7662359fbf4dac9fe864b0a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Counts the units a channel has received: GPS subframes, Galileo words or GLONASS strings.  <br /></td></tr>
+<tr class="memitem:a7f0690b0a5cc5099fb27ca1e084573e3" id="r_a7f0690b0a5cc5099fb27ca1e084573e3"><td class="memItemLeft">qint64&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a7f0690b0a5cc5099fb27ca1e084573e3">gui::anonymous_namespace{NavMessagePage.cpp}::startSample</a> (const <a class="el" href="classgnss_1_1_receiver.html">Receiver</a> &amp;rx, const <a class="el" href="structgnss_1_1_nav_channel.html">NavChannel</a> &amp;n, int index)</td></tr>
+<tr class="memdesc:a7f0690b0a5cc5099fb27ca1e084573e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the sample at which a unit starts.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implementation of the "Navigation message" tab (<a class="el" href="classgui_1_1_nav_message_page.html" title="Inspection page for the decoded navigation message of one channel.">gui::NavMessagePage</a>). </p>

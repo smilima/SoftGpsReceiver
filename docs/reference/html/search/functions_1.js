@@ -10,9 +10,12 @@ var searchData=
   ['bitsbydelay_7',['bitsByDelay',['../classgnss_1_1_ca_code.html#af06209ac0229b390e153cc2f1846e995',1,'gnss::CaCode']]],
   ['bitsof_8',['bitsOf',['../namespaceanonymous__namespace_02test__galileo_8cpp_03.html#ab03462938d449adc1569ee067d446d35',1,'anonymous_namespace{test_galileo.cpp}']]],
   ['bitsyncpage_9',['BitSyncPage',['../classgui_1_1_bit_sync_page.html#a847e60b2c4e5e02ff320d141b640a3a7',1,'gui::BitSyncPage']]],
-  ['boc11_10',['boc11',['../classgnss_1_1_galileo_code.html#af6d0a63e31a4ebf5864fbeb6c69054fd',1,'gnss::GalileoCode']]],
-  ['broadcastephemeris_11',['broadcastEphemeris',['../namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a130d647b55968cdfd80f937977a9f8d0',1,'anonymous_namespace{add_galileo.cpp}']]],
-  ['buildobservations_12',['buildObservations',['../namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a602aa7fcc2ecde26c2c4e03dddbe3608',1,'gnss::pvt::anonymous_namespace{Pvt.cpp}']]],
-  ['buildtable_13',['buildTable',['../classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b',1,'gui::CaCodePage']]],
-  ['bytespersample_14',['bytesPerSample',['../structgnss_1_1_receiver_settings.html#a88d1a3c379bf5112ae92bad40f391da9',1,'gnss::ReceiverSettings']]]
+  ['black_10',['black',['../namespacegui_1_1ink.html#ae3a4bf8ebfda42e15b17672143523e3b',1,'gui::ink']]],
+  ['blue_11',['blue',['../namespacegui_1_1ink.html#a71ccf4d2882ad71b51a7d6871fd16c41',1,'gui::ink']]],
+  ['boc11_12',['boc11',['../classgnss_1_1_galileo_code.html#af6d0a63e31a4ebf5864fbeb6c69054fd',1,'gnss::GalileoCode']]],
+  ['broadcastephemeris_13',['broadcastEphemeris',['../namespaceanonymous__namespace_02add__galileo_8cpp_03.html#a130d647b55968cdfd80f937977a9f8d0',1,'anonymous_namespace{add_galileo.cpp}']]],
+  ['brown_14',['brown',['../namespacegui_1_1ink.html#a0d3c462e827bfff764fd05eb6c8a43b2',1,'gui::ink']]],
+  ['buildobservations_15',['buildObservations',['../namespacegnss_1_1pvt_1_1anonymous__namespace_02_pvt_8cpp_03.html#a602aa7fcc2ecde26c2c4e03dddbe3608',1,'gnss::pvt::anonymous_namespace{Pvt.cpp}']]],
+  ['buildtable_16',['buildTable',['../classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b',1,'gui::CaCodePage']]],
+  ['bytespersample_17',['bytesPerSample',['../structgnss_1_1_receiver_settings.html#a88d1a3c379bf5112ae92bad40f391da9',1,'gnss::ReceiverSettings']]]
 ];

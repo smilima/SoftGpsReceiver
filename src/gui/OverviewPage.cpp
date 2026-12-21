@@ -232,10 +232,10 @@ void OverviewPage::refresh()
     ui->dopValue->setText(tr("%1 / %2 / %3").arg(p.meanSats, 0, 'f', 1).arg(p.meanPdop, 0, 'f', 2).arg(p.meanHdop, 0, 'f', 2));
     ui->timeValue->setText(tr("WN %1, first fix at TOW %2 s (%3)").arg(p.weekNumber).arg(p.firstGpsTime, 0, 'f', 3)
                                .arg(nav::towText(p.firstGpsTime)));
-    // The broadcast week number is modulo 1024 (about 19.6 years), so the date is ambiguous: list the first three
-    // candidates, converted from GPS time to UTC by subtracting the leap seconds of that date
+    // The broadcast week number is modulo 1024 (about 19.6 years), so the date is ambiguous: list the candidate
+    // of every period, converted from GPS time to UTC by subtracting the leap seconds of that date
     QStringList dates;
-    for (int k = 0; k < 3; ++k) {
+    for (int k = 0; k < geo::kWeekPeriods; ++k) {
         const QDateTime dt = geo::gpsToDateTime(p.weekNumber + 1024 * k, p.firstGpsTime);
         const int ls = geo::leapSeconds(dt);
         dates << tr("week %1: %2 UTC").arg(p.weekNumber + 1024 * k).arg(dt.addSecs(-ls).toString("yyyy-MM-dd hh:mm:ss"));

@@ -5,17 +5,20 @@
 /// (gnss::Receiver), whose stages it runs on a worker QThread, and the real-time receiver (gnss::LiveEngine). Every
 /// tab of MainWindow.ui holds one page (a PageBase subclass) in a scroll area of its own. MainWindow attaches the
 /// receiver to every page and tells the pages when to refresh; it also enables the actions to suit what is running,
-/// shows the progress of a batch run, makes the pages read-only while a live run updates them, plays, pauses and
+/// shows the progress of a batch run, locks the pages' plots while a live run updates them, plays, pauses and
 /// moves a recording that is replayed live, and saves the settings and the window layout when it closes.
 
 #pragma once
 
+#include "Theme.h"
 #include "core/LiveEngine.h"
 #include "core/Receiver.h"
 
 #include <QElapsedTimer>
 #include <QList>
 #include <QMainWindow>
+
+#include <array>
 
 class QAction;
 class QLabel;
@@ -36,7 +39,8 @@ class PageBase;
 /// 3 Decode, 4 Solve, Live, Stop), the tab widget `pages` with one page per tab, the live panel above it (shown only
 /// in live mode: Freeze Pages for a radio, or Play, Pause and the position for a replayed recording, then Stop and
 /// Refresh every), the processing log in the dock `logDock` and the status bar. The GNSS menu's ticks choose the
-/// systems searched for (onSystemChosen()).
+/// systems searched for (onSystemChosen()), and View > Theme the light or the dark theme (chooseTheme()). A label at the
+/// right end of the toolbar says what the receiver is doing.
 ///
 /// **Batch run** (a whole recording, stage by stage). A Run action calls startRun(), which invalidates the stages to
 /// compute and starts a worker QThread that calls Receiver::runAcquisition(), runTracking(), runNavigation() or
@@ -51,7 +55,7 @@ class PageBase;
 /// shows the final snapshot and calls leaveLive().
 ///
 /// **Replay** (a live run on the open recording). The live panel then works like a player: Pause stops the recording
-/// where it is and gives the pages back, as Freeze Pages does for a radio, but without missing anything; Play goes on.
+/// where it is and unlocks the plots, as Freeze Pages does for a radio, but without missing anything; Play goes on.
 /// The position slider, its two step buttons and the keyboard move the replay anywhere in the recording, playing or
 /// paused (onPositionChosen() -> LiveEngine::seek()), and the pages follow as the receiver gets there. At the end of
 /// the recording the replay pauses rather than ends, so that it can be moved back; Stop ends the run.
@@ -115,6 +119,11 @@ public:
     /// @return Absolute path of index.html; empty if it is in none of those places.
     static QString referenceIndex();
 
+    /// Applies a theme to the program and to this window, with its dialogs and pop-out windows, and ticks it in
+    /// View > Theme. closeEvent() saves it for the next start.
+    /// @param choice Light, dark, or as the system has it.
+    void chooseTheme(Theme::Choice choice);
+
 protected:
     /// Shuts down before the window closes: stops a live run, cancels a batch run and waits for its worker thread,
     /// closes the plots' windows of their own (putting the plots back), then saves the window geometry, the dock and
@@ -165,7 +174,7 @@ private slots:
     /// Starts a live run from the source chosen in Settings > Live (the Live action, or Start on the Live page).
     ///
     /// For a replay, asks for a recording if none is open. Clears the results, starts the LiveEngine on the
-    /// receiver's signal source and enters live mode: pages read-only unless frozen (a replay: unless paused), plots
+    /// receiver's signal source and enters live mode: plots locked unless frozen (a replay: unless paused), and they
     /// keep a view the user zoomed to, Refresh every set from the settings, the Live page shown. A replay starts
     /// playing from the beginning of the recording, with the position slider spanning its length. If the engine
     /// cannot start, says why in a message box (for the USRP with a hint to try a replay). Ignored while a batch or
@@ -188,7 +197,7 @@ private slots:
     /// @param reason Why the run ended, as text for the user.
     void onLiveFinished(const QString& reason);
     /// Pauses the replay, or plays it on (the Play and Pause buttons of the live panel). Paused, the recording stops
-    /// where it is and the pages become usable; playing, they follow the receiver again and are read-only. Playing
+    /// where it is and the plots are unlocked; playing, they follow the receiver again and are locked. Playing
     /// on from the end of the recording starts it again from the beginning (LiveEngine::setPaused()).
     /// Ignored unless a replay is running.
     /// @param paused True to pause, false to play.
@@ -226,13 +235,29 @@ private:
     void refreshVisiblePage();
     /// Leaves live mode: plots auto-scale again on refill, the Live page's Start and Settings buttons work again
     /// (Stop does not), Freeze Pages is released, the current page is refreshed and the actions and page access are
-    /// updated (the pages become interactive).
+    /// updated (the plots are unlocked).
     void leaveLive();
     /// Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio, or Play,
     /// Pause, the step buttons and the position for a replay, whose Play and Pause are enabled to suit its state.
-    /// Names the Freeze Pages and Stop buttons, and makes the pages interactive unless a live run updates them: in
-    /// live mode only while frozen or, for a replay, paused. Connected to the Freeze Pages button's toggled signal.
+    /// Names the Freeze Pages and Stop buttons, and locks the pages' plots while a live run updates them, that is in
+    /// live mode unless frozen or, for a replay, paused. Connected to the Freeze Pages button's toggled signal.
     void updatePageAccess();
+    /// Sets up what the form does not say: the icons, the state at the right end of the toolbar and the tab bars.
+    void setUpWindow();
+    /// One item of View > Theme.
+    struct ThemeItem
+    {
+        QAction* item;             ///< The menu item.
+        Theme::Choice choice;      ///< What it chooses.
+        const char* name;          ///< Its name in the settings, under "window/theme".
+    };
+    /// Returns the items of View > Theme.
+    std::array<ThemeItem, 3> themeItems() const;
+    /// Shows at the right end of the toolbar what the receiver is doing: no recording, ready, processing, live, playing,
+    /// paused or pages frozen.
+    /// @param paused true while a replayed recording is paused.
+    /// @param frozen true while Freeze Pages holds the pages of a live run.
+    void showRunState(bool paused, bool frozen);
     /// Shows where a replay is, from the status of a snapshot: moves the position slider there, unless the user
     /// holds it or the snapshot is from before the last move asked for (it would pull the slider back to the old
     /// place), writes the position label, and follows a pause the engine made itself at the end of the recording.
@@ -292,6 +317,7 @@ private:
     QThread* worker_ = nullptr;             ///< Thread of the batch run going on; nullptr when none runs.
     QElapsedTimer runTimer_;                ///< Started with a batch run, for its duration in the status line.
     int runTarget_ = 0;                     ///< The stage (Receiver::Stage) the batch run in progress is to reach.
+    QLabel* runState_ = nullptr;            ///< What the receiver is doing, on the toolbar (showRunState()).
     QLabel* stageLabel_ = nullptr;          ///< Status line while nothing runs (and the live display refresh time)
     /// Progress panel of the status bar, shown instead of stageLabel_ while a batch run goes on: the whole run on one
     /// row, the stage being worked on and what it is doing on the other.

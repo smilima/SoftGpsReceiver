@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_plot_widget_8
 <p>Implementation of PlotWidget: automatic scaling, tick choice, drawing with decimation, mouse handling.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_theme_8h_source.html">Theme.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_pop_out_window_8h_source.html">PopOutWindow.h</a>&quot;</code><br />
 <code>#include &lt;QApplication&gt;</code><br />
 <code>#include &lt;QClipboard&gt;</code><br />
@@ -150,7 +151,7 @@ Namespaces</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a4481c1d6e135cb43a9fa540a685d00d3" id="r_a4481c1d6e135cb43a9fa540a685d00d3"><td class="memItemLeft">QColor&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html#a4481c1d6e135cb43a9fa540a685d00d3">gui::anonymous_namespace{PlotWidget.cpp}::defaultColor</a> (int i)</td></tr>
-<tr class="memdesc:a4481c1d6e135cb43a9fa540a685d00d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the i-th colour of the default series palette (matplotlib's tab10), wrapping after ten.  <br /></td></tr>
+<tr class="memdesc:a4481c1d6e135cb43a9fa540a685d00d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the i-th colour of the default series palette, wrapping after ten.  <br /></td></tr>
 <tr class="memitem:afe389c9eee2e2735611fb5f8d45149d1" id="r_afe389c9eee2e2735611fb5f8d45149d1"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html#afe389c9eee2e2735611fb5f8d45149d1">gui::anonymous_namespace{PlotWidget.cpp}::clampPx</a> (double v)</td></tr>
 <tr class="memdesc:afe389c9eee2e2735611fb5f8d45149d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clamps a pixel coordinate to +/-1e6 pixels, far outside any widget, so that QPainter is not given huge coordinates when a point lies far outside a zoomed-in view.  <br /></td></tr>
 <tr class="memitem:ab0aca29cb59ef6d0b6b1ab52c1113be2" id="r_ab0aca29cb59ef6d0b6b1ab52c1113be2"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html#ab0aca29cb59ef6d0b6b1ab52c1113be2">gui::anonymous_namespace{PlotWidget.cpp}::num</a> (double v)</td></tr>

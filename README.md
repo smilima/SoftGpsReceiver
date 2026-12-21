@@ -145,12 +145,13 @@ tab: tick a group's title to show them. The group of the chosen live source open
 * **Overflows** (samples lost on the way to the computer) are counted on the Live tab. The gap is filled so later
   samples stay at the right time and the loops coast across it. Adding `recv_buff_size=50000000` to the device address
   can help, and so can using a lower sample rate.
-* **Examining a page:** while a live run updates the pages, their tables, plots and other controls are switched off so
-  that nothing changes under the mouse. Press the green *Freeze Pages* button, above the tabs during a live run, to
-  stop the display and use them: it turns red and reads *Pages Freezed*, and the receiver keeps running. Press it again
-  to let the pages follow. A plot you zoom keeps its zoom after that; double-click it while frozen to release it.
-  To watch a plot larger as the run goes on, open it in a window of its own (right-click it; freeze the pages first
-  during a run) and let the pages follow again: it keeps updating there.
+* **Examining a page:** while a live run updates the pages you can choose what they show: the satellite or channel, the
+  time (a page follows the newest fix until you choose an earlier one), the options and the rows of the tables. Only the
+  plots are locked, so that they do not move under the mouse: they cannot be zoomed or panned, but a right click still
+  opens one in a window of its own for a bigger view, and it keeps updating there. The globe can be turned at any time.
+  Press the green *Freeze Pages* button, above the tabs during a live run, to stop the display and unlock the plots: it
+  turns red and reads *Pages Freezed*, and the receiver keeps running. Press it again to let the pages follow. A plot
+  you zoom keeps its zoom after that; double-click it while frozen to release it.
   *Stop Live*, beside it, ends the run like *Stop*. *Refresh every* sets how often the pages and the position update,
   at once; it is the same setting as *Update every* in *Settings > Live*.
   A replayed recording has *Play* and *Pause* in place of *Freeze Pages*: see
@@ -237,8 +238,8 @@ player:
 
 ![The player of a replayed recording, paused](docs/screenshots/25_Live_replay_player.png)
 
-* **Pause** stops the recording where it is. The pages hold still and can be used, as when frozen, but nothing is
-  missed meanwhile. **Play** goes on from there, and **Stop** ends the run.
+* **Pause** stops the recording where it is. The pages hold still and their plots can be zoomed, as when frozen, but
+  nothing is missed meanwhile. **Play** goes on from there, and **Stop** ends the run.
 * The **position** slider shows where the replay is, and its label the position and the length of the recording.
   Drag the slider, click where to go, or step 1 s back or forward with the buttons beside it or the arrow keys (Page
   Up and Page Down step 10 s). The receiver moves there at once, playing or paused, and the pages follow, also while
@@ -295,6 +296,9 @@ Notes for editing:
   accesses them as `ui->name`.
 * Table **column headers are set in code** (`setColumns(...)` in each page's constructor), because the code fills
   the table by column index. Change the header list and the matching `setNum/setText` column numbers together.
+* Colours, edges and the look of buttons come from the theme (`src/gui/Theme.cpp`), so leave the `styleSheet` and
+  `palette` properties of the forms empty. A label is a quiet caption if its name ends in `Label`, and plain text if it
+  ends in `Value` or `InfoLabel`.
 * The combo boxes in `SettingsDialog.ui` list their items in enum order (sample format, Doppler sign, constellations). Keep that order.
 
 Plot interaction: mouse wheel zooms (Ctrl = x only, Shift = y only), left-drag box-zooms, right-drag pans,
@@ -303,15 +307,28 @@ time axes are linked. Tables support Ctrl+C and *Export to CSV* from the context
 
 To see a plot larger, right-click it (a sky plot or the globe too) and choose *Open in its own window*. The plot
 moves into a window of its own, which can be resized or maximised, and a note with a *Put it back* button holds its
-place on the page. It keeps updating, also during a live run while its page is not on view, and is read-only when its
-page is. Closing the window (or Escape, *Put it back*, or *Put back in the page* on the plot's menu) returns the plot
-to exactly where it was; closing the main window returns every plot (`src/gui/PopOutWindow.cpp`).
+place on the page. It keeps updating, also during a live run while its page is not on view, and is locked (no zoom or
+pan) when the plots of its page are. Closing the window (or Escape, *Put it back*, or *Put back in the page* on the
+plot's menu) returns the plot to exactly where it was; closing the main window returns every plot
+(`src/gui/PopOutWindow.cpp`).
+
+## Light and dark theme
+
+*View > Theme* chooses a light or a dark window, or *Same as the system*, which also follows the system when it changes.
+The choice acts at once, on the windows of plots too, and is kept for the next start.
+
+![The dark theme](docs/screenshots/26_Dark_theme.png)
+
+The colours are in `src/gui/Theme.cpp`: two sets of them, the palette for the controls and the style sheet of the window.
+Pages know nothing of the theme: they give plots and table cells the colours of the light theme (`gui::ink::blue`,
+`goodColor()`, ...), and the widgets turn them into those of the theme in use as they draw. The icons are drawn in the
+colour of the text (`src/gui/Icons.cpp`), so they need no second set.
 
 ## Command line
 
 ```
 gnss_cli <file.bin> [--ms N] [--channels N] [--fs Hz] [--if Hz] [--gnss all|gps|gal] [--csv solutions.csv]
-SoftGpsReceiver <file.bin> --screenshots <dir>   # process, save a PNG of every page and sub-tab, exit
+SoftGpsReceiver <file.bin> --screenshots <dir>   # process, save a PNG of every page and sub-tab, exit (--dark: dark theme)
 
 gnss_cli <file.bin> --live [--speed X] [--seconds N]    # play a recording in real time
 gnss_cli --usrp [--args addr=192.168.10.2] [--rate 5e6] [--gain 30] [--antenna RX2] [--record dir] [--seconds N]
@@ -511,7 +528,9 @@ error, receiver clock bias and drift, DOP, satellites used, and Doppler velocity
 shown in UTC or any time zone chosen in the summary (remembered between runs), and the plots' time axes follow it.
 GPS sends the week number modulo 1024, so the date repeats every 19.6 years. A Galileo week, the leap seconds of GPS
 subframe 4 page 18 or, live from a radio, the computer's clock settle it; otherwise choose the week in the summary,
-and the choice is kept for the next recording.
+and the choice is kept for the next recording. The list has the dates after 0 to 3 rollovers, from 1980 to 2058, so a
+simulated signal from the future can be shown too; until you choose, it is the latest date not in the future. The 18 leap
+seconds broadcast today leave two dates, the present one and one in the future.
 
 ![Position - summary and plots](docs/screenshots/17_Position_Summary__plots.png)
 
@@ -577,7 +596,7 @@ src/core/            GUI-independent receiver (Qt Core + Concurrent only)
   GalileoCodes       E1-B and E1-C primary codes (memory codes, from a table)
   GalileoNav         I/NAV: page sync, deinterleaver, Viterbi decoder, CRC-24Q, word fields, ephemeris
 src/gui/             Qt Widgets front end (.ui forms + page classes, PlotWidget, SkyPlotWidget, GlobeWidget,
-                     PopOutWindow, DataTable)
+                     PopOutWindow, DataTable, Theme, Icons)
 src/cli/             command-line front end
 tests/               decoder test against the worked example in the Galileo ICD, tracking, GLONASS, the replay's
                      pause and moves, and the GUI (option GNSS_BUILD_TESTS)

@@ -61,8 +61,8 @@ void GlobePage::refresh()
         ui->epochInfoLabel->setText(tr("(no position solution)"));
         return;
     }
-    setEpochRange(ui->epochSpin, ui->epochSlider, int(rx_->pvt.sols.size()));
-    // Redraw explicitly: the spin box emits nothing when its value did not change
+    setEpochs(rx_->pvt.sols);
+    // Draw explicitly: setEpochs() emits nothing
     showEpoch();
 }
 
@@ -70,12 +70,6 @@ void GlobePage::clearContents()
 {
     PageBase::clearContents();
     ui->globe->clear();
-}
-
-void GlobePage::setInteractive(bool on)
-{
-    ui->epochSlider->setEnabled(on);
-    ui->epochSpin->setEnabled(on);
 }
 
 void GlobePage::selectPrn(int prn)
@@ -112,7 +106,7 @@ void GlobePage::showEpoch()
         const Vec3 v = o.satVel + Vec3(-kOmegaEDot * o.satPos.y, kOmegaEDot * o.satPos.x, 0);
         s.orbitNormal = Vec3(o.satPos.y * v.z - o.satPos.z * v.y, o.satPos.z * v.x - o.satPos.x * v.z,
                              o.satPos.x * v.y - o.satPos.y * v.x);
-        s.color = o.used ? prnColor(o.prn) : QColor(150, 150, 150);
+        s.color = o.used ? prnColor(o.prn) : ink::grey;
         s.filled = true;
         s.sightLine = o.el > 0;
         s.tip = tr("elevation %1°, azimuth %2°\nrange %3 km, C/N0 %4 dB-Hz\n%5")
@@ -131,7 +125,7 @@ void GlobePage::showEpoch()
         s.pos = orbit::almanacPosition(g.almanac[sv], sol->gpsTime);
         double az = 0, el = 0;
         geo::azimuthElevation(sol->pos, s.pos, &az, &el);
-        s.color = QColor(120, 120, 120);
+        s.color = ink::grey;
         s.filled = false;
         s.tip = tr("predicted from the almanac (not tracked)\nelevation %1°, azimuth %2°")
                     .arg(el * toDeg, 0, 'f', 1).arg(az * toDeg, 0, 'f', 1);

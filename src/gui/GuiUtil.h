@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "Theme.h"
 #include "core/Receiver.h"
 
 #include <QColor>
@@ -15,9 +16,12 @@
 #include <QSlider>
 #include <QSpinBox>
 #include <QString>
+#include <QVariant>
 #include <QVector>
 #include <QWidget>
 #include <vector>
+
+class QComboBox;
 
 namespace gui {
 
@@ -58,13 +62,14 @@ public:
     /// Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels, group titles, plot
     /// titles and table columns that pages rewrite to describe their data. Follow it with refresh().
     ///
-    /// Sky plots lose their satellites and elevation mask; an epoch selector named `epochSpin` (with its slider
-    /// `epochSlider`) gets an empty range. Pages override it to clear what they keep themselves, calling this too.
+    /// Sky plots lose their satellites and elevation mask; an epoch selector (see setEpochs()) gets an empty range.
+    /// Pages override it to clear what they keep themselves, calling this too.
     virtual void clearContents();
-    /// While a live run updates the pages they are read-only, unless they are frozen (see MainWindow). A page with
-    /// controls that must stay usable meanwhile overrides this to switch off only the rest.
-    /// @param on true to let the user work the page's controls; false to switch the page off.
-    virtual void setInteractive(bool on) { setEnabled(on); }
+    /// Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own. MainWindow
+    /// locks them while a live run updates the pages: each refresh draws the plots afresh, so a zoom would not last.
+    /// The page's selectors and tables stay usable, and a locked plot can still be popped out (PlotWidget::setLocked()).
+    /// @param on true to lock the plots.
+    void setPlotsLocked(bool on);
 
 protected:
     /// Tells whether the results of a stage may be read now: the receiver is attached and the stage is no later than
@@ -72,6 +77,18 @@ protected:
     /// @param stage A gnss::Receiver::Stage.
     /// @return true if the page may read that stage's results.
     bool readable(int stage) const;
+    /// Tells whether anything of the page is on view: the page itself, or one of its plots in a window of its own.
+    /// Pages whose refresh() is slow skip it otherwise.
+    /// @return true if there is something to refresh for.
+    bool onView() const;
+    /// Gives the page's epoch selector one step per fix: the spin box `epochSpin` and the slider `epochSlider` of its
+    /// form. Emits nothing, so the page draws the selected epoch itself afterwards.
+    ///
+    /// In live mode a selector left at the newest fix follows the new ones, and any other keeps its fix, by
+    /// gnss::NavSolution::index, although old fixes leave the front of the list; once that fix is gone it takes the
+    /// oldest one left. Does nothing on a page without the selector.
+    /// @param sols The fixes; empty leaves a range of 0 .. 0.
+    void setEpochs(const std::vector<gnss::NavSolution>& sols);
     gnss::Receiver* rx_ = nullptr;     ///< The receiver whose results the page shows; nullptr until setReceiver().
 
 private:
@@ -110,6 +127,7 @@ private:
     QVector<TableColumns> tableColumns_;    ///< Every table of the page, recorded by setReceiver().
     QVector<LabelText> labelTexts_;         ///< Every label of the page, recorded by setReceiver().
     QVector<GroupTitle> groupTitles_;       ///< Every group box of the page, recorded by setReceiver().
+    QVector<int> epochFixes_;   ///< gnss::NavSolution::index of the fix at each step of the epoch selector.
 };
 
 /// Returns the highest pipeline stage whose results may be read from the GUI thread.
@@ -135,12 +153,12 @@ bool liveMode();
 /// @param on true when a live run starts, false when it has ended.
 void setLiveMode(bool on);
 
-/// Returns a colour of a fixed palette for the i-th series of a plot: the ten "tab10" colours of matplotlib, then
-/// navy and olive. Wraps round after twelve; any integer, negative too, is accepted.
+/// Returns a colour of a fixed palette for the i-th series of a plot: those of namespace ink but black, in the order
+/// that keeps neighbours apart, then navy and olive. Wraps round after twelve; any integer, negative too, is accepted.
 /// @param i Series index.
 /// @return The colour.
 QColor seriesColor(int i);
-/// Returns the colour of a satellite, the same on every page: hue (47 x id) mod 360 degrees, so consecutive ids
+/// Returns the colour of a satellite, the same on every page but for the shade a theme needs (Theme::mark()): hue (47 x id) mod 360 degrees, so consecutive ids
 /// are 47 degrees of hue apart, at saturation and value 200 of 255.
 /// @param prn Satellite id (GPS PRN, 100 + Galileo SVID, or a GLONASS id).
 /// @return The colour.
@@ -226,10 +244,36 @@ QLabel* valueLabel();
 /// @param ch The channel.
 /// @return The text.
 QString channelLabel(const gnss::TrackingChannel& ch);
-/// Sets the range of an epoch selector to 0 .. count-1. In live mode a selector left at the newest epoch stays there.
-/// @param spin The selector's spin box.
-/// @param slider The slider that goes with it; must not be nullptr.
-/// @param count Number of epochs; 0 leaves a range of 0 .. 0 (Qt raises a maximum below the minimum to it).
-void setEpochRange(QSpinBox* spin, QSlider* slider, int count);
+/// Tells whether the user is in the middle of typing a number into a spin box: setting its value would wipe that out.
+/// @param spin The spin box.
+/// @return true if it has the keyboard focus and shows a text that is not its value.
+bool isHalfTyped(const QSpinBox* spin);
+
+/// Finds a satellite's channel in the tracking or decoded channels. Selectors keep the satellite id of their entries,
+/// not a position: in a live run channels come and go while the user has the selector open.
+/// @param channels gnss::Receiver::trk or gnss::Receiver::nav.
+/// @param prn Satellite id.
+/// @return Index into channels, or -1 when the satellite has none.
+template <typename Channel>
+int channelIndex(const std::vector<Channel>& channels, int prn)
+{
+    for (size_t i = 0; i < channels.size(); ++i)
+        if (channels[i].prn == prn) return int(i);
+    return -1;
+}
+
+/// One entry for fillCombo().
+struct ComboItem {
+    QString text;    ///< What the user reads.
+    QVariant data;   ///< What the entry stands for, e.g. a satellite id; unique within the list.
+};
+
+/// Fills a selector without disturbing the user's choice: a list that has not changed is left alone, and in a new one
+/// the entry with the same data stays selected (the one in its place when it is gone). A selector whose list is open
+/// is left as it is until the next call, unless items is empty. Emits no signals.
+/// @param combo The selector.
+/// @param items Its entries.
+/// @return true if the selected entry has changed.
+bool fillCombo(QComboBox* combo, const QVector<ComboItem>& items);
 
 } // namespace gui

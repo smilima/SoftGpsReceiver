@@ -137,7 +137,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a45d1e5d2c0e8856d55fcd944e51799bb" id="r_a45d1e5d2c0e8856d55fcd944e51799bb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a45d1e5d2c0e8856d55fcd944e51799bb">~RawSignalPage</a> () override</td></tr>
 <tr class="memdesc:a45d1e5d2c0e8856d55fcd944e51799bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes the form.  <br /></td></tr>
 <tr class="memitem:a585947e4f0815c8389f1c11ec926fba8" id="r_a585947e4f0815c8389f1c11ec926fba8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a585947e4f0815c8389f1c11ec926fba8">refresh</a> () override</td></tr>
-<tr class="memdesc:a585947e4f0815c8389f1c11ec926fba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limits the start spin box to the length of the input and, while the page is visible, analyses the input if this file has not been analysed yet, or always during a live run, where the newest samples are shown.  <br /></td></tr>
+<tr class="memdesc:a585947e4f0815c8389f1c11ec926fba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Limits the start spin box to the samples that can be read (<a class="el" href="#aab5682142ddaa51a4651b4e2cee81ac4" title="Sets the range of the start spin box to what can be read, and during a live run its value to the star...">placeStart()</a>) and, while the page is on view, analyses the input if this file or the chosen start has not been analysed yet, or always while a live run's newest samples are shown.  <br /></td></tr>
 <tr class="memitem:accfc731cc12d067aad339458464dfe64" id="r_accfc731cc12d067aad339458464dfe64"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#accfc731cc12d067aad339458464dfe64">stage</a> () const override</td></tr>
 <tr class="memdesc:accfc731cc12d067aad339458464dfe64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the stage whose results the page shows.  <br /></td></tr>
 <tr class="memitem:aa4254af4e36837510317a38293dcf563" id="r_aa4254af4e36837510317a38293dcf563"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa4254af4e36837510317a38293dcf563">clearContents</a> () override</td></tr>
@@ -147,8 +147,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aba361a76825159f5ea78598bdd104362 pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the page; the subclass builds its form (setupUi) in its own constructor.  <br /></td></tr>
 <tr class="memitem:a1af01d828769d2bf88050e1cd0fc6f9a pub_methods_classgui_1_1_page_base" id="r_a1af01d828769d2bf88050e1cd0fc6f9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a1af01d828769d2bf88050e1cd0fc6f9a">setReceiver</a> (<a class="el" href="classgnss_1_1_receiver.html">gnss::Receiver</a> *rx)</td></tr>
 <tr class="memdesc:a1af01d828769d2bf88050e1cd0fc6f9a pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attaches the receiver whose results the page shows, and records the page's texts as the form has them.  <br /></td></tr>
-<tr class="memitem:abab1a12009ba92a2be28746f12e09de7 pub_methods_classgui_1_1_page_base" id="r_abab1a12009ba92a2be28746f12e09de7"><td class="memItemLeft">virtual void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#abab1a12009ba92a2be28746f12e09de7">setInteractive</a> (bool on)</td></tr>
-<tr class="memdesc:abab1a12009ba92a2be28746f12e09de7 pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">While a live run updates the pages they are read-only, unless they are frozen (see <a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a>).  <br /></td></tr>
+<tr class="memitem:a812a61ff729930b5ba06121ad60584e0 pub_methods_classgui_1_1_page_base" id="r_a812a61ff729930b5ba06121ad60584e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a812a61ff729930b5ba06121ad60584e0">setPlotsLocked</a> (bool on)</td></tr>
+<tr class="memdesc:a812a61ff729930b5ba06121ad60584e0 pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -157,6 +157,10 @@ Protected Member Functions</h2></td></tr>
 <tr class="inherit_header pro_methods_classgui_1_1_page_base"><td colspan="2">Protected Member Functions inherited from <a class="el" href="classgui_1_1_page_base.html">gui::PageBase</a></td></tr>
 <tr class="memitem:a3635101c7485712fa17448c51fdd6e49 pro_methods_classgui_1_1_page_base" id="r_a3635101c7485712fa17448c51fdd6e49"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a3635101c7485712fa17448c51fdd6e49">readable</a> (int stage) const</td></tr>
 <tr class="memdesc:a3635101c7485712fa17448c51fdd6e49 pro_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the results of a stage may be read now: the receiver is attached and the stage is no later than <a class="el" href="namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread.">readableStage()</a>.  <br /></td></tr>
+<tr class="memitem:adcc2e2b94838fce28377a898fdceeef8 pro_methods_classgui_1_1_page_base" id="r_adcc2e2b94838fce28377a898fdceeef8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#adcc2e2b94838fce28377a898fdceeef8">onView</a> () const</td></tr>
+<tr class="memdesc:adcc2e2b94838fce28377a898fdceeef8 pro_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether anything of the page is on view: the page itself, or one of its plots in a window of its own.  <br /></td></tr>
+<tr class="memitem:a15573d21312e2ed4df384e37f8fabc24 pro_methods_classgui_1_1_page_base" id="r_a15573d21312e2ed4df384e37f8fabc24"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a15573d21312e2ed4df384e37f8fabc24">setEpochs</a> (const std::vector&lt; <a class="el" href="structgnss_1_1_nav_solution.html">gnss::NavSolution</a> &gt; &amp;sols)</td></tr>
+<tr class="memdesc:a15573d21312e2ed4df384e37f8fabc24 pro_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the page's epoch selector one step per fix: the spin box <span class="tt">epochSpin</span> and the slider <span class="tt">epochSlider</span> of its form.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-slots" class="groupheader"><a id="pri-slots" name="pri-slots"></a>
 Private Slots</h2></td></tr>
@@ -165,12 +169,19 @@ Private Slots</h2></td></tr>
 <tr class="memitem:a9c3f5c4645b8b274266e69be99eebc8d" id="r_a9c3f5c4645b8b274266e69be99eebc8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9c3f5c4645b8b274266e69be99eebc8d">analyseSpectrogram</a> ()</td></tr>
 <tr class="memdesc:a9c3f5c4645b8b274266e69be99eebc8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Redraws only the spectrogram, over the whole recording (or all the samples a live stream still holds), with 2048-point FFTs averaged 8 at a time per slice.  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:aab5682142ddaa51a4651b4e2cee81ac4" id="r_aab5682142ddaa51a4651b4e2cee81ac4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aab5682142ddaa51a4651b4e2cee81ac4">placeStart</a> ()</td></tr>
+<tr class="memdesc:aab5682142ddaa51a4651b4e2cee81ac4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the range of the start spin box to what can be read, and during a live run its value to the start of the newest block while "Newest" is ticked and the spin box is not being edited.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:a9592cdb4ea6bb7e6ff0014a59b04b761" id="r_a9592cdb4ea6bb7e6ff0014a59b04b761"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9592cdb4ea6bb7e6ff0014a59b04b761">startFollowed_</a> = false</td></tr>
+<tr class="memdesc:a9592cdb4ea6bb7e6ff0014a59b04b761"><td class="mdescLeft">&#160;</td><td class="mdescRight">A live run has moved the start spin box since the last <a class="el" href="#aa4254af4e36837510317a38293dcf563" title="Clears the plots and table (PageBase) and forgets which file was analysed, so the next showing analys...">clearContents()</a>.  <br /></td></tr>
 <tr class="memitem:ad9bac46687b02c323d38fa0059dc0b3d" id="r_ad9bac46687b02c323d38fa0059dc0b3d"><td class="memItemLeft">Ui::RawSignalPage *&#160;</td><td class="memItemRight"><a class="el" href="#ad9bac46687b02c323d38fa0059dc0b3d">ui</a></td></tr>
 <tr class="memdesc:ad9bac46687b02c323d38fa0059dc0b3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Widgets of the Designer form, owned (deleted in the destructor).  <br /></td></tr>
 <tr class="memitem:a01c25f11108b9b415fc29a0b223ffa30" id="r_a01c25f11108b9b415fc29a0b223ffa30"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a01c25f11108b9b415fc29a0b223ffa30">done_</a> = false</td></tr>
-<tr class="memdesc:a01c25f11108b9b415fc29a0b223ffa30"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current file has been analysed once, so <a class="el" href="#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the length of the input and, while the page is visible,...">refresh()</a> need not do it again.  <br /></td></tr>
+<tr class="memdesc:a01c25f11108b9b415fc29a0b223ffa30"><td class="mdescLeft">&#160;</td><td class="mdescRight">The current file has been analysed once, so <a class="el" href="#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the samples that can be read (placeStart()) and, while the page is on vi...">refresh()</a> need not do it again.  <br /></td></tr>
 <tr class="memitem:ab5eab2d1e37ff33d7fa6da5ea1d5d3d3" id="r_ab5eab2d1e37ff33d7fa6da5ea1d5d3d3"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="#ab5eab2d1e37ff33d7fa6da5ea1d5d3d3">lastFile_</a></td></tr>
 <tr class="memdesc:ab5eab2d1e37ff33d7fa6da5ea1d5d3d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">File name the analysis belongs to; a different one in the settings resets done_.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -182,9 +193,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Front-end check of the raw samples of the open recording or live stream. </p>
-<p>Layout (<a class="el" href="#ad9bac46687b02c323d38fa0059dc0b3d" title="Widgets of the Designer form, owned (deleted in the destructor).">RawSignalPage.ui</a>): a row of controls (start and length of the analysed block in ms, samples in the time plot, FFT size, Analyse, spectrogram time slices, "Spectrogram of whole file"), then a splitter with four plots (timePlot, histPlot, psdPlot, specPlot) on the left and the statistics table on the right. The analysis reads the file synchronously, so it runs only when the user asks for it, when the page is first shown for a file, and on every refresh during a live run while the page is visible. </p>
+<p>Layout (<a class="el" href="#ad9bac46687b02c323d38fa0059dc0b3d" title="Widgets of the Designer form, owned (deleted in the destructor).">RawSignalPage.ui</a>): a row of controls (start of the analysed block in ms, "Newest", its length in ms, samples in the time plot, FFT size, Analyse, spectrogram time slices, "Spectrogram of whole file"), then a splitter with four plots (timePlot, histPlot, psdPlot, specPlot) on the left and the statistics table on the right. The analysis reads the file synchronously, so it runs only when the user asks for it, when the page is first shown for a file, and on every refresh during a live run while the page is on view and shows the newest samples. Choosing a start during a live run unticks "Newest" and holds the page on that block. </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00026">26</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00027">27</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aeb4ce2a2951fc15e224625a16965cf65" name="aeb4ce2a2951fc15e224625a16965cf65"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeb4ce2a2951fc15e224625a16965cf65">&#9670;&#160;</a></span>RawSignalPage()</h2>
@@ -217,11 +228,11 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">23</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">25</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00191">analyseSpectrogram()</a>, <a class="el" href="_gui_util_8h_source.html#l00044">gui::PageBase::PageBase()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">RawSignalPage()</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00059">ui</a>.</p>
+<p class="reference">References <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00227">analyseSpectrogram()</a>, <a class="el" href="_gui_util_8h_source.html#l00048">gui::PageBase::PageBase()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">RawSignalPage()</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">RawSignalPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">RawSignalPage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -260,9 +271,9 @@ Here is the caller graph for this function:</div>
 
 <p>Deletes the form. </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00035">35</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00044">44</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_raw_signal_page_8h_source.html#l00059">ui</a>.</p>
+<p class="reference">References <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>.</p>
 
 </div>
 </div>
@@ -290,13 +301,13 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Limits the start spin box to the length of the input and, while the page is visible, analyses the input if this file has not been analysed yet, or always during a live run, where the newest samples are shown. </p>
+<p>Limits the start spin box to the samples that can be read (<a class="el" href="#aab5682142ddaa51a4651b4e2cee81ac4" title="Sets the range of the start spin box to what can be read, and during a live run its value to the star...">placeStart()</a>) and, while the page is on view, analyses the input if this file or the chosen start has not been analysed yet, or always while a live run's newest samples are shown. </p>
 
 <p>Implements <a class="el" href="classgui_1_1_page_base.html#a5ce318df76b8fd489d7d1592f520bd7f">gui::PageBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00040">40</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">49</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">analyse()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00060">done_</a>, <a class="el" href="_receiver_8cpp_source.html#l00301">gnss::Receiver::fileDurationSec()</a>, <a class="el" href="_settings_8h_source.html#l00140">gnss::ReceiverSettings::fileName</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00061">lastFile_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00059">ui</a>.</p>
+<p class="reference">References <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">analyse()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00066">done_</a>, <a class="el" href="_settings_8h_source.html#l00140">gnss::ReceiverSettings::fileName</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00067">lastFile_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00037">gui::liveMode()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00081">gui::PageBase::onView()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00060">placeStart()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -333,7 +344,7 @@ Here is the call graph for this function:</div>
 
 <p>Implements <a class="el" href="classgui_1_1_page_base.html#a77579b05096a147e73657527f8e880b7">gui::PageBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00040">40</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00042">42</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
 
 </div>
 </div>
@@ -364,13 +375,13 @@ Here is the call graph for this function:</div>
 
 <p>Reimplemented from <a class="el" href="classgui_1_1_page_base.html#a7507c7615d115d1f366353d998d36e22">gui::PageBase</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00050">50</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00078">78</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00053">gui::PageBase::clearContents()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00060">done_</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00061">lastFile_</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00058">gui::PageBase::clearContents()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00066">done_</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00067">lastFile_</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00064">startFollowed_</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_raw_signal_page_aa4254af4e36837510317a38293dcf563_cgraph.svg" width="582" height="70"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_raw_signal_page_aa4254af4e36837510317a38293dcf563_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -406,9 +417,9 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00057">57</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00092">92</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">analyse()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00060">done_</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, and <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>.</p>
+<p class="reference">References <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">analyse()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00066">done_</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, and <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -441,13 +452,13 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Analyses one block of samples and redraws all four plots and the statistics table. </p>
-<p>The block starts at the "Start" spin box (ms) and lasts "Length" ms; during a live run it is the newest "Length" ms still in the sample buffer. Triggered by the Analyse button, <a class="el" href="#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the length of the input and, while the page is visible,...">refresh()</a> and <a class="el" href="#a1af72e37efa99cbbd7abf90a9c007d37" title="Analyses the open input the first time the page becomes visible after a file was opened.">showEvent()</a>. </p>
+<p>The block starts at the "Start" spin box (ms) and lasts "Length" ms; during a live run it is the newest "Length" ms while "Newest" is ticked, and never starts before the oldest sample still in the buffer. Triggered by the Analyse button, <a class="el" href="#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the samples that can be read (placeStart()) and, while the page is on vi...">refresh()</a> and <a class="el" href="#a1af72e37efa99cbbd7abf90a9c007d37" title="Analyses the open input the first time the page becomes visible after a file was opened.">showEvent()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">64</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">99</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00099">gui::PlotWidget::addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00118">gui::PlotWidget::addVLine()</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Bars</a>, <a class="el" href="_data_table_8cpp_source.html#l00064">gui::DataTable::beginFill()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00040">gnss::RawStats::bitsUsed</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00073">gui::PlotWidget::clear()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00041">gnss::RawStats::clipFraction</a>, <a class="el" href="_signal_analysis_8cpp_source.html#l00018">gnss::analysis::computeStats()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00022">gnss::RawStats::count</a>, <a class="el" href="_signal_analysis_8h_source.html#l00074">gnss::Spectrogram::db</a>, <a class="el" href="_signal_analysis_8h_source.html#l00039">gnss::RawStats::distinctLevels</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00060">done_</a>, <a class="el" href="_data_table_8cpp_source.html#l00072">gui::DataTable::endFill()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f1</a>, <a class="el" href="_signal_analysis_8h_source.html#l00057">gnss::Psd::freq</a>, <a class="el" href="_signal_analysis_8h_source.html#l00044">gnss::RawStats::hasQ</a>, <a class="el" href="_signal_analysis_8h_source.html#l00042">gnss::RawStats::histogram</a>, <a class="el" href="_settings_8h_source.html#l00145">gnss::ReceiverSettings::ifFreq</a>, <a class="el" href="_signal_analysis_8h_source.html#l00050">gnss::RawStats::iqCorrelation</a>, <a class="el" href="_signal_source_8h_source.html#l00083">gnss::SignalSource::isComplex()</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_constants_8h_source.html#l00035">gnss::kCaChipRate</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_signal_analysis_8h_source.html#l00038">gnss::RawStats::kurtosis</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::Lines</a>, <a class="el" href="_plot_widget_8h_source.html#l00066">gui::PlotWidget::LinesPoints</a>, <a class="el" href="_gui_util_8cpp_source.html#l00032">gui::liveMode()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::maxV</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::mean</a>, <a class="el" href="_signal_analysis_8h_source.html#l00049">gnss::RawStats::meanQ</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::minV</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nf</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nt</a>, <a class="el" href="_signal_source_8cpp_source.html#l00066">gnss::SignalSource::numSamples()</a>, <a class="el" href="_signal_source_8cpp_source.html#l00074">gnss::SignalSource::oldestSample()</a>, <a class="el" href="_plot_widget_8h_source.html#l00078">gui::PlotWidget::Series::pointSize</a>, <a class="el" href="_signal_analysis_8h_source.html#l00058">gnss::Psd::powerDb</a>, <a class="el" href="_signal_source_8cpp_source.html#l00093">gnss::SignalSource::read()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00061">gnss::Psd::resolution</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::rms</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_signal_analysis_8h_source.html#l00060">gnss::Psd::segments</a>, <a class="el" href="_plot_widget_8h_source.html#l00107">gui::PlotWidget::series()</a>, <a class="el" href="_data_table_8cpp_source.html#l00089">gui::DataTable::setText()</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_signal_analysis_8h_source.html#l00038">gnss::RawStats::skewness</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, <a class="el" href="_signal_analysis_8cpp_source.html#l00164">gnss::analysis::spectrogram()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::stddev</a>, <a class="el" href="_signal_analysis_8h_source.html#l00049">gnss::RawStats::stddevQ</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t1</a>, <a class="el" href="_gui_util_8h_source.html#l00186">gui::toQ()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00059">ui</a>, and <a class="el" href="_signal_analysis_8cpp_source.html#l00125">gnss::analysis::welchPsd()</a>.</p>
+<p class="reference">References <a class="el" href="_plot_widget_8cpp_source.html#l00106">gui::PlotWidget::addSeries()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00125">gui::PlotWidget::addVLine()</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::Bars</a>, <a class="el" href="_data_table_8cpp_source.html#l00100">gui::DataTable::beginFill()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00040">gnss::RawStats::bitsUsed</a>, <a class="el" href="namespacegui_1_1ink.html#a71ccf4d2882ad71b51a7d6871fd16c41">gui::ink::blue()</a>, <a class="el" href="_plot_widget_8cpp_source.html#l00080">gui::PlotWidget::clear()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00041">gnss::RawStats::clipFraction</a>, <a class="el" href="_signal_analysis_8cpp_source.html#l00018">gnss::analysis::computeStats()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00022">gnss::RawStats::count</a>, <a class="el" href="_signal_analysis_8h_source.html#l00074">gnss::Spectrogram::db</a>, <a class="el" href="_signal_analysis_8h_source.html#l00039">gnss::RawStats::distinctLevels</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00066">done_</a>, <a class="el" href="_data_table_8cpp_source.html#l00110">gui::DataTable::endFill()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f1</a>, <a class="el" href="_signal_analysis_8h_source.html#l00057">gnss::Psd::freq</a>, <a class="el" href="namespacegui_1_1ink.html#af785e7f036a2cb69c772eeee8c2e9b57">gui::ink::green()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00044">gnss::RawStats::hasQ</a>, <a class="el" href="_signal_analysis_8h_source.html#l00042">gnss::RawStats::histogram</a>, <a class="el" href="_settings_8h_source.html#l00145">gnss::ReceiverSettings::ifFreq</a>, <a class="el" href="_signal_analysis_8h_source.html#l00050">gnss::RawStats::iqCorrelation</a>, <a class="el" href="_signal_source_8h_source.html#l00083">gnss::SignalSource::isComplex()</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_constants_8h_source.html#l00035">gnss::kCaChipRate</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_signal_analysis_8h_source.html#l00038">gnss::RawStats::kurtosis</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::Lines</a>, <a class="el" href="_plot_widget_8h_source.html#l00067">gui::PlotWidget::LinesPoints</a>, <a class="el" href="_gui_util_8cpp_source.html#l00037">gui::liveMode()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::maxV</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::mean</a>, <a class="el" href="_signal_analysis_8h_source.html#l00049">gnss::RawStats::meanQ</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::minV</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nf</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nt</a>, <a class="el" href="_signal_source_8cpp_source.html#l00066">gnss::SignalSource::numSamples()</a>, <a class="el" href="_signal_source_8cpp_source.html#l00074">gnss::SignalSource::oldestSample()</a>, <a class="el" href="namespacegui_1_1ink.html#aaf51aec713480c10e74e8a641eeecc21">gui::ink::orange()</a>, <a class="el" href="_plot_widget_8h_source.html#l00079">gui::PlotWidget::Series::pointSize</a>, <a class="el" href="_signal_analysis_8h_source.html#l00058">gnss::Psd::powerDb</a>, <a class="el" href="_signal_source_8cpp_source.html#l00093">gnss::SignalSource::read()</a>, <a class="el" href="namespacegui_1_1ink.html#aa1f46bf3e358d474cadeb883e8e3d7bb">gui::ink::red()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00061">gnss::Psd::resolution</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::rms</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_signal_analysis_8h_source.html#l00060">gnss::Psd::segments</a>, <a class="el" href="_plot_widget_8h_source.html#l00109">gui::PlotWidget::series()</a>, <a class="el" href="_data_table_8cpp_source.html#l00131">gui::DataTable::setText()</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_signal_analysis_8h_source.html#l00038">gnss::RawStats::skewness</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, <a class="el" href="_signal_analysis_8cpp_source.html#l00164">gnss::analysis::spectrogram()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00033">gnss::RawStats::stddev</a>, <a class="el" href="_signal_analysis_8h_source.html#l00049">gnss::RawStats::stddevQ</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t1</a>, <a class="el" href="_gui_util_8h_source.html#l00204">gui::toQ()</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>, and <a class="el" href="_signal_analysis_8cpp_source.html#l00125">gnss::analysis::welchPsd()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">RawSignalPage()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00040">refresh()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00057">showEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">RawSignalPage()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">refresh()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00092">showEvent()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -487,11 +498,11 @@ Here is the caller graph for this function:</div>
 <p>Redraws only the spectrogram, over the whole recording (or all the samples a live stream still holds), with 2048-point FFTs averaged 8 at a time per slice. </p>
 <p>Triggered by the "Spectrogram of whole file" button. </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00191">191</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00227">227</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_signal_analysis_8h_source.html#l00074">gnss::Spectrogram::db</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f1</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nf</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nt</a>, <a class="el" href="_signal_source_8cpp_source.html#l00066">gnss::SignalSource::numSamples()</a>, <a class="el" href="_signal_source_8cpp_source.html#l00074">gnss::SignalSource::oldestSample()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, <a class="el" href="_signal_analysis_8cpp_source.html#l00164">gnss::analysis::spectrogram()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t1</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00059">ui</a>.</p>
+<p class="reference">References <a class="el" href="_signal_analysis_8h_source.html#l00074">gnss::Spectrogram::db</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00084">gnss::Spectrogram::f1</a>, <a class="el" href="_signal_source_8h_source.html#l00067">gnss::SignalSource::isOpen()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nf</a>, <a class="el" href="_signal_analysis_8h_source.html#l00071">gnss::Spectrogram::nt</a>, <a class="el" href="_signal_source_8cpp_source.html#l00066">gnss::SignalSource::numSamples()</a>, <a class="el" href="_signal_source_8cpp_source.html#l00074">gnss::SignalSource::oldestSample()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, <a class="el" href="_signal_analysis_8cpp_source.html#l00164">gnss::analysis::spectrogram()</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t0</a>, <a class="el" href="_signal_analysis_8h_source.html#l00079">gnss::Spectrogram::t1</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">RawSignalPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">RawSignalPage()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -505,7 +516,79 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="aab5682142ddaa51a4651b4e2cee81ac4" name="aab5682142ddaa51a4651b4e2cee81ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab5682142ddaa51a4651b4e2cee81ac4">&#9670;&#160;</a></span>placeStart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui::RawSignalPage::placeStart </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the range of the start spin box to what can be read, and during a live run its value to the start of the newest block while "Newest" is ticked and the spin box is not being edited. </p>
+<p>Emits nothing. </p>
+
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8cpp_source.html#l00060">60</a> of file <a class="el" href="_raw_signal_page_8cpp_source.html">RawSignalPage.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="_receiver_8cpp_source.html#l00301">gnss::Receiver::fileDurationSec()</a>, <a class="el" href="_gui_util_8cpp_source.html#l00037">gui::liveMode()</a>, <a class="el" href="_signal_source_8cpp_source.html#l00066">gnss::SignalSource::numSamples()</a>, <a class="el" href="_signal_source_8cpp_source.html#l00074">gnss::SignalSource::oldestSample()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_settings_8h_source.html#l00142">gnss::ReceiverSettings::samplingFreq</a>, <a class="el" href="_receiver_8h_source.html#l00086">gnss::Receiver::settings</a>, <a class="el" href="_receiver_8h_source.html#l00088">gnss::Receiver::source</a>, <a class="el" href="_raw_signal_page_8h_source.html#l00064">startFollowed_</a>, and <a class="el" href="_raw_signal_page_8h_source.html#l00065">ui</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">refresh()</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_raw_signal_page_aab5682142ddaa51a4651b4e2cee81ac4_cgraph.svg" width="587" height="230"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_raw_signal_page_aab5682142ddaa51a4651b4e2cee81ac4_icgraph.svg" width="338" height="54"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a9592cdb4ea6bb7e6ff0014a59b04b761" name="a9592cdb4ea6bb7e6ff0014a59b04b761"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9592cdb4ea6bb7e6ff0014a59b04b761">&#9670;&#160;</a></span>startFollowed_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gui::RawSignalPage::startFollowed_ = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A live run has moved the start spin box since the last <a class="el" href="#aa4254af4e36837510317a38293dcf563" title="Clears the plots and table (PageBase) and forgets which file was analysed, so the next showing analys...">clearContents()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00064">64</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00078">clearContents()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00060">placeStart()</a>.</p>
+
+</div>
+</div>
 <a id="ad9bac46687b02c323d38fa0059dc0b3d" name="ad9bac46687b02c323d38fa0059dc0b3d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad9bac46687b02c323d38fa0059dc0b3d">&#9670;&#160;</a></span>ui</h2>
 
@@ -528,9 +611,9 @@ Here is the caller graph for this function:</div>
 
 <p>Widgets of the Designer form, owned (deleted in the destructor). </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00059">59</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00065">65</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00191">analyseSpectrogram()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00023">RawSignalPage()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00040">refresh()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00035">~RawSignalPage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00227">analyseSpectrogram()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00078">clearContents()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00060">placeStart()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00025">RawSignalPage()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">refresh()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00044">~RawSignalPage()</a>.</p>
 
 </div>
 </div>
@@ -554,11 +637,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>The current file has been analysed once, so <a class="el" href="#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the length of the input and, while the page is visible,...">refresh()</a> need not do it again. </p>
+<p>The current file has been analysed once, so <a class="el" href="#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the samples that can be read (placeStart()) and, while the page is on vi...">refresh()</a> need not do it again. </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00060">60</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00066">66</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00064">analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00050">clearContents()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00040">refresh()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00057">showEvent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00099">analyse()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00078">clearContents()</a>, <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">refresh()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00092">showEvent()</a>.</p>
 
 </div>
 </div>
@@ -584,9 +667,9 @@ Here is the caller graph for this function:</div>
 
 <p>File name the analysis belongs to; a different one in the settings resets done_. </p>
 
-<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00061">61</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_raw_signal_page_8h_source.html#l00067">67</a> of file <a class="el" href="_raw_signal_page_8h_source.html">RawSignalPage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00050">clearContents()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00040">refresh()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_raw_signal_page_8cpp_source.html#l00078">clearContents()</a>, and <a class="el" href="_raw_signal_page_8cpp_source.html#l00049">refresh()</a>.</p>
 
 </div>
 </div>

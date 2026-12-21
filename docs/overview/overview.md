@@ -24,7 +24,7 @@ documentation generated from the code comments, which also draws a call graph an
 | Directory | Built as | Contents |
 |---|---|---|
 | `src/core/` | static library `gnsscore` (Qt Core, Concurrent, Network) | everything that does not need a window: sample input, codes, acquisition, tracking, navigation decoding, orbits, positioning, the batch pipeline `Receiver` and the real-time `LiveEngine` |
-| `src/gui/` | part of `SoftGpsReceiver` | `MainWindow`, the thirteen tab pages (each a `PageBase` with a Qt Designer form), `PlotWidget`, `SkyPlotWidget`, `GlobeWidget` (the earth and satellites in 3-D), `PopOutWindow` (a plot in a window of its own), `DataTable`, `SettingsDialog` |
+| `src/gui/` | part of `SoftGpsReceiver` | `MainWindow`, the thirteen tab pages (each a `PageBase` with a Qt Designer form), `PlotWidget`, `SkyPlotWidget`, `GlobeWidget` (the earth and satellites in 3-D), `PopOutWindow` (a plot in a window of its own), `DataTable`, `SettingsDialog`, and the look of it all: `Theme` (light and dark), `ThemeStyle`, `icons` |
 | `src/main.cpp` | `SoftGpsReceiver` | the GUI program's `main()` |
 | `src/cli/` | `gnss_cli` | the command-line program |
 | `tests/` | test programs (option `GNSS_BUILD_TESTS`) | unit and GUI tests, recording generators, stand-in radio drivers |
@@ -46,14 +46,19 @@ The core is organised in layers, each using only those below it:
 ![main() and the MainWindow constructor](gui_main.svg)
 
 `main()` (`src/main.cpp`) creates the `QApplication`, sets the organisation and application names that `QSettings`
-uses, picks the Fusion style and reads its arguments. Normally it shows the `MainWindow`, opens a recording
+uses, sets the style (`ThemeStyle`, based on Fusion) and reads its arguments. Normally it shows the `MainWindow`, opens a recording
 (`MainWindow::openInitialFile`: the one named on the command line, else the last one used, else a large `.bin` file
 near the program) and enters Qt's event loop. With `--screenshots <dir>` it instead processes the recording (or runs live
 for `--live <seconds>`), saves a picture of every page and sub-tab, and exits.
 
 The `MainWindow` constructor builds the forms, puts every tab page in a scroll area of its own, gives every page the
-`Receiver` whose results it shows, connects every action and signal, and restores the settings, the window geometry and
-the dock layout. From then on everything happens in answer to an event.
+`Receiver` whose results it shows, connects every action and signal, and restores the settings, the theme, the window
+geometry and the dock layout. From then on everything happens in answer to an event.
+
+`MainWindow::chooseTheme()` applies the light or the dark theme (*View > Theme*): `Theme::choose()` sets the program's
+palette, and the window takes the theme's style sheet, which its dialogs and pop-out windows inherit. Pages give their
+plots and tables the colours of the light theme; `PlotWidget`, `SkyPlotWidget` and `DataTable` convert them as they draw
+(`Theme::mark()`, `Theme::cell()`), so nothing is computed again when the theme changes.
 
 ## 3. MainWindow: actions, the worker thread and live snapshots
 
@@ -70,10 +75,11 @@ elsewhere:
 - **Live mode.** `startLive()` starts the `LiveEngine` (section 5). Its pipeline thread publishes a snapshot once per
   update period and signals `snapshotReady`; `onLiveSnapshot()` takes the snapshot, hands it to the `Receiver`
   (`applyLiveSnapshot`) so that every page reads it like batch results, and redraws only the page on screen. While a
-  live run updates the pages they are read-only, unless the user freezes them.
+  live run updates the pages their plots are locked (`PageBase::setPlotsLocked()`), unless the user freezes them; what
+  the pages show, such as the satellite and the time, can always be chosen, and a plot opened in its own window.
 - **Replay.** A live run on the open recording can be paused and moved, which a radio cannot. Its panel above the
   tabs is a player: `setReplayPaused()` passes Play and Pause to `LiveEngine::setPaused`, and `onPositionChosen()` the
-  position chosen with the slider to `LiveEngine::seek`. Paused, the pages are usable and the engine sends snapshots
+  position chosen with the slider to `LiveEngine::seek`. Paused, the plots are unlocked and the engine sends snapshots
   only when something changed; `showReplayStatus()` moves the slider with each one.
 
 The readable stage (`readableStage()`, `setReadableStage()` in `GuiUtil`) is the rule that keeps the threads apart: a

@@ -46,8 +46,8 @@ namespace gui {
 ///   the page shows without field breakdown.
 ///
 /// The user picks a channel in the combo box (or another page does, through selectPrn()) and a row of the left
-/// table; hovering over a bit map cell names the field that bit belongs to. The page has no other controls; the base
-/// class setInteractive() disables it while a live run updates it.
+/// table; hovering over a bit map cell names the field that bit belongs to. Both choices stay
+/// usable while a live run updates the page, which keeps showing the unit chosen until the run drops it.
 class NavMessagePage : public PageBase
 {
     Q_OBJECT
@@ -60,7 +60,7 @@ public:
     ~NavMessagePage() override;
     /// Refills the channel selector from Receiver::nav and redraws the selected channel.
     ///
-    /// The channel with the same text as before is selected again (channels come and go on a live stream),
+    /// The channel with the same satellite as before is selected again (channels come and go on a live stream),
     /// otherwise the same position, clamped to the new list.
     void refresh() override;
     /// Returns Receiver::StageDecoded: the page shows the navigation decoder's results.
@@ -78,8 +78,8 @@ private slots:
     /// Fills the left table with the selected channel's subframes, I/NAV words or GLONASS strings and shows one.
     ///
     /// Triggered by a change of the channel selector and called by refresh(). Sets the columns and group titles for
-    /// the channel's system, writes the header line (units passing their check, channel status) and selects the
-    /// first row, or in live mode the row that was selected before, clamped to the new list.
+    /// the channel's system, writes the header line (units passing their check, channel status) and selects a row
+    /// (selectUnit()).
     void showChannel();
     /// Fills the words, bit map and fields tables for one received unit of the selected channel.
     ///
@@ -90,7 +90,7 @@ private slots:
     void showSubframe(int index);
     /// Sets the columns of the left and words tables and the group titles for GPS subframes or Galileo I/NAV words.
     ///
-    /// showChannel() calls it for every channel; for GLONASS it then overrides the GPS texts with its own.
+    /// showChannel() calls it for every channel but those of GLONASS, whose texts it sets itself.
     /// @param galileo true for the I/NAV layout, false for the GPS LNAV layout.
     void setSubframeColumns(bool galileo);
     /// Fills the words, bit map and fields tables for one Galileo I/NAV word.
@@ -109,6 +109,14 @@ private slots:
     void showGlonassString(const gnss::NavChannel& n, int index);
 
 private:
+    /// Returns the channel chosen in the selector, or nullptr when the decode stage is not readable or the satellite
+    /// has no channel any more.
+    const gnss::NavChannel* chosenChannel() const;
+    /// Selects a row of the left table and shows its unit: the first one, or in live mode the one shown last
+    /// (unitSample_), or the nearest to it in time.
+    /// @param n the selected channel, whose units the table lists.
+    void selectUnit(const gnss::NavChannel& n);
+    qint64 unitSample_ = -1;   ///< First sample of the unit shown last, by which a live run finds it again; -1 for none.
     Ui::NavMessagePage* ui;    ///< Widgets of the Designer form; owned, deleted in the destructor.
 };
 

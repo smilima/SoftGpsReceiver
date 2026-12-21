@@ -14,6 +14,8 @@
 #include "core/Constants.h"
 
 #include <QApplication>
+#include <QSignalBlocker>
+#include <algorithm>
 #include <cmath>
 
 using namespace gnss;
@@ -56,21 +58,19 @@ TrackingPage::TrackingPage(QWidget* parent) : PageBase(parent), ui(new Ui::Track
     connect(ui->computeButton, &QPushButton::clicked, this, &TrackingPage::computeShape);
     connect(ui->shapeMsSlider, &QSlider::sliderReleased, this, &TrackingPage::computeShape);
     connect(ui->shapeMsSpin, &QSpinBox::editingFinished, this, &TrackingPage::computeShape);
-    connect(ui->shapeChannelCombo, &QComboBox::currentIndexChanged, this, [this](int i) {
-        if (!readable(Receiver::StageTracked) || i < 0 || i >= int(rx_->trk.size())) return;
-        const int n = rx_->trk[size_t(i)].numMs * rx_->trk[size_t(i)].periodMs;
-        ui->shapeMsSlider->setRange(0, std::max(0, n - 1));
-        ui->shapeMsSpin->setRange(0, std::max(0, n - 1));
-    });
+    connect(ui->shapeChannelCombo, &QComboBox::currentIndexChanged, this, &TrackingPage::placeShapeEpoch);
+    // placeShapeEpoch() moves the spin box silently, so a change that arrives here is the user's
+    connect(ui->shapeMsSpin, &QSpinBox::valueChanged, this, &TrackingPage::holdShapeEpoch);
     // activated(), not currentIndexChanged(): only the user's choice computes, not the refills of refresh() or a
     // channel selected from another page, which fillTabsInView() draws when the tab is on view. Choosing the channel
     // already shown computes again, like Compute.
     connect(ui->shapeChannelCombo, &QComboBox::activated, this, &TrackingPage::computeShape);
-    // ---- a double-click on a summary row (its key is the channel index) shows that channel in "Channel detail"
+    // ---- a double-click on a summary row (its key is the satellite) shows that channel in "Channel detail"
     connect(ui->summaryTable, &QTableWidget::cellDoubleClicked, this, [this](int r, int) {
         const QVariant k = ui->summaryTable->keyOfRow(r);
-        if (!k.isValid()) return;
-        ui->channelCombo->setCurrentIndex(k.toInt());
+        const int i = k.isValid() ? ui->channelCombo->findData(k) : -1;
+        if (i < 0) return;
+        ui->channelCombo->setCurrentIndex(i);
         ui->tabs->setCurrentIndex(0);
     });
     connect(ui->channelCombo, &QComboBox::currentIndexChanged, this, &TrackingPage::showChannel);
@@ -105,38 +105,67 @@ void TrackingPage::linkPlots()
 
 void TrackingPage::refresh()
 {
-    // ---- refill both channel selectors without triggering their slots, then select the same channel again
-    QComboBox* cc = ui->channelCombo;
-    QComboBox* sc = ui->shapeChannelCombo;
-    const int keep = cc->currentIndex();
-    const QString keepName = cc->currentText();
-    cc->blockSignals(true);
-    sc->blockSignals(true);
-    cc->clear();
-    sc->clear();
+    // ---- refill both channel selectors; each keeps its own satellite, though channels come and go on a live stream
+    QVector<ComboItem> channels;
     if (readable(Receiver::StageTracked))
-        for (const auto& t : rx_->trk) {
-            cc->addItem(channelLabel(t));
-            sc->addItem(channelLabel(t));
+        for (const TrackingChannel& t : rx_->trk) channels.push_back({channelLabel(t), t.prn});
+    fillCombo(ui->channelCombo, channels);
+    fillCombo(ui->shapeChannelCombo, channels);
+    // ---- the epoch of the correlator tab: by default 5 s in, past the pull-in
+    if (!liveMode()) {
+        shapeSample_ = -1;
+        const int ci = chosenChannel(ui->shapeChannelCombo);
+        if (ci >= 0 && ui->shapeMsSpin->value() == 0) {
+            const QSignalBlocker a(ui->shapeMsSpin), b(ui->shapeMsSlider);
+            ui->shapeMsSpin->setMaximum(5000);
+            ui->shapeMsSpin->setValue(5000);        // placeShapeEpoch() brings it into the channel
         }
-    cc->blockSignals(false);
-    sc->blockSignals(false);
-    if (cc->count() > 0) {
-        const int same = cc->findText(keepName);          // channels come and go on a live stream
-        cc->setCurrentIndex(same >= 0 ? same : std::clamp(keep, 0, cc->count() - 1));
-        sc->setCurrentIndex(cc->currentIndex());
-        // Epoch range of the correlator tab: the channel's length in ms. The default epoch is 5 s in (past the
-        // pull-in), or during a live run 500 ms before the end, whose samples the sample buffer still holds
-        const TrackingChannel& shapeCh = rx_->trk[size_t(sc->currentIndex())];
-        const int n = shapeCh.numMs * shapeCh.periodMs;
-        ui->shapeMsSlider->setRange(0, std::max(0, n - 1));
-        ui->shapeMsSpin->setRange(0, std::max(0, n - 1));
-        if (liveMode()) ui->shapeMsSpin->setValue(std::max(0, n - 500));   // recent samples are the ones still held
-        else if (ui->shapeMsSpin->value() == 0) ui->shapeMsSpin->setValue(std::min(n - 1, 5000));
     }
+    placeShapeEpoch();
     // ---- redraw the tabs in view now, the others when they are chosen
     stale_.fill(true);
     fillTabsInView();
+}
+
+int TrackingPage::chosenChannel(const QComboBox* selector) const
+{
+    return readable(Receiver::StageTracked) ? channelIndex(rx_->trk, selector->currentData().toInt()) : -1;
+}
+
+void TrackingPage::placeShapeEpoch()
+{
+    const int ci = chosenChannel(ui->shapeChannelCombo);
+    if (ci < 0) return;
+    QSpinBox* spin = ui->shapeMsSpin;
+    // Not under the user's hand: a slider being dragged, or a number half typed into the spin box
+    if (liveMode() && (ui->shapeMsSlider->isSliderDown() || isHalfTyped(spin))) return;
+    const TrackingChannel& t = rx_->trk[size_t(ci)];
+    const auto msOf = [&t](qint64 sample) {         // time in the channel of the first entry from that sample on
+        return int(std::lower_bound(t.blockStart.begin(), t.blockStart.end(), sample) - t.blockStart.begin()) * t.periodMs;
+    };
+    const int n = std::max(1, t.numMs * t.periodMs);
+    // A stream's buffer has let go of the older samples: only epochs from 0.1 s after its oldest sample can be shown,
+    // as more of them go while the user chooses
+    int first = 0;
+    if (rx_->source.isLive())
+        first = std::min(msOf(rx_->source.oldestSample() + qint64(rx_->settings.samplingFreq / 10)), n - 1);
+    int value = spin->value();
+    if (liveMode()) value = shapeSample_ >= 0 ? msOf(shapeSample_) : n - kShapeLagMs;
+    const QSignalBlocker a(spin), b(ui->shapeMsSlider);
+    spin->setRange(first, n - 1);
+    ui->shapeMsSlider->setRange(first, n - 1);
+    spin->setValue(std::clamp(value, first, n - 1));
+    ui->shapeMsSlider->setValue(spin->value());
+}
+
+void TrackingPage::holdShapeEpoch(int ms)
+{
+    const int ci = liveMode() ? chosenChannel(ui->shapeChannelCombo) : -1;
+    if (ci < 0) return;
+    const TrackingChannel& t = rx_->trk[size_t(ci)];
+    const int k = ms / t.periodMs;
+    // At the newest end the epoch follows the run again
+    shapeSample_ = k < t.numMs && ms < t.numMs * t.periodMs - kShapeLagMs ? t.blockStart[size_t(k)] : -1;
 }
 
 void TrackingPage::fillTab(int tab)
@@ -171,25 +200,24 @@ void TrackingPage::fillTabsInView()
 void TrackingPage::selectPrn(int prn)
 {
     if (!readable(Receiver::StageTracked)) return;
-    const int ch = rx_->channelOfPrn(prn);
-    if (ch >= 0) {
-        ui->channelCombo->setCurrentIndex(ch);
-        ui->shapeChannelCombo->setCurrentIndex(ch);
+    for (QComboBox* c : {ui->channelCombo, ui->shapeChannelCombo}) {
+        const int i = c->findData(prn);
+        if (i >= 0) c->setCurrentIndex(i);
     }
 }
 
 void TrackingPage::showChannel()
 {
     for (PlotWidget* p : channelPlots()) p->clear();
-    const int ci = ui->channelCombo->currentIndex();
-    if (!readable(Receiver::StageTracked) || ci < 0 || ci >= int(rx_->trk.size())) return;
+    const int ci = chosenChannel(ui->channelCombo);
+    if (ci < 0) return;
     const TrackingChannel& t = rx_->trk[size_t(ci)];
     if (!t.valid) return;
     const ReceiverSettings& s = rx_->settings;
     const int n = t.numMs;
     // Time axis: entry k at k code periods since tracking start, in seconds
     const QVector<double> x = range(n, t.periodMs * 1e-3);
-    const QColor cI(31, 119, 180), cQ(214, 39, 40), cG(44, 160, 44), cP(148, 103, 189), cO(255, 127, 14);
+    const QColor cI = ink::blue, cQ = ink::red, cG = ink::green, cP = ink::violet, cO = ink::orange;
 
     // ---- constellation: prompt I against Q per entry, leaving out the first "skip" entries (the pull-in). Locked to
     // the carrier, the points form two clusters on the I axis, one per data bit sign
@@ -289,12 +317,12 @@ void TrackingPage::fillSummary()
     loop->endFill();
     if (!readable(Receiver::StageTracked) || rx_->trk.empty()) return;
     const ReceiverSettings& s = rx_->settings;
-    // ---- channel summary, one row per channel; the key is the channel's index in Receiver::trk
+    // ---- channel summary, one row per channel; the key is its satellite
     sum->beginFill(int(rx_->trk.size()));
     for (int i = 0; i < int(rx_->trk.size()); ++i) {
         const TrackingChannel& t = rx_->trk[size_t(i)];
         sum->setNum(i, 0, t.channel, 0);
-        sum->setKey(i, i);
+        sum->setKey(i, t.prn);
         sum->setText(i, 1, satLabel(t.prn));
         sum->setText(i, 2, t.status, t.lockFraction > 0.9 ? goodColor() : warnColor());
         sum->setNum(i, 3, double(t.startSample), 0);
@@ -361,8 +389,8 @@ void TrackingPage::fillSummary()
 
 void TrackingPage::computeShape()
 {
-    const int ci = ui->shapeChannelCombo->currentIndex();
-    if (!readable(Receiver::StageTracked) || ci < 0 || ci >= int(rx_->trk.size())) return;
+    const int ci = chosenChannel(ui->shapeChannelCombo);
+    if (ci < 0) return;
     // ---- the epoch (ms) and the averaging (ms) converted to tracking entries of periodMs each
     const TrackingChannel& t = rx_->trk[size_t(ci)];
     // A channel without entries (a live channel just adopted, or one whose tracking failed) has no epoch to show;
@@ -395,9 +423,9 @@ void TrackingPage::computeShape()
         st->setNum(i, 3, p.quadrature, 1);
     }
     st->endFill();
-    sp->addSeries(tr("|R| (non-coherent mean)"), x, m, PlotWidget::LinesPoints, QColor(31, 119, 180), 1.5);
-    sp->addSeries(tr("I (sign-normalised)"), x, ii, PlotWidget::Lines, QColor(44, 160, 44), 1.0);
-    sp->addSeries(tr("Q"), x, qq, PlotWidget::Lines, QColor(214, 39, 40), 1.0);
+    sp->addSeries(tr("|R| (non-coherent mean)"), x, m, PlotWidget::LinesPoints, ink::blue, 1.5);
+    sp->addSeries(tr("I (sign-normalised)"), x, ii, PlotWidget::Lines, ink::green, 1.0);
+    sp->addSeries(tr("Q"), x, qq, PlotWidget::Lines, ink::red, 1.0);
     // ---- the tracking loop's own early, prompt and late magnitudes over the same entries, drawn at -d (late), 0 and
     // +d (early), d being the early/late offset of that system
     const int last = std::min(t.numMs, ms + avg);
@@ -409,9 +437,9 @@ void TrackingPage::computeShape()
     }
     const int cnt = std::max(1, last - ms);
     const double d = isGalileo(t.prn) ? rx_->settings.galDllSpacing : rx_->settings.dllSpacing;
-    sp->addSeries(tr("tracking E / P / L"), {-d, 0.0, d}, {l / cnt, p / cnt, e / cnt}, PlotWidget::Points, QColor(255, 127, 14));
+    sp->addSeries(tr("tracking E / P / L"), {-d, 0.0, d}, {l / cnt, p / cnt, e / cnt}, PlotWidget::Points, ink::orange);
     sp->series(sp->seriesCount() - 1).pointSize = 9;
-    sp->addVLine(0, QColor(127, 127, 127), tr("prompt"), Qt::DotLine);
+    sp->addVLine(0, ink::grey, tr("prompt"), Qt::DotLine);
     sp->setTitle(tr("%1 correlation function at t = %2 s (averaged over %3 ms)").arg(satName(t.prn))
                      .arg(ms * t.periodMs * 1e-3, 0, 'f', 3).arg(cnt * t.periodMs));
     // ---- the NCO state of the first entry used, as stored during tracking

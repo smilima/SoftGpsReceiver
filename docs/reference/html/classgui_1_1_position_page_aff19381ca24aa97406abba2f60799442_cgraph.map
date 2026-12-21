@@ -1,55 +1,79 @@
 <map id="gui::PositionPage::showEpoch" name="gui::PositionPage::showEpoch">
-<area shape="rect" id="Node000001" title="Fills the least&#45;squares tab for the fix selected by the epoch spin box." alt="" coords="5,249,137,292"/>
-<area shape="poly" id="edge34_Node000001_Node000001" title=" " alt="" coords="32,249,31,239,37,230,51,225,71,223,93,225,107,233,102,235,91,230,71,228,52,230,40,235,36,241,38,249"/>
+<area shape="rect" id="Node000001" title="Fills the least&#45;squares tab for the fix selected by the epoch spin box." alt="" coords="5,324,137,367"/>
+<area shape="poly" id="edge49_Node000001_Node000001" title=" " alt="" coords="32,324,31,314,37,305,51,299,71,297,93,300,107,307,102,310,91,305,71,303,52,305,40,309,36,315,38,323"/>
 <area shape="rect" id="Node000002" href="$classgui_1_1_data_table.html#acb995a5a9ac8108e5010d04c79df6ace" title="Starts filling the table: switches sorting off (so that rows do not move while their cells are set),..." alt="" coords="193,5,354,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,248,86,205,107,149,139,92,159,65,183,42,192,38,188,42,186,46,163,69,144,95,112,151,91,207,79,250"/>
-<area shape="rect" id="Node000003" href="$namespacegnss_1_1geo.html#af03d31b6f798bc5697d00bf7193d7846" title="Converts an ECEF position to geodetic latitude, longitude and height on WGS&#45;84." alt="" coords="185,80,362,107"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="80,248,119,183,148,147,183,117,194,112,191,116,186,121,152,151,124,186,85,250"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b" title="Ends filling: optionally fits the columns to their contents, and switches sorting back on,..." alt="" coords="198,131,349,157"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="89,247,130,206,155,185,183,167,198,161,195,165,186,172,159,190,133,210,93,250"/>
-<area shape="rect" id="Node000005" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="869,321,976,348"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="137,273,854,327,853,332,137,278"/>
-<area shape="rect" id="Node000006" href="$structgnss_1_1_vec3.html#aa3f793f4d466077b0b3d4832e3dc9b94" title="Returns the Euclidean length." alt="" coords="212,232,335,259"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="136,260,198,253,194,257,139,265"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1_page_base.html#a3635101c7485712fa17448c51fdd6e49" title="Tells whether the results of a stage may be read now: the receiver is attached and the stage is no la..." alt="" coords="192,181,355,208"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="115,247,184,218,207,211,203,215,186,222,119,251"/>
-<area shape="rect" id="Node000011" href="$namespacegui.html#a5ae82014a44991d08331f317084a95e1" title="Satellite label for tables and plots: the number for a GPS PRN, &quot;E30&quot; for Galileo,..." alt="" coords="226,359,321,385"/>
-<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="116,290,233,350,229,353,116,295"/>
-<area shape="rect" id="Node000016" href="$classgui_1_1_data_table.html#a3696f3e3b3ae3828e574207700e75a94" title="Sets a cell to a number with a fixed number of decimals (&quot;&#45;&quot; if not finite), right&#45;aligned and sorted..." alt="" coords="194,469,353,496"/>
-<area shape="poly" id="edge28_Node000001_Node000016" title=" " alt="" coords="80,290,98,325,120,368,150,411,186,449,206,462,200,463,183,453,146,414,116,370,93,328,80,295"/>
-<area shape="rect" id="Node000018" href="$classgui_1_1_data_table.html#a720f7a4d36b4098c0d51276833f0dbec" title="Sets a cell to a number with prec significant digits (&#39;g&#39; format, &quot;&#45;&quot; if not finite),..." alt="" coords="198,532,348,559"/>
-<area shape="poly" id="edge30_Node000001_Node000018" title=" " alt="" coords="77,290,92,336,113,393,144,453,164,481,186,506,211,525,206,525,183,510,160,484,140,456,108,395,87,337,77,295"/>
-<area shape="rect" id="Node000019" href="$classgui_1_1_data_table.html#a1beb1f06e4828093473fd39af64f45df" title="Sets the text of a cell, creating the cell if needed." alt="" coords="195,412,352,439"/>
-<area shape="poly" id="edge32_Node000001_Node000019" title=" " alt="" coords="86,290,128,343,156,371,186,395,202,405,197,406,183,400,152,375,124,347,86,295"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,323,79,267,97,191,112,151,130,111,154,74,183,42,190,38,188,43,187,46,158,78,135,114,117,153,102,193,84,268,77,324"/>
+<area shape="rect" id="Node000003" href="$namespacegui_1_1ink.html#a71ccf4d2882ad71b51a7d6871fd16c41" title="First choice; the in&#45;phase signal, East." alt="" coords="226,80,321,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="74,323,86,280,107,224,139,166,159,140,183,117,213,102,209,106,186,121,163,143,144,169,112,226,91,281,80,324"/>
+<area shape="rect" id="Node000004" href="$namespacegnss_1_1geo.html#af03d31b6f798bc5697d00bf7193d7846" title="Converts an ECEF position to geodetic latitude, longitude and height on WGS&#45;84." alt="" coords="185,155,362,181"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="80,323,119,257,148,222,183,191,194,186,191,190,186,195,152,225,124,260,85,325"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_data_table.html#ae539276adbba1c8c73327df415d4144b" title="Ends filling: optionally fits the columns to their contents, and switches sorting back on,..." alt="" coords="198,205,349,232"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="89,322,130,281,155,260,183,242,198,236,195,240,186,246,159,264,133,285,93,325"/>
+<area shape="rect" id="Node000006" href="$namespacegnss.html#ab65b33463e9be14c7cd245b2b0627522" title="Returns whether a satellite id belongs to Galileo (101..200)." alt="" coords="891,421,998,448"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="137,349,877,425,875,430,137,355"/>
+<area shape="rect" id="Node000007" href="$structgnss_1_1_vec3.html#aa3f793f4d466077b0b3d4832e3dc9b94" title="Returns the Euclidean length." alt="" coords="212,307,335,333"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="136,335,198,328,194,331,139,339"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_page_base.html#a3635101c7485712fa17448c51fdd6e49" title="Tells whether the results of a stage may be read now: the receiver is attached and the stage is no la..." alt="" coords="192,256,355,283"/>
+<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="115,321,184,292,207,286,203,290,186,297,119,325"/>
+<area shape="rect" id="Node000019" href="$namespacegui_1_1ink.html#aa1f46bf3e358d474cadeb883e8e3d7bb" title="Eighth; the quadrature signal, Up, thresholds." alt="" coords="229,432,318,459"/>
+<area shape="poly" id="edge26_Node000001_Node000019" title=" " alt="" coords="116,365,233,423,229,426,116,370"/>
+<area shape="rect" id="Node000020" href="$namespacegui.html#a5ae82014a44991d08331f317084a95e1" title="Satellite label for tables and plots: the number for a GPS PRN, &quot;E30&quot; for Galileo,..." alt="" coords="226,508,321,535"/>
+<area shape="poly" id="edge28_Node000001_Node000020" title=" " alt="" coords="88,365,132,415,186,469,232,500,227,501,183,473,128,419,89,370"/>
+<area shape="rect" id="Node000025" href="$classgui_1_1_data_table.html#a3696f3e3b3ae3828e574207700e75a94" title="Sets a cell to a number with a fixed number of decimals (&quot;&#45;&quot; if not finite), right&#45;aligned and sorted..." alt="" coords="194,560,353,587"/>
+<area shape="poly" id="edge43_Node000001_Node000025" title=" " alt="" coords="79,364,94,405,116,453,147,502,186,545,196,552,190,553,183,549,142,506,111,455,90,407,78,370"/>
+<area shape="rect" id="Node000027" href="$classgui_1_1_data_table.html#a720f7a4d36b4098c0d51276833f0dbec" title="Sets a cell to a number with prec significant digits (&#39;g&#39; format, &quot;&#45;&quot; if not finite),..." alt="" coords="198,613,348,640"/>
+<area shape="poly" id="edge45_Node000001_Node000027" title=" " alt="" coords="76,365,89,414,109,476,141,541,162,571,186,597,197,606,191,606,183,601,158,574,136,544,104,478,84,416,76,370"/>
+<area shape="rect" id="Node000028" href="$classgui_1_1_data_table.html#a1beb1f06e4828093473fd39af64f45df" title="Sets the text of a cell, creating the cell if needed." alt="" coords="195,671,352,697"/>
+<area shape="poly" id="edge47_Node000001_Node000028" title=" " alt="" coords="74,365,85,423,103,499,118,539,136,579,159,617,187,650,202,663,196,663,183,654,154,620,131,582,113,541,98,500,80,424,74,370"/>
 <area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="239,80,233,71,237,62,251,55,273,53,297,56,312,64,307,66,296,61,273,59,252,61,241,65,238,71,244,79"/>
-<area shape="poly" id="edge6_Node000005_Node000005" title=" " alt="" coords="885,320,879,313,883,303,898,297,923,295,949,297,965,306,959,306,948,302,923,300,900,302,887,307,884,312,890,322"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_page_base.html#a77579b05096a147e73657527f8e880b7" title="Stage whose results this page shows (refreshed when that stage completes)." alt="" coords="410,181,556,208"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="354,192,397,194,392,196,356,197"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_page_base.html#a7507c7615d115d1f366353d998d36e22" title="Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels,..." alt="" coords="604,181,800,208"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="556,192,591,194,586,196,557,197"/>
-<area shape="rect" id="Node000010" href="$namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43" title="Sets the range of an epoch selector to 0 ." alt="" coords="853,181,992,208"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="800,192,840,194,835,195,801,197"/>
-<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="885,180,879,173,883,163,898,157,923,155,949,157,965,166,959,166,948,162,923,160,900,162,887,167,884,172,890,182"/>
-<area shape="poly" id="edge14_Node000011_Node000005" title=" " alt="" coords="321,367,854,336,853,341,322,372"/>
-<area shape="poly" id="edge17_Node000011_Node000011" title=" " alt="" coords="239,358,233,350,237,340,251,334,273,332,297,335,312,343,306,344,296,340,273,337,252,339,241,344,238,349,244,358"/>
-<area shape="rect" id="Node000012" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="865,496,980,523"/>
-<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="321,380,363,398,379,410,388,422,397,434,411,446,465,473,523,493,583,507,643,515,757,520,853,518,847,518,757,526,642,521,582,512,522,498,463,478,409,450,393,438,384,426,375,414,361,402,321,385"/>
-<area shape="rect" id="Node000013" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="428,409,538,436"/>
-<area shape="poly" id="edge18_Node000011_Node000013" title=" " alt="" coords="321,381,415,405,410,406,321,386"/>
-<area shape="poly" id="edge16_Node000012_Node000012" title=" " alt="" coords="885,494,879,487,883,477,898,471,923,469,949,472,964,481,959,480,948,477,923,475,900,477,887,481,884,487,890,497"/>
-<area shape="poly" id="edge19_Node000013_Node000005" title=" " alt="" coords="538,408,604,395,857,347,851,348,605,400,539,414"/>
-<area shape="poly" id="edge20_Node000013_Node000012" title=" " alt="" coords="512,434,556,453,605,469,669,483,734,493,853,506,847,507,734,498,668,489,604,475,554,458,512,439"/>
-<area shape="poly" id="edge21_Node000013_Node000013" title=" " alt="" coords="447,408,441,401,446,391,460,385,483,383,508,385,523,394,518,394,507,390,483,388,461,390,449,395,447,400,452,410"/>
-<area shape="rect" id="Node000014" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="654,433,750,460"/>
-<area shape="poly" id="edge22_Node000013_Node000014" title=" " alt="" coords="538,426,642,439,636,440,539,431"/>
-<area shape="poly" id="edge25_Node000014_Node000005" title=" " alt="" coords="730,430,878,356,884,355,732,435"/>
-<area shape="poly" id="edge26_Node000014_Node000012" title=" " alt="" coords="750,457,861,491,856,491,750,463"/>
-<area shape="poly" id="edge27_Node000014_Node000014" title=" " alt="" coords="665,432,658,425,663,415,678,409,702,407,728,409,743,418,738,418,727,414,702,412,679,414,667,419,664,424,670,434"/>
-<area shape="rect" id="Node000015" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="848,421,998,448"/>
-<area shape="poly" id="edge23_Node000014_Node000015" title=" " alt="" coords="750,441,835,439,830,440,750,447"/>
-<area shape="poly" id="edge24_Node000015_Node000015" title=" " alt="" coords="885,420,879,413,883,403,898,397,923,395,949,397,965,406,959,406,948,402,923,400,900,402,887,407,884,412,890,422"/>
-<area shape="rect" id="Node000017" href="$classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113" title="Returns the cell at (r, c), creating it (as a cell that sorts numbers by value) if it does not exist ..." alt="" coords="410,557,556,584"/>
-<area shape="poly" id="edge29_Node000016_Node000017" title=" " alt="" coords="308,494,438,550,432,551,307,499"/>
-<area shape="poly" id="edge31_Node000018_Node000017" title=" " alt="" coords="349,552,397,560,392,560,349,557"/>
-<area shape="poly" id="edge33_Node000019_Node000017" title=" " alt="" coords="331,437,364,455,381,476,389,497,396,517,412,537,428,550,423,549,408,541,391,519,384,499,376,479,360,459,330,442"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="239,155,233,146,237,136,251,130,273,128,297,131,312,139,307,140,296,136,273,133,252,135,241,140,238,145,244,154"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="909,420,903,413,907,403,922,397,945,395,970,397,984,406,979,406,968,402,945,400,923,402,911,407,908,412,914,422"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_page_base.html#a77579b05096a147e73657527f8e880b7" title="Stage whose results this page shows (refreshed when that stage completes)." alt="" coords="410,256,556,283"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="354,276,397,277,392,279,356,281"/>
+<area shape="poly" id="edge22_Node000009_Node000008" title=" " alt="" coords="407,262,372,263,370,258,412,260"/>
+<area shape="poly" id="edge25_Node000009_Node000009" title=" " alt="" coords="447,255,441,247,446,238,460,231,483,229,508,232,523,240,518,241,507,237,483,235,461,237,449,241,447,247,452,256"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_page_base.html#a7507c7615d115d1f366353d998d36e22" title="Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels,..." alt="" coords="609,205,804,232"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="544,253,632,235,627,237,546,258"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_page_base.html#a15573d21312e2ed4df384e37f8fabc24" title="Gives the page&#39;s epoch selector one step per fix: the spin box epochSpin and the slider epochSlider o..." alt="" coords="857,283,1033,309"/>
+<area shape="poly" id="edge23_Node000009_Node000011" title=" " alt="" coords="539,281,605,292,727,299,843,300,838,302,727,304,604,297,540,286"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_page_base.html#adcc2e2b94838fce28377a898fdceeef8" title="Tells whether anything of the page is on view: the page itself, or one of its plots in a window of it..." alt="" coords="628,155,785,181"/>
+<area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="501,253,546,222,603,191,625,185,620,188,605,196,548,227,504,258"/>
+<area shape="rect" id="Node000018" href="$classgui_1_1_page_base.html#a812a61ff729930b5ba06121ad60584e0" title="Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own." alt="" coords="604,256,809,283"/>
+<area shape="poly" id="edge24_Node000009_Node000018" title=" " alt="" coords="556,267,591,268,586,270,558,272"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="768,230,809,241,899,276,894,277,808,247,769,235"/>
+<area shape="rect" id="Node000012" href="$namespacegui.html#a9485976ffa93c80a2a1daa2805464d7c" title="Tells whether the user is in the middle of typing a number into a spin box: setting its value would w..." alt="" coords="1096,283,1211,309"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="1033,293,1084,295,1078,297,1034,299"/>
+<area shape="poly" id="edge15_Node000012_Node000012" title=" " alt="" coords="1118,281,1112,274,1117,264,1131,258,1154,256,1178,259,1193,268,1188,267,1177,264,1154,261,1132,263,1120,268,1118,273,1123,283"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_pop_out_window.html#a07a6d54fc39672abb4352b83223bc079" title="Returns the window a plot is shown in while it is out of its page." alt="" coords="867,155,1023,181"/>
+<area shape="poly" id="edge17_Node000013_Node000014" title=" " alt="" coords="785,165,854,167,849,169,786,171"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_pop_out_window.html#a6f6b28fe51da355ecd807fffccfef88a" title="Returns the plot shown in the window." alt="" coords="1278,180,1444,207"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="1023,170,1265,187,1260,188,1024,175"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_pop_out_window.html#a69523ee4cb98ac3fcf4385b473fb5cd3" title="Builds the window around a plot that has just been taken out of its page." alt="" coords="1081,117,1226,160"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="1023,154,1068,150,1063,152,1024,160"/>
+<area shape="poly" id="edge21_Node000016_Node000015" title=" " alt="" coords="1226,155,1296,175,1291,176,1227,160"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_pop_out_window.html#aa8c65c1b942a5639a77c138685dca4f0" title="Returns the page the plot came from." alt="" coords="1274,125,1448,152"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="1226,136,1261,138,1256,139,1227,141"/>
+<area shape="poly" id="edge27_Node000019_Node000019" title=" " alt="" coords="239,431,233,423,237,414,251,407,273,405,297,408,312,416,306,417,296,413,273,411,252,413,241,417,238,423,244,432"/>
+<area shape="poly" id="edge29_Node000020_Node000006" title=" " alt="" coords="320,505,409,483,538,462,666,447,878,436,873,437,667,453,539,467,411,488,322,510"/>
+<area shape="poly" id="edge32_Node000020_Node000020" title=" " alt="" coords="239,507,233,499,237,490,251,483,273,481,297,484,312,492,306,493,296,489,273,487,252,489,241,493,238,499,244,508"/>
+<area shape="rect" id="Node000021" href="$namespacegnss.html#a869ceb9e3a653f8f536ba9dc953eac2a" title="Returns whether a satellite id belongs to GLONASS (above 200)." alt="" coords="887,596,1002,623"/>
+<area shape="poly" id="edge30_Node000020_Node000021" title=" " alt="" coords="322,533,411,557,507,584,549,594,605,603,675,609,747,612,875,613,869,613,747,617,675,614,604,608,548,600,506,590,409,563,321,538"/>
+<area shape="rect" id="Node000022" href="$namespacegnss.html#af71c74074b18326a849228db4d593b97" title="Returns the display name of a satellite id: &quot;PRN 5&quot; for GPS, &quot;E30&quot; for Galileo, &quot;R+1&quot; or &quot;R&#45;7&quot; (the f..." alt="" coords="428,521,538,548"/>
+<area shape="poly" id="edge33_Node000020_Node000022" title=" " alt="" coords="321,522,415,529,410,531,322,527"/>
+<area shape="poly" id="edge31_Node000021_Node000021" title=" " alt="" coords="909,594,903,587,907,578,922,571,945,569,970,572,984,581,979,580,968,577,945,575,923,577,911,581,908,587,914,597"/>
+<area shape="poly" id="edge34_Node000022_Node000006" title=" " alt="" coords="524,518,604,495,749,464,878,444,873,445,750,469,605,500,525,523"/>
+<area shape="poly" id="edge35_Node000022_Node000021" title=" " alt="" coords="522,546,605,569,747,591,874,605,869,606,746,597,604,575,522,551"/>
+<area shape="poly" id="edge36_Node000022_Node000022" title=" " alt="" coords="447,520,441,513,446,503,460,497,483,495,508,497,523,506,518,506,507,502,483,500,461,502,449,507,447,512,452,522"/>
+<area shape="rect" id="Node000023" href="$namespacegnss.html#acf3fc177d3a9067497e1e2307086c07f" title="Returns the number of a satellite within its own system: the PRN for GPS, the SVID for Galileo,..." alt="" coords="659,533,754,560"/>
+<area shape="poly" id="edge37_Node000022_Node000023" title=" " alt="" coords="538,535,646,543,641,544,539,540"/>
+<area shape="poly" id="edge40_Node000023_Node000006" title=" " alt="" coords="736,530,898,456,903,454,738,535"/>
+<area shape="poly" id="edge41_Node000023_Node000021" title=" " alt="" coords="755,556,879,591,874,592,754,562"/>
+<area shape="poly" id="edge42_Node000023_Node000023" title=" " alt="" coords="668,532,662,525,667,515,682,509,707,507,733,509,749,518,743,518,732,514,706,512,683,514,670,519,667,524,674,534"/>
+<area shape="rect" id="Node000024" href="$namespacegnss.html#a90b31593dd246cb1fc473ce560af97e8" title="Returns the GLONASS frequency channel of a satellite id; the inverse of glonassId()." alt="" coords="870,521,1020,548"/>
+<area shape="poly" id="edge38_Node000023_Node000024" title=" " alt="" coords="754,542,857,539,851,540,755,547"/>
+<area shape="poly" id="edge39_Node000024_Node000024" title=" " alt="" coords="909,520,903,513,907,503,922,497,945,495,970,497,984,506,979,506,968,502,945,500,923,502,911,507,908,512,914,522"/>
+<area shape="rect" id="Node000026" href="$classgui_1_1_data_table.html#ab09278efd1636ca66bcd749e3a1e7113" title="Returns the cell at (r, c), creating it (as a cell that sorts numbers by value) if it does not exist ..." alt="" coords="410,684,556,711"/>
+<area shape="poly" id="edge44_Node000025_Node000026" title=" " alt="" coords="335,585,364,599,380,615,389,631,397,647,412,663,430,677,425,676,408,667,393,650,384,634,376,619,360,603,334,590"/>
+<area shape="poly" id="edge46_Node000027_Node000026" title=" " alt="" coords="316,638,429,678,424,679,315,643"/>
+<area shape="poly" id="edge48_Node000028_Node000026" title=" " alt="" coords="352,686,398,692,392,692,352,692"/>
 </map>

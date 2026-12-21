@@ -10,5 +10,8 @@ var classgui_1_1_nav_message_page =
     [ "setSubframeColumns", "classgui_1_1_nav_message_page.html#a66fb6d5b1e8b8d6a4dd5a5c5f0cbb7f7", null ],
     [ "showInavWord", "classgui_1_1_nav_message_page.html#a047bdb51a521134743c264afbfb96417", null ],
     [ "showGlonassString", "classgui_1_1_nav_message_page.html#af8fd158416ca961db127720d7eb2173e", null ],
+    [ "chosenChannel", "classgui_1_1_nav_message_page.html#a6ad44ab3a249daac8de044c5f240dab8", null ],
+    [ "selectUnit", "classgui_1_1_nav_message_page.html#a3d6e0defad1da814e0441e6f99e8b6de", null ],
+    [ "unitSample_", "classgui_1_1_nav_message_page.html#a0e58303397ebb691075326558edf9b08", null ],
     [ "ui", "classgui_1_1_nav_message_page.html#a4f7125e7aa0dc771846d15afdcde0ead", null ]
 ];

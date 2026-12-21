@@ -80,12 +80,6 @@ LivePage::~LivePage()
     delete ui;
 }
 
-void LivePage::setInteractive(bool on)
-{
-    // The buttons row lies outside the splitter, so it stays enabled
-    ui->splitter->setEnabled(on);
-}
-
 void LivePage::clearContents()
 {
     PageBase::clearContents();
@@ -232,7 +226,7 @@ void LivePage::updatePosition()
         s.prn = o.prn;
         s.az = o.az * 180 / kPi;
         s.el = o.el * 180 / kPi;
-        s.color = o.used ? prnColor(o.prn) : QColor(150, 150, 150);
+        s.color = o.used ? prnColor(o.prn) : ink::grey;
         s.filled = true;
         s.tip = tr("C/N0 %1 dB-Hz").arg(o.cn0, 0, 'f', 1);
         sats.push_back(s);
@@ -249,16 +243,16 @@ void LivePage::updatePosition()
     }
     // East/north points in metres, the newest one larger and red, and a circle of radius CEP50 around the mean
     ui->scatterPlot->clear();
-    ui->scatterPlot->addSeries(tr("fixes"), e, n, PlotWidget::Points, QColor(31, 119, 180));
+    ui->scatterPlot->addSeries(tr("fixes"), e, n, PlotWidget::Points, ink::blue);
     ui->scatterPlot->series(0).sorted = false;
     ui->scatterPlot->series(0).pointSize = 4;
-    ui->scatterPlot->addSeries(tr("newest"), {e.last()}, {n.last()}, PlotWidget::Points, QColor(214, 39, 40));
+    ui->scatterPlot->addSeries(tr("newest"), {e.last()}, {n.last()}, PlotWidget::Points, ink::red);
     ui->scatterPlot->series(1).pointSize = 9;
-    ui->scatterPlot->addCircle(0, 0, rx_->pvt.cep50, QColor(214, 39, 40), tr("CEP50 %1 m").arg(rx_->pvt.cep50, 0, 'f', 1));
+    ui->scatterPlot->addCircle(0, 0, rx_->pvt.cep50, ink::red, tr("CEP50 %1 m").arg(rx_->pvt.cep50, 0, 'f', 1));
     // Up component (m) and the number of satellites used, both against GPS time of week (s)
     ui->heightPlot->clear();
-    ui->heightPlot->addSeries(tr("height"), t, u, PlotWidget::Lines, QColor(214, 39, 40), 1.2);
-    ui->heightPlot->addSeries(tr("satellites used"), t, used, PlotWidget::Steps, QColor(31, 119, 180), 1.2);
+    ui->heightPlot->addSeries(tr("height"), t, u, PlotWidget::Lines, ink::red, 1.2);
+    ui->heightPlot->addSeries(tr("satellites used"), t, used, PlotWidget::Steps, ink::blue, 1.2);
 }
 
 void LivePage::refresh()
@@ -272,8 +266,8 @@ void LivePage::refresh()
     }
     PlotWidget* b = ui->cn0Plot;
     b->clear();
-    b->addSeries(tr("ready"), px, py, PlotWidget::Bars, QColor(44, 160, 44));
-    b->addSeries(tr("not ready yet"), gx, gy, PlotWidget::Bars, QColor(250, 190, 90));
+    b->addSeries(tr("ready"), px, py, PlotWidget::Bars, ink::green);
+    b->addSeries(tr("not ready yet"), gx, gy, PlotWidget::Bars, ink::yellow);
     b->series(0).barWidth = b->series(1).barWidth = 0.7;   // axis units: satellites sit one unit apart
     b->autoScale();
 

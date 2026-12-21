@@ -9,5 +9,6 @@ var searchData=
   ['health6text_6',['health6Text',['../namespacegnss_1_1nav.html#aff21b6db3cddbfd59de84bcd48f43eee',1,'gnss::nav']]],
   ['health8text_7',['health8Text',['../namespacegnss_1_1nav.html#a567dd1a1c3990e533753f6b01c9ed864',1,'gnss::nav']]],
   ['hideevent_8',['hideEvent',['../classgui_1_1_plot_widget.html#a9f2ab6428e6e17adf02d2929b333abc4',1,'gui::PlotWidget']]],
-  ['hovertext_9',['hoverText',['../classgui_1_1_plot_widget.html#a4a5b3d626fef6945f98ee897b1ac0d67',1,'gui::PlotWidget']]]
+  ['holdshapeepoch_9',['holdShapeEpoch',['../classgui_1_1_tracking_page.html#a34bc78e2654e3561c70e7fa7b34738f0',1,'gui::TrackingPage']]],
+  ['hovertext_10',['hoverText',['../classgui_1_1_plot_widget.html#a4a5b3d626fef6945f98ee897b1ac0d67',1,'gui::PlotWidget']]]
 ];

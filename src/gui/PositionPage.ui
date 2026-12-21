@@ -57,7 +57,7 @@
              <item row="14" column="0"><widget class="QLabel" name="timeZoneLabel"><property name="text"><string>Time zone:</string></property></widget></item>
              <item row="14" column="1"><widget class="QComboBox" name="timeZoneCombo"><property name="toolTip"><string>Time zone of the date and time below and of the time axes of the plots</string></property></widget></item>
              <item row="15" column="0"><widget class="QLabel" name="weekLabel"><property name="text"><string>GPS week:</string></property></widget></item>
-             <item row="15" column="1"><widget class="QComboBox" name="weekCombo"><property name="toolTip"><string>GPS sends the week number modulo 1024, so the date repeats every 19.6 years. When the recording does not say which it is, choose it here.</string></property></widget></item>
+             <item row="15" column="1"><widget class="QComboBox" name="weekCombo"><property name="toolTip"><string>GPS sends the week number modulo 1024, so the date repeats every 19.6 years. When the recording does not say which it is, choose it here: the list has the dates after 0, 1, 2 and 3 rollovers, from 1980 to 2058.</string></property></widget></item>
              <item row="16" column="0"><widget class="QLabel" name="dateLabel"><property name="text"><string>Date and time:</string></property></widget></item>
              <item row="16" column="1"><widget class="QLabel" name="dateValue"><property name="text"><string>-</string></property></widget></item>
             </layout>

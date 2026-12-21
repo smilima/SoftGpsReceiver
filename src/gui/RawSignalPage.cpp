@@ -14,6 +14,8 @@
 #include "core/SignalAnalysis.h"
 
 #include <QApplication>
+#include <QSignalBlocker>
+#include <algorithm>
 #include <cmath>
 
 using namespace gnss;
@@ -30,6 +32,13 @@ RawSignalPage::RawSignalPage(QWidget* parent) : PageBase(parent), ui(new Ui::Raw
     ui->statsTable->setColumns({tr("Statistic"), tr("Value"), tr("Comment")});
     connect(ui->analyseButton, &QPushButton::clicked, this, &RawSignalPage::analyse);
     connect(ui->wholeFileButton, &QPushButton::clicked, this, &RawSignalPage::analyseSpectrogram);
+    // During a live run a Start the user chooses holds the block there (placeStart() sets it silently); the next
+    // refresh analyses it, as it does when "Newest" is ticked again
+    connect(ui->startSpin, &QDoubleSpinBox::valueChanged, this, [this] {
+        if (!liveMode()) return;
+        ui->newestCheck->setChecked(false);
+        done_ = false;
+    });
 }
 
 RawSignalPage::~RawSignalPage()
@@ -40,11 +49,30 @@ RawSignalPage::~RawSignalPage()
 void RawSignalPage::refresh()
 {
     if (!rx_ || !rx_->source.isOpen()) return;
-    ui->startSpin->setMaximum(rx_->fileDurationSec() * 1000.0);   // ms
+    placeStart();
     // A different file in the settings needs a new analysis; the same one keeps what is shown
     if (lastFile_ != rx_->settings.fileName) { done_ = false; lastFile_ = rx_->settings.fileName; }
-    // Only a visible page is analysed: the work is synchronous and reads up to "Length" ms of samples
-    if ((!done_ || liveMode()) && isVisible()) analyse();
+    // Only a page on view is analysed: the work is synchronous and reads up to "Length" ms of samples. During a live
+    // run the newest samples change every time; those of a chosen Start do not
+    if ((!done_ || (liveMode() && ui->newestCheck->isChecked())) && onView()) analyse();
+}
+
+void RawSignalPage::placeStart()
+{
+    const bool live = liveMode();
+    ui->newestCheck->setEnabled(live);
+    if (!live) ui->newestCheck->setChecked(true);
+    // The samples that can be read, in ms from the start of the input: all of a file, or what a stream's buffer holds
+    const double msPerSample = 1000.0 / rx_->settings.samplingFreq;
+    const double first = double(rx_->source.oldestSample()) * msPerSample;
+    double last = rx_->fileDurationSec() * 1000.0;
+    if (live) last = std::max(first, double(rx_->source.numSamples()) * msPerSample - ui->lengthSpin->value());
+    const QSignalBlocker block(ui->startSpin);
+    ui->startSpin->setRange(first, last);
+    if (live && ui->newestCheck->isChecked() && !ui->startSpin->hasFocus()) {
+        ui->startSpin->setValue(last);
+        startFollowed_ = true;
+    }
 }
 
 void RawSignalPage::clearContents()
@@ -52,6 +80,13 @@ void RawSignalPage::clearContents()
     PageBase::clearContents();
     done_ = false;
     lastFile_.clear();
+    // A Start that a live run has moved means nothing to the next input
+    if (startFollowed_) {
+        const QSignalBlocker block(ui->startSpin);
+        ui->startSpin->setMinimum(0);
+        ui->startSpin->setValue(0);
+        startFollowed_ = false;
+    }
 }
 
 void RawSignalPage::showEvent(QShowEvent* e)
@@ -68,13 +103,14 @@ void RawSignalPage::analyse()
     const bool wait = !liveMode();
     if (wait) QApplication::setOverrideCursor(Qt::WaitCursor);
     done_ = true;
-    // ---- the block analysed, in samples: from "Start" ms for "Length" ms. A live stream only holds its newest
-    // samples, so there the block is the newest "Length" ms (or all that is still held)
+    // ---- the block analysed, in samples: from "Start" ms for "Length" ms, or during a live run the newest "Length"
+    // ms while "Newest" is ticked. A live stream only holds its newest samples, so it starts no earlier than those
     const ReceiverSettings& s = rx_->settings;
     const double fs = s.samplingFreq;
     qint64 start = qint64(ui->startSpin->value() * fs / 1000.0);
     const qint64 count = qint64(ui->lengthSpin->value() * fs / 1000.0);
-    if (liveMode()) start = std::max(rx_->source.oldestSample(), rx_->source.numSamples() - count);   // the newest samples
+    if (liveMode() && ui->newestCheck->isChecked()) start = rx_->source.numSamples() - count;
+    start = std::max(start, rx_->source.oldestSample());
     PlotWidget* tp = ui->timePlot;
     PlotWidget* hp = ui->histPlot;
     PlotWidget* pp = ui->psdPlot;
@@ -88,16 +124,16 @@ void RawSignalPage::analyse()
     QVector<double> t(got), yi(got), yq(got);
     for (int i = 0; i < got; ++i) { t[i] = i / fs * 1e6; yi[i] = bi[size_t(i)]; yq[i] = bq[size_t(i)]; }
     tp->clear();
-    tp->addSeries(rx_->source.isComplex() ? tr("I") : tr("samples"), t, yi, PlotWidget::LinesPoints, QColor(31, 119, 180), 1.0);
+    tp->addSeries(rx_->source.isComplex() ? tr("I") : tr("samples"), t, yi, PlotWidget::LinesPoints, ink::blue, 1.0);
     tp->series(0).pointSize = 2;
-    if (rx_->source.isComplex()) tp->addSeries(tr("Q"), t, yq, PlotWidget::LinesPoints, QColor(214, 39, 40), 1.0);
+    if (rx_->source.isComplex()) tp->addSeries(tr("Q"), t, yq, PlotWidget::LinesPoints, ink::red, 1.0);
 
     // ---- statistics & histogram: share of the samples at each integer level of the (I) values over the whole block
     const RawStats st = analysis::computeStats(rx_->source, start, count);
     QVector<double> hx, hy;
     for (const auto& kv : st.histogram) { hx << kv.first; hy << double(kv.second) / std::max<qint64>(1, st.count); }
     hp->clear();
-    hp->addSeries(tr("measured"), hx, hy, PlotWidget::Bars, QColor(44, 160, 44));
+    hp->addSeries(tr("measured"), hx, hy, PlotWidget::Bars, ink::green);
     // Gaussian density with the measured mean and sigma, from one count below the lowest level to one above the
     // highest, in steps of 1/400 of that range but no finer than 0.05. With levels one count apart, the density at a
     // level is comparable to that level's share in the histogram
@@ -108,7 +144,7 @@ void RawSignalPage::analyse()
             gx << x;
             gy << std::exp(-0.5 * std::pow((x - st.mean) / st.stddev, 2)) / (st.stddev * std::sqrt(2 * kPi));
         }
-    hp->addSeries(tr("Gaussian (same mean, sigma)"), gx, gy, PlotWidget::Lines, QColor(214, 39, 40), 1.5);
+    hp->addSeries(tr("Gaussian (same mean, sigma)"), gx, gy, PlotWidget::Lines, ink::red, 1.5);
 
     // ---- statistics table, one row() per value. Noise-like front-end output should look Gaussian: mean near 0,
     // skewness 0, kurtosis 3, few samples at the extreme levels
@@ -121,7 +157,7 @@ void RawSignalPage::analyse()
         st_->setText(r, 2, c);
     };
     row(tr("Samples analysed"), QString::number(st.count),
-        tr("%1 ms from %2 ms").arg(ui->lengthSpin->value()).arg(ui->startSpin->value()));
+        tr("%1 ms from %2 ms").arg(ui->lengthSpin->value()).arg(double(start) * 1000.0 / fs, 0, 'f', 1));
     row(tr("Mean (DC offset)"), QString::number(st.mean, 'f', 5), tr("should be ~0"));
     row(tr("Standard deviation"), QString::number(st.stddev, 'f', 5), tr("AGC / quantiser loading"));
     row(tr("RMS"), QString::number(st.rms, 'f', 5));
@@ -150,10 +186,10 @@ void RawSignalPage::analyse()
     const int nfft = ui->fftCombo->currentText().toInt();
     const Psd p = analysis::welchPsd(rx_->source, fs, start, count, nfft);
     pp->clear();
-    pp->addSeries(tr("PSD"), toQ(p.freq, 1e-6), toQ(p.powerDb), PlotWidget::Lines, QColor(31, 119, 180), 1.0);
-    pp->addVLine(s.ifFreq / 1e6, QColor(214, 39, 40), tr("IF"));
-    pp->addVLine((s.ifFreq - kCaChipRate) / 1e6, QColor(255, 127, 14), tr("IF-1.023"), Qt::DotLine);
-    pp->addVLine((s.ifFreq + kCaChipRate) / 1e6, QColor(255, 127, 14), tr("IF+1.023"), Qt::DotLine);
+    pp->addSeries(tr("PSD"), toQ(p.freq, 1e-6), toQ(p.powerDb), PlotWidget::Lines, ink::blue, 1.0);
+    pp->addVLine(s.ifFreq / 1e6, ink::red, tr("IF"));
+    pp->addVLine((s.ifFreq - kCaChipRate) / 1e6, ink::orange, tr("IF-1.023"), Qt::DotLine);
+    pp->addVLine((s.ifFreq + kCaChipRate) / 1e6, ink::orange, tr("IF+1.023"), Qt::DotLine);
     row(tr("PSD resolution"), QStringLiteral("%1 kHz").arg(p.resolution / 1e3, 0, 'f', 3), tr("%1 averaged segments").arg(p.segments));
     if (!p.powerDb.empty()) {
         // ---- front-end pass band: smooth the PSD with a moving average over +/- k bins (k about 1/200 of the bins),

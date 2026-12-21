@@ -71,22 +71,20 @@ void SatellitesPage::refresh()
     ui->keplerTable->endFill();
     ui->elevationPlot->clear();
     ui->groundPlot->clear();
-    // Refill the satellite selector without triggering showKepler() for each item
-    ui->prnCombo->blockSignals(true);
-    ui->prnCombo->clear();
     if (!readable(Receiver::StageSolved) || rx_->pvt.sols.empty()) {
-        ui->prnCombo->blockSignals(false);
+        fillCombo(ui->prnCombo, {});
         ui->epochInfoLabel->setText(tr("(no position solution)"));
         return;
     }
     // One entry per channel usable for the solution: shown as its satellite name, with the satellite id as data
-    for (int i : rx_->pvt.usableChannels) ui->prnCombo->addItem(satName(rx_->nav[size_t(i)].prn), rx_->nav[size_t(i)].prn);
-    ui->prnCombo->blockSignals(false);
-    const int n = int(rx_->pvt.sols.size());
-    setEpochRange(ui->epochSpin, ui->epochSlider, n);
+    QVector<ComboItem> satellites;
+    for (int i : rx_->pvt.usableChannels)
+        satellites.push_back({satName(rx_->nav[size_t(i)].prn), rx_->nav[size_t(i)].prn});
+    fillCombo(ui->prnCombo, satellites);
+    setEpochs(rx_->pvt.sols);
     ui->skyPlot->setElevationMask(rx_->settings.elevationMask);
     fillTimePlots();
-    // Redraw explicitly: the spin box emits nothing when its value did not change
+    // Draw explicitly: setEpochs() and fillCombo() emit nothing
     showEpoch();
 }
 
@@ -126,13 +124,13 @@ void SatellitesPage::fillTimePlots()
             ui->groundPlot->addText(lon[kv.first].last(), lat[kv.first].last(), satLabel(kv.first), c);
         ++k;
     }
-    ui->elevationPlot->addHLine(rx_->settings.elevationMask, QColor(214, 39, 40), tr("mask"));
+    ui->elevationPlot->addHLine(rx_->settings.elevationMask, ink::red, tr("mask"));
     // Receiver's mean position, latitude grid every 30 deg and the equator
     const Geodetic& m = rx_->pvt.meanLlh;
-    ui->groundPlot->addSeries(tr("receiver"), {m.lon * 180 / kPi}, {m.lat * 180 / kPi}, PlotWidget::Points, QColor(0, 0, 0));
+    ui->groundPlot->addSeries(tr("receiver"), {m.lon * 180 / kPi}, {m.lat * 180 / kPi}, PlotWidget::Points, ink::black);
     ui->groundPlot->series(ui->groundPlot->seriesCount() - 1).pointSize = 10;
-    for (int la = -60; la <= 60; la += 30) ui->groundPlot->addHLine(la, QColor(180, 180, 180), QString(), Qt::DotLine);
-    ui->groundPlot->addHLine(0, QColor(120, 120, 120), tr("equator"), Qt::SolidLine);
+    for (int la = -60; la <= 60; la += 30) ui->groundPlot->addHLine(la, ink::paleGrey, QString(), Qt::DotLine);
+    ui->groundPlot->addHLine(0, ink::grey, tr("equator"), Qt::SolidLine);
     ui->groundPlot->autoScale();
 }
 
@@ -168,7 +166,7 @@ void SatellitesPage::showEpoch()
         s.prn = o.prn;
         s.az = o.az * 180 / kPi;
         s.el = o.el * 180 / kPi;
-        s.color = o.used ? prnColor(o.prn) : QColor(150, 150, 150);
+        s.color = o.used ? prnColor(o.prn) : ink::grey;
         s.filled = true;
         s.tip = tr("C/N0 %1 dB-Hz\n%2").arg(o.cn0, 0, 'f', 1).arg(o.used ? tr("used in fix") : o.status);
         sats.push_back(s);
@@ -188,7 +186,7 @@ void SatellitesPage::showEpoch()
         s.prn = sv;
         s.az = az * 180 / kPi;
         s.el = el * 180 / kPi;
-        s.color = QColor(120, 120, 120);
+        s.color = ink::grey;
         s.filled = false;
         s.tip = tr("predicted from almanac (not tracked)");
         sats.push_back(s);

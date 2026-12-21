@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['livesourcekind_0',['LiveSourceKind',['../namespacegnss.html#a4c89f52a196d9aed56a4236100393035',1,'gnss']]]
+  ['glyph_0',['Glyph',['../namespacegui_1_1icons.html#a87d40df5c109b4d35a35711cb515cb2c',1,'gui::icons']]]
 ];

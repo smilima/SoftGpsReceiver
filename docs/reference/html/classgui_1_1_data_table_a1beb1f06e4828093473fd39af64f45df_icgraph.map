@@ -1,109 +1,115 @@
 <map id="gui::DataTable::setText" name="gui::DataTable::setText">
-<area shape="rect" id="Node000001" title="Sets the text of a cell, creating the cell if needed." alt="" coords="1303,775,1460,801"/>
-<area shape="rect" id="Node000002" href="$classgui_1_1_raw_signal_page.html#a30ce8edcd94447c2e231088108853f62" title="Analyses one block of samples and redraws all four plots and the statistics table." alt="" coords="1081,95,1220,137"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1376,758,1363,632,1339,454,1323,362,1303,279,1280,209,1253,162,1238,147,1221,137,1220,131,1241,143,1257,158,1285,207,1308,277,1328,361,1345,453,1368,631,1380,760"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b" title="Fills the table of all 32 PRNs: G2 taps and delay, first ten chips in octal against IS&#45;GPS&#45;200 Table ..." alt="" coords="1056,172,1246,199"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="1375,758,1363,641,1340,476,1324,392,1304,316,1280,254,1267,230,1253,213,1241,202,1240,197,1257,209,1272,227,1285,252,1309,315,1329,391,1345,475,1369,640,1380,761"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_ephemeris_page.html#a28e7735816dfa0ce13fc6032cb104a7e" title="Fills almTable with the valid GPS almanac entries, SV 1..32." alt="" coords="1082,223,1220,265"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="1374,758,1360,654,1334,509,1318,437,1298,370,1277,316,1253,279,1238,266,1220,258,1220,252,1240,262,1257,276,1282,314,1303,369,1323,435,1339,508,1365,653,1379,760"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_ephemeris_page.html#a7d26a85b845f4e5ad4482c7c54926fc5" title="Fills ephTable: one column per channel with at least one ephemeris subframe, one row per parameter." alt="" coords="1082,289,1220,332"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1378,758,1375,678,1369,625,1359,568,1343,508,1321,449,1292,394,1253,346,1238,333,1221,325,1220,320,1241,329,1257,342,1296,391,1326,447,1348,506,1364,566,1374,624,1380,678,1383,760"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_ephemeris_page.html#af72f642e29ff49a1aeac8f7d2b44888c" title="Fills healthTable with the health of every GPS PRN 1..32 from all sources that have been received." alt="" coords="1082,356,1220,399"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="1377,758,1369,689,1350,596,1335,547,1314,498,1287,453,1253,413,1238,401,1221,392,1220,387,1240,396,1257,409,1291,450,1318,496,1340,545,1356,595,1375,689,1382,760"/>
-<area shape="rect" id="Node000012" href="$classgui_1_1_ephemeris_page.html#a2af3a24476e8aaf800ae3428c5501455" title="Fills ionoTable, messageLabel, nmctTable and pagesTable from Receiver::gnav." alt="" coords="1082,423,1220,465"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="1374,758,1363,701,1342,626,1326,586,1306,547,1282,511,1254,479,1237,468,1220,459,1220,454,1240,463,1257,475,1286,508,1311,545,1331,584,1347,624,1369,700,1379,760"/>
-<area shape="rect" id="Node000013" href="$classgui_1_1_position_page.html#a5895ab1094692cfba9ab7d10aa52b7c6" title="Fills the solutions table with every fix, valid or not; the row key is the fix&#39;s index in PvtOutput::..." alt="" coords="1085,580,1216,623"/>
-<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="1363,761,1319,700,1289,666,1254,637,1217,619,1217,613,1257,632,1292,662,1323,696,1368,762"/>
-<area shape="rect" id="Node000017" href="$classgui_1_1_tracking_page.html#a386f3d0d273b07728b846e252f4bf1bf" title="Fills the channel summary (statistics from ReceiverSettings::bitSyncStartMs on, after the pull&#45;in) an..." alt="" coords="1084,489,1218,532"/>
-<area shape="poly" id="edge24_Node000001_Node000017" title=" " alt="" coords="1371,759,1356,714,1333,656,1299,597,1278,570,1254,546,1237,535,1219,526,1218,521,1239,530,1257,542,1282,566,1303,594,1338,654,1361,712,1376,761"/>
-<area shape="rect" id="Node000022" href="$classgui_1_1_acquisition_page.html#a61df4a64143b7a72030081fa6ed3cc6b" title="Clears everything, then, once acquisition results are readable, redraws the bar charts and both table..." alt="" coords="597,796,737,839"/>
-<area shape="poly" id="edge30_Node000001_Node000022" title=" " alt="" coords="1286,793,738,817,737,812,1290,790"/>
-<area shape="rect" id="Node000024" href="$classgui_1_1_overview_page.html#a86771459779105f8895493cf948420fe" title="Redraws every group from the receiver: the recording parameters, the status of each stage up to reada..." alt="" coords="1081,737,1220,780"/>
-<area shape="poly" id="edge34_Node000001_Node000024" title=" " alt="" coords="1286,777,1221,770,1220,765,1291,776"/>
-<area shape="rect" id="Node000025" href="$classgui_1_1_live_page.html#a5231f9946795bdd6096573f6ea113e8c" title="Takes the status of a new snapshot: appends each channel&#39;s C/N0 to the history, writes the state line..." alt="" coords="378,1155,542,1181"/>
-<area shape="poly" id="edge35_Node000001_Node000025" title=" " alt="" coords="1381,815,1377,892,1358,993,1343,1047,1321,1101,1293,1152,1257,1196,1204,1246,1152,1280,1100,1302,1047,1313,991,1315,931,1310,791,1288,703,1267,618,1239,490,1185,490,1179,619,1234,704,1262,792,1283,931,1305,991,1310,1046,1308,1098,1297,1149,1275,1201,1241,1253,1193,1288,1149,1316,1099,1338,1046,1353,992,1371,891,1378,819"/>
-<area shape="rect" id="Node000026" href="$classgui_1_1_bit_sync_page.html#ab4a56c629d6eeb0fdedae9318365a101" title="Redraws every plot and table for the channel selected in the combo box." alt="" coords="1046,1039,1255,1065"/>
-<area shape="poly" id="edge37_Node000001_Node000026" title=" " alt="" coords="1375,814,1362,863,1338,921,1304,979,1282,1006,1257,1029,1237,1040,1235,1036,1254,1025,1278,1002,1299,976,1333,919,1357,862,1372,818"/>
-<area shape="rect" id="Node000029" href="$classgui_1_1_nav_message_page.html#a0ce0299703e2ef329659c2250d578217" title="Fills the left table with the selected channel&#39;s subframes, I/NAV words or GLONASS strings and shows ..." alt="" coords="590,921,744,964"/>
-<area shape="poly" id="edge41_Node000001_Node000029" title=" " alt="" coords="1379,815,1371,875,1350,948,1334,986,1314,1022,1288,1053,1257,1080,1215,1098,1160,1110,1096,1116,1027,1117,957,1113,891,1105,834,1094,791,1080,753,1057,721,1026,696,994,680,967,681,962,701,991,725,1022,756,1052,793,1075,836,1089,892,1100,957,1108,1027,1111,1096,1110,1159,1104,1214,1093,1254,1075,1284,1050,1309,1019,1330,984,1345,947,1366,874,1376,819"/>
-<area shape="rect" id="Node000032" href="$classgui_1_1_measurements_page.html#a6194e6af53d0f542802e3d21150b2421" title="Fills epochInfoLabel and obsTable for the fix selected by the epoch spin box." alt="" coords="1070,1140,1232,1183"/>
-<area shape="poly" id="edge46_Node000001_Node000032" title=" " alt="" coords="1379,815,1370,880,1348,961,1332,1004,1312,1047,1287,1087,1257,1123,1232,1142,1229,1137,1254,1119,1283,1084,1307,1045,1327,1002,1343,959,1364,879,1376,819"/>
-<area shape="rect" id="Node000035" href="$classgui_1_1_position_page.html#aff19381ca24aa97406abba2f60799442" title="Fills the least&#45;squares tab for the fix selected by the epoch spin box." alt="" coords="1085,671,1216,713"/>
-<area shape="poly" id="edge50_Node000001_Node000035" title=" " alt="" coords="1339,767,1254,728,1217,714,1216,708,1256,723,1345,767"/>
-<area shape="rect" id="Node000036" href="$classgui_1_1_satellites_page.html#ac77fcb352155062b319aa12f3138953b" title="Shows the selected epoch: the info label, the sky plot, the state table and then the orbit computatio..." alt="" coords="830,1364,960,1407"/>
-<area shape="poly" id="edge53_Node000001_Node000036" title=" " alt="" coords="1379,815,1368,930,1344,1085,1328,1163,1308,1234,1285,1292,1271,1315,1257,1331,1236,1345,1205,1356,1127,1372,1040,1382,961,1386,960,1381,1039,1376,1126,1367,1204,1351,1233,1340,1254,1327,1267,1311,1280,1290,1303,1233,1323,1162,1339,1084,1363,930,1376,819"/>
-<area shape="rect" id="Node000039" href="$classgui_1_1_nav_message_page.html#af8fd158416ca961db127720d7eb2173e" title="Fills the words, bit map and fields tables for one GLONASS string." alt="" coords="1074,972,1227,1015"/>
-<area shape="poly" id="edge57_Node000001_Node000039" title=" " alt="" coords="1369,813,1326,889,1295,928,1257,962,1229,978,1226,973,1254,958,1291,925,1322,886,1365,817"/>
-<area shape="rect" id="Node000040" href="$classgui_1_1_nav_message_page.html#a8f6c42c5b6cb7df2d25f22988aeb1866" title="Fills the words, bit map and fields tables for one received unit of the selected channel." alt="" coords="818,897,972,940"/>
-<area shape="poly" id="edge65_Node000001_Node000040" title=" " alt="" coords="1332,809,1256,839,1106,878,973,907,971,902,1104,873,1255,833,1336,806"/>
-<area shape="rect" id="Node000041" href="$classgui_1_1_nav_message_page.html#a047bdb51a521134743c264afbfb96417" title="Fills the words, bit map and fields tables for one Galileo I/NAV word." alt="" coords="1074,905,1227,948"/>
-<area shape="poly" id="edge60_Node000001_Node000041" title=" " alt="" coords="1357,811,1311,852,1257,889,1218,907,1216,902,1254,884,1308,847,1352,813"/>
-<area shape="rect" id="Node000042" href="$classgui_1_1_satellites_page.html#ab781a92485daa0e512802d910ebd2c04" title="Fills keplerTable with the orbit computation of the selected satellite at the selected epoch." alt="" coords="1086,1399,1216,1441"/>
-<area shape="poly" id="edge62_Node000001_Node000042" title=" " alt="" coords="1379,815,1368,938,1343,1106,1327,1192,1307,1271,1284,1336,1257,1382,1239,1398,1217,1409,1215,1404,1236,1393,1253,1378,1279,1334,1302,1269,1322,1191,1338,1105,1362,937,1376,819"/>
-<area shape="rect" id="Node000003" href="$classgui_1_1_raw_signal_page.html#aeb4ce2a2951fc15e224625a16965cf65" title="Builds the form, sets the statistics table columns and connects the two buttons." alt="" coords="825,163,964,205"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1064,140,966,168,963,163,1068,137"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_raw_signal_page.html#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the length of the input and, while the page is visible,..." alt="" coords="825,5,964,48"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="1075,90,997,63,965,51,963,46,999,57,1080,88"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1_raw_signal_page.html#a1af72e37efa99cbbd7abf90a9c007d37" title="Analyses the open input the first time the page becomes visible after a file was opened." alt="" coords="825,72,964,115"/>
-<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="1063,110,966,102,964,97,1068,107"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="930,148,918,144,895,141,873,143,860,148,855,154,857,163,852,162,850,153,857,144,872,138,895,136,919,138,935,146"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1_ca_code_page.html#adfe7076293137e47c8e739b1e75f21de" title="Builds the code table the first time, then redraws the plots (the sampled correlation peak and spectr..." alt="" coords="809,229,981,256"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="1071,204,959,231,956,226,1075,201"/>
-<area shape="rect" id="Node000009" href="$classgui_1_1_ephemeris_page.html#a1427541371a2c050be5805e53c46b8b0" title="Empties every table and refills them all from Receiver::nav and Receiver::gnav once the decode stage ..." alt="" coords="826,301,964,344"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="1065,271,966,304,963,299,1069,268"/>
-<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="1064,316,966,322,964,317,1069,313"/>
-<area shape="poly" id="edge13_Node000011_Node000009" title=" " alt="" coords="1064,360,965,340,964,335,1069,359"/>
-<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="1065,420,1045,413,981,380,929,347,928,342,984,375,1047,408,1070,419"/>
-<area shape="poly" id="edge17_Node000013_Node000013" title=" " alt="" coords="1186,565,1174,561,1151,559,1129,561,1116,565,1110,571,1112,580,1107,579,1105,570,1112,561,1128,555,1151,553,1175,556,1192,564"/>
-<area shape="rect" id="Node000014" href="$classgui_1_1_position_page.html#a688d23cbc826be8a4bf71bfb545556e9" title="Clears the page, fills the summary and, once the position stage is readable with at least one valid f..." alt="" coords="829,671,960,713"/>
-<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="1068,628,1047,637,953,672,950,668,1045,632,1073,625"/>
-<area shape="poly" id="edge19_Node000014_Node000014" title=" " alt="" coords="930,656,918,652,895,649,873,651,860,656,855,662,857,671,852,669,850,661,857,652,872,646,895,644,919,646,935,655"/>
+<area shape="rect" id="Node000001" title="Sets the text of a cell, creating the cell if needed." alt="" coords="1505,772,1661,799"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1_raw_signal_page.html#a30ce8edcd94447c2e231088108853f62" title="Analyses one block of samples and redraws all four plots and the statistics table." alt="" coords="1282,91,1422,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1577,755,1564,629,1541,451,1524,360,1504,276,1481,207,1455,159,1439,144,1422,134,1422,128,1442,140,1459,156,1486,205,1509,275,1529,359,1546,450,1570,629,1582,757"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_ca_code_page.html#afffb8f043dac6d5db6c385651836726b" title="Fills the table of all 32 PRNs: G2 taps and delay, first ten chips in octal against IS&#45;GPS&#45;200 Table ..." alt="" coords="1257,169,1447,196"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="1577,756,1565,638,1541,473,1525,390,1505,314,1482,251,1469,228,1455,210,1442,199,1442,194,1459,206,1473,225,1486,249,1510,312,1530,389,1547,473,1570,638,1582,758"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_ephemeris_page.html#a28e7735816dfa0ce13fc6032cb104a7e" title="Fills almTable with the valid GPS almanac entries, SV 1..32." alt="" coords="1283,220,1421,263"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="1576,755,1561,651,1535,507,1519,434,1500,368,1478,313,1455,276,1439,264,1422,255,1421,250,1442,259,1459,273,1483,311,1505,366,1524,433,1541,506,1566,650,1581,758"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_ephemeris_page.html#a7d26a85b845f4e5ad4482c7c54926fc5" title="Fills ephTable: one column per channel with at least one ephemeris subframe, one row per parameter." alt="" coords="1283,287,1421,329"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="1580,755,1576,675,1570,622,1560,565,1544,505,1522,447,1493,392,1455,343,1439,331,1422,322,1421,317,1442,326,1459,339,1497,389,1527,445,1550,504,1565,564,1576,622,1581,675,1584,758"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_ephemeris_page.html#af72f642e29ff49a1aeac8f7d2b44888c" title="Fills healthTable with the health of every GPS PRN 1..32 from all sources that have been received." alt="" coords="1283,353,1421,396"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="1578,755,1571,687,1552,594,1536,544,1515,496,1488,450,1455,410,1439,398,1422,389,1422,384,1442,393,1459,406,1493,447,1520,493,1541,542,1557,592,1576,686,1583,758"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_ephemeris_page.html#a2af3a24476e8aaf800ae3428c5501455" title="Fills ionoTable, messageLabel, nmctTable and pagesTable from Receiver::gnav." alt="" coords="1283,420,1421,463"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="1576,756,1565,699,1543,623,1527,583,1508,545,1484,508,1455,477,1439,465,1422,457,1421,451,1441,460,1458,473,1488,505,1512,542,1532,581,1548,621,1570,697,1581,758"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1_position_page.html#a5895ab1094692cfba9ab7d10aa52b7c6" title="Fills the solutions table with every fix, valid or not; the row key is the fix&#39;s index in PvtOutput::..." alt="" coords="1286,577,1418,620"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="1564,758,1520,697,1490,663,1455,634,1418,616,1418,611,1458,630,1494,659,1524,694,1569,759"/>
+<area shape="rect" id="Node000017" href="$classgui_1_1_tracking_page.html#a386f3d0d273b07728b846e252f4bf1bf" title="Fills the channel summary (statistics from ReceiverSettings::bitSyncStartMs on, after the pull&#45;in) an..." alt="" coords="1285,487,1419,529"/>
+<area shape="poly" id="edge24_Node000001_Node000017" title=" " alt="" coords="1572,756,1558,711,1534,653,1500,594,1479,567,1455,543,1438,532,1420,524,1420,518,1440,527,1458,539,1483,564,1505,591,1539,651,1563,709,1577,758"/>
+<area shape="rect" id="Node000022" href="$classgui_1_1_acquisition_page.html#a61df4a64143b7a72030081fa6ed3cc6b" title="Clears everything, then, once acquisition results are readable, redraws the bar charts and both table..." alt="" coords="390,765,530,808"/>
+<area shape="poly" id="edge30_Node000001_Node000022" title=" " alt="" coords="1486,789,1457,792,1247,792,531,790,530,784,1247,787,1457,787,1492,788"/>
+<area shape="rect" id="Node000024" href="$classgui_1_1_overview_page.html#a86771459779105f8895493cf948420fe" title="Redraws every group from the receiver: the recording parameters, the status of each stage up to reada..." alt="" coords="1282,735,1422,777"/>
+<area shape="poly" id="edge34_Node000001_Node000024" title=" " alt="" coords="1487,774,1422,767,1422,762,1492,773"/>
+<area shape="rect" id="Node000025" href="$classgui_1_1_live_page.html#a5231f9946795bdd6096573f6ea113e8c" title="Takes the status of a new snapshot: appends each channel&#39;s C/N0 to the history, writes the state line..." alt="" coords="378,832,542,859"/>
+<area shape="poly" id="edge35_Node000001_Node000025" title=" " alt="" coords="1486,794,1457,799,936,828,543,845,542,840,936,823,1456,793,1492,793"/>
+<area shape="rect" id="Node000026" href="$classgui_1_1_bit_sync_page.html#ab4a56c629d6eeb0fdedae9318365a101" title="Redraws every plot and table for the channel selected in the combo box." alt="" coords="1247,903,1457,929"/>
+<area shape="poly" id="edge37_Node000001_Node000026" title=" " alt="" coords="1559,808,1514,850,1458,886,1413,905,1411,900,1455,882,1510,845,1554,811"/>
+<area shape="rect" id="Node000029" href="$classgui_1_1_nav_message_page.html#a0ce0299703e2ef329659c2250d578217" title="Fills the left table with the selected channel&#39;s subframes, I/NAV words or GLONASS strings and shows ..." alt="" coords="590,992,744,1035"/>
+<area shape="poly" id="edge41_Node000001_Node000029" title=" " alt="" coords="1570,811,1552,845,1527,880,1495,915,1458,944,1400,967,1320,986,1225,999,1121,1008,912,1016,745,1017,744,1012,912,1011,1121,1002,1224,993,1319,980,1398,962,1455,939,1492,911,1523,877,1547,842,1566,814"/>
+<area shape="rect" id="Node000032" href="$classgui_1_1_measurements_page.html#a6194e6af53d0f542802e3d21150b2421" title="Fills epochInfoLabel and obsTable for the fix selected by the epoch spin box." alt="" coords="1271,1032,1433,1075"/>
+<area shape="poly" id="edge46_Node000001_Node000032" title=" " alt="" coords="1575,812,1560,858,1535,911,1502,967,1458,1015,1430,1034,1428,1029,1455,1011,1497,964,1531,909,1555,856,1571,815"/>
+<area shape="rect" id="Node000035" href="$classgui_1_1_position_page.html#aff19381ca24aa97406abba2f60799442" title="Fills the least&#45;squares tab for the fix selected by the epoch spin box." alt="" coords="1286,668,1418,711"/>
+<area shape="poly" id="edge50_Node000001_Node000035" title=" " alt="" coords="1541,764,1456,725,1418,711,1418,706,1458,720,1546,764"/>
+<area shape="rect" id="Node000036" href="$classgui_1_1_satellites_page.html#ac77fcb352155062b319aa12f3138953b" title="Shows the selected epoch: the info label, the sky plot, the state table and then the orbit computatio..." alt="" coords="1031,1275,1161,1317"/>
+<area shape="poly" id="edge53_Node000001_Node000036" title=" " alt="" coords="1580,812,1568,917,1543,1056,1527,1126,1507,1188,1484,1239,1458,1273,1436,1285,1406,1294,1327,1303,1240,1305,1162,1303,1162,1297,1240,1300,1327,1298,1405,1288,1434,1280,1455,1269,1480,1236,1502,1186,1521,1124,1538,1055,1562,917,1577,816"/>
+<area shape="rect" id="Node000040" href="$classgui_1_1_nav_message_page.html#af8fd158416ca961db127720d7eb2173e" title="Fills the words, bit map and fields tables for one GLONASS string." alt="" coords="1275,1216,1429,1259"/>
+<area shape="poly" id="edge60_Node000001_Node000040" title=" " alt="" coords="1583,812,1579,891,1562,996,1546,1052,1524,1108,1496,1160,1458,1206,1430,1225,1428,1220,1455,1202,1491,1157,1520,1105,1541,1051,1557,995,1574,891,1580,816"/>
+<area shape="rect" id="Node000041" href="$classgui_1_1_nav_message_page.html#a8f6c42c5b6cb7df2d25f22988aeb1866" title="Fills the words, bit map and fields tables for one received unit of the selected channel." alt="" coords="1020,1208,1173,1251"/>
+<area shape="poly" id="edge69_Node000001_Node000041" title=" " alt="" coords="1580,812,1570,873,1549,947,1533,986,1512,1023,1488,1058,1458,1089,1431,1107,1405,1116,1380,1119,1355,1119,1304,1119,1278,1126,1249,1140,1234,1153,1225,1168,1217,1183,1201,1198,1174,1213,1172,1207,1198,1194,1212,1180,1221,1165,1230,1150,1246,1135,1276,1121,1304,1114,1355,1114,1380,1114,1404,1111,1429,1102,1455,1085,1484,1055,1508,1021,1528,983,1544,945,1565,872,1576,816"/>
+<area shape="rect" id="Node000043" href="$classgui_1_1_nav_message_page.html#a047bdb51a521134743c264afbfb96417" title="Fills the words, bit map and fields tables for one Galileo I/NAV word." alt="" coords="1275,1149,1429,1192"/>
+<area shape="poly" id="edge64_Node000001_Node000043" title=" " alt="" coords="1581,812,1572,879,1551,964,1535,1009,1515,1053,1489,1095,1458,1133,1430,1153,1428,1148,1455,1129,1485,1092,1510,1051,1530,1007,1546,962,1567,878,1577,816"/>
+<area shape="rect" id="Node000044" href="$classgui_1_1_satellites_page.html#ab781a92485daa0e512802d910ebd2c04" title="Fills keplerTable with the orbit computation of the selected satellite at the selected epoch." alt="" coords="1287,1333,1417,1376"/>
+<area shape="poly" id="edge66_Node000001_Node000044" title=" " alt="" coords="1580,812,1566,923,1541,1073,1524,1149,1505,1219,1483,1276,1459,1316,1440,1332,1419,1343,1417,1338,1437,1328,1455,1313,1478,1274,1500,1217,1519,1148,1536,1072,1561,922,1576,816"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_raw_signal_page.html#aeb4ce2a2951fc15e224625a16965cf65" title="Builds the form, sets the statistics table columns and connects the two buttons." alt="" coords="1026,163,1166,205"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1265,137,1167,167,1165,162,1270,134"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_raw_signal_page.html#a585947e4f0815c8389f1c11ec926fba8" title="Limits the start spin box to the samples that can be read (placeStart()) and, while the page is on vi..." alt="" coords="1026,5,1166,48"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="1270,86,1198,63,1166,51,1164,46,1200,57,1276,84"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_raw_signal_page.html#a1af72e37efa99cbbd7abf90a9c007d37" title="Analyses the open input the first time the page becomes visible after a file was opened." alt="" coords="1026,72,1166,115"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="1265,107,1167,101,1165,96,1269,105"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="1132,148,1119,144,1096,141,1075,143,1062,148,1056,154,1058,163,1053,161,1051,153,1058,144,1074,138,1096,136,1121,138,1137,146"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1_ca_code_page.html#adfe7076293137e47c8e739b1e75f21de" title="Builds the code table the first time, then redraws the plots (the sampled correlation peak and spectr..." alt="" coords="1010,229,1182,256"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="1275,201,1158,231,1155,226,1279,199"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1_ephemeris_page.html#a1427541371a2c050be5805e53c46b8b0" title="Empties every table and refills them all from Receiver::nav and Receiver::gnav once the decode stage ..." alt="" coords="1027,307,1165,349"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="1266,269,1248,277,1159,308,1157,304,1246,272,1270,266"/>
+<area shape="poly" id="edge11_Node000010_Node000009" title=" " alt="" coords="1265,316,1167,325,1165,320,1270,313"/>
+<area shape="poly" id="edge13_Node000011_Node000009" title=" " alt="" coords="1265,360,1167,343,1165,338,1271,359"/>
+<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="1265,416,1246,410,1186,381,1134,353,1134,347,1188,377,1248,406,1270,416"/>
+<area shape="poly" id="edge17_Node000013_Node000013" title=" " alt="" coords="1388,562,1375,558,1352,556,1330,558,1317,563,1312,569,1313,578,1308,576,1306,567,1314,558,1329,553,1352,551,1377,553,1393,562"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_position_page.html#a688d23cbc826be8a4bf71bfb545556e9" title="Clears the page, fills the summary and, once the position stage is readable with at least one valid f..." alt="" coords="1030,668,1162,711"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="1270,625,1248,635,1154,670,1152,665,1246,629,1274,622"/>
+<area shape="poly" id="edge19_Node000014_Node000014" title=" " alt="" coords="1131,653,1119,649,1096,647,1075,649,1062,653,1056,659,1058,668,1053,666,1051,658,1058,649,1074,643,1096,641,1121,644,1137,652"/>
 <area shape="rect" id="Node000015" href="$test__gui_8cpp.html#a1e3be6163426a0331b8edb5890d5a81a" title="Tests the date and time on the Position page&#39;s summary, in the chosen time zone and GPS week." alt="" coords="183,728,302,755"/>
-<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="812,700,304,739,302,734,815,696"/>
+<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="1013,697,304,740,302,735,1016,692"/>
 <area shape="poly" id="edge23_Node000015_Node000015" title=" " alt="" coords="273,714,264,709,243,707,223,709,213,713,211,719,216,727,211,728,205,719,209,710,222,703,243,701,265,704,278,712"/>
-<area shape="rect" id="Node000016" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="5,788,108,815"/>
-<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="183,762,102,789,98,786,186,758"/>
-<area shape="poly" id="edge22_Node000016_Node000016" title=" " alt="" coords="87,774,77,769,56,767,37,769,27,773,24,779,29,787,24,788,19,779,23,770,36,763,57,761,79,764,92,771"/>
-<area shape="rect" id="Node000018" href="$classgui_1_1_tracking_page.html#a8d180d0061b1babf2c1266bbb326253b" title="Redraws one tab and marks it up to date: Channel detail (showChannel()), All channels (fillAllChannel..." alt="" coords="828,489,962,532"/>
-<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="1066,512,963,513,962,508,1071,510"/>
-<area shape="rect" id="Node000019" href="$classgui_1_1_tracking_page.html#a84bb7fdb04c7c066140337298b020830" title="Redraws the tabs in view that are out of date since refresh(): the current tab, and any tab with a pl..." alt="" coords="600,489,734,532"/>
-<area shape="poly" id="edge26_Node000018_Node000019" title=" " alt="" coords="810,512,736,513,734,508,814,509"/>
-<area shape="rect" id="Node000020" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists)..." alt="" coords="393,523,527,565"/>
-<area shape="poly" id="edge27_Node000019_Node000020" title=" " alt="" coords="582,525,529,535,526,531,587,522"/>
-<area shape="rect" id="Node000021" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="393,456,527,499"/>
-<area shape="poly" id="edge28_Node000019_Node000021" title=" " alt="" coords="582,499,529,491,527,486,587,496"/>
-<area shape="poly" id="edge29_Node000021_Node000021" title=" " alt="" coords="492,441,481,437,460,435,441,437,429,441,424,447,426,456,421,455,419,446,426,437,439,431,460,429,482,432,497,439"/>
-<area shape="rect" id="Node000023" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a8384dfbe1044a8e99b5c59c82a3c2ce7" title="Tests that Galileo satellites are told apart from GPS satellites of the same number,..." alt="" coords="156,817,330,876"/>
-<area shape="poly" id="edge31_Node000022_Node000023" title=" " alt="" coords="580,825,331,843,330,838,583,821"/>
-<area shape="poly" id="edge32_Node000023_Node000016" title=" " alt="" coords="138,823,110,816,107,812,143,820"/>
-<area shape="poly" id="edge33_Node000023_Node000023" title=" " alt="" coords="271,803,261,798,243,796,227,798,216,802,211,809,211,818,206,817,206,807,213,798,225,793,243,791,263,793,276,802"/>
-<area shape="poly" id="edge36_Node000025_Node000023" title=" " alt="" coords="439,1142,263,879,265,874,444,1141"/>
-<area shape="rect" id="Node000027" href="$classgui_1_1_bit_sync_page.html#a847e60b2c4e5e02ff320d141b640a3a7" title="Builds the form, sets the table columns and connects the channel selector to showChannel()." alt="" coords="792,1039,998,1065"/>
-<area shape="poly" id="edge38_Node000026_Node000027" title=" " alt="" coords="1028,1053,999,1055,998,1049,1033,1051"/>
-<area shape="rect" id="Node000028" href="$classgui_1_1_bit_sync_page.html#aa4958ca240d5eb2084a67d1b459b06dc" title="Refills the channel selector from Receiver::nav and redraws the selected channel." alt="" coords="810,964,980,991"/>
-<area shape="poly" id="edge40_Node000026_Node000028" title=" " alt="" coords="1066,1034,1045,1029,997,1005,962,994,961,989,999,1000,1047,1024,1071,1034"/>
-<area shape="poly" id="edge39_Node000027_Node000027" title=" " alt="" coords="933,1024,921,1020,895,1017,871,1019,858,1024,855,1029,861,1039,856,1038,850,1030,854,1020,870,1014,895,1012,922,1015,938,1024"/>
-<area shape="rect" id="Node000030" href="$classgui_1_1_nav_message_page.html#a3224bb11b2e6e31054d0dcdf6af828b5" title="Builds the form, sets the initial (GPS) table columns and connects the channel selector and the row s..." alt="" coords="384,945,537,988"/>
-<area shape="poly" id="edge42_Node000029_Node000030" title=" " alt="" coords="573,955,538,960,536,955,577,952"/>
-<area shape="rect" id="Node000031" href="$classgui_1_1_nav_message_page.html#a018330019a5c233aaf5856a3ade68139" title="Refills the channel selector from Receiver::nav and redraws the selected channel." alt="" coords="384,855,537,897"/>
-<area shape="poly" id="edge44_Node000029_Node000031" title=" " alt="" coords="582,917,529,901,528,895,587,915"/>
-<area shape="poly" id="edge43_Node000030_Node000030" title=" " alt="" coords="492,930,481,926,460,924,441,926,429,931,424,937,426,945,421,944,419,935,426,926,439,921,460,919,482,921,497,929"/>
-<area shape="poly" id="edge45_Node000031_Node000023" title=" " alt="" coords="366,865,332,861,329,856,370,862"/>
-<area shape="rect" id="Node000033" href="$classgui_1_1_measurements_page.html#a9fd7f2eaf173ebc30a6930c8f952a37c" title="Builds the form, sets the observation table&#39;s columns and connects the epoch selector." alt="" coords="814,1231,976,1273"/>
-<area shape="poly" id="edge47_Node000032_Node000033" title=" " alt="" coords="1076,1188,958,1233,957,1228,1071,1189"/>
-<area shape="rect" id="Node000034" href="$classgui_1_1_measurements_page.html#abcb5c7fd05279653b0ce191d364bb442" title="Clears the page and, once the position stage is readable and has fixes, sets the epoch range,..." alt="" coords="814,1140,976,1183"/>
-<area shape="poly" id="edge49_Node000032_Node000034" title=" " alt="" coords="1051,1162,977,1164,976,1159,1056,1161"/>
-<area shape="poly" id="edge48_Node000033_Node000033" title=" " alt="" coords="930,1215,918,1212,895,1209,873,1211,860,1216,855,1222,856,1231,852,1229,850,1221,857,1212,872,1206,895,1204,919,1206,935,1215"/>
-<area shape="poly" id="edge51_Node000035_Node000014" title=" " alt="" coords="1067,693,962,695,960,689,1072,691"/>
-<area shape="poly" id="edge52_Node000035_Node000035" title=" " alt="" coords="1186,655,1174,652,1151,649,1129,651,1116,656,1110,662,1112,671,1107,669,1105,661,1112,652,1128,646,1151,644,1175,646,1192,655"/>
-<area shape="rect" id="Node000037" href="$classgui_1_1_satellites_page.html#ac9377f86b7269f5e32ba0224fe8b9869" title="Clears the page and, once the position stage is readable and has fixes, refills the satellite selecto..." alt="" coords="602,1348,732,1391"/>
-<area shape="poly" id="edge54_Node000036_Node000037" title=" " alt="" coords="812,1380,733,1377,733,1371,817,1380"/>
-<area shape="rect" id="Node000038" href="$classgui_1_1_satellites_page.html#ae89efe9caec253b1555b40cddc0e405f" title="Builds the form, sets the table columns and connects the epoch selector, the satellite selector,..." alt="" coords="602,1439,732,1481"/>
-<area shape="poly" id="edge55_Node000036_Node000038" title=" " alt="" coords="818,1411,733,1441,732,1436,813,1412"/>
-<area shape="poly" id="edge56_Node000038_Node000038" title=" " alt="" coords="699,1423,688,1420,667,1417,648,1419,636,1424,631,1430,632,1440,628,1436,626,1429,633,1420,646,1414,667,1412,689,1414,704,1424"/>
-<area shape="poly" id="edge58_Node000039_Node000040" title=" " alt="" coords="1058,967,971,943,971,938,1063,967"/>
-<area shape="poly" id="edge59_Node000040_Node000029" title=" " alt="" coords="801,929,745,937,743,932,806,927"/>
-<area shape="poly" id="edge61_Node000041_Node000040" title=" " alt="" coords="1056,925,973,924,972,918,1061,923"/>
-<area shape="poly" id="edge64_Node000042_Node000036" title=" " alt="" coords="1068,1409,960,1397,961,1391,1073,1409"/>
-<area shape="poly" id="edge63_Node000042_Node000038" title=" " alt="" coords="1072,1427,733,1457,733,1452,1067,1427"/>
+<area shape="rect" id="Node000016" href="$test__gui_8cpp.html#a8d4f67087dccf7e6711204d521b1a116" title="Runs the GUI tests: those without inputs always, the recording tests when a file is given (see the fi..." alt="" coords="5,832,108,859"/>
+<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="191,764,157,782,79,833,75,830,154,778,195,759"/>
+<area shape="poly" id="edge22_Node000016_Node000016" title=" " alt="" coords="87,818,77,813,56,811,37,813,27,817,24,823,29,831,24,832,19,823,23,814,36,807,57,805,79,808,92,816"/>
+<area shape="rect" id="Node000018" href="$classgui_1_1_tracking_page.html#a8d180d0061b1babf2c1266bbb326253b" title="Redraws one tab and marks it up to date: Channel detail (showChannel()), All channels (fillAllChannel..." alt="" coords="1029,487,1163,529"/>
+<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="1267,509,1165,511,1163,505,1272,507"/>
+<area shape="rect" id="Node000019" href="$classgui_1_1_tracking_page.html#a84bb7fdb04c7c066140337298b020830" title="Redraws the tabs in view that are out of date since refresh(): the current tab, and any tab with a pl..." alt="" coords="801,487,936,529"/>
+<area shape="poly" id="edge26_Node000018_Node000019" title=" " alt="" coords="1011,509,937,511,935,505,1016,507"/>
+<area shape="rect" id="Node000020" href="$classgui_1_1_tracking_page.html#a2a321ea7c5d5bc1f3d394230bb92d0f5" title="Refills both channel selectors from Receiver::trk (each keeping its satellite when it still has a cha..." alt="" coords="600,520,734,563"/>
+<area shape="poly" id="edge27_Node000019_Node000020" title=" " alt="" coords="784,523,736,533,733,528,788,520"/>
+<area shape="rect" id="Node000021" href="$classgui_1_1_tracking_page.html#a38171fa1cd5a2499526cc1cc4cdfcc6e" title="Builds the form, fixes the PLI plot ranges, links the time axes, sets the table columns and connects ..." alt="" coords="600,453,734,496"/>
+<area shape="poly" id="edge28_Node000019_Node000021" title=" " alt="" coords="784,495,735,488,734,483,789,493"/>
+<area shape="poly" id="edge29_Node000021_Node000021" title=" " alt="" coords="698,438,687,434,667,432,648,434,637,439,632,445,634,453,628,452,627,443,633,434,647,429,667,427,689,429,703,437"/>
+<area shape="rect" id="Node000023" href="$namespaceanonymous__namespace_02test__gui_8cpp_03.html#a8384dfbe1044a8e99b5c59c82a3c2ce7" title="Tests that Galileo satellites are told apart from GPS satellites of the same number,..." alt="" coords="156,816,330,875"/>
+<area shape="poly" id="edge31_Node000022_Node000023" title=" " alt="" coords="373,811,332,824,329,820,377,808"/>
+<area shape="poly" id="edge32_Node000023_Node000016" title=" " alt="" coords="138,847,110,847,107,843,142,844"/>
+<area shape="poly" id="edge33_Node000023_Node000023" title=" " alt="" coords="271,802,261,797,243,795,227,796,216,801,211,808,211,816,206,815,206,806,213,797,225,791,243,789,263,792,276,800"/>
+<area shape="poly" id="edge36_Node000025_Node000023" title=" " alt="" coords="360,847,332,848,329,843,365,844"/>
+<area shape="rect" id="Node000027" href="$classgui_1_1_bit_sync_page.html#a847e60b2c4e5e02ff320d141b640a3a7" title="Builds the form, sets the table columns and connects the channel selector to showChannel()." alt="" coords="993,949,1199,976"/>
+<area shape="poly" id="edge38_Node000026_Node000027" title=" " alt="" coords="1257,933,1174,951,1172,946,1263,932"/>
+<area shape="rect" id="Node000028" href="$classgui_1_1_bit_sync_page.html#aa4958ca240d5eb2084a67d1b459b06dc" title="Refills the channel selector from Receiver::nav and redraws the selected channel." alt="" coords="1011,875,1181,901"/>
+<area shape="poly" id="edge40_Node000026_Node000028" title=" " alt="" coords="1229,903,1182,900,1181,895,1235,902"/>
+<area shape="poly" id="edge39_Node000027_Node000027" title=" " alt="" coords="1134,934,1122,930,1096,928,1072,930,1059,935,1056,940,1063,950,1057,948,1051,941,1056,931,1071,925,1096,923,1124,925,1140,935"/>
+<area shape="rect" id="Node000030" href="$classgui_1_1_nav_message_page.html#a3224bb11b2e6e31054d0dcdf6af828b5" title="Builds the form, sets the initial (GPS) table columns and connects the channel selector and the row s..." alt="" coords="384,925,537,968"/>
+<area shape="poly" id="edge42_Node000029_Node000030" title=" " alt="" coords="582,987,529,971,529,966,587,986"/>
+<area shape="rect" id="Node000031" href="$classgui_1_1_nav_message_page.html#a018330019a5c233aaf5856a3ade68139" title="Refills the channel selector from Receiver::nav and redraws the selected channel." alt="" coords="384,992,537,1035"/>
+<area shape="poly" id="edge44_Node000029_Node000031" title=" " alt="" coords="572,1014,538,1016,537,1011,578,1013"/>
+<area shape="poly" id="edge43_Node000030_Node000030" title=" " alt="" coords="492,910,481,906,460,904,441,906,429,911,424,917,426,925,421,924,419,915,426,906,439,901,460,899,482,901,497,909"/>
+<area shape="poly" id="edge45_Node000031_Node000023" title=" " alt="" coords="383,985,376,982,344,957,314,929,268,878,268,872,317,926,347,953,380,978,388,984"/>
+<area shape="rect" id="Node000033" href="$classgui_1_1_measurements_page.html#a9fd7f2eaf173ebc30a6930c8f952a37c" title="Builds the form, sets the observation table&#39;s columns and connects the epoch selector." alt="" coords="1015,1141,1177,1184"/>
+<area shape="poly" id="edge47_Node000032_Node000033" title=" " alt="" coords="1281,1080,1248,1096,1143,1143,1142,1138,1246,1091,1275,1082"/>
+<area shape="rect" id="Node000034" href="$classgui_1_1_measurements_page.html#abcb5c7fd05279653b0ce191d364bb442" title="Clears the page and, once the position stage is readable and has fixes, sets the epoch range,..." alt="" coords="1015,1051,1177,1093"/>
+<area shape="poly" id="edge49_Node000032_Node000034" title=" " alt="" coords="1252,1061,1178,1069,1177,1063,1258,1060"/>
+<area shape="poly" id="edge48_Node000033_Node000033" title=" " alt="" coords="1131,1125,1119,1122,1096,1120,1075,1122,1062,1127,1056,1133,1058,1142,1053,1139,1051,1131,1058,1122,1074,1117,1096,1115,1121,1117,1137,1126"/>
+<area shape="poly" id="edge51_Node000035_Node000014" title=" " alt="" coords="1268,690,1163,692,1162,687,1274,689"/>
+<area shape="poly" id="edge52_Node000035_Node000035" title=" " alt="" coords="1388,653,1375,649,1352,647,1330,649,1317,653,1312,659,1313,669,1308,666,1306,658,1314,649,1329,643,1352,641,1377,644,1393,652"/>
+<area shape="rect" id="Node000037" href="$classgui_1_1_satellites_page.html#ac9377f86b7269f5e32ba0224fe8b9869" title="Clears the page and, once the position stage is readable and has fixes, refills the satellite selecto..." alt="" coords="803,1167,934,1209"/>
+<area shape="poly" id="edge54_Node000036_Node000037" title=" " alt="" coords="1014,1272,992,1265,943,1239,900,1212,902,1207,945,1234,994,1260,1019,1273"/>
+<area shape="rect" id="Node000039" href="$classgui_1_1_satellites_page.html#ae89efe9caec253b1555b40cddc0e405f" title="Builds the form, sets the table columns and connects the epoch selector, the satellite selector,..." alt="" coords="803,1304,934,1347"/>
+<area shape="poly" id="edge58_Node000036_Node000039" title=" " alt="" coords="1019,1306,934,1320,934,1314,1013,1307"/>
+<area shape="rect" id="Node000038" href="$test__gui_8cpp.html#af7b07c3dc96775c1bdf3e579682d7def" title="Tests that what the user chooses on a page stays chosen while a live run refreshes it." alt="" coords="185,991,300,1017"/>
+<area shape="poly" id="edge55_Node000037_Node000038" title=" " alt="" coords="786,1168,377,1049,287,1021,287,1015,379,1044,791,1164"/>
+<area shape="poly" id="edge56_Node000038_Node000016" title=" " alt="" coords="212,982,74,862,74,857,217,979"/>
+<area shape="poly" id="edge57_Node000038_Node000038" title=" " alt="" coords="273,976,264,972,243,969,223,971,213,976,211,981,216,990,211,990,205,982,209,972,222,966,243,964,265,967,278,975"/>
+<area shape="poly" id="edge59_Node000039_Node000039" title=" " alt="" coords="899,1288,889,1285,868,1283,849,1285,838,1289,833,1295,835,1305,830,1302,828,1294,835,1285,848,1279,868,1277,890,1280,905,1289"/>
+<area shape="poly" id="edge61_Node000040_Node000041" title=" " alt="" coords="1257,1235,1174,1234,1173,1229,1262,1234"/>
+<area shape="rect" id="Node000042" href="$classgui_1_1_nav_message_page.html#a3d6e0defad1da814e0441e6f99e8b6de" title="Selects a row of the left table and shows its unit: the first one, or in live mode the one shown last..." alt="" coords="792,1084,945,1127"/>
+<area shape="poly" id="edge62_Node000041_Node000042" title=" " alt="" coords="1002,1202,992,1198,966,1179,943,1157,905,1130,906,1125,947,1153,970,1174,994,1194,1007,1202"/>
+<area shape="poly" id="edge63_Node000042_Node000029" title=" " alt="" coords="803,1077,716,1038,716,1033,809,1077"/>
+<area shape="poly" id="edge65_Node000043_Node000041" title=" " alt="" coords="1263,1191,1174,1214,1173,1209,1258,1192"/>
+<area shape="poly" id="edge68_Node000044_Node000036" title=" " alt="" coords="1269,1336,1162,1314,1162,1308,1275,1337"/>
+<area shape="poly" id="edge67_Node000044_Node000039" title=" " alt="" coords="1268,1350,934,1332,934,1327,1274,1350"/>
 </map>

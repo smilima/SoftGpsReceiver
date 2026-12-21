@@ -16,6 +16,8 @@ var dir_99d0482cf009f9d97a0877749b817f19 =
     [ "GlobeWidget.h", "_globe_widget_8h.html", "_globe_widget_8h" ],
     [ "GuiUtil.cpp", "_gui_util_8cpp.html", "_gui_util_8cpp" ],
     [ "GuiUtil.h", "_gui_util_8h.html", "_gui_util_8h" ],
+    [ "Icons.cpp", "_icons_8cpp.html", "_icons_8cpp" ],
+    [ "Icons.h", "_icons_8h.html", "_icons_8h" ],
     [ "LivePage.cpp", "_live_page_8cpp.html", "_live_page_8cpp" ],
     [ "LivePage.h", "_live_page_8h.html", "_live_page_8h" ],
     [ "MainWindow.cpp", "_main_window_8cpp.html", "_main_window_8cpp" ],
@@ -40,6 +42,10 @@ var dir_99d0482cf009f9d97a0877749b817f19 =
     [ "SettingsDialog.h", "_settings_dialog_8h.html", "_settings_dialog_8h" ],
     [ "SkyPlotWidget.cpp", "_sky_plot_widget_8cpp.html", null ],
     [ "SkyPlotWidget.h", "_sky_plot_widget_8h.html", "_sky_plot_widget_8h" ],
+    [ "Theme.cpp", "_theme_8cpp.html", "_theme_8cpp" ],
+    [ "Theme.h", "_theme_8h.html", "_theme_8h" ],
+    [ "ThemeStyle.cpp", "_theme_style_8cpp.html", "_theme_style_8cpp" ],
+    [ "ThemeStyle.h", "_theme_style_8h.html", "_theme_style_8h" ],
     [ "TrackingPage.cpp", "_tracking_page_8cpp.html", null ],
     [ "TrackingPage.h", "_tracking_page_8h.html", "_tracking_page_8h" ]
 ];

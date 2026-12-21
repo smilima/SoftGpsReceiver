@@ -16,6 +16,7 @@ var hierarchy =
     [ "gnss::ChannelTracker", "classgnss_1_1_channel_tracker.html", null ],
     [ "anonymous_namespace{add_galileo.cpp}::Chunk", "structanonymous__namespace_02add__galileo_8cpp_03_1_1_chunk.html", null ],
     [ "gui::PlotWidget::Circle", "structgui_1_1_plot_widget_1_1_circle.html", null ],
+    [ "gui::ComboItem", "structgui_1_1_combo_item.html", null ],
     [ "gnss::CoreReservation", "classgnss_1_1_core_reservation.html", null ],
     [ "gnss::CorrShapePoint", "structgnss_1_1_corr_shape_point.html", null ],
     [ "gnss::DecodedField", "structgnss_1_1_decoded_field.html", null ],
@@ -67,6 +68,9 @@ var hierarchy =
     [ "QDialog", null, [
       [ "gui::SettingsDialog", "classgui_1_1_settings_dialog.html", null ]
     ] ],
+    [ "QIconEngine", null, [
+      [ "gui::icons::anonymous_namespace{Icons.cpp}::Engine", "classgui_1_1icons_1_1anonymous__namespace_02_icons_8cpp_03_1_1_engine.html", null ]
+    ] ],
     [ "QMainWindow", null, [
       [ "gui::MainWindow", "classgui_1_1_main_window.html", null ]
     ] ],
@@ -75,7 +79,11 @@ var hierarchy =
       [ "gnss::Receiver", "classgnss_1_1_receiver.html", null ]
     ] ],
     [ "QProxyStyle", null, [
+      [ "gui::ThemeStyle", "classgui_1_1_theme_style.html", null ],
       [ "gui::anonymous_namespace{MainWindow.cpp}::JumpSliderStyle", "classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style.html", null ]
+    ] ],
+    [ "QStyledItemDelegate", null, [
+      [ "gui::anonymous_namespace{DataTable.cpp}::CellDelegate", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_cell_delegate.html", null ]
     ] ],
     [ "QTableWidget", null, [
       [ "gui::DataTable", "classgui_1_1_data_table.html", null ]
@@ -129,6 +137,8 @@ var hierarchy =
     [ "gnss::Subframe", "structgnss_1_1_subframe.html", null ],
     [ "gui::PageBase::TableColumns", "structgui_1_1_page_base_1_1_table_columns.html", null ],
     [ "gui::PlotWidget::Text", "structgui_1_1_plot_widget_1_1_text.html", null ],
+    [ "gui::Theme", "structgui_1_1_theme.html", null ],
+    [ "gui::MainWindow::ThemeItem", "structgui_1_1_main_window_1_1_theme_item.html", null ],
     [ "gui::SkyPlotWidget::Track", "structgui_1_1_sky_plot_widget_1_1_track.html", null ],
     [ "gnss::Tracking", "classgnss_1_1_tracking.html", null ],
     [ "gnss::TrackingChannel", "structgnss_1_1_tracking_channel.html", null ],

@@ -18,11 +18,12 @@ namespace gui {
 
 /// Front-end check of the raw samples of the open recording or live stream.
 ///
-/// Layout (RawSignalPage.ui): a row of controls (start and length of the analysed block in ms, samples in the time
-/// plot, FFT size, Analyse, spectrogram time slices, "Spectrogram of whole file"), then a splitter with four plots
+/// Layout (RawSignalPage.ui): a row of controls (start of the analysed block in ms, "Newest", its length in ms, samples
+/// in the time plot, FFT size, Analyse, spectrogram time slices, "Spectrogram of whole file"), then a splitter with four plots
 /// (timePlot, histPlot, psdPlot, specPlot) on the left and the statistics table on the right. The analysis reads the
 /// file synchronously, so it runs only when the user asks for it, when the page is first shown for a file, and on
-/// every refresh during a live run while the page is visible.
+/// every refresh during a live run while the page is on view and shows the newest samples. Choosing a start during a
+/// live run unticks "Newest" and holds the page on that block.
 class RawSignalPage : public PageBase
 {
     Q_OBJECT
@@ -32,8 +33,9 @@ public:
     explicit RawSignalPage(QWidget* parent = nullptr);
     /// Deletes the form.
     ~RawSignalPage() override;
-    /// Limits the start spin box to the length of the input and, while the page is visible, analyses the input if
-    /// this file has not been analysed yet, or always during a live run, where the newest samples are shown.
+    /// Limits the start spin box to the samples that can be read (placeStart()) and, while the page is on view,
+    /// analyses the input if this file or the chosen start has not been analysed yet, or always while a live run's
+    /// newest samples are shown.
     void refresh() override;
     /// Returns the stage whose results the page shows.
     /// @return 0: the page needs only an open input, no processing stage.
@@ -48,14 +50,18 @@ protected:
 
 private slots:
     /// Analyses one block of samples and redraws all four plots and the statistics table. The block starts at the
-    /// "Start" spin box (ms) and lasts "Length" ms; during a live run it is the newest "Length" ms still in the sample
-    /// buffer. Triggered by the Analyse button, refresh() and showEvent().
+    /// "Start" spin box (ms) and lasts "Length" ms; during a live run it is the newest "Length" ms while "Newest" is
+    /// ticked, and never starts before the oldest sample still in the buffer. Triggered by the Analyse button, refresh() and showEvent().
     void analyse();
     /// Redraws only the spectrogram, over the whole recording (or all the samples a live stream still holds), with
     /// 2048-point FFTs averaged 8 at a time per slice. Triggered by the "Spectrogram of whole file" button.
     void analyseSpectrogram();
 
 private:
+    /// Sets the range of the start spin box to what can be read, and during a live run its value to the start of the
+    /// newest block while "Newest" is ticked and the spin box is not being edited. Emits nothing.
+    void placeStart();
+    bool startFollowed_ = false;   ///< A live run has moved the start spin box since the last clearContents().
     Ui::RawSignalPage* ui;   ///< Widgets of the Designer form, owned (deleted in the destructor).
     bool done_ = false;      ///< The current file has been analysed once, so refresh() need not do it again.
     QString lastFile_;       ///< File name the analysis belongs to; a different one in the settings resets done_.

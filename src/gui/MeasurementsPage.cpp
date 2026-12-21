@@ -50,10 +50,9 @@ void MeasurementsPage::refresh()
         ui->epochInfoLabel->setText(tr("(no position solution)"));
         return;
     }
-    const int n = int(rx_->pvt.sols.size());
-    setEpochRange(ui->epochSpin, ui->epochSlider, n);
+    setEpochs(rx_->pvt.sols);
     fillPlots();
-    // Redraw explicitly: the spin box emits nothing when its value did not change
+    // Draw explicitly: setEpochs() emits nothing
     showEpoch();
 }
 

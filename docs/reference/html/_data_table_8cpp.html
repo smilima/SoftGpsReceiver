@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_data_table_8c
 <p>Implementation of DataTable: cells that sort numbers by value, row keys, CSV text, copy and export.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="_data_table_8h_source.html">DataTable.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_theme_8h_source.html">Theme.h</a>&quot;</code><br />
 <code>#include &lt;QApplication&gt;</code><br />
 <code>#include &lt;QClipboard&gt;</code><br />
 <code>#include &lt;QContextMenuEvent&gt;</code><br />
@@ -126,6 +127,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_data_table_8c
 <code>#include &lt;QHeaderView&gt;</code><br />
 <code>#include &lt;QKeyEvent&gt;</code><br />
 <code>#include &lt;QMenu&gt;</code><br />
+<code>#include &lt;QScrollBar&gt;</code><br />
+<code>#include &lt;QStyledItemDelegate&gt;</code><br />
 <code>#include &lt;QTextStream&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -140,6 +143,8 @@ Include dependency graph for DataTable.cpp:</div>
 Classes</h2></td></tr>
 <tr class="memitem:gui_3A_3Aanonymous_5Fnamespace_7BDataTable_2Ecpp_7D_3A_3ASortItem" id="r_gui_3A_3Aanonymous_5Fnamespace_7BDataTable_2Ecpp_7D_3A_3ASortItem"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html">gui::anonymous_namespace{DataTable.cpp}::SortItem</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Table cell that sorts by its numeric value when both cells compared have one, and by text otherwise.  <a href="classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html#details">More...</a><br /></td></tr>
+<tr class="memitem:gui_3A_3Aanonymous_5Fnamespace_7BDataTable_2Ecpp_7D_3A_3ACellDelegate" id="r_gui_3A_3Aanonymous_5Fnamespace_7BDataTable_2Ecpp_7D_3A_3ACellDelegate"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_cell_delegate.html">gui::anonymous_namespace{DataTable.cpp}::CellDelegate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the cells: their backgrounds, which pages give for the light theme, in the theme in use, and the text in a colour that can be read on them.  <a href="classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_cell_delegate.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>

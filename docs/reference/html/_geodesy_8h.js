@@ -12,5 +12,6 @@ var _geodesy_8h =
     [ "gnss::geo::toUtm", "namespacegnss_1_1geo.html#a8c6bb7f6a2c163f8efc582c63993d746", null ],
     [ "gnss::geo::gpsToDateTime", "namespacegnss_1_1geo.html#ae22486fcf489c1ba063ed7fee74830bd", null ],
     [ "gnss::geo::leapSeconds", "namespacegnss_1_1geo.html#a71a7544a9207e292d42aaa8dbcb0b56b", null ],
-    [ "gnss::geo::formatDms", "namespacegnss_1_1geo.html#af295da4cde009fac2c2e9bdba3486d92", null ]
+    [ "gnss::geo::formatDms", "namespacegnss_1_1geo.html#af295da4cde009fac2c2e9bdba3486d92", null ],
+    [ "gnss::geo::kWeekPeriods", "namespacegnss_1_1geo.html#a7eabd3a8b65a7168b29a391efd1f58e7", null ]
 ];

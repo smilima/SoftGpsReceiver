@@ -13,8 +13,13 @@ var classgui_1_1_tracking_page =
     [ "channelPlots", "classgui_1_1_tracking_page.html#aa60b1f5e1b5e2a2cffc5888d6a96a7a3", null ],
     [ "fillTab", "classgui_1_1_tracking_page.html#a8d180d0061b1babf2c1266bbb326253b", null ],
     [ "fillTabsInView", "classgui_1_1_tracking_page.html#a84bb7fdb04c7c066140337298b020830", null ],
+    [ "chosenChannel", "classgui_1_1_tracking_page.html#a58ebb4da491a734310af883e6f05cc60", null ],
+    [ "placeShapeEpoch", "classgui_1_1_tracking_page.html#a1db29cbca7ebf4347d92dbb286f5360d", null ],
+    [ "holdShapeEpoch", "classgui_1_1_tracking_page.html#a34bc78e2654e3561c70e7fa7b34738f0", null ],
+    [ "kShapeLagMs", "classgui_1_1_tracking_page.html#ae47c04696a81334fbfcee1612a865866", null ],
     [ "ui", "classgui_1_1_tracking_page.html#a129e70b06d907751e520e513f216dcdc", null ],
     [ "timePlots_", "classgui_1_1_tracking_page.html#ab7df2ff31f3706062d8cdb7936f6d0aa", null ],
+    [ "shapeSample_", "classgui_1_1_tracking_page.html#aa9b2a08317311e981735cd0cfdc4a4b2", null ],
     [ "syncing_", "classgui_1_1_tracking_page.html#a2949dfeb364381bc0a546527d4819a9d", null ],
     [ "stale_", "classgui_1_1_tracking_page.html#a5b8910a42e1679960d3b0152f54419d6", null ],
     [ "tabPlots_", "classgui_1_1_tracking_page.html#a6d570f7bdc71bba1960e4ac5dbfb1acc", null ]

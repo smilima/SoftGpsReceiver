@@ -4,7 +4,7 @@ var searchData=
   ['n_1',['n',['../structgui_1_1_globe_widget_1_1_axes.html#ab8a97d2f457bc0e35309a532463f7b09',1,'gui::GlobeWidget::Axes']]],
   ['n_5f_2',['n_',['../classgnss_1_1_fft.html#a828195c8474be61b89a8ef2f881132d3',1,'gnss::Fft']]],
   ['n_5fchannels_3',['n_channels',['../structgnss_1_1anonymous__namespace_02_uhd_input_8cpp_03_1_1_stream_args.html#ab2100f7b87ebb3bd1a2801149e20f51d',1,'gnss::anonymous_namespace{UhdInput.cpp}::StreamArgs::n_channels'],['../structuhd__stream__args__t.html#a5bde43c4ca7f50431861453a0cb45241',1,'uhd_stream_args_t::n_channels']]],
-  ['name_4',['name',['../structgnss_1_1_nav_field_def.html#a5d1029a63e921efd4a2585f62e85015e',1,'gnss::NavFieldDef::name'],['../structgui_1_1_plot_widget_1_1_series.html#a636e2ad6256d3e079687be30f73a349d',1,'gui::PlotWidget::Series::name']]],
+  ['name_4',['name',['../structgnss_1_1_nav_field_def.html#a5d1029a63e921efd4a2585f62e85015e',1,'gnss::NavFieldDef::name'],['../structgui_1_1_main_window_1_1_theme_item.html#a2e7289ea99e607bfea632f6a9f30c67f',1,'gui::MainWindow::ThemeItem::name'],['../structgui_1_1_plot_widget_1_1_series.html#a636e2ad6256d3e079687be30f73a349d',1,'gui::PlotWidget::Series::name']]],
   ['nav_5',['nav',['../structgnss_1_1_live_snapshot.html#a841a5f5750197786a67bd23f23811490',1,'gnss::LiveSnapshot::nav'],['../classgnss_1_1_receiver.html#a850a32bd18882606b3fd999b66f137aa',1,'gnss::Receiver::nav']]],
   ['navsolperiodms_6',['navSolPeriodMs',['../structgnss_1_1_receiver_settings.html#a805e8083cc8c218bcd13f88f2a52272d',1,'gnss::ReceiverSettings']]],
   ['newlyacquired_5f_7',['newlyAcquired_',['../classgnss_1_1_live_engine.html#afff0b8d52876732df1ffff52918e72f6',1,'gnss::LiveEngine']]],

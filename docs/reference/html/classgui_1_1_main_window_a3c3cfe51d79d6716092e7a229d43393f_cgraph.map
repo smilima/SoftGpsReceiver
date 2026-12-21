@@ -1,51 +1,55 @@
 <map id="gui::MainWindow::startLive" name="gui::MainWindow::startLive">
-<area shape="rect" id="Node000001" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa..." alt="" coords="5,443,185,469"/>
-<area shape="poly" id="edge33_Node000001_Node000001" title=" " alt="" coords="54,443,47,434,52,424,68,418,95,416,124,419,141,427,136,429,123,424,95,421,70,423,56,428,52,433,59,441"/>
-<area shape="rect" id="Node000002" href="$namespacegui.html#a8c67a87eec72d4963feb580d9727e6b1" title="True while the receiver runs on a live stream and the pages show its latest snapshot." alt="" coords="1221,157,1319,184"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,441,116,400,144,341,183,277,231,218,312,134,348,100,383,72,421,49,465,32,515,22,576,19,822,19,923,12,1004,4,1043,3,1083,9,1126,22,1174,44,1202,64,1226,90,1259,143,1254,142,1222,93,1199,68,1172,49,1124,27,1081,14,1042,9,1005,9,924,17,822,24,576,24,516,27,466,37,424,54,386,76,351,104,316,138,235,222,187,280,149,344,121,402,104,443"/>
-<area shape="rect" id="Node000003" href="$classgui_1_1_main_window.html#a9ba7a1f8e13524f9a453dabc835df802" title="Appends a line with the time of day (hh:mm:ss.zzz) to the processing log." alt="" coords="254,480,418,507"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="184,467,241,477,237,480,186,472"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1_main_window.html#a30293b3154e431d338ea362270c2e820" title="Asks for a recording in a file dialog (starting in the folder last used) and opens it with openFile()..." alt="" coords="249,304,424,331"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="108,441,160,395,194,369,231,347,265,334,262,338,234,352,197,374,163,399,112,444"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488" title="Refreshes every page that shows the given stage (PageBase::stage()), or every page,..." alt="" coords="736,349,905,392"/>
-<area shape="poly" id="edge22_Node000001_Node000006" title=" " alt="" coords="146,440,232,421,364,403,496,389,722,374,718,377,496,394,364,408,233,427,149,444"/>
-<area shape="rect" id="Node000007" href="$namespacegui.html#a05e054d0c6d77977f433227a60e86c85" title="Sets the highest readable stage." alt="" coords="744,440,897,467"/>
-<area shape="poly" id="edge26_Node000001_Node000007" title=" " alt="" coords="184,445,233,441,368,438,503,439,731,447,726,450,503,444,368,443,233,447,186,449"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1_main_window.html#a1cfd5065978da9317859fe008d7935d8" title="Enables the menu and toolbar actions to suit the state: nothing that changes the receiver while a bat..." alt="" coords="714,224,927,251"/>
-<area shape="poly" id="edge34_Node000001_Node000008" title=" " alt="" coords="99,441,115,404,143,355,181,305,205,283,231,266,295,237,362,218,432,207,501,201,569,201,632,205,741,220,736,222,631,210,568,206,501,207,433,212,364,223,297,242,234,270,208,287,185,309,147,358,120,407,104,443"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f" title="While on, a view the user zoomed or panned to survives the plot being refilled (live updates)." alt="" coords="253,531,420,573"/>
-<area shape="poly" id="edge23_Node000001_Node000011" title=" " alt="" coords="124,467,234,516,252,524,247,526,232,521,124,473"/>
-<area shape="rect" id="Node000012" href="$namespacegui.html#ae3949314715b0764658ac37e1bc55a7d" title="Sets live mode (MainWindow only)." alt="" coords="276,621,396,648"/>
-<area shape="poly" id="edge24_Node000001_Node000012" title=" " alt="" coords="108,467,162,522,196,554,234,583,288,614,283,615,231,588,193,558,158,526,108,473"/>
-<area shape="rect" id="Node000013" href="$classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23" title="Shows the tab for a page: makes the tab that holds it the current one." alt="" coords="241,696,432,723"/>
-<area shape="poly" id="edge27_Node000001_Node000013" title=" " alt="" coords="102,467,123,505,151,555,189,609,234,658,257,674,283,689,277,689,254,679,231,662,185,613,146,558,118,508,102,472"/>
-<area shape="rect" id="Node000015" href="$classgui_1_1_main_window.html#a0e29f6fb7658196ea8cf639aa5533a78" title="Writes the position label of the live panel from the slider: the position and the length of the recor..." alt="" coords="233,771,440,797"/>
-<area shape="poly" id="edge31_Node000001_Node000015" title=" " alt="" coords="100,467,116,517,142,587,181,664,206,700,235,733,255,749,280,764,274,764,252,753,231,737,202,703,177,666,137,589,111,519,99,472"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1236,156,1231,149,1235,139,1248,133,1270,131,1294,133,1308,142,1302,142,1292,138,1270,136,1250,138,1239,143,1236,148,1242,157"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="295,479,289,471,294,461,310,455,336,453,365,456,382,465,377,466,364,461,336,459,311,461,297,465,294,471,301,480"/>
-<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="295,304,289,295,294,285,310,279,336,277,365,280,382,288,377,290,364,285,336,283,311,285,297,289,294,295,301,303"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1_main_window.html#a0c38d25b75653364e71a9bce38ef6961" title="Opens a recorded sample file for batch processing (or for a later real&#45;time replay)." alt="" coords="488,304,666,331"/>
-<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="423,315,475,316,470,318,425,320"/>
-<area shape="poly" id="edge8_Node000005_Node000002" title=" " alt="" coords="666,309,793,299,939,284,1076,265,1131,253,1172,240,1210,219,1242,196,1246,194,1213,223,1174,245,1132,258,1077,270,940,290,794,305,668,314"/>
-<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="536,303,529,295,534,285,551,279,577,277,606,280,623,289,618,290,605,285,577,283,552,285,538,289,535,295,542,304"/>
-<area shape="poly" id="edge10_Node000005_Node000006" title=" " alt="" coords="641,329,723,348,718,349,641,334"/>
-<area shape="poly" id="edge12_Node000005_Node000007" title=" " alt="" coords="598,328,651,363,716,402,776,433,771,433,713,406,649,368,598,334"/>
-<area shape="poly" id="edge14_Node000005_Node000008" title=" " alt="" coords="615,301,713,267,760,254,755,257,715,272,618,306"/>
-<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="775,348,773,339,780,330,796,325,821,323,846,325,864,333,858,334,845,330,820,328,797,330,783,335,778,341,780,350"/>
-<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="779,439,772,431,777,421,794,415,821,413,850,416,867,425,861,425,849,421,820,419,795,421,781,425,778,431,784,440"/>
-<area shape="poly" id="edge15_Node000008_Node000002" title=" " alt="" coords="926,236,1046,230,1110,222,1172,209,1232,190,1227,192,1174,215,1111,227,1046,235,928,241"/>
-<area shape="poly" id="edge18_Node000008_Node000008" title=" " alt="" coords="779,223,772,215,777,205,794,199,821,197,850,200,867,209,861,209,849,205,820,203,795,205,781,209,778,215,784,224"/>
-<area shape="rect" id="Node000009" href="$namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread." alt="" coords="1009,173,1138,200"/>
-<area shape="poly" id="edge16_Node000008_Node000009" title=" " alt="" coords="890,221,996,201,992,204,892,226"/>
-<area shape="rect" id="Node000010" href="$classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398" title="Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio,..." alt="" coords="975,83,1173,125"/>
-<area shape="poly" id="edge19_Node000008_Node000010" title=" " alt="" coords="838,221,897,180,973,135,990,130,985,133,976,140,900,184,841,226"/>
-<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="1040,172,1034,165,1039,155,1052,149,1074,147,1097,149,1111,158,1106,158,1096,154,1074,152,1053,154,1042,159,1040,164,1045,173"/>
-<area shape="poly" id="edge20_Node000010_Node000002" title=" " alt="" coords="1140,123,1174,135,1218,152,1212,152,1172,140,1140,129"/>
-<area shape="poly" id="edge21_Node000010_Node000010" title=" " alt="" coords="1036,81,1035,73,1041,64,1054,58,1074,56,1095,58,1109,67,1104,67,1094,63,1074,61,1055,63,1044,68,1040,74,1041,83"/>
-<area shape="poly" id="edge25_Node000012_Node000012" title=" " alt="" coords="295,620,289,613,294,603,310,597,336,595,365,597,382,606,377,607,364,602,336,600,311,602,297,607,294,612,301,621"/>
-<area shape="poly" id="edge30_Node000013_Node000013" title=" " alt="" coords="295,695,289,687,294,677,310,671,336,669,365,672,382,681,377,681,364,677,336,675,311,677,297,681,294,687,301,696"/>
-<area shape="rect" id="Node000014" href="$classgui_1_1_main_window.html#ad96636a01474946368b80a477bd1feaa" title="Returns the page on a tab." alt="" coords="492,696,662,723"/>
-<area shape="poly" id="edge28_Node000013_Node000014" title=" " alt="" coords="432,707,479,709,474,710,432,712"/>
-<area shape="poly" id="edge29_Node000014_Node000014" title=" " alt="" coords="536,695,529,687,534,677,551,671,577,669,606,672,623,681,618,681,605,677,577,675,552,677,538,681,535,687,541,696"/>
-<area shape="poly" id="edge32_Node000015_Node000015" title=" " alt="" coords="296,769,289,762,294,752,310,746,336,744,365,747,382,756,377,755,364,752,336,749,311,751,297,756,294,761,301,771"/>
+<area shape="rect" id="Node000001" title="Starts a live run from the source chosen in Settings &gt; Live (the Live action, or Start on the Live pa..." alt="" coords="5,427,185,454"/>
+<area shape="poly" id="edge36_Node000001_Node000001" title=" " alt="" coords="54,427,47,418,52,409,68,403,95,401,124,403,141,411,136,414,123,408,95,406,70,408,56,413,52,418,59,426"/>
+<area shape="rect" id="Node000002" href="$namespacegui.html#a8c67a87eec72d4963feb580d9727e6b1" title="True while the receiver runs on a live stream and the pages show its latest snapshot." alt="" coords="1453,94,1552,121"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,426,116,384,144,326,183,262,231,203,312,119,348,85,383,56,421,33,465,17,515,7,576,3,1075,3,1170,3,1244,5,1316,17,1406,45,1442,62,1475,85,1470,84,1440,66,1404,50,1315,22,1243,11,1170,8,1075,9,576,9,516,12,466,22,424,38,386,61,351,89,316,123,235,206,187,265,149,328,121,386,104,428"/>
+<area shape="rect" id="Node000003" href="$classgui_1_1_main_window.html#a9ba7a1f8e13524f9a453dabc835df802" title="Appends a line with the time of day (hh:mm:ss.zzz) to the processing log." alt="" coords="254,465,418,491"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="184,452,241,461,237,464,186,457"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1_main_window.html#a30293b3154e431d338ea362270c2e820" title="Asks for a recording in a file dialog (starting in the folder last used) and opens it with openFile()..." alt="" coords="249,289,424,315"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="108,425,160,380,194,354,231,331,265,319,262,322,234,336,197,358,163,384,112,428"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1_main_window.html#afade95dc72053b547fd0d4a266b71488" title="Refreshes every page that shows the given stage (PageBase::stage()), or every page,..." alt="" coords="736,334,905,377"/>
+<area shape="poly" id="edge25_Node000001_Node000006" title=" " alt="" coords="146,424,232,406,364,388,496,374,722,359,718,361,496,379,364,393,233,411,149,429"/>
+<area shape="rect" id="Node000007" href="$namespacegui.html#a05e054d0c6d77977f433227a60e86c85" title="Sets the highest readable stage." alt="" coords="744,425,897,451"/>
+<area shape="poly" id="edge29_Node000001_Node000007" title=" " alt="" coords="184,429,233,426,368,423,503,423,731,432,726,434,503,429,368,428,233,431,186,434"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1_main_window.html#a1cfd5065978da9317859fe008d7935d8" title="Enables the menu and toolbar actions to suit the state: nothing that changes the receiver while a bat..." alt="" coords="714,209,927,235"/>
+<area shape="poly" id="edge37_Node000001_Node000008" title=" " alt="" coords="99,426,115,389,143,340,181,290,205,268,231,250,295,222,362,203,432,191,501,186,569,186,632,189,741,204,736,206,631,195,568,191,501,191,433,196,364,208,297,227,234,255,208,272,185,293,147,343,120,391,104,428"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_plot_widget.html#a9dfa29117454fadc5a027ac25874652f" title="While on, a view the user zoomed or panned to survives the plot being refilled (live updates)." alt="" coords="253,515,420,558"/>
+<area shape="poly" id="edge26_Node000001_Node000012" title=" " alt="" coords="124,452,234,501,252,509,247,510,232,506,124,457"/>
+<area shape="rect" id="Node000013" href="$namespacegui.html#ae3949314715b0764658ac37e1bc55a7d" title="Sets live mode (MainWindow only)." alt="" coords="276,606,396,633"/>
+<area shape="poly" id="edge27_Node000001_Node000013" title=" " alt="" coords="108,452,162,507,196,538,234,568,288,598,283,600,231,572,193,543,158,510,108,457"/>
+<area shape="rect" id="Node000014" href="$classgui_1_1_main_window.html#aea884157fb380be0ed05af80c9a33d23" title="Shows the tab for a page: makes the tab that holds it the current one." alt="" coords="241,681,432,707"/>
+<area shape="poly" id="edge30_Node000001_Node000014" title=" " alt="" coords="102,452,123,490,151,540,189,594,234,643,257,659,283,674,277,674,254,663,231,647,185,597,146,543,118,492,102,457"/>
+<area shape="rect" id="Node000016" href="$classgui_1_1_main_window.html#a0e29f6fb7658196ea8cf639aa5533a78" title="Writes the position label of the live panel from the slider: the position and the length of the recor..." alt="" coords="233,755,440,782"/>
+<area shape="poly" id="edge34_Node000001_Node000016" title=" " alt="" coords="100,451,116,502,142,571,181,648,206,685,235,717,255,734,280,749,274,748,252,738,231,721,202,688,177,651,137,574,111,503,99,457"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="1470,93,1464,85,1468,75,1481,69,1503,67,1525,70,1539,79,1533,79,1524,75,1502,73,1483,74,1472,79,1470,85,1475,94"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="295,464,289,456,294,446,310,440,336,438,365,441,382,449,377,450,364,446,336,443,311,445,297,450,294,455,301,464"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="295,288,289,280,294,270,310,264,336,262,365,265,382,273,377,274,364,270,336,267,311,269,297,274,294,279,301,288"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1_main_window.html#a0c38d25b75653364e71a9bce38ef6961" title="Opens a recorded sample file for batch processing (or for a later real&#45;time replay)." alt="" coords="488,289,666,315"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="423,299,475,301,470,303,425,304"/>
+<area shape="poly" id="edge8_Node000005_Node000002" title=" " alt="" coords="666,295,857,283,1087,266,1291,245,1363,233,1404,221,1430,203,1452,180,1485,136,1489,133,1456,183,1433,207,1406,226,1364,238,1291,250,1087,272,858,289,667,300"/>
+<area shape="poly" id="edge9_Node000005_Node000005" title=" " alt="" coords="536,288,529,280,534,270,551,264,577,262,606,265,623,273,618,274,605,270,577,267,552,269,538,274,535,279,542,288"/>
+<area shape="poly" id="edge10_Node000005_Node000006" title=" " alt="" coords="641,313,723,333,718,334,641,318"/>
+<area shape="poly" id="edge12_Node000005_Node000007" title=" " alt="" coords="598,313,651,348,716,386,776,418,771,418,713,391,649,352,598,318"/>
+<area shape="poly" id="edge14_Node000005_Node000008" title=" " alt="" coords="615,286,713,251,760,239,755,241,715,256,618,290"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="775,332,773,324,780,315,796,309,821,307,846,310,864,318,858,318,845,315,820,313,797,314,783,319,778,325,780,334"/>
+<area shape="poly" id="edge13_Node000007_Node000007" title=" " alt="" coords="779,423,772,416,777,406,794,400,821,398,850,401,867,410,861,410,849,406,820,403,795,405,781,410,778,415,784,425"/>
+<area shape="poly" id="edge15_Node000008_Node000002" title=" " alt="" coords="829,206,851,178,884,141,926,106,974,79,1036,61,1101,50,1166,47,1231,49,1350,65,1445,89,1439,90,1349,70,1230,55,1166,52,1101,56,1037,66,976,84,929,110,888,145,855,181,833,210"/>
+<area shape="poly" id="edge18_Node000008_Node000008" title=" " alt="" coords="779,208,772,200,777,190,794,184,821,182,850,185,867,193,861,194,849,190,820,187,795,189,781,194,778,199,784,208"/>
+<area shape="rect" id="Node000009" href="$namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread." alt="" coords="1009,209,1138,235"/>
+<area shape="poly" id="edge16_Node000008_Node000009" title=" " alt="" coords="926,219,996,221,991,223,928,224"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398" title="Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio,..." alt="" coords="975,118,1173,161"/>
+<area shape="poly" id="edge19_Node000008_Node000010" title=" " alt="" coords="863,206,994,165,989,167,865,210"/>
+<area shape="poly" id="edge17_Node000009_Node000009" title=" " alt="" coords="1033,208,1026,200,1031,190,1047,184,1074,182,1103,185,1119,194,1114,194,1101,190,1074,187,1049,189,1035,194,1032,199,1038,209"/>
+<area shape="poly" id="edge20_Node000010_Node000002" title=" " alt="" coords="1173,129,1440,111,1435,113,1174,134"/>
+<area shape="poly" id="edge24_Node000010_Node000010" title=" " alt="" coords="1029,116,1027,108,1034,99,1050,93,1074,91,1099,94,1116,102,1111,102,1098,99,1074,97,1051,98,1037,103,1032,109,1034,118"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_main_window.html#ad9ac80db7239f6f244c67bd5653a3963" title="Shows at the right end of the toolbar what the receiver is doing: no recording, ready,..." alt="" coords="1221,169,1405,211"/>
+<area shape="poly" id="edge21_Node000010_Node000011" title=" " alt="" coords="1173,158,1208,167,1203,168,1174,163"/>
+<area shape="poly" id="edge22_Node000011_Node000002" title=" " alt="" coords="1363,165,1458,126,1453,128,1365,170"/>
+<area shape="poly" id="edge23_Node000011_Node000011" title=" " alt="" coords="1277,167,1275,159,1281,150,1294,144,1313,142,1334,144,1347,153,1342,153,1332,149,1313,147,1296,149,1285,154,1281,160,1282,169"/>
+<area shape="poly" id="edge28_Node000013_Node000013" title=" " alt="" coords="295,605,289,597,294,587,310,581,336,579,365,582,382,591,377,591,364,587,336,585,311,587,297,591,294,597,301,606"/>
+<area shape="poly" id="edge33_Node000014_Node000014" title=" " alt="" coords="295,679,289,672,294,662,310,656,336,654,365,657,382,666,377,666,364,662,336,659,311,661,297,666,294,671,301,681"/>
+<area shape="rect" id="Node000015" href="$classgui_1_1_main_window.html#ad96636a01474946368b80a477bd1feaa" title="Returns the page on a tab." alt="" coords="492,681,662,707"/>
+<area shape="poly" id="edge31_Node000014_Node000015" title=" " alt="" coords="432,691,479,694,474,694,432,697"/>
+<area shape="poly" id="edge32_Node000015_Node000015" title=" " alt="" coords="536,679,529,672,534,662,551,656,577,654,606,657,623,666,618,665,605,662,577,659,552,661,538,666,535,671,541,681"/>
+<area shape="poly" id="edge35_Node000016_Node000016" title=" " alt="" coords="296,754,289,746,294,737,310,731,336,729,365,731,382,741,377,740,364,736,336,734,311,736,297,741,294,746,301,756"/>
 </map>

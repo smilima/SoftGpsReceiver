@@ -16,6 +16,12 @@
        <property name="maximum"><double>10000000.000000000000000</double></property>
       </widget>
      </item>
+     <item><widget class="QCheckBox" name="newestCheck">
+       <property name="enabled"><bool>false</bool></property>
+       <property name="toolTip"><string>During a live run, show the newest samples at every refresh. Choosing a Start time clears this and shows the samples from there, as long as the receiver still holds them.</string></property>
+       <property name="text"><string>Newest</string></property>
+       <property name="checked"><bool>true</bool></property>
+      </widget></item>
      <item><widget class="QLabel" name="lengthLabel"><property name="text"><string>Length</string></property></widget></item>
      <item>
       <widget class="QDoubleSpinBox" name="lengthSpin">

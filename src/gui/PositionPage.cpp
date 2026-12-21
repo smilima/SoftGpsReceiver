@@ -127,9 +127,8 @@ void PositionPage::refresh()
     fillPlots();
     showTimes();
     fillSolutions();
-    const int n = int(rx_->pvt.sols.size());
-    setEpochRange(ui->epochSpin, ui->epochSlider, n);
-    // Redraw explicitly: the spin box emits nothing when its value did not change
+    setEpochs(rx_->pvt.sols);
+    // Draw explicitly: setEpochs() emits nothing
     showEpoch();
 }
 
@@ -201,73 +200,92 @@ void PositionPage::fillPlots()
     // Horizontal scatter: North against East about the mean position, with the CEP50 and 2DRMS circles and axes
     // through the mean
     PlotWidget* h = ui->horizontalPlot;
-    h->addSeries(tr("fixes"), e, n, PlotWidget::Points, QColor(31, 119, 180));
+    h->addSeries(tr("fixes"), e, n, PlotWidget::Points, ink::blue);
     h->series(0).sorted = false;
     h->series(0).pointSize = 4;
-    h->addCircle(0, 0, p.cep50, QColor(214, 39, 40), tr("CEP50 %1 m").arg(p.cep50, 0, 'f', 2));
-    h->addCircle(0, 0, p.drms2, QColor(255, 127, 14), tr("2DRMS %1 m").arg(p.drms2, 0, 'f', 2));
-    h->addHLine(0, QColor(127, 127, 127), QString(), Qt::DotLine);
-    h->addVLine(0, QColor(127, 127, 127), QString(), Qt::DotLine);
-    ui->enuPlot->addSeries(tr("East"), t, e, PlotWidget::LinesPoints, QColor(31, 119, 180), 1.2);
-    ui->enuPlot->addSeries(tr("North"), t, n, PlotWidget::LinesPoints, QColor(44, 160, 44), 1.2);
-    ui->enuPlot->addSeries(tr("Up"), t, u, PlotWidget::LinesPoints, QColor(214, 39, 40), 1.2);
+    h->addCircle(0, 0, p.cep50, ink::red, tr("CEP50 %1 m").arg(p.cep50, 0, 'f', 2));
+    h->addCircle(0, 0, p.drms2, ink::orange, tr("2DRMS %1 m").arg(p.drms2, 0, 'f', 2));
+    h->addHLine(0, ink::grey, QString(), Qt::DotLine);
+    h->addVLine(0, ink::grey, QString(), Qt::DotLine);
+    ui->enuPlot->addSeries(tr("East"), t, e, PlotWidget::LinesPoints, ink::blue, 1.2);
+    ui->enuPlot->addSeries(tr("North"), t, n, PlotWidget::LinesPoints, ink::green, 1.2);
+    ui->enuPlot->addSeries(tr("Up"), t, u, PlotWidget::LinesPoints, ink::red, 1.2);
     for (int i = 0; i < 3; ++i) ui->enuPlot->series(i).pointSize = 2;
-    ui->biasPlot->addSeries(tr("bias"), t, b, PlotWidget::LinesPoints, QColor(148, 103, 189), 1.5);
+    ui->biasPlot->addSeries(tr("bias"), t, b, PlotWidget::LinesPoints, ink::violet, 1.5);
     ui->biasPlot->series(0).pointSize = 2;
     // The fitted bias slope, drawn as a line from the first bias value over the whole run
     if (!t.isEmpty()) {
         QVector<double> lt{t.first(), t.last()}, lb{b.first(), b.first() + p.biasDrift * (t.last() - t.first())};
-        ui->biasPlot->addSeries(tr("fit: %1 m/s").arg(p.biasDrift, 0, 'f', 3), lt, lb, PlotWidget::Lines, QColor(255, 127, 14), 1.0);
+        ui->biasPlot->addSeries(tr("fit: %1 m/s").arg(p.biasDrift, 0, 'f', 3), lt, lb, PlotWidget::Lines, ink::orange, 1.0);
     }
-    ui->driftPlot->addSeries(tr("Doppler-derived drift"), tv, d, PlotWidget::LinesPoints, QColor(140, 86, 75), 1.5);
+    ui->driftPlot->addSeries(tr("Doppler-derived drift"), tv, d, PlotWidget::LinesPoints, ink::brown, 1.5);
     ui->driftPlot->series(0).pointSize = 2;
-    ui->dopPlot->addSeries(tr("GDOP"), t, gd, PlotWidget::Lines, QColor(0, 0, 0), 1.5);
-    ui->dopPlot->addSeries(tr("PDOP"), t, pd, PlotWidget::Lines, QColor(31, 119, 180), 1.5);
-    ui->dopPlot->addSeries(tr("HDOP"), t, hd, PlotWidget::Lines, QColor(44, 160, 44), 1.5);
-    ui->dopPlot->addSeries(tr("VDOP"), t, vd, PlotWidget::Lines, QColor(214, 39, 40), 1.5);
-    ui->dopPlot->addSeries(tr("TDOP"), t, td, PlotWidget::Lines, QColor(148, 103, 189), 1.5);
+    ui->dopPlot->addSeries(tr("GDOP"), t, gd, PlotWidget::Lines, ink::black, 1.5);
+    ui->dopPlot->addSeries(tr("PDOP"), t, pd, PlotWidget::Lines, ink::blue, 1.5);
+    ui->dopPlot->addSeries(tr("HDOP"), t, hd, PlotWidget::Lines, ink::green, 1.5);
+    ui->dopPlot->addSeries(tr("VDOP"), t, vd, PlotWidget::Lines, ink::red, 1.5);
+    ui->dopPlot->addSeries(tr("TDOP"), t, td, PlotWidget::Lines, ink::violet, 1.5);
     ui->dopPlot->setYIncludesZero(true);
     ui->dopPlot->autoScale();
     // Satellite count (steps) and residual RMS (m) share one axis
-    ui->satsPlot->addSeries(tr("satellites used"), t, ns, PlotWidget::Steps, QColor(31, 119, 180), 1.5);
-    ui->satsPlot->addSeries(tr("residual RMS (m)"), t, rms, PlotWidget::Lines, QColor(214, 39, 40), 1.2);
+    ui->satsPlot->addSeries(tr("satellites used"), t, ns, PlotWidget::Steps, ink::blue, 1.5);
+    ui->satsPlot->addSeries(tr("residual RMS (m)"), t, rms, PlotWidget::Lines, ink::red, 1.2);
     ui->satsPlot->setYIncludesZero(true);
     ui->satsPlot->autoScale();
-    ui->velocityPlot->addSeries(tr("vE"), tv, ve, PlotWidget::LinesPoints, QColor(31, 119, 180), 1.2);
-    ui->velocityPlot->addSeries(tr("vN"), tv, vn, PlotWidget::LinesPoints, QColor(44, 160, 44), 1.2);
-    ui->velocityPlot->addSeries(tr("vU"), tv, vu, PlotWidget::LinesPoints, QColor(214, 39, 40), 1.2);
+    ui->velocityPlot->addSeries(tr("vE"), tv, ve, PlotWidget::LinesPoints, ink::blue, 1.2);
+    ui->velocityPlot->addSeries(tr("vN"), tv, vn, PlotWidget::LinesPoints, ink::green, 1.2);
+    ui->velocityPlot->addSeries(tr("vU"), tv, vu, PlotWidget::LinesPoints, ink::red, 1.2);
     for (int i = 0; i < 3; ++i) ui->velocityPlot->series(i).pointSize = 2;
 }
 
 void PositionPage::fillWeeks()
 {
-    const QSignalBlocker block(ui->weekCombo);
-    ui->weekCombo->clear();
-    ui->weekCombo->setEnabled(false);
+    // Offers the weeks and selects one; the user can change it only while the choice is open. Called once the list is
+    // known, so that a list that has not changed stays as it is, even while the user has it open.
+    const auto offer = [this](const QVector<ComboItem>& weeks, int selected, bool open) {
+        const QSignalBlocker block(ui->weekCombo);
+        fillCombo(ui->weekCombo, weeks);
+        const int i = ui->weekCombo->findData(selected);
+        if (i >= 0) ui->weekCombo->setCurrentIndex(i);
+        ui->weekCombo->setEnabled(open);
+    };
     weekBasis_.clear();
-    if (!readable(Receiver::StageSolved) || rx_->pvt.nValid == 0) return;
+    if (!readable(Receiver::StageSolved) || rx_->pvt.nValid == 0) {
+        offer({}, 0, false);
+        return;
+    }
     const PvtOutput& p = rx_->pvt;
     bool glonass = false;
     for (int ch : p.usableChannels) glonass |= isGlonass(rx_->nav[size_t(ch)].prn);
     if (glonass) {
         weekBasis_ = tr("not shown: the fixes are on GLONASS time");
+        offer({}, 0, false);
         return;
     }
     if (p.weekNumber < 0) {
         weekBasis_ = tr("unknown: no GPS week was decoded");
+        offer({}, 0, false);
         return;
     }
-    // Every full week the 10-bit week can stand for, up to the latest whose first fix is not in the future
-    const QDateTime now = QDateTime::currentDateTimeUtc().addDays(1);
+    // Every full week the 10-bit week can stand for, also in the future: a simulated signal may be from there
     QVector<int> weeks;
-    for (int w = p.weekNumber % 1024; weeks.isEmpty() || geo::gpsToDateTime(w, p.firstGpsTime) <= now; w += 1024)
-        weeks << w;
+    for (int k = 0; k < geo::kWeekPeriods; ++k) weeks << p.weekNumber % 1024 + 1024 * k;
+    // The latest of the weeks left whose first fix is not in the future (or the first of them if all are), with a day
+    // of grace for the computer's clock
+    const auto latestPast = [&weeks, &p] {
+        const QDateTime now = QDateTime::currentDateTimeUtc().addDays(1);
+        int latest = weeks.first();
+        for (int w : weeks)
+            if (geo::gpsToDateTime(w, p.firstGpsTime) <= now) latest = w;
+        return latest;
+    };
     const auto utcOf = [&p](int week) {
         const QDateTime gps = geo::gpsToDateTime(week, p.firstGpsTime);
         return gps.addSecs(-geo::leapSeconds(gps));
     };
     // What settles it: a Galileo week, then the leap seconds GPS broadcasts, then the clock when live from a radio
     int settled = -1;
+    QString open = tr("chosen above, as the recording does not say which");
     for (int ch : p.usableChannels) {
         const NavChannel& n = rx_->nav[size_t(ch)];
         if (isGalileo(n.prn) && n.eph.weekNumber > 0 && n.eph.weekNumber % 1024 == p.weekNumber % 1024) {
@@ -283,26 +301,34 @@ void PositionPage::fillWeeks()
         if (match.size() == 1) {
             settled = match.first();
             weekBasis_ = tr("from the %1 leap seconds GPS broadcasts").arg(rx_->gnav.ionoUtc.dtls);
+        } else if (!match.isEmpty()) {
+            // Today's leap seconds fit a future week too, as later ones are not known: those weeks stay to choose from
+            weeks = match;
+            open = tr("chosen above from the dates that fit the %1 leap seconds GPS broadcasts").arg(rx_->gnav.ionoUtc.dtls);
         }
     }
     const LiveSourceKind source = rx_->settings.live.source;
     if (settled < 0 && rx_->source.isLive() && source != LiveSourceKind::Replay && source != LiveSourceKind::GpsSim) {
-        settled = weeks.last();
+        settled = latestPast();
         weekBasis_ = tr("from the computer's clock");
     }
+    const auto item = [&](int week) {
+        return ComboItem{tr("%1 (%2)").arg(week).arg(utcOf(week).toString("yyyy-MM-dd")), week};
+    };
     if (settled >= 0) {
-        ui->weekCombo->addItem(tr("%1 (%2)").arg(settled).arg(utcOf(settled).toString("yyyy-MM-dd")), settled);
+        offer({item(settled)}, settled, false);
         return;
     }
-    // Left open: the user chooses, starting at the rollovers chosen last, or at the latest
-    for (int w : weeks) ui->weekCombo->addItem(tr("%1 (%2)").arg(w).arg(utcOf(w).toString("yyyy-MM-dd")), w);
+    // Left open: the user chooses, starting at the rollovers chosen last, or at the latest not in the future
     const int last = QSettings().value("position/weekRollovers", -1).toInt();
-    int pick = int(weeks.size()) - 1;
-    for (int i = 0; i < weeks.size(); ++i)
-        if (weeks[i] / 1024 == last) pick = i;
-    ui->weekCombo->setCurrentIndex(pick);
-    ui->weekCombo->setEnabled(true);
-    weekBasis_ = tr("chosen above, as the recording does not say which");
+    QVector<ComboItem> items;
+    int pick = latestPast();
+    for (int w : weeks) {
+        items.push_back(item(w));
+        if (w / 1024 == last) pick = w;
+    }
+    offer(items, pick, true);
+    weekBasis_ = open;
 }
 
 double PositionPage::utcShift() const
@@ -462,9 +488,9 @@ void PositionPage::showEpoch()
     }
     it->endFill();
     it->setSortingEnabled(false);
-    ui->convergencePlot->addSeries(tr("log10 |dx|"), cx, cy, PlotWidget::LinesPoints, QColor(31, 119, 180), 1.5);
+    ui->convergencePlot->addSeries(tr("log10 |dx|"), cx, cy, PlotWidget::LinesPoints, ink::blue, 1.5);
     // The solver stops once the step is below 1e-4 m (and the bias step below 1e-4 m)
-    ui->convergencePlot->addHLine(-4, QColor(214, 39, 40), tr("convergence threshold 0.1 mm"));
+    ui->convergencePlot->addHLine(-4, ink::red, tr("convergence threshold 0.1 mm"));
     if (!s.valid) return;
 
     // Design matrix rows of the satellites used, evaluated at the final position: the unit vector from the

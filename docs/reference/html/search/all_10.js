@@ -54,12 +54,14 @@ var searchData=
   ['hnx_5f_51',['hnx_',['../classgui_1_1_plot_widget.html#a96c064ac45eeda57c9fb4ff368a26f47',1,'gui::PlotWidget']]],
   ['hny_5f_52',['hny_',['../classgui_1_1_plot_widget.html#af6f889bef0a60b45f759a29d6e0aac02',1,'gui::PlotWidget']]],
   ['holdatend_5f_53',['holdAtEnd_',['../classgnss_1_1_live_engine.html#a16fb75762dabaa9e05bb4d1f637169b1',1,'gnss::LiveEngine::holdAtEnd_'],['../classgnss_1_1_replay_input.html#ad1806d304b829b4cb8033364a2fae7a3',1,'gnss::ReplayInput::holdAtEnd_']]],
-  ['hover_5f_54',['hover_',['../classgui_1_1_plot_widget.html#a5c5a18881791457d9f59f69e86c42942',1,'gui::PlotWidget']]],
-  ['hovering_5f_55',['hovering_',['../classgui_1_1_plot_widget.html#a0629ed8af7cc5c335dd91941f52e534b',1,'gui::PlotWidget']]],
-  ['hovertext_56',['hoverText',['../classgui_1_1_plot_widget.html#a4a5b3d626fef6945f98ee897b1ac0d67',1,'gui::PlotWidget']]],
-  ['hx0_5f_57',['hx0_',['../classgui_1_1_plot_widget.html#a4172148dcd435d2c35bd642e2f246594',1,'gui::PlotWidget']]],
-  ['hx1_5f_58',['hx1_',['../classgui_1_1_plot_widget.html#a85fc73817d864c24354f8ad9e59a7928',1,'gui::PlotWidget']]],
-  ['hy0_5f_59',['hy0_',['../classgui_1_1_plot_widget.html#a6c4fb2ff2b7e48de9d714d1295df3514',1,'gui::PlotWidget']]],
-  ['hy1_5f_60',['hy1_',['../classgui_1_1_plot_widget.html#a660eab435f92a20dd262fceb3102d408',1,'gui::PlotWidget']]],
-  ['hz_5f_61',['hz_',['../classgui_1_1_plot_widget.html#a2633c4317ad505ddf9cd1495755fac92',1,'gui::PlotWidget']]]
+  ['holdshapeepoch_54',['holdShapeEpoch',['../classgui_1_1_tracking_page.html#a34bc78e2654e3561c70e7fa7b34738f0',1,'gui::TrackingPage']]],
+  ['hover_55',['hover',['../structgui_1_1_theme.html#a5d39cbe6ec3d5983c963fe9643130ef3',1,'gui::Theme']]],
+  ['hover_5f_56',['hover_',['../classgui_1_1_plot_widget.html#a5c5a18881791457d9f59f69e86c42942',1,'gui::PlotWidget']]],
+  ['hovering_5f_57',['hovering_',['../classgui_1_1_plot_widget.html#a0629ed8af7cc5c335dd91941f52e534b',1,'gui::PlotWidget']]],
+  ['hovertext_58',['hoverText',['../classgui_1_1_plot_widget.html#a4a5b3d626fef6945f98ee897b1ac0d67',1,'gui::PlotWidget']]],
+  ['hx0_5f_59',['hx0_',['../classgui_1_1_plot_widget.html#a4172148dcd435d2c35bd642e2f246594',1,'gui::PlotWidget']]],
+  ['hx1_5f_60',['hx1_',['../classgui_1_1_plot_widget.html#a85fc73817d864c24354f8ad9e59a7928',1,'gui::PlotWidget']]],
+  ['hy0_5f_61',['hy0_',['../classgui_1_1_plot_widget.html#a6c4fb2ff2b7e48de9d714d1295df3514',1,'gui::PlotWidget']]],
+  ['hy1_5f_62',['hy1_',['../classgui_1_1_plot_widget.html#a660eab435f92a20dd262fceb3102d408',1,'gui::PlotWidget']]],
+  ['hz_5f_63',['hz_',['../classgui_1_1_plot_widget.html#a2633c4317ad505ddf9cd1495755fac92',1,'gui::PlotWidget']]]
 ];

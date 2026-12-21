@@ -1,6 +1,7 @@
 var test__gui_8cpp =
 [
     [ "anonymous_namespace{test_gui.cpp}::check", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4de4210a52eceb01e896a9e537b2eecd", null ],
+    [ "anonymous_namespace{test_gui.cpp}::plotsAre", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#acbb104016c12d35e03bafaab617a9c37", null ],
     [ "anonymous_namespace{test_gui.cpp}::note", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a47768ed912f23f9163875f37c1a3b0a4", null ],
     [ "anonymous_namespace{test_gui.cpp}::privateMb", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a2ab478ec9809afc1223bce3bf242cba9", null ],
     [ "anonymous_namespace{test_gui.cpp}::defaultCpuSets", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a38dab32c18062889ce8dbca3eb949874", null ],
@@ -30,6 +31,9 @@ var test__gui_8cpp =
     [ "testHelpMenu", "test__gui_8cpp.html#a7188c28ae7e24211cfe3de151e68ccf2", null ],
     [ "testGnssMenu", "test__gui_8cpp.html#a0b5f6ef01a7ae52761e527651431dab6", null ],
     [ "testPopOut", "test__gui_8cpp.html#ae210dd61f658ff3fbf977476b617d02c", null ],
+    [ "testPlotLock", "test__gui_8cpp.html#a213cac6eeb05c9d381f424b178e0eb3b", null ],
+    [ "testLiveChoices", "test__gui_8cpp.html#af7b07c3dc96775c1bdf3e579682d7def", null ],
+    [ "testThemes", "test__gui_8cpp.html#a2ee45c047bc078ae5194ac3797d490e2", null ],
     [ "testPlotRedraw", "test__gui_8cpp.html#ac1578a3695661a993be7bbfd025547cc", null ],
     [ "testGlobe", "test__gui_8cpp.html#a9e9d1b9bfd8111d2701081b9a3f5ee18", null ],
     [ "testPositionTime", "test__gui_8cpp.html#a1e3be6163426a0331b8edb5890d5a81a", null ],

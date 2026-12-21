@@ -120,9 +120,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gui_util_8cpp
 <div class="textblock"><code>#include &quot;<a class="el" href="_gui_util_8h_source.html">GuiUtil.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_data_table_8h_source.html">DataTable.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_plot_widget_8h_source.html">PlotWidget.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_pop_out_window_8h_source.html">PopOutWindow.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_sky_plot_widget_8h_source.html">SkyPlotWidget.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_constants_8h_source.html">core/Constants.h</a>&quot;</code><br />
+<code>#include &lt;QApplication&gt;</code><br />
+<code>#include &lt;QComboBox&gt;</code><br />
+<code>#include &lt;QSignalBlocker&gt;</code><br />
 <code>#include &lt;QVBoxLayout&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for GuiUtil.cpp:</div>
@@ -152,9 +157,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ae3949314715b0764658ac37e1bc55a7d" id="r_ae3949314715b0764658ac37e1bc55a7d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#ae3949314715b0764658ac37e1bc55a7d">gui::setLiveMode</a> (bool on)</td></tr>
 <tr class="memdesc:ae3949314715b0764658ac37e1bc55a7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets live mode (<a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">MainWindow</a> only).  <br /></td></tr>
 <tr class="memitem:a6917e91de28ff7ae73cc55b7cde20f71" id="r_a6917e91de28ff7ae73cc55b7cde20f71"><td class="memItemLeft">QColor&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#a6917e91de28ff7ae73cc55b7cde20f71">gui::seriesColor</a> (int i)</td></tr>
-<tr class="memdesc:a6917e91de28ff7ae73cc55b7cde20f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a colour of a fixed palette for the i-th series of a plot: the ten "tab10" colours of matplotlib, then navy and olive.  <br /></td></tr>
+<tr class="memdesc:a6917e91de28ff7ae73cc55b7cde20f71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a colour of a fixed palette for the i-th series of a plot: those of namespace ink but black, in the order that keeps neighbours apart, then navy and olive.  <br /></td></tr>
 <tr class="memitem:a3815a897ed46653604b5dcdaf10e5720" id="r_a3815a897ed46653604b5dcdaf10e5720"><td class="memItemLeft">QColor&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#a3815a897ed46653604b5dcdaf10e5720">gui::prnColor</a> (int prn)</td></tr>
-<tr class="memdesc:a3815a897ed46653604b5dcdaf10e5720"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the colour of a satellite, the same on every page: hue (47 x id) mod 360 degrees, so consecutive ids are 47 degrees of hue apart, at saturation and value 200 of 255.  <br /></td></tr>
+<tr class="memdesc:a3815a897ed46653604b5dcdaf10e5720"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the colour of a satellite, the same on every page but for the shade a theme needs (<a class="el" href="structgui_1_1_theme.html#a82090e8b4198f4643654f2f5714daa77" title="Fits the colour of a plot&#39;s line, bar or point to the theme in use.">Theme::mark()</a>): hue (47 x id) mod 360 degrees, so consecutive ids are 47 degrees of hue apart, at saturation and value 200 of 255.  <br /></td></tr>
 <tr class="memitem:a5ae82014a44991d08331f317084a95e1" id="r_a5ae82014a44991d08331f317084a95e1"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#a5ae82014a44991d08331f317084a95e1">gui::satLabel</a> (int id)</td></tr>
 <tr class="memdesc:a5ae82014a44991d08331f317084a95e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Satellite label for tables and plots: the number for a GPS PRN, "E30" for Galileo, "R-7" or "R+6" (the frequency channel) for GLONASS.  <br /></td></tr>
 <tr class="memitem:ad8c692141c903dd88b6b16d57593b92f" id="r_ad8c692141c903dd88b6b16d57593b92f"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#ad8c692141c903dd88b6b16d57593b92f">gui::satSystem</a> (int id)</td></tr>
@@ -185,8 +190,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:af8b62803de8181ccdee2c3b2ef6bd04f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts a widget in a new group box with the given title and 4-pixel margins.  <br /></td></tr>
 <tr class="memitem:ad7bee7ec079dac62165c6c7045d62828" id="r_ad7bee7ec079dac62165c6c7045d62828"><td class="memItemLeft">QLabel *&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#ad7bee7ec079dac62165c6c7045d62828">gui::valueLabel</a> ()</td></tr>
 <tr class="memdesc:ad7bee7ec079dac62165c6c7045d62828"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a new label for a value, showing "-" until set, whose text can be selected with the mouse.  <br /></td></tr>
-<tr class="memitem:a1e4f9887984bd159ac62fdb7ae8afb43" id="r_a1e4f9887984bd159ac62fdb7ae8afb43"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43">gui::setEpochRange</a> (QSpinBox *spin, QSlider *slider, int count)</td></tr>
-<tr class="memdesc:a1e4f9887984bd159ac62fdb7ae8afb43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the range of an epoch selector to 0 .  <br /></td></tr>
+<tr class="memitem:a9485976ffa93c80a2a1daa2805464d7c" id="r_a9485976ffa93c80a2a1daa2805464d7c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#a9485976ffa93c80a2a1daa2805464d7c">gui::isHalfTyped</a> (const QSpinBox *spin)</td></tr>
+<tr class="memdesc:a9485976ffa93c80a2a1daa2805464d7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the user is in the middle of typing a number into a spin box: setting its value would wipe that out.  <br /></td></tr>
+<tr class="memitem:ade8964fe80b69dd5b5a2bfbcbe9ac189" id="r_ade8964fe80b69dd5b5a2bfbcbe9ac189"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#ade8964fe80b69dd5b5a2bfbcbe9ac189">gui::fillCombo</a> (QComboBox *combo, const QVector&lt; <a class="el" href="structgui_1_1_combo_item.html">ComboItem</a> &gt; &amp;items)</td></tr>
+<tr class="memdesc:ade8964fe80b69dd5b5a2bfbcbe9ac189"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills a selector without disturbing the user's choice: a list that has not changed is left alone, and in a new one the entry with the same data stays selected (the one in its place when it is gone).  <br /></td></tr>
 <tr class="memitem:a1975e968d4e4fcee384082d98fcfee2c" id="r_a1975e968d4e4fcee384082d98fcfee2c"><td class="memItemLeft">QString&#160;</td><td class="memItemRight"><a class="el" href="namespacegui.html#a1975e968d4e4fcee384082d98fcfee2c">gui::channelLabel</a> (const <a class="el" href="structgnss_1_1_tracking_channel.html">gnss::TrackingChannel</a> &amp;ch)</td></tr>
 <tr class="memdesc:a1975e968d4e4fcee384082d98fcfee2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Name of a tracking channel for selectors and plot titles: "Ch 3 - PRN 7".  <br /></td></tr>
 </table><table class="memberdecls">

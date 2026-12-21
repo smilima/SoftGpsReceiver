@@ -10,7 +10,9 @@ var namespacegui =
     [ "anonymous_namespace{NavMessagePage.cpp}", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html", [
       [ "bin", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a712568af07cf128ac3cf73f697c09832", null ],
       [ "contentOf", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#ac30ae95e1d0d4d422923aa991a64f0da", null ],
-      [ "fieldColor", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a5a0e9662b37a2460b489b04461ab85af", null ]
+      [ "fieldColor", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a5a0e9662b37a2460b489b04461ab85af", null ],
+      [ "unitCount", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a48ba84cc7662359fbf4dac9fe864b0a5", null ],
+      [ "startSample", "namespacegui_1_1anonymous__namespace_02_nav_message_page_8cpp_03.html#a7f0690b0a5cc5099fb27ca1e084573e3", null ]
     ] ],
     [ "anonymous_namespace{PlotWidget.cpp}", "namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html", [
       [ "defaultColor", "namespacegui_1_1anonymous__namespace_02_plot_widget_8cpp_03.html#a4481c1d6e135cb43a9fa540a685d00d3", null ],
@@ -22,9 +24,33 @@ var namespacegui =
       [ "swapWidgets", "namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#a60646ccd0aad9b38bad77798d4dca3ac", null ],
       [ "plotName", "namespacegui_1_1anonymous__namespace_02_pop_out_window_8cpp_03.html#adb04afc6da5d8b274113d33a16132db1", null ]
     ] ],
+    [ "anonymous_namespace{Theme.cpp}", "namespacegui_1_1anonymous__namespace_02_theme_8cpp_03.html", [
+      [ "luminance", "namespacegui_1_1anonymous__namespace_02_theme_8cpp_03.html#a61ba694bb52d88282f5d31aff2f2defd", null ],
+      [ "g_choice", "namespacegui_1_1anonymous__namespace_02_theme_8cpp_03.html#ac35f950f9fbd0e625039437e71c878c4", null ]
+    ] ],
+    [ "anonymous_namespace{ThemeStyle.cpp}", "namespacegui_1_1anonymous__namespace_02_theme_style_8cpp_03.html", [
+      [ "drawEdge", "namespacegui_1_1anonymous__namespace_02_theme_style_8cpp_03.html#afa5b2d1ecf57dbc82d76c9f81f459ebe", null ]
+    ] ],
+    [ "icons", "namespacegui_1_1icons.html", "namespacegui_1_1icons" ],
+    [ "ink", "namespacegui_1_1ink.html", [
+      [ "blue", "namespacegui_1_1ink.html#a71ccf4d2882ad71b51a7d6871fd16c41", null ],
+      [ "orange", "namespacegui_1_1ink.html#aaf51aec713480c10e74e8a641eeecc21", null ],
+      [ "aqua", "namespacegui_1_1ink.html#ae86cf863a63b0dcff6d8813a80280e5a", null ],
+      [ "yellow", "namespacegui_1_1ink.html#a901dd364eff2cb7c9e05f7a269306219", null ],
+      [ "magenta", "namespacegui_1_1ink.html#abd07575e21d3c354d23c8e03d3990a3b", null ],
+      [ "green", "namespacegui_1_1ink.html#af785e7f036a2cb69c772eeee8c2e9b57", null ],
+      [ "violet", "namespacegui_1_1ink.html#a0bc83414fdb58b08d0b18cee95dd5c22", null ],
+      [ "red", "namespacegui_1_1ink.html#aa1f46bf3e358d474cadeb883e8e3d7bb", null ],
+      [ "brown", "namespacegui_1_1ink.html#a0d3c462e827bfff764fd05eb6c8a43b2", null ],
+      [ "grey", "namespacegui_1_1ink.html#ac7fbbf2936b5f0f5b560148c4769c8ba", null ],
+      [ "paleGrey", "namespacegui_1_1ink.html#a6cd2857b26273339d852ed1f36817b0e", null ],
+      [ "black", "namespacegui_1_1ink.html#ae3a4bf8ebfda42e15b17672143523e3b", null ],
+      [ "sheer", "namespacegui_1_1ink.html#a829e579381fd0bfe0387aba32546f4ea", null ]
+    ] ],
     [ "AcquisitionPage", "classgui_1_1_acquisition_page.html", "classgui_1_1_acquisition_page" ],
     [ "BitSyncPage", "classgui_1_1_bit_sync_page.html", "classgui_1_1_bit_sync_page" ],
     [ "CaCodePage", "classgui_1_1_ca_code_page.html", "classgui_1_1_ca_code_page" ],
+    [ "ComboItem", "structgui_1_1_combo_item.html", "structgui_1_1_combo_item" ],
     [ "DataTable", "classgui_1_1_data_table.html", "classgui_1_1_data_table" ],
     [ "EphemerisPage", "classgui_1_1_ephemeris_page.html", "classgui_1_1_ephemeris_page" ],
     [ "GlobePage", "classgui_1_1_globe_page.html", "classgui_1_1_globe_page" ],
@@ -42,6 +68,8 @@ var namespacegui =
     [ "SatellitesPage", "classgui_1_1_satellites_page.html", "classgui_1_1_satellites_page" ],
     [ "SettingsDialog", "classgui_1_1_settings_dialog.html", "classgui_1_1_settings_dialog" ],
     [ "SkyPlotWidget", "classgui_1_1_sky_plot_widget.html", "classgui_1_1_sky_plot_widget" ],
+    [ "Theme", "structgui_1_1_theme.html", "structgui_1_1_theme" ],
+    [ "ThemeStyle", "classgui_1_1_theme_style.html", "classgui_1_1_theme_style" ],
     [ "TrackingPage", "classgui_1_1_tracking_page.html", "classgui_1_1_tracking_page" ],
     [ "readableStage", "namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac", null ],
     [ "setReadableStage", "namespacegui.html#a05e054d0c6d77977f433227a60e86c85", null ],
@@ -66,9 +94,11 @@ var namespacegui =
     [ "deg", "namespacegui.html#af52b5b841e40ec9e972b4412fdf67e18", null ],
     [ "group", "namespacegui.html#af8b62803de8181ccdee2c3b2ef6bd04f", null ],
     [ "valueLabel", "namespacegui.html#ad7bee7ec079dac62165c6c7045d62828", null ],
-    [ "setEpochRange", "namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43", null ],
+    [ "isHalfTyped", "namespacegui.html#a9485976ffa93c80a2a1daa2805464d7c", null ],
+    [ "fillCombo", "namespacegui.html#ade8964fe80b69dd5b5a2bfbcbe9ac189", null ],
     [ "channelLabel", "namespacegui.html#a1975e968d4e4fcee384082d98fcfee2c", null ],
     [ "toQ", "namespacegui.html#aa1b40b3fd0c62075a24c1997d77f4ead", null ],
+    [ "channelIndex", "namespacegui.html#ad696e6faa7f332a759b8f6d90f9d166c", null ],
     [ "g_readableStage", "namespacegui.html#a1f7125e54ec69ec474f4a449ef063c52", null ],
     [ "g_workerRunning", "namespacegui.html#a92bae25eef0f36e77e67754b59ed97c0", null ],
     [ "g_liveMode", "namespacegui.html#ac3d53b94ff01d9cc3f49415e681030cb", null ]

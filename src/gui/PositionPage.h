@@ -49,7 +49,8 @@ namespace gui {
 ///   cofactorTable with Q in the local E/N/U/clock frame; convergencePlot with log10 |dx| per iteration and the
 ///   0.1 mm convergence threshold.
 ///
-/// The base class setInteractive() disables the page while a live run updates it.
+/// While a live run updates the page the time zone, the week and the epoch can still be chosen; only the views of the
+/// plots are locked (PageBase::setPlotsLocked()).
 class PositionPage : public PageBase
 {
     Q_OBJECT
@@ -64,7 +65,7 @@ public:
     /// draws the plots, fills the solutions table and shows the selected epoch.
     ///
     /// The map and export buttons are enabled only while there is a valid fix. In live mode an epoch selector left
-    /// at the newest fix follows the new fixes (see setEpochRange()).
+    /// at the newest fix follows the new fixes and any other keeps its fix (see setEpochs()).
     void refresh() override;
     /// Returns Receiver::StageSolved: the page shows the position solution's results.
     int stage() const override { return gnss::Receiver::StageSolved; }
@@ -104,9 +105,10 @@ private:
     /// The broadcast week repeats every 1024 weeks (19.6 years). The full week is settled, and the selector holds
     /// only it and is off, by the first of: a Galileo ephemeris among the usable channels (its 12-bit GST week
     /// counts from GPS week 1024); the GPS - UTC leap seconds of subframe 4 page 18, when exactly one candidate
-    /// had that many; or, live from a radio, the computer's clock. Otherwise the selector lists every candidate
-    /// up to the latest not in the future, starting at the number of rollovers chosen last ("position/weekRollovers"
-    /// in QSettings), or at the latest. weekBasis_ says which.
+    /// had that many; or, live from a radio, the computer's clock. Otherwise the selector lists the candidates of
+    /// all geo::kWeekPeriods periods, future ones too, or only those that fit the leap seconds broadcast (today's
+    /// also fit the future). It starts at the number of rollovers chosen last ("position/weekRollovers" in
+    /// QSettings), or at the latest candidate not in the future. weekBasis_ says which.
     void fillWeeks();
     /// The time zone chosen in the time zone selector: UTC, the computer's own zone, or a named one.
     QTimeZone timeZone() const;

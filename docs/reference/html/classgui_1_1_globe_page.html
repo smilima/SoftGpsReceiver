@@ -147,13 +147,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac386f427dd61daa083bf646d2579e3ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns Receiver::StageSolved: the page shows the position solution's results.  <br /></td></tr>
 <tr class="memitem:a105b7a6db9f3bd68de6fc24a91d77dd5" id="r_a105b7a6db9f3bd68de6fc24a91d77dd5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a105b7a6db9f3bd68de6fc24a91d77dd5">clearContents</a> () override</td></tr>
 <tr class="memdesc:a105b7a6db9f3bd68de6fc24a91d77dd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the page as <a class="el" href="classgui_1_1_page_base.html" title="Base class of every inspection page.">PageBase</a> does, then empties the globe and puts its view back to the start, so the next receiver is turned to the centre.  <br /></td></tr>
-<tr class="memitem:a69ce810b11b0600b04549346a9242cbb" id="r_a69ce810b11b0600b04549346a9242cbb"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a69ce810b11b0600b04549346a9242cbb">setInteractive</a> (bool on) override</td></tr>
-<tr class="memdesc:a69ce810b11b0600b04549346a9242cbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Switches only the epoch selector on or off; the globe and its options stay usable during a live run.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classgui_1_1_page_base"><td colspan="2">Public Member Functions inherited from <a class="el" href="classgui_1_1_page_base.html">gui::PageBase</a></td></tr>
 <tr class="memitem:aba361a76825159f5ea78598bdd104362 pub_methods_classgui_1_1_page_base" id="r_aba361a76825159f5ea78598bdd104362"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#aba361a76825159f5ea78598bdd104362">PageBase</a> (QWidget *parent=nullptr)</td></tr>
 <tr class="memdesc:aba361a76825159f5ea78598bdd104362 pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates the page; the subclass builds its form (setupUi) in its own constructor.  <br /></td></tr>
 <tr class="memitem:a1af01d828769d2bf88050e1cd0fc6f9a pub_methods_classgui_1_1_page_base" id="r_a1af01d828769d2bf88050e1cd0fc6f9a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a1af01d828769d2bf88050e1cd0fc6f9a">setReceiver</a> (<a class="el" href="classgnss_1_1_receiver.html">gnss::Receiver</a> *rx)</td></tr>
 <tr class="memdesc:a1af01d828769d2bf88050e1cd0fc6f9a pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Attaches the receiver whose results the page shows, and records the page's texts as the form has them.  <br /></td></tr>
+<tr class="memitem:a812a61ff729930b5ba06121ad60584e0 pub_methods_classgui_1_1_page_base" id="r_a812a61ff729930b5ba06121ad60584e0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a812a61ff729930b5ba06121ad60584e0">setPlotsLocked</a> (bool on)</td></tr>
+<tr class="memdesc:a812a61ff729930b5ba06121ad60584e0 pub_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-slots" class="groupheader"><a id="pri-slots" name="pri-slots"></a>
 Private Slots</h2></td></tr>
@@ -175,6 +175,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pro_methods_classgui_1_1_page_base"><td colspan="2">Protected Member Functions inherited from <a class="el" href="classgui_1_1_page_base.html">gui::PageBase</a></td></tr>
 <tr class="memitem:a3635101c7485712fa17448c51fdd6e49 pro_methods_classgui_1_1_page_base" id="r_a3635101c7485712fa17448c51fdd6e49"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a3635101c7485712fa17448c51fdd6e49">readable</a> (int stage) const</td></tr>
 <tr class="memdesc:a3635101c7485712fa17448c51fdd6e49 pro_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether the results of a stage may be read now: the receiver is attached and the stage is no later than <a class="el" href="namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread.">readableStage()</a>.  <br /></td></tr>
+<tr class="memitem:adcc2e2b94838fce28377a898fdceeef8 pro_methods_classgui_1_1_page_base" id="r_adcc2e2b94838fce28377a898fdceeef8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#adcc2e2b94838fce28377a898fdceeef8">onView</a> () const</td></tr>
+<tr class="memdesc:adcc2e2b94838fce28377a898fdceeef8 pro_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tells whether anything of the page is on view: the page itself, or one of its plots in a window of its own.  <br /></td></tr>
+<tr class="memitem:a15573d21312e2ed4df384e37f8fabc24 pro_methods_classgui_1_1_page_base" id="r_a15573d21312e2ed4df384e37f8fabc24"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#a15573d21312e2ed4df384e37f8fabc24">setEpochs</a> (const std::vector&lt; <a class="el" href="structgnss_1_1_nav_solution.html">gnss::NavSolution</a> &gt; &amp;sols)</td></tr>
+<tr class="memdesc:a15573d21312e2ed4df384e37f8fabc24 pro_methods_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gives the page's epoch selector one step per fix: the spin box <span class="tt">epochSpin</span> and the slider <span class="tt">epochSlider</span> of its form.  <br /></td></tr>
 <tr class="inherit_header pro_attribs_classgui_1_1_page_base"><td colspan="2">Protected Attributes inherited from <a class="el" href="classgui_1_1_page_base.html">gui::PageBase</a></td></tr>
 <tr class="memitem:af2187d4a81d1d351df88ff6145c6a1c5 pro_attribs_classgui_1_1_page_base" id="r_af2187d4a81d1d351df88ff6145c6a1c5"><td class="memItemLeft"><a class="el" href="classgnss_1_1_receiver.html">gnss::Receiver</a> *&#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_page_base.html#af2187d4a81d1d351df88ff6145c6a1c5">rx_</a> = nullptr</td></tr>
 <tr class="memdesc:af2187d4a81d1d351df88ff6145c6a1c5 pro_attribs_classgui_1_1_page_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">The receiver whose results the page shows; nullptr until <a class="el" href="classgui_1_1_page_base.html#a1af01d828769d2bf88050e1cd0fc6f9a" title="Attaches the receiver whose results the page shows, and records the page&#39;s texts as the form has them...">setReceiver()</a>.  <br /></td></tr>
@@ -188,7 +192,7 @@ Additional Inherited Members</h2></td></tr>
 <li>centreButton: turns the globe so that the receiver is at its centre.</li>
 <li>globe (<a class="el" href="classgui_1_1_globe_widget.html" title="Orthographic view of the earth from far away, with satellites at their ECEF positions.">GlobeWidget</a>): the receiver at the fix's latitude and longitude; each satellite observed at the fix at its ECEF position at the reception time, coloured when used in the fix and grey otherwise, with its orbit (the circle in the plane of its position and its velocity in space) and, above the horizon, the line of sight; and hollow, the GPS satellites with a valid almanac that are not tracked, wherever they are. Clicking a satellite marks it, and clicking it again unmarks it.</li>
 </ul>
-<p>While a live run updates the page, only the epoch selector is switched off (<a class="el" href="#a69ce810b11b0600b04549346a9242cbb" title="Switches only the epoch selector on or off; the globe and its options stay usable during a live run.">setInteractive()</a>): the globe can be turned and zoomed meanwhile, and the view stays as the fixes come in. </p>
+<p>Everything on the page stays usable while a live run updates it: the globe can be turned and zoomed, and its view stays as the fixes come in. </p>
 
 <p class="definition">Definition at line <a class="el" href="_globe_page_8h_source.html#l00040">40</a> of file <a class="el" href="_globe_page_8h_source.html">GlobePage.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
@@ -225,7 +229,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00021">21</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_globe_widget_8cpp_source.html#l00271">gui::GlobeWidget::centreOnReceiver()</a>, <a class="el" href="classgui_1_1_globe_widget.html#a7d40a3a2eab3ece49a6c3c7e1b4ff54b">gui::GlobeWidget::displayChanged()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00021">GlobePage()</a>, <a class="el" href="_gui_util_8h_source.html#l00044">gui::PageBase::PageBase()</a>, <a class="el" href="classgui_1_1_globe_widget.html#ae2ebbfcc287c21e42b4b5012584ecf1e">gui::GlobeWidget::satelliteClicked()</a>, <a class="el" href="_globe_widget_8cpp_source.html#l00282">gui::GlobeWidget::setOrbitsVisible()</a>, <a class="el" href="_globe_widget_8cpp_source.html#l00298">gui::GlobeWidget::setPredictedVisible()</a>, <a class="el" href="_globe_widget_8cpp_source.html#l00290">gui::GlobeWidget::setSightLinesVisible()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">showEpoch()</a>, and <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>.</p>
+<p class="reference">References <a class="el" href="_globe_widget_8cpp_source.html#l00271">gui::GlobeWidget::centreOnReceiver()</a>, <a class="el" href="classgui_1_1_globe_widget.html#a7d40a3a2eab3ece49a6c3c7e1b4ff54b">gui::GlobeWidget::displayChanged()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00021">GlobePage()</a>, <a class="el" href="_gui_util_8h_source.html#l00048">gui::PageBase::PageBase()</a>, <a class="el" href="classgui_1_1_globe_widget.html#ae2ebbfcc287c21e42b4b5012584ecf1e">gui::GlobeWidget::satelliteClicked()</a>, <a class="el" href="_globe_widget_8cpp_source.html#l00282">gui::GlobeWidget::setOrbitsVisible()</a>, <a class="el" href="_globe_widget_8cpp_source.html#l00298">gui::GlobeWidget::setPredictedVisible()</a>, <a class="el" href="_globe_widget_8cpp_source.html#l00290">gui::GlobeWidget::setSightLinesVisible()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00080">showEpoch()</a>, and <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00021">GlobePage()</a>.</p>
 <div class="dynheader">
@@ -268,7 +272,7 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00042">42</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>.</p>
+<p class="reference">References <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>.</p>
 
 </div>
 </div>
@@ -297,13 +301,13 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Sets the epoch range and shows the selected fix, or empties the globe (keeping its view) when the position stage is not readable or has no fixes. </p>
-<p>In live mode an epoch selector left at the newest fix follows the new fixes (see <a class="el" href="namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43" title="Sets the range of an epoch selector to 0 .">setEpochRange()</a>). </p>
+<p>In live mode an epoch selector left at the newest fix follows the new fixes and any other keeps its fix (see <a class="el" href="classgui_1_1_page_base.html#a15573d21312e2ed4df384e37f8fabc24" title="Gives the page&#39;s epoch selector one step per fix: the spin box epochSpin and the slider epochSlider o...">setEpochs()</a>). </p>
 
 <p>Implements <a class="el" href="classgui_1_1_page_base.html#a5ce318df76b8fd489d7d1592f520bd7f">gui::PageBase</a>.</p>
 
 <p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00056">56</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00166">gui::setEpochRange()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">showEpoch()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, and <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>.</p>
+<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00040">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_gui_util_8cpp_source.html#l00095">gui::PageBase::setEpochs()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00080">showEpoch()</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, and <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -374,51 +378,12 @@ Here is the call graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00069">69</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00053">gui::PageBase::clearContents()</a>, and <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>.</p>
+<p class="reference">References <a class="el" href="_gui_util_8cpp_source.html#l00058">gui::PageBase::clearContents()</a>, and <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_globe_page_a105b7a6db9f3bd68de6fc24a91d77dd5_cgraph.svg" width="642" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_globe_page_a105b7a6db9f3bd68de6fc24a91d77dd5_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-
-</div>
-</div>
-<a id="a69ce810b11b0600b04549346a9242cbb" name="a69ce810b11b0600b04549346a9242cbb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a69ce810b11b0600b04549346a9242cbb">&#9670;&#160;</a></span>setInteractive()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void gui::GlobePage::setInteractive </td>
-          <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>on</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Switches only the epoch selector on or off; the globe and its options stay usable during a live run. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">on</td><td>true to let the user choose the epoch. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p>Reimplemented from <a class="el" href="classgui_1_1_page_base.html#abab1a12009ba92a2be28746f12e09de7">gui::PageBase</a>.</p>
-
-<p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00075">75</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
-
-<p class="reference">References <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>.</p>
 
 </div>
 </div>
@@ -453,9 +418,9 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00081">81</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00075">75</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>.</p>
+<p class="reference">References <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>.</p>
 
 </div>
 </div>
@@ -485,9 +450,9 @@ Here is the call graph for this function:</div>
 <p>Shows the selected fix: the info label, the receiver and the satellites. </p>
 <p>Triggered when the epoch spin box (or the slider linked to it) changes, and called by <a class="el" href="#a993be24990ff0db003bc37e7dd286732" title="Sets the epoch range and shows the selected fix, or empties the globe (keeping its view) when the pos...">refresh()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00086">86</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00080">80</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_ephemeris_8cpp_source.html#l00199">gnss::orbit::almanacPosition()</a>, <a class="el" href="_pvt_8h_source.html#l00077">gnss::SatObservation::az</a>, <a class="el" href="_geodesy_8cpp_source.html#l00065">gnss::geo::azimuthElevation()</a>, <a class="el" href="_pvt_8h_source.html#l00086">gnss::SatObservation::cn0</a>, <a class="el" href="_globe_widget_8h_source.html#l00056">gui::GlobeWidget::Sat::color</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">currentSolution()</a>, <a class="el" href="_pvt_8h_source.html#l00077">gnss::SatObservation::el</a>, <a class="el" href="_globe_widget_8h_source.html#l00057">gui::GlobeWidget::Sat::filled</a>, <a class="el" href="_pvt_8h_source.html#l00068">gnss::SatObservation::geomRange</a>, <a class="el" href="_receiver_8h_source.html#l00094">gnss::Receiver::gnav</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_constants_8h_source.html#l00029">gnss::kOmegaEDot</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_pvt_8h_source.html#l00123">gnss::NavSolution::llh</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00140">gnss::NavSolution::obs</a>, <a class="el" href="_globe_widget_8h_source.html#l00055">gui::GlobeWidget::Sat::orbitNormal</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_globe_widget_8h_source.html#l00052">gui::GlobeWidget::Sat::pos</a>, <a class="el" href="_pvt_8h_source.html#l00049">gnss::SatObservation::prn</a>, <a class="el" href="_globe_widget_8h_source.html#l00051">gui::GlobeWidget::Sat::prn</a>, <a class="el" href="_gui_util_8cpp_source.html#l00087">gui::prnColor()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00075">gnss::SatObservation::satPos</a>, <a class="el" href="_pvt_8h_source.html#l00075">gnss::SatObservation::satVel</a>, <a class="el" href="_globe_widget_8h_source.html#l00058">gui::GlobeWidget::Sat::sightLine</a>, <a class="el" href="_pvt_8h_source.html#l00054">gnss::SatObservation::status</a>, <a class="el" href="_globe_widget_8h_source.html#l00059">gui::GlobeWidget::Sat::tip</a>, <a class="el" href="_nav_message_8cpp_source.html#l00685">gnss::nav::towText()</a>, <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>, <a class="el" href="_pvt_8h_source.html#l00053">gnss::SatObservation::used</a>, <a class="el" href="struct_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e">Vec3::Vec3()</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, and <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>.</p>
+<p class="reference">References <a class="el" href="_ephemeris_8cpp_source.html#l00199">gnss::orbit::almanacPosition()</a>, <a class="el" href="_pvt_8h_source.html#l00077">gnss::SatObservation::az</a>, <a class="el" href="_geodesy_8cpp_source.html#l00065">gnss::geo::azimuthElevation()</a>, <a class="el" href="_pvt_8h_source.html#l00086">gnss::SatObservation::cn0</a>, <a class="el" href="_globe_widget_8h_source.html#l00056">gui::GlobeWidget::Sat::color</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">currentSolution()</a>, <a class="el" href="_pvt_8h_source.html#l00077">gnss::SatObservation::el</a>, <a class="el" href="_globe_widget_8h_source.html#l00057">gui::GlobeWidget::Sat::filled</a>, <a class="el" href="_pvt_8h_source.html#l00068">gnss::SatObservation::geomRange</a>, <a class="el" href="_receiver_8h_source.html#l00094">gnss::Receiver::gnav</a>, <a class="el" href="_pvt_8h_source.html#l00117">gnss::NavSolution::gpsTime</a>, <a class="el" href="namespacegui_1_1ink.html#ac7fbbf2936b5f0f5b560148c4769c8ba">gui::ink::grey()</a>, <a class="el" href="_geodesy_8h_source.html#l00026">gnss::Geodetic::h</a>, <a class="el" href="_constants_8h_source.html#l00029">gnss::kOmegaEDot</a>, <a class="el" href="_constants_8h_source.html#l00024">gnss::kPi</a>, <a class="el" href="_geodesy_8h_source.html#l00024">gnss::Geodetic::lat</a>, <a class="el" href="_pvt_8h_source.html#l00123">gnss::NavSolution::llh</a>, <a class="el" href="_geodesy_8h_source.html#l00025">gnss::Geodetic::lon</a>, <a class="el" href="_pvt_8h_source.html#l00119">gnss::NavSolution::nUsed</a>, <a class="el" href="_pvt_8h_source.html#l00140">gnss::NavSolution::obs</a>, <a class="el" href="_globe_widget_8h_source.html#l00055">gui::GlobeWidget::Sat::orbitNormal</a>, <a class="el" href="_pvt_8h_source.html#l00120">gnss::NavSolution::pos</a>, <a class="el" href="_globe_widget_8h_source.html#l00052">gui::GlobeWidget::Sat::pos</a>, <a class="el" href="_pvt_8h_source.html#l00049">gnss::SatObservation::prn</a>, <a class="el" href="_globe_widget_8h_source.html#l00051">gui::GlobeWidget::Sat::prn</a>, <a class="el" href="_gui_util_8cpp_source.html#l00134">gui::prnColor()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00075">gnss::SatObservation::satPos</a>, <a class="el" href="_pvt_8h_source.html#l00075">gnss::SatObservation::satVel</a>, <a class="el" href="_globe_widget_8h_source.html#l00058">gui::GlobeWidget::Sat::sightLine</a>, <a class="el" href="_pvt_8h_source.html#l00054">gnss::SatObservation::status</a>, <a class="el" href="_globe_widget_8h_source.html#l00059">gui::GlobeWidget::Sat::tip</a>, <a class="el" href="_nav_message_8cpp_source.html#l00685">gnss::nav::towText()</a>, <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>, <a class="el" href="_pvt_8h_source.html#l00053">gnss::SatObservation::used</a>, <a class="el" href="struct_vec3.html#ad8d7b68e7e6a0237077fa12246c0bc9e">Vec3::Vec3()</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::x</a>, <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::y</a>, and <a class="el" href="_math_util_8h_source.html#l00031">gnss::Vec3::z</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00021">GlobePage()</a>, and <a class="el" href="_globe_page_8cpp_source.html#l00056">refresh()</a>.</p>
 <div class="dynheader">
@@ -530,13 +495,13 @@ Here is the caller graph for this function:</div>
 
 <p class="definition">Definition at line <a class="el" href="_globe_page_8cpp_source.html#l00047">47</a> of file <a class="el" href="_globe_page_8cpp_source.html">GlobePage.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00035">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00075">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_globe_page_8h_source.html#l00080">ui</a>, and <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>.</p>
+<p class="reference">References <a class="el" href="_receiver_8h_source.html#l00095">gnss::Receiver::pvt</a>, <a class="el" href="_gui_util_8cpp_source.html#l00040">gui::PageBase::readable()</a>, <a class="el" href="_gui_util_8h_source.html#l00092">gui::PageBase::rx_</a>, <a class="el" href="_pvt_8h_source.html#l00151">gnss::PvtOutput::sols</a>, <a class="el" href="_receiver_8h_source.html#l00077">gnss::Receiver::StageSolved</a>, <a class="el" href="_globe_page_8h_source.html#l00077">ui</a>, and <a class="el" href="_pvt_8h_source.html#l00118">gnss::NavSolution::valid</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00086">showEpoch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00080">showEpoch()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_globe_page_ae71dd54617bd8cdc901284aa6ebfa020_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classgui_1_1_globe_page_ae71dd54617bd8cdc901284aa6ebfa020_cgraph.svg" width="100%" height="450"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -569,9 +534,9 @@ Here is the caller graph for this function:</div>
 
 <p>Widgets of the Designer form; owned, deleted in the destructor. </p>
 
-<p class="definition">Definition at line <a class="el" href="_globe_page_8h_source.html#l00080">80</a> of file <a class="el" href="_globe_page_8h_source.html">GlobePage.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_globe_page_8h_source.html#l00077">77</a> of file <a class="el" href="_globe_page_8h_source.html">GlobePage.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00069">clearContents()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">currentSolution()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00021">GlobePage()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00081">selectPrn()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00075">setInteractive()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00086">showEpoch()</a>, and <a class="el" href="_globe_page_8cpp_source.html#l00042">~GlobePage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_globe_page_8cpp_source.html#l00069">clearContents()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00047">currentSolution()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00021">GlobePage()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00056">refresh()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00075">selectPrn()</a>, <a class="el" href="_globe_page_8cpp_source.html#l00080">showEpoch()</a>, and <a class="el" href="_globe_page_8cpp_source.html#l00042">~GlobePage()</a>.</p>
 
 </div>
 </div>

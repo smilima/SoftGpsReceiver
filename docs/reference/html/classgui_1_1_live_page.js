@@ -8,7 +8,6 @@ var classgui_1_1_live_page =
     [ "setRunning", "classgui_1_1_live_page.html#a76697fd345ce4e74862dc782803928da", null ],
     [ "setMessage", "classgui_1_1_live_page.html#a1dac3d601ee2106279e3ca7d63453fd1", null ],
     [ "setStatus", "classgui_1_1_live_page.html#a5231f9946795bdd6096573f6ea113e8c", null ],
-    [ "setInteractive", "classgui_1_1_live_page.html#a070dd4b25d0f2805f6a45b5bee1b5079", null ],
     [ "startRequested", "classgui_1_1_live_page.html#a1eb0e8e1d80fe288174ac48cebe47a53", null ],
     [ "stopRequested", "classgui_1_1_live_page.html#ae7f8a2d229b36d8376cc4326422ff9bd", null ],
     [ "settingsRequested", "classgui_1_1_live_page.html#a457cfd95869ac167ebdc6f57cb8d2c10", null ],

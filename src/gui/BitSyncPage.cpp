@@ -40,35 +40,24 @@ BitSyncPage::~BitSyncPage()
 }
 void BitSyncPage::refresh()
 {
-    QComboBox* channel_ = ui->channelCombo;
-    // Remember the selection, then rebuild the list without letting each change redraw the page
-    const int keep = channel_->currentIndex();
-    const QString keepName = channel_->currentText();
-    channel_->blockSignals(true);
-    channel_->clear();
+    // The selector keeps its satellite, though channels come and go on a live stream
+    QVector<ComboItem> channels;
     if (readable(Receiver::StageDecoded))
-        for (const auto& n : rx_->nav) channel_->addItem(QStringLiteral("Ch %1 - %2").arg(n.channel).arg(satName(n.prn)));
-    channel_->blockSignals(false);
-    if (channel_->count() > 0) {
-        const int same = channel_->findText(keepName);    // channels come and go on a live stream
-        channel_->setCurrentIndex(same >= 0 ? same : std::clamp(keep, 0, channel_->count() - 1));
-    }
-    // Redraw explicitly: setCurrentIndex emits nothing when the index did not change
+        for (const NavChannel& n : rx_->nav)
+            channels.push_back({QStringLiteral("Ch %1 - %2").arg(n.channel).arg(satName(n.prn)), n.prn});
+    fillCombo(ui->channelCombo, channels);
+    // Draw explicitly: fillCombo() emits nothing
     showChannel();
 }
 
 void BitSyncPage::selectPrn(int prn)
 {
-    QComboBox* channel_ = ui->channelCombo;
-    if (!readable(Receiver::StageDecoded)) return;
-    // The combo box lists Receiver::nav in order, so a channel's index in nav is its index in the combo box
-    for (int i = 0; i < int(rx_->nav.size()); ++i)
-        if (rx_->nav[size_t(i)].prn == prn) channel_->setCurrentIndex(i);
+    const int i = ui->channelCombo->findData(prn);
+    if (i >= 0) ui->channelCombo->setCurrentIndex(i);
 }
 
 void BitSyncPage::showChannel()
 {
-    QComboBox* channel_ = ui->channelCombo;
     PlotWidget* hist_ = ui->histPlot;
     PlotWidget* ip_ = ui->promptPlot;
     PlotWidget* soft_ = ui->softPlot;
@@ -82,8 +71,9 @@ void BitSyncPage::showChannel()
     summary_->endFill();
     bits_->beginFill(0);
     bits_->endFill();
-    const int ci = channel_->currentIndex();
-    if (!readable(Receiver::StageDecoded) || ci < 0 || ci >= int(rx_->nav.size()) || ci >= int(rx_->trk.size())) return;
+    if (!readable(Receiver::StageDecoded)) return;
+    const int ci = channelIndex(rx_->nav, ui->channelCombo->currentData().toInt());
+    if (ci < 0 || ci >= int(rx_->trk.size())) return;
     // nav and trk hold the same channels in the same order
     const NavChannel& n = rx_->nav[size_t(ci)];
     const TrackingChannel& t = rx_->trk[size_t(ci)];
@@ -103,8 +93,8 @@ void BitSyncPage::showChannel()
         if (i == n.bitOffset) { bx << i; by << histCount[size_t(i)]; }
         else { hx << i; hy << histCount[size_t(i)]; }
     }
-    hist_->addSeries(tr("other offsets"), hx, hy, PlotWidget::Bars, QColor(160, 160, 160));
-    hist_->addSeries(gal ? tr("page start") : tr("bit edge"), bx, by, PlotWidget::Bars, QColor(44, 160, 44));
+    hist_->addSeries(tr("other offsets"), hx, hy, PlotWidget::Bars, ink::paleGrey);
+    hist_->addSeries(gal ? tr("page start") : tr("bit edge"), bx, by, PlotWidget::Bars, ink::green);
     hist_->series(0).barWidth = hist_->series(1).barWidth = 0.75;
     hist_->autoScale();
     // Titles and axis labels depend on the system; clearContents() restores the GPS texts of the form
@@ -124,14 +114,14 @@ void BitSyncPage::showChannel()
     if (gal) {
         // E1-B data prompt, one value per 4 ms code period; red lines every 250 symbols at the page part starts
         for (int k = a; k < b; ++k) { x << k; y << t.IB[size_t(k)]; }
-        ip_->addSeries(tr("I_P (E1-B)"), x, y, PlotWidget::Steps, QColor(31, 119, 180), 1.0);
-        for (int k = n.firstBitMs + n.bitOffset; k < b; k += kInavPartSymbols) ip_->addVLine(k, QColor(214, 39, 40, 140), QString(), Qt::DotLine);
+        ip_->addSeries(tr("I_P (E1-B)"), x, y, PlotWidget::Steps, ink::blue, 1.0);
+        for (int k = n.firstBitMs + n.bitOffset; k < b; k += kInavPartSymbols) ip_->addVLine(k, ink::sheer(ink::red, 140), QString(), Qt::DotLine);
         ip_->setTitle(tr("E1-B symbols with page part boundaries (first symbol at index %1, page offset %2 symbols)").arg(n.firstBitMs).arg(n.bitOffset));
     } else {
         // C/A prompt, one value per 1 ms; red lines every 20 ms at the bit edges
         for (int k = a; k < b; ++k) { x << k; y << t.IP[size_t(k)]; }
-        ip_->addSeries(tr("I_P"), x, y, PlotWidget::Steps, QColor(31, 119, 180), 1.0);
-        for (int k = n.firstBitMs; k < b; k += kMsPerBit) ip_->addVLine(k, QColor(214, 39, 40, 140), QString(), Qt::DotLine);
+        ip_->addSeries(tr("I_P"), x, y, PlotWidget::Steps, ink::blue, 1.0);
+        for (int k = n.firstBitMs; k < b; k += kMsPerBit) ip_->addVLine(k, ink::sheer(ink::red, 140), QString(), Qt::DotLine);
         // Each bit's soft value / 20 (the mean prompt over the bit), drawn from the bit's first ms
         QVector<double> sx, sy;
         for (int j = 0; j < int(n.softBits.size()); ++j) {
@@ -141,14 +131,14 @@ void BitSyncPage::showChannel()
             sx << ms;
             sy << n.softBits[size_t(j)] / kMsPerBit;
         }
-        ip_->addSeries(tr("bit value / 20"), sx, sy, PlotWidget::Steps, QColor(255, 127, 14), 2.0);
+        ip_->addSeries(tr("bit value / 20"), sx, sy, PlotWidget::Steps, ink::orange, 2.0);
         ip_->setTitle(tr("Prompt I with bit boundaries (first bit at ms %1, offset %2 ms)").arg(n.firstBitMs).arg(n.bitOffset));
     }
 
     // Soft bits against their index, with the decision threshold at zero
-    soft_->addSeries(tr("soft bits"), range(int(n.softBits.size())), toQ(n.softBits), PlotWidget::Points, QColor(148, 103, 189));
+    soft_->addSeries(tr("soft bits"), range(int(n.softBits.size())), toQ(n.softBits), PlotWidget::Points, ink::violet);
     soft_->series(0).pointSize = 2.5;
-    soft_->addHLine(0, QColor(127, 127, 127), QString(), Qt::SolidLine);
+    soft_->addHLine(0, ink::grey, QString(), Qt::SolidLine);
 
     // Soft-bit histogram: 80 equal bins over -max|v|..+max|v|; bin centres on x, counts on y
     if (!n.softBits.empty()) {
@@ -158,7 +148,7 @@ void BitSyncPage::showChannel()
         QVector<double> cx(nbins), cy(nbins, 0);
         for (int i = 0; i < nbins; ++i) cx[i] = -mx + (i + 0.5) * 2 * mx / nbins;
         for (float v : n.softBits) cy[std::clamp(int((v + mx) / (2 * mx) * nbins), 0, nbins - 1)] += 1;
-        softHist_->addSeries(tr("count"), cx, cy, PlotWidget::Bars, QColor(23, 190, 207));
+        softHist_->addSeries(tr("count"), cx, cy, PlotWidget::Bars, ink::aqua);
         softHist_->series(0).barWidth = 2 * mx / nbins;
         softHist_->autoScale();
     }
@@ -168,14 +158,14 @@ void BitSyncPage::showChannel()
     QVector<double> px, py, vx, vy;
     for (int j = 0; j < int(n.preambleCorr.size()); ++j) { px << j; py << n.preambleCorr[size_t(j)]; }
     for (int j : n.preambleVerified) { vx << j; vy << n.preambleCorr[size_t(j)]; }
-    pre_->addSeries(tr("correlation"), px, py, PlotWidget::Lines, QColor(31, 119, 180), 0.8);
-    pre_->addSeries(gal ? tr("page parts") : tr("verified subframe starts"), vx, vy, PlotWidget::Points, QColor(214, 39, 40));
+    pre_->addSeries(tr("correlation"), px, py, PlotWidget::Lines, ink::blue, 0.8);
+    pre_->addSeries(gal ? tr("page parts") : tr("verified subframe starts"), vx, vy, PlotWidget::Points, ink::red);
     pre_->series(1).pointSize = 7;
     // A full match correlates to the pattern length: 8 preamble bits (GPS), 10 sync symbols (Galileo); negative
     // means the bit stream is inverted (the carrier loop locked 180 degrees out)
     const int full = gal ? 10 : 8;
-    pre_->addHLine(full, QColor(44, 160, 44), QStringLiteral("+%1").arg(full), Qt::DotLine);
-    pre_->addHLine(-full, QColor(44, 160, 44), QStringLiteral("-%1 (inverted)").arg(full), Qt::DotLine);
+    pre_->addHLine(full, ink::green, QStringLiteral("+%1").arg(full), Qt::DotLine);
+    pre_->addHLine(-full, ink::green, QStringLiteral("-%1 (inverted)").arg(full), Qt::DotLine);
 
     // Summary table, one Property / Value row per result; colour marks pass (green) or fail (red)
     summary_->beginFill(0);

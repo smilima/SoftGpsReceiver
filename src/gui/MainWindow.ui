@@ -8,9 +8,9 @@
   <property name="windowTitle"><string>Software GPS Receiver</string></property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="centralLayout">
-    <property name="leftMargin"><number>2</number></property>
-    <property name="topMargin"><number>2</number></property>
-    <property name="rightMargin"><number>2</number></property>
+    <property name="leftMargin"><number>4</number></property>
+    <property name="topMargin"><number>4</number></property>
+    <property name="rightMargin"><number>4</number></property>
     <property name="bottomMargin"><number>2</number></property>
     <item>
      <widget class="QWidget" name="freezePanel">
@@ -28,15 +28,7 @@
        <item>
         <widget class="QPushButton" name="freezeButton">
          <property name="minimumSize"><size><width>170</width><height>30</height></size></property>
-         <property name="toolTip"><string>Stop updating the pages so that they can be examined and used; press again to let them follow the receiver. While a live run updates the pages, their tables, plots and other controls are switched off. The receiver keeps running.</string></property>
-         <property name="styleSheet">
-          <string notr="true">QPushButton { color: white; font-weight: bold; background-color: #2e7d32; border: 1px solid #1b5e20; border-radius: 4px; padding: 5px 16px; }
-QPushButton:hover { background-color: #388e3c; }
-QPushButton:pressed { background-color: #1b5e20; }
-QPushButton:checked { background-color: #c62828; border-color: #8e0000; }
-QPushButton:checked:hover { background-color: #d32f2f; }
-QPushButton:checked:pressed { background-color: #8e0000; }</string>
-         </property>
+         <property name="toolTip"><string>Stop updating the pages so that their plots can be zoomed and panned; press again to let them follow the receiver. While a live run updates the pages you can still choose the satellite, the channel and the time, and open a plot in its own window. The receiver keeps running.</string></property>
          <property name="text"><string>Freeze Pages</string></property>
          <property name="checkable"><bool>true</bool></property>
         </widget>
@@ -208,6 +200,14 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
    </widget>
    <widget class="QMenu" name="menuView">
     <property name="title"><string>&amp;View</string></property>
+    <widget class="QMenu" name="menuTheme">
+     <property name="title"><string>&amp;Theme</string></property>
+     <addaction name="actionThemeSystem"/>
+     <addaction name="actionThemeLight"/>
+     <addaction name="actionThemeDark"/>
+    </widget>
+    <addaction name="menuTheme"/>
+    <addaction name="separator"/>
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title"><string>&amp;Help</string></property>
@@ -293,6 +293,22 @@ QPushButton:checked:pressed { background-color: #8e0000; }</string>
   <action name="actionExit">
    <property name="text"><string>E&amp;xit</string></property>
    <property name="shortcut"><string>Ctrl+Q</string></property>
+  </action>
+  <action name="actionThemeSystem">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="checked"><bool>true</bool></property>
+   <property name="text"><string>&amp;Same as the system</string></property>
+   <property name="statusTip"><string>Light or dark as the system is, also when that changes</string></property>
+  </action>
+  <action name="actionThemeLight">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>&amp;Light</string></property>
+   <property name="statusTip"><string>Always light</string></property>
+  </action>
+  <action name="actionThemeDark">
+   <property name="checkable"><bool>true</bool></property>
+   <property name="text"><string>&amp;Dark</string></property>
+   <property name="statusTip"><string>Always dark</string></property>
   </action>
   <action name="actionRunAll">
    <property name="text"><string>Run &amp;all</string></property>

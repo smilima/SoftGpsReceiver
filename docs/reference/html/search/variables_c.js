@@ -33,5 +33,6 @@ var searchData=
   ['minv_30',['minV',['../structgnss_1_1_raw_stats.html#a7adf022456a7b6cb74d03a8f4846e2dc',1,'gnss::RawStats']]],
   ['moved_5f_31',['moved_',['../classgui_1_1_plot_widget.html#ad4c71cc9d194a51b0558bdc11264498e',1,'gui::PlotWidget']]],
   ['mstoprocess_32',['msToProcess',['../structgnss_1_1_receiver_settings.html#a48a9923eedab6844ce2c8a16c9626b3a',1,'gnss::ReceiverSettings']]],
-  ['mutex_5f_33',['mutex_',['../classgnss_1_1_replay_input.html#a0f8d017fd2ee4bfab6ab1ea602758d61',1,'gnss::ReplayInput']]]
+  ['muted_33',['muted',['../structgui_1_1_theme.html#a5de5bdb2dcfc76417b853cac0e48b246',1,'gui::Theme']]],
+  ['mutex_5f_34',['mutex_',['../classgnss_1_1_replay_input.html#a0f8d017fd2ee4bfab6ab1ea602758d61',1,'gnss::ReplayInput']]]
 ];

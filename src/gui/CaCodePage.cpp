@@ -137,9 +137,9 @@ void CaCodePage::updatePlots()
         y1[i] = 3.0 + (g1[size_t(i)] ? -0.8 : 0.8);
         y2[i] = 6.0 + ((g1[size_t(i)] ^ bitsA[size_t(i)]) ? -0.8 : 0.8);
     }
-    seq_->addSeries(tr("C/A code"), x, yc, PlotWidget::Steps, QColor(31, 119, 180), 1.5);
-    seq_->addSeries(tr("G1 (offset +3)"), x, y1, PlotWidget::Steps, QColor(44, 160, 44), 1.2);
-    seq_->addSeries(tr("G2i (offset +6)"), x, y2, PlotWidget::Steps, QColor(214, 39, 40), 1.2);
+    seq_->addSeries(tr("C/A code"), x, yc, PlotWidget::Steps, ink::blue, 1.5);
+    seq_->addSeries(tr("G1 (offset +3)"), x, y1, PlotWidget::Steps, ink::green, 1.2);
+    seq_->addSeries(tr("G2i (offset +6)"), x, y2, PlotWidget::Steps, ink::red, 1.2);
 
     // ---- autocorrelation R(k) for lags -511..+511 chips (the circular correlation is periodic in 1023), with the two
     // sidelobe bounds +63 and -65 dotted
@@ -148,9 +148,9 @@ void CaCodePage::updatePlots()
     for (int k = -511; k <= 511; ++k) { lx << k; ly << ac[size_t((k + kCaCodeLength) % kCaCodeLength)]; }
     auto_->clear();
     auto_->setLabels(tr("Autocorrelation PRN %1 (three-valued: 1023, -1, -65, +63)").arg(a), tr("Lag (chips)"), tr("Correlation"));
-    auto_->addSeries(tr("R(k)"), lx, ly, PlotWidget::Sticks, QColor(31, 119, 180), 1.0);
-    auto_->addHLine(63, QColor(214, 39, 40), "63", Qt::DotLine);
-    auto_->addHLine(-65, QColor(214, 39, 40), "-65", Qt::DotLine);
+    auto_->addSeries(tr("R(k)"), lx, ly, PlotWidget::Sticks, ink::blue, 1.0);
+    auto_->addHLine(63, ink::red, "63", Qt::DotLine);
+    auto_->addHLine(-65, ink::red, "-65", Qt::DotLine);
 
     // ---- cross-correlation with the second PRN over lags 0..1022 chips, with the same bounds
     const auto cc = CaCode::circularCorrelation(ca, cb);
@@ -158,9 +158,9 @@ void CaCodePage::updatePlots()
     for (int k = 0; k < kCaCodeLength; ++k) { cx << k; cy << cc[size_t(k)]; }
     cross_->clear();
     cross_->setLabels(tr("Cross-correlation PRN %1 x PRN %2").arg(a).arg(b), tr("Lag (chips)"), tr("Correlation"));
-    cross_->addSeries(tr("R_ab(k)"), cx, cy, PlotWidget::Sticks, QColor(255, 127, 14), 1.0);
-    cross_->addHLine(63, QColor(214, 39, 40), "63", Qt::DotLine);
-    cross_->addHLine(-65, QColor(214, 39, 40), "-65", Qt::DotLine);
+    cross_->addSeries(tr("R_ab(k)"), cx, cy, PlotWidget::Sticks, ink::orange, 1.0);
+    cross_->addHLine(63, ink::red, "63", Qt::DotLine);
+    cross_->addHLine(-65, ink::red, "-65", Qt::DotLine);
 
     // ---- correlation triangle at the receiver sampling rate: one code period sampled at fs (sample i holds chip
     // floor(i * 1.023 MHz / fs)), circularly correlated with itself for lags of up to two chips either side,
@@ -183,13 +183,13 @@ void CaCodePage::updatePlots()
     tri_->clear();
     tri_->setLabels(tr("Correlation peak sampled at %1 MHz (%2 samples/chip)").arg(fs / 1e6, 0, 'f', 3).arg(spc, 0, 'f', 2),
                     tr("Offset (chips)"), tr("Normalised correlation"));
-    tri_->addSeries(tr("sampled"), tx, ty, PlotWidget::LinesPoints, QColor(148, 103, 189), 1.2);
+    tri_->addSeries(tr("sampled"), tx, ty, PlotWidget::LinesPoints, ink::violet, 1.2);
     tri_->series(0).pointSize = 2;
     QVector<double> ix, iy;
     for (double d = -2; d <= 2.0001; d += 0.01) { ix << d; iy << (std::fabs(d) < 1 ? 1 - std::fabs(d) * (1 + 1.0 / 1023) : -1.0 / 1023); }
-    tri_->addSeries(tr("ideal triangle"), ix, iy, PlotWidget::Lines, QColor(127, 127, 127), 1.0);
-    tri_->addVLine(-rx_->settings.dllSpacing, QColor(44, 160, 44), tr("L"), Qt::DotLine);
-    tri_->addVLine(rx_->settings.dllSpacing, QColor(44, 160, 44), tr("E"), Qt::DotLine);
+    tri_->addSeries(tr("ideal triangle"), ix, iy, PlotWidget::Lines, ink::grey, 1.0);
+    tri_->addVLine(-rx_->settings.dllSpacing, ink::green, tr("L"), Qt::DotLine);
+    tri_->addVLine(rx_->settings.dllSpacing, ink::green, tr("E"), Qt::DotLine);
 
     // ---- spectrum of the sampled code: 1 kHz line spectrum under a sinc^2 envelope. The N-point FFT of the sampled
     // period has bins fs / N apart, about 1 kHz, the code's repetition rate, so each bin holds one spectral line.
@@ -217,9 +217,9 @@ void CaCodePage::updatePlots()
     spec_->clear();
     spec_->setLabels(tr("Power spectrum of PRN %1 (lines every 1 kHz, sinc^2 envelope, nulls at multiples of 1.023 MHz)").arg(a),
                      tr("Frequency offset (MHz)"), tr("Power (dB)"));
-    spec_->addSeries(tr("|FFT|^2 of one code period"), fx, fy, PlotWidget::Points, QColor(31, 119, 180), 1.0);
+    spec_->addSeries(tr("|FFT|^2 of one code period"), fx, fy, PlotWidget::Points, ink::blue, 1.0);
     spec_->series(0).pointSize = 2.5;
-    spec_->addSeries(tr("sinc^2 envelope / 1023"), ex, ey, PlotWidget::Lines, QColor(214, 39, 40), 1.5);
+    spec_->addSeries(tr("sinc^2 envelope / 1023"), ex, ey, PlotWidget::Lines, ink::red, 1.5);
 }
 
 } // namespace gui

@@ -103,7 +103,8 @@ var annotated_dup =
     ] ],
     [ "gui", "namespacegui.html", [
       [ "anonymous_namespace{DataTable.cpp}", "namespacegui_1_1anonymous__namespace_02_data_table_8cpp_03.html", [
-        [ "SortItem", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item" ]
+        [ "SortItem", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item.html", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_sort_item" ],
+        [ "CellDelegate", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_cell_delegate.html", "classgui_1_1anonymous__namespace_02_data_table_8cpp_03_1_1_cell_delegate" ]
       ] ],
       [ "anonymous_namespace{GlobeWidget.cpp}", "namespacegui_1_1anonymous__namespace_02_globe_widget_8cpp_03.html", [
         [ "Land", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land.html", "structgui_1_1anonymous__namespace_02_globe_widget_8cpp_03_1_1_land" ]
@@ -111,9 +112,15 @@ var annotated_dup =
       [ "anonymous_namespace{MainWindow.cpp}", "namespacegui_1_1anonymous__namespace_02_main_window_8cpp_03.html", [
         [ "JumpSliderStyle", "classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style.html", "classgui_1_1anonymous__namespace_02_main_window_8cpp_03_1_1_jump_slider_style" ]
       ] ],
+      [ "icons", "namespacegui_1_1icons.html", [
+        [ "anonymous_namespace{Icons.cpp}", "namespacegui_1_1icons_1_1anonymous__namespace_02_icons_8cpp_03.html", [
+          [ "Engine", "classgui_1_1icons_1_1anonymous__namespace_02_icons_8cpp_03_1_1_engine.html", "classgui_1_1icons_1_1anonymous__namespace_02_icons_8cpp_03_1_1_engine" ]
+        ] ]
+      ] ],
       [ "AcquisitionPage", "classgui_1_1_acquisition_page.html", "classgui_1_1_acquisition_page" ],
       [ "BitSyncPage", "classgui_1_1_bit_sync_page.html", "classgui_1_1_bit_sync_page" ],
       [ "CaCodePage", "classgui_1_1_ca_code_page.html", "classgui_1_1_ca_code_page" ],
+      [ "ComboItem", "structgui_1_1_combo_item.html", "structgui_1_1_combo_item" ],
       [ "DataTable", "classgui_1_1_data_table.html", "classgui_1_1_data_table" ],
       [ "EphemerisPage", "classgui_1_1_ephemeris_page.html", "classgui_1_1_ephemeris_page" ],
       [ "GlobePage", "classgui_1_1_globe_page.html", "classgui_1_1_globe_page" ],
@@ -131,6 +138,8 @@ var annotated_dup =
       [ "SatellitesPage", "classgui_1_1_satellites_page.html", "classgui_1_1_satellites_page" ],
       [ "SettingsDialog", "classgui_1_1_settings_dialog.html", "classgui_1_1_settings_dialog" ],
       [ "SkyPlotWidget", "classgui_1_1_sky_plot_widget.html", "classgui_1_1_sky_plot_widget" ],
+      [ "Theme", "structgui_1_1_theme.html", "structgui_1_1_theme" ],
+      [ "ThemeStyle", "classgui_1_1_theme_style.html", "classgui_1_1_theme_style" ],
       [ "TrackingPage", "classgui_1_1_tracking_page.html", "classgui_1_1_tracking_page" ]
     ] ],
     [ "synth", "namespacesynth.html", [

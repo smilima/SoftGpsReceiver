@@ -85,18 +85,18 @@ void AcquisitionPage::refresh()
     }
     // Metric (peak / second peak) with the detection threshold; GPS PRNs 1..32 left of the dotted line at 34,
     // Galileo E01.. from 36 on
-    metric_->addSeries(tr("acquired"), px, py, PlotWidget::Bars, QColor(44, 160, 44));
-    metric_->addSeries(tr("not acquired"), nx, ny, PlotWidget::Bars, QColor(160, 160, 160));
+    metric_->addSeries(tr("acquired"), px, py, PlotWidget::Bars, ink::green);
+    metric_->addSeries(tr("not acquired"), nx, ny, PlotWidget::Bars, ink::paleGrey);
     metric_->series(0).barWidth = metric_->series(1).barWidth = 0.7;
-    metric_->addHLine(s.acqThreshold, QColor(214, 39, 40), tr("threshold %1").arg(s.acqThreshold));
+    metric_->addHLine(s.acqThreshold, ink::red, tr("threshold %1").arg(s.acqThreshold));
     if (s.useGps() && s.useGalileo())
-        for (PlotWidget* p : {metric_, cn0_}) p->addVLine(34, QColor(127, 127, 127), tr("Galileo from here"), Qt::DotLine);
+        for (PlotWidget* p : {metric_, cn0_}) p->addVLine(34, ink::grey, tr("Galileo from here"), Qt::DotLine);
     metric_->setYIncludesZero(true);
     metric_->autoScale();
     // C/N0 (dB-Hz) estimated from the correlation peak, on a fixed 25..60 dB-Hz scale. For a satellite not acquired
     // it only measures the noise
-    cn0_->addSeries(tr("acquired"), cx, cy, PlotWidget::Bars, QColor(31, 119, 180));
-    cn0_->addSeries(tr("not acquired (noise)"), ux, uy, PlotWidget::Bars, QColor(190, 190, 190));
+    cn0_->addSeries(tr("acquired"), cx, cy, PlotWidget::Bars, ink::blue);
+    cn0_->addSeries(tr("not acquired (noise)"), ux, uy, PlotWidget::Bars, ink::paleGrey);
     cn0_->series(0).barWidth = cn0_->series(1).barWidth = 0.7;
     cn0_->setFixedYRange(25, 60);
     cn0_->autoScale();
@@ -215,11 +215,11 @@ void AcquisitionPage::showPrn(int prn)
     codeSlice_->setLabels(tr("Code-phase slice at Doppler %1 Hz (zoom in to see the correlation triangle)")
                               .arg(binFreqs[size_t(r->peakBin)] - s.ifFreq),
                           chips ? tr("Code phase (chips)") : tr("Code phase (samples)"), tr("Correlation power"));
-    codeSlice_->addSeries(tr("|R|^2"), range(N, scale), toQ(r->codeSlice), PlotWidget::Lines, QColor(31, 119, 180), 1.0);
-    codeSlice_->addHLine(r->secondPeak, QColor(255, 127, 14), tr("second peak"), Qt::DotLine);
-    codeSlice_->addHLine(r->noiseMean, QColor(127, 127, 127), tr("noise mean"), Qt::DotLine);
+    codeSlice_->addSeries(tr("|R|^2"), range(N, scale), toQ(r->codeSlice), PlotWidget::Lines, ink::blue, 1.0);
+    codeSlice_->addHLine(r->secondPeak, ink::orange, tr("second peak"), Qt::DotLine);
+    codeSlice_->addHLine(r->noiseMean, ink::grey, tr("noise mean"), Qt::DotLine);
     const double peakX = r->codePhase * xmax / period;
-    codeSlice_->addVLine(peakX, QColor(214, 39, 40), tr("peak %1").arg(peakX, 0, 'f', 2));
+    codeSlice_->addVLine(peakX, ink::red, tr("peak %1").arg(peakX, 0, 'f', 2));
 
     // ---- Doppler slice: correlation power at the peak code phase in every Doppler bin, with the fine Doppler marked
     QVector<double> dx, dy;
@@ -227,8 +227,8 @@ void AcquisitionPage::showPrn(int prn)
     dopSlice_->clear();
     dopSlice_->setLabels(tr("Doppler slice at code phase %1").arg(r->codePhase), tr("Doppler (Hz, relative to nominal IF)"),
                          tr("Correlation power"));
-    dopSlice_->addSeries(tr("|R|^2"), dx, dy, PlotWidget::LinesPoints, QColor(44, 160, 44), 1.2);
-    dopSlice_->addVLine(r->doppler, QColor(214, 39, 40), tr("fine %1 Hz").arg(r->doppler, 0, 'f', 1));
+    dopSlice_->addSeries(tr("|R|^2"), dx, dy, PlotWidget::LinesPoints, ink::green, 1.2);
+    dopSlice_->addVLine(r->doppler, ink::red, tr("fine %1 Hz").arg(r->doppler, 0, 'f', 1));
 
     // ---- fine frequency search: magnitude of the DFT of the squared code-wiped correlations P against the offset
     // from the coarse bin (Hz). Squaring removes the data (and E1 secondary code) signs; the peak gives the fine
@@ -238,9 +238,9 @@ void AcquisitionPage::showPrn(int prn)
                          : tr("Fine frequency search: spectrum of squared 0.5-ms correlations"),
                      tr("Frequency offset from coarse bin (Hz)"), tr("Magnitude"));
     if (!r->fineAxis.empty()) {
-        fine_->addSeries(tr("|DFT(P^2)|"), toQ(r->fineAxis), toQ(r->fineSpectrum), PlotWidget::Lines, QColor(148, 103, 189), 1.2);
-        fine_->addVLine(r->fineDelta, QColor(214, 39, 40), tr("%1 Hz").arg(r->fineDelta, 0, 'f', 1));
-        fine_->addSpan(-binStep / 2, binStep / 2, QColor(44, 160, 44, 30));
+        fine_->addSeries(tr("|DFT(P^2)|"), toQ(r->fineAxis), toQ(r->fineSpectrum), PlotWidget::Lines, ink::violet, 1.2);
+        fine_->addVLine(r->fineDelta, ink::red, tr("%1 Hz").arg(r->fineDelta, 0, 'f', 1));
+        fine_->addSpan(-binStep / 2, binStep / 2, ink::sheer(ink::green, 30));
     }
 }
 

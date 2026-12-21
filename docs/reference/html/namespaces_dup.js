@@ -20,6 +20,7 @@ var namespaces_dup =
     ] ],
     [ "anonymous_namespace{test_gui.cpp}", "namespaceanonymous__namespace_02test__gui_8cpp_03.html", [
       [ "check", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4de4210a52eceb01e896a9e537b2eecd", null ],
+      [ "plotsAre", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#acbb104016c12d35e03bafaab617a9c37", null ],
       [ "note", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a47768ed912f23f9163875f37c1a3b0a4", null ],
       [ "privateMb", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a2ab478ec9809afc1223bce3bf242cba9", null ],
       [ "defaultCpuSets", "namespaceanonymous__namespace_02test__gui_8cpp_03.html#a38dab32c18062889ce8dbca3eb949874", null ],

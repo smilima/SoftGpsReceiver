@@ -31,6 +31,9 @@ class PlotWidget;
 ///   the re-computed correlation function (shapePlot) and its values (shapeTable).
 /// - "Summary & loop design": one row per channel (summaryTable) and the loop filter parameters (loopTable).
 ///
+/// While a live run updates the page, the channels, the epoch and the other controls can still be set; only the views
+/// of the plots are locked (PageBase::setPlotsLocked()).
+///
 /// The x axis of every time plot is the time since the channel started tracking, in seconds: entry index times the
 /// code period (1 ms for GPS C/A, 4 ms for Galileo E1).
 class TrackingPage : public PageBase
@@ -43,8 +46,8 @@ public:
     explicit TrackingPage(QWidget* parent = nullptr);
     /// Deletes the form.
     ~TrackingPage() override;
-    /// Refills both channel selectors from Receiver::trk (keeping the selected channel when it still exists), sets the
-    /// epoch range of the correlator tab and redraws the tabs in view (fillTabsInView()). The other tabs are only
+    /// Refills both channel selectors from Receiver::trk (each keeping its satellite when it still has a channel), sets
+    /// the epoch of the correlator tab (placeShapeEpoch()) and redraws the tabs in view (fillTabsInView()). The other tabs are only
     /// marked out of date, and redrawn when chosen: drawing all four, the correlator shape included, took several
     /// times as long, on every refresh and every live snapshot.
     void refresh() override;
@@ -88,10 +91,27 @@ private:
     /// Redraws the tabs in view that are out of date since refresh(): the current tab, and any tab with a plot open
     /// in a window of its own (PopOutWindow). Also connected to the tabs' currentChanged.
     void fillTabsInView();
+    /// Returns the channel chosen in a selector.
+    /// @param selector channelCombo or shapeChannelCombo; the data of their entries is the satellite id.
+    /// @return Index into Receiver::trk, or -1 when nothing is readable or the satellite has no channel any more.
+    int chosenChannel(const QComboBox* selector) const;
+    /// Sets the range and the value of the correlator tab's epoch for its channel, without a signal. In live mode the
+    /// epoch is the moment the user chose (shapeSample_), or follows the run; it is left alone while the user drags the
+    /// slider or types. The range leaves out what a stream's buffer no longer holds.
+    void placeShapeEpoch();
+    /// Remembers the moment the user chose for the correlator shape during a live run: what a time since the channel's
+    /// first entry stands for changes as old entries are dropped. The last kShapeLagMs mean following the run.
+    /// @param ms Epoch in the selector.
+    void holdShapeEpoch(int ms);
+
+    /// How far behind the newest entry the correlator shape follows a live run, in ms: samples that recent are still in
+    /// the buffer, and there are enough after them to average.
+    static constexpr int kShapeLagMs = 500;
 
     Ui::TrackingPage* ui;            ///< Widgets of the Designer form, owned (deleted in the destructor).
     /// The eleven "Channel detail" plots against time since tracking start, whose x ranges are linked.
     QVector<PlotWidget*> timePlots_;
+    qint64 shapeSample_ = -1;        ///< First sample of the epoch chosen for the correlator shape in a live run; -1 to follow it.
     bool syncing_ = false;           ///< True while linkPlots() passes one plot's x range on to the others.
     QVector<bool> stale_;            ///< Per tab: refresh() has new results that the tab does not show yet.
     /// The plots of each tab, recorded when the form is built: a plot open in a window of its own is no longer a

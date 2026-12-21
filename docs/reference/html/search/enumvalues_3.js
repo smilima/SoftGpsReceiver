@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['galileoonly_0',['GalileoOnly',['../namespacegnss.html#a68fe1676b6e1464fa8325590a8f050d6a224b2bd79dabcb997a84960afa144c07',1,'gnss']]],
-  ['glonassonly_1',['GlonassOnly',['../namespacegnss.html#a68fe1676b6e1464fa8325590a8f050d6a13fb46949105e2ceeb9b9ac87394d525',1,'gnss']]],
-  ['gpsgalileo_2',['GpsGalileo',['../namespacegnss.html#a68fe1676b6e1464fa8325590a8f050d6a0113decb2057cf2708d026bbb177ffae',1,'gnss']]],
-  ['gpsonly_3',['GpsOnly',['../namespacegnss.html#a68fe1676b6e1464fa8325590a8f050d6a8c27e0a2ade1a6d68b4409d55f3d83ea',1,'gnss']]],
-  ['gpssim_4',['GpsSim',['../namespacegnss.html#a4c89f52a196d9aed56a4236100393035ac5c637366463c10c91ad3249d2c46bbf',1,'gnss']]]
+  ['dark_0',['Dark',['../structgui_1_1_theme.html#aced7240f8e5db8dec7f406dcb4a5fc52aa18366b217ebf811ad1886e4f4f865b2',1,'gui::Theme']]],
+  ['decode_1',['Decode',['../namespacegui_1_1icons.html#a87d40df5c109b4d35a35711cb515cb2ca6002396e8a3e3aa796237f6469eb84f8',1,'gui::icons']]]
 ];

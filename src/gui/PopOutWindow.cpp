@@ -140,9 +140,6 @@ PopOutWindow::PopOutWindow(QWidget* plot, QWidget* placeholder, PageBase* page, 
     auto* lay = new QVBoxLayout(this);
     lay->setContentsMargins(4, 4, 4, 4);
     lay->addWidget(plot);
-    // Read-only whenever its page is: the placeholder, a child of the page, is told when that changes
-    plot->setEnabled(placeholder->isEnabled());
-    placeholder->installEventFilter(this);
     // Escape closes the window, like a dialog
     auto* esc = new QShortcut(QKeySequence::Cancel, this);
     connect(esc, &QShortcut::activated, this, &QWidget::close);
@@ -168,20 +165,11 @@ void PopOutWindow::closeEvent(QCloseEvent* e)
     e->accept();
 }
 
-bool PopOutWindow::eventFilter(QObject* watched, QEvent* e)
-{
-    if (watched == placeholder_ && e->type() == QEvent::EnabledChange && plot_)
-        plot_->setEnabled(placeholder_->isEnabled());
-    return QWidget::eventFilter(watched, e);
-}
-
 void PopOutWindow::putBack()
 {
     if (!plot_ || !placeholder_) return;
     QWidget* plot = plot_;
     plot_ = nullptr;
-    placeholder_->removeEventFilter(this);
-    plot->setEnabled(true);     // enabled or not with its page again
     // Shown or hidden as it is now: the page may have hidden or shown it meanwhile
     const bool shown = !plot->isHidden();
     if (!swapWidgets(placeholder_, plot))

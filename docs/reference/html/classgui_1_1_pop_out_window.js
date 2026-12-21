@@ -8,7 +8,6 @@ var classgui_1_1_pop_out_window =
     [ "plot", "classgui_1_1_pop_out_window.html#a6f6b28fe51da355ecd807fffccfef88a", null ],
     [ "page", "classgui_1_1_pop_out_window.html#aa8c65c1b942a5639a77c138685dca4f0", null ],
     [ "closeEvent", "classgui_1_1_pop_out_window.html#ad8a3e5c16a051901243dde049adf54d6", null ],
-    [ "eventFilter", "classgui_1_1_pop_out_window.html#aeb09f6da27e76a85e95c2d8d54e14a5f", null ],
     [ "putBack", "classgui_1_1_pop_out_window.html#ae57049e330e210da2058f91662fd3f7a", null ],
     [ "plot_", "classgui_1_1_pop_out_window.html#a163601aeb8b2fe9fcd7782ac255412c4", null ],
     [ "placeholder_", "classgui_1_1_pop_out_window.html#af378e03485516a2a209f135ed6657aa3", null ],

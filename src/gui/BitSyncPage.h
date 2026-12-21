@@ -46,8 +46,8 @@ namespace gui {
 /// the string time mark instead and fills neither the transition histogram, the hard bits nor the preamble
 /// correlation, so for them only the prompt and soft-bit plots carry data.
 ///
-/// The page has no controls of its own besides the channel selector; the base class setInteractive() disables the
-/// whole page while a live run updates it.
+/// The page has no controls of its own besides the channel selector, which stays usable while a live run updates the
+/// page; only the views of the plots are locked then (PageBase::setPlotsLocked()).
 class BitSyncPage : public PageBase
 {
     Q_OBJECT
@@ -59,9 +59,8 @@ public:
     ~BitSyncPage() override;
     /// Refills the channel selector from Receiver::nav and redraws the selected channel.
     ///
-    /// The selection survives the refresh: the channel with the same text (channel number and satellite) is chosen
-    /// again, otherwise the same position, clamped to the new list. On a live stream channels come and go between
-    /// snapshots, so matching by text keeps the user on the same satellite.
+    /// The selection survives the refresh: the channel with the same satellite is chosen again, otherwise the same
+    /// position, clamped to the new list. On a live stream channels come and go between snapshots.
     void refresh() override;
     /// Returns Receiver::StageDecoded: the page shows the navigation decoder's results.
     int stage() const override { return gnss::Receiver::StageDecoded; }

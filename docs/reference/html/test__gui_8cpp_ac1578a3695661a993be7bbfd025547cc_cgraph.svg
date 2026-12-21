@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="943" data-view-height="651" data-section-id="dynsection-9">
+<svg id="graph" class="graph" data-view-width="943" data-view-height="651" data-section-id="dynsection-15">
 <g id="viewport">
 <title>testPlotRedraw</title>
 <!-- Node1 -->
@@ -60,9 +60,9 @@
 </g>
 </g>
 <!-- Node1&#45;&gt;Node1 -->
-<g id="edge39_Node000001_Node000001" class="edge">
+<g id="edge41_Node000001_Node000001" class="edge">
 <title>Node1&#45;&gt;Node1</title>
-<g id="a_edge39_Node000001_Node000001"><a xlink:title=" ">
+<g id="a_edge41_Node000001_Node000001"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M18.12,-365.34C8.01,-373.98 15.89,-383 41.75,-383 55.89,-383 64.65,-380.3 68.04,-376.44"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="71.47,-375.72 65.74,-366.81 64.66,-377.35 71.47,-375.72"/>
 </a>
@@ -90,17 +90,17 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="classgui_1_1_plot_widget.html#a1e98f3239aa9b3cf3c5bf3b02523e32c" target="_top" xlink:title="Fits the view to the data: 2 % margin on x and 6 % on y (none for a heat map alone),...">
-<polygon fill="white" stroke="#666666" points="430.5,-561 298.25,-561 298.25,-541 430.5,-541 430.5,-561"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-547.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::autoScale</text>
+<polygon fill="white" stroke="#666666" points="430.5,-555 298.25,-555 298.25,-535 430.5,-535 430.5,-555"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-541.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::autoScale</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node3 -->
-<g id="edge19_Node000001_Node000003" class="edge">
+<g id="edge21_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
-<g id="a_edge19_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M44.07,-365.21C50.1,-410.05 76.58,-588.71 119.5,-621 169.93,-658.94 201.23,-639.71 261.5,-621 294.08,-610.88 325.49,-586.34 344.61,-569.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="346.89,-571.84 351.85,-562.48 342.14,-566.7 346.89,-571.84"/>
+<g id="a_edge21_Node000001_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M44.07,-365.21C50.1,-410.05 76.58,-588.71 119.5,-621 169.93,-658.94 201.6,-640.88 261.5,-621 295.49,-609.72 327.33,-582.2 346.08,-563.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="348.43,-566.16 352.91,-556.56 343.42,-561.27 348.43,-566.16"/>
 </a>
 </g>
 </g>
@@ -108,8 +108,8 @@
 <g id="Node000010" class="node">
 <title>Node10</title>
 <g id="a_Node000010"><a xlink:href="classgui_1_1_plot_widget.html#a84ff81d2ddecf26f6fed83029827ecef" target="_top" xlink:title="Adds a horizontal marker line across the whole plot width; it does not affect the automatic scale.">
-<polygon fill="white" stroke="#666666" points="429.38,-229 299.38,-229 299.38,-209 429.38,-209 429.38,-229"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-215.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addHLine</text>
+<polygon fill="white" stroke="#666666" points="429.38,-422 299.38,-422 299.38,-402 429.38,-402 429.38,-422"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-408.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addHLine</text>
 </a>
 </g>
 </g>
@@ -117,8 +117,8 @@
 <g id="edge9_Node000001_Node000010" class="edge">
 <title>Node1&#45;&gt;Node10</title>
 <g id="a_edge9_Node000001_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M49.15,-344.7C60.81,-326.87 87.3,-290.41 119.5,-272 171.08,-242.52 237.38,-229.41 287.83,-223.6"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="287.91,-227.11 297.48,-222.56 287.17,-220.15 287.91,-227.11"/>
+<path fill="none" stroke="#63b8ff" d="M73.83,-365.49C87.69,-369.86 104.28,-374.68 119.5,-378 175.28,-390.17 239.22,-398.9 287.64,-404.46"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="287.14,-407.92 297.47,-405.57 287.93,-400.97 287.14,-407.92"/>
 </a>
 </g>
 </g>
@@ -144,8 +144,8 @@
 <g id="Node000012" class="node">
 <title>Node12</title>
 <g id="a_Node000012"><a xlink:href="classgui_1_1_plot_widget.html#a7d47c1c9673c808cd25c7fccb869a21e" target="_top" xlink:title="Adds a shaded band over an x range, across the whole plot height (e.g.">
-<polygon fill="white" stroke="#666666" points="427.88,-191 300.88,-191 300.88,-171 427.88,-171 427.88,-191"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-177.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addSpan</text>
+<polygon fill="white" stroke="#666666" points="427.88,-384 300.88,-384 300.88,-364 427.88,-364 427.88,-384"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-370.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addSpan</text>
 </a>
 </g>
 </g>
@@ -153,8 +153,8 @@
 <g id="edge13_Node000001_Node000012" class="edge">
 <title>Node1&#45;&gt;Node12</title>
 <g id="a_edge13_Node000001_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M45.47,-344.69C52.72,-319.36 75.09,-253.86 119.5,-223 168.94,-188.64 237.34,-179.31 289.12,-177.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="289.12,-181.41 299.06,-177.74 289,-174.41 289.12,-181.41"/>
+<path fill="none" stroke="#63b8ff" d="M83.68,-357.43C135.44,-360.49 225.5,-365.83 289.44,-369.62"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="288.96,-373.1 299.15,-370.19 289.37,-366.11 288.96,-373.1"/>
 </a>
 </g>
 </g>
@@ -162,8 +162,8 @@
 <g id="Node000013" class="node">
 <title>Node13</title>
 <g id="a_Node000013"><a xlink:href="classgui_1_1_plot_widget.html#a662a2a1b6c20780effd2cf150a191196" target="_top" xlink:title="Adds a text whose lower&#45;left corner sits just right of and above a data point; it does not affect the...">
-<polygon fill="white" stroke="#666666" points="252.12,-156 128.88,-156 128.88,-136 252.12,-136 252.12,-156"/>
-<text xml:space="preserve" text-anchor="middle" x="190.5" y="-142.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addText</text>
+<polygon fill="white" stroke="#666666" points="252.12,-232 128.88,-232 128.88,-212 252.12,-212 252.12,-232"/>
+<text xml:space="preserve" text-anchor="middle" x="190.5" y="-218.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addText</text>
 </a>
 </g>
 </g>
@@ -171,54 +171,36 @@
 <g id="edge15_Node000001_Node000013" class="edge">
 <title>Node1&#45;&gt;Node13</title>
 <g id="a_edge15_Node000001_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M44.07,-344.52C48.56,-313.33 66.01,-220.22 119.5,-170 122.98,-166.74 126.92,-163.91 131.11,-161.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="132.51,-164.69 139.92,-157.12 129.4,-158.41 132.51,-164.69"/>
-</a>
-</g>
-</g>
-<!-- Node14 -->
-<g id="Node000014" class="node">
-<title>Node14</title>
-<g id="a_Node000014"><a xlink:href="classgui_1_1_plot_widget.html#a3666d62dcecab9948705533c9c80d667" target="_top" xlink:title="Adds a vertical marker line across the whole plot height; it does not affect the automatic scale.">
-<polygon fill="white" stroke="#666666" points="255.12,-460 125.88,-460 125.88,-440 255.12,-440 255.12,-460"/>
-<text xml:space="preserve" text-anchor="middle" x="190.5" y="-446.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addVLine</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node14 -->
-<g id="edge17_Node000001_Node000014" class="edge">
-<title>Node1&#45;&gt;Node14</title>
-<g id="a_edge17_Node000001_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M50.25,-365.3C62.75,-381.7 89.44,-413.68 119.5,-431 122.17,-432.54 124.97,-433.96 127.85,-435.26"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="126.54,-438.51 137.13,-438.96 129.13,-432.01 126.54,-438.51"/>
+<path fill="none" stroke="#63b8ff" d="M47.29,-344.66C57.24,-323.16 83.03,-273.37 119.5,-246 124.13,-242.52 129.31,-239.53 134.69,-236.95"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="135.96,-240.21 143.8,-233.08 133.23,-233.76 135.96,-240.21"/>
 </a>
 </g>
 </g>
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4de4210a52eceb01e896a9e537b2eecd" target="_top" xlink:title="Prints the outcome of one check and counts a failure.">
-<polygon fill="white" stroke="#666666" points="251.38,-100 129.62,-100 129.62,-68 251.38,-68 251.38,-100"/>
-<text xml:space="preserve" text-anchor="start" x="137.62" y="-86.5" font-family="Helvetica,sans-Serif" font-size="10.00">anonymous_namespace</text>
-<text xml:space="preserve" text-anchor="middle" x="190.5" y="-74.5" font-family="Helvetica,sans-Serif" font-size="10.00">{test_gui::cpp}::check</text>
+<g id="a_Node000015"><a xlink:href="classgui_1_1_plot_widget.html#a3666d62dcecab9948705533c9c80d667" target="_top" xlink:title="Adds a vertical marker line across the whole plot height; it does not affect the automatic scale.">
+<polygon fill="white" stroke="#666666" points="255.12,-346 125.88,-346 125.88,-326 255.12,-326 255.12,-346"/>
+<text xml:space="preserve" text-anchor="middle" x="190.5" y="-332.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::addVLine</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node15 -->
-<g id="edge20_Node000001_Node000015" class="edge">
+<g id="edge19_Node000001_Node000015" class="edge">
 <title>Node1&#45;&gt;Node15</title>
-<g id="a_edge20_Node000001_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M43.72,-344.73C47.45,-310.32 63.57,-197.25 119.5,-127 125.82,-119.05 134.05,-112.2 142.62,-106.45"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="144.42,-109.46 151.08,-101.22 140.73,-103.5 144.42,-109.46"/>
+<g id="a_edge19_Node000001_Node000015"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M83.63,-349.71C93.16,-348.47 103.6,-347.12 114.1,-345.76"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="114.51,-349.24 123.98,-344.48 113.61,-342.3 114.51,-349.24"/>
 </a>
 </g>
 </g>
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e" target="_top" xlink:title="Removes every series, marker and the heat map, and lets the next paint rescale to the data,...">
-<polygon fill="white" stroke="#666666" points="245.38,-422 135.62,-422 135.62,-402 245.38,-402 245.38,-422"/>
-<text xml:space="preserve" text-anchor="middle" x="190.5" y="-408.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::clear</text>
+<g id="a_Node000016"><a xlink:href="namespaceanonymous__namespace_02test__gui_8cpp_03.html#a4de4210a52eceb01e896a9e537b2eecd" target="_top" xlink:title="Prints the outcome of one check and counts a failure.">
+<polygon fill="white" stroke="#666666" points="251.38,-100 129.62,-100 129.62,-68 251.38,-68 251.38,-100"/>
+<text xml:space="preserve" text-anchor="start" x="137.62" y="-86.5" font-family="Helvetica,sans-Serif" font-size="10.00">anonymous_namespace</text>
+<text xml:space="preserve" text-anchor="middle" x="190.5" y="-74.5" font-family="Helvetica,sans-Serif" font-size="10.00">{test_gui::cpp}::check</text>
 </a>
 </g>
 </g>
@@ -226,18 +208,17 @@
 <g id="edge22_Node000001_Node000016" class="edge">
 <title>Node1&#45;&gt;Node16</title>
 <g id="a_edge22_Node000001_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M65.74,-365.42C80.89,-372.16 101.23,-380.95 119.5,-388 128.19,-391.35 137.58,-394.73 146.56,-397.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="145.23,-401.1 155.82,-401.02 147.5,-394.47 145.23,-401.1"/>
+<path fill="none" stroke="#63b8ff" d="M43.98,-344.59C48.45,-310.71 66.43,-201.72 119.5,-132 127.02,-122.13 137.16,-113.55 147.4,-106.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="148.98,-109.64 155.47,-101.27 145.18,-103.76 148.98,-109.64"/>
 </a>
 </g>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="namespaceanonymous__namespace_02test__gui_8cpp_03.html#a47768ed912f23f9163875f37c1a3b0a4" target="_top" xlink:title="Prints a heading for the group of checks that follows.">
-<polygon fill="white" stroke="#666666" points="251.38,-32 129.62,-32 129.62,0 251.38,0 251.38,-32"/>
-<text xml:space="preserve" text-anchor="start" x="137.62" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">anonymous_namespace</text>
-<text xml:space="preserve" text-anchor="middle" x="190.5" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">{test_gui::cpp}::note</text>
+<g id="a_Node000017"><a xlink:href="classgui_1_1_plot_widget.html#a9991b1b78add2d5bbb5ff576d273d14e" target="_top" xlink:title="Removes every series, marker and the heat map, and lets the next paint rescale to the data,...">
+<polygon fill="white" stroke="#666666" points="245.38,-308 135.62,-308 135.62,-288 245.38,-288 245.38,-308"/>
+<text xml:space="preserve" text-anchor="middle" x="190.5" y="-294.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::clear</text>
 </a>
 </g>
 </g>
@@ -245,17 +226,18 @@
 <g id="edge24_Node000001_Node000017" class="edge">
 <title>Node1&#45;&gt;Node17</title>
 <g id="a_edge24_Node000001_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M42.76,-344.66C43.29,-304.01 50.05,-152.9 119.5,-59 125.42,-51 133.3,-44.17 141.65,-38.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="143.29,-41.57 149.91,-33.3 139.57,-35.63 143.29,-41.57"/>
+<path fill="none" stroke="#63b8ff" d="M61.22,-344.58C76.49,-336.28 98.92,-324.8 119.5,-317 124.46,-315.12 129.69,-313.34 134.96,-311.68"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="135.73,-315.11 144.31,-308.89 133.73,-308.4 135.73,-315.11"/>
 </a>
 </g>
 </g>
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="classgui_1_1_plot_widget.html#ab92530d338973c58f38437c4306c3708" target="_top" xlink:title="Returns a series added before, for changing how it is drawn.">
-<polygon fill="white" stroke="#666666" points="421.88,-393 306.88,-393 306.88,-373 421.88,-373 421.88,-393"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-379.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::series</text>
+<g id="a_Node000018"><a xlink:href="namespaceanonymous__namespace_02test__gui_8cpp_03.html#a47768ed912f23f9163875f37c1a3b0a4" target="_top" xlink:title="Prints a heading for the group of checks that follows.">
+<polygon fill="white" stroke="#666666" points="251.38,-32 129.62,-32 129.62,0 251.38,0 251.38,-32"/>
+<text xml:space="preserve" text-anchor="start" x="137.62" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">anonymous_namespace</text>
+<text xml:space="preserve" text-anchor="middle" x="190.5" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">{test_gui::cpp}::note</text>
 </a>
 </g>
 </g>
@@ -263,17 +245,17 @@
 <g id="edge26_Node000001_Node000018" class="edge">
 <title>Node1&#45;&gt;Node18</title>
 <g id="a_edge26_Node000001_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M83.68,-358.57C137.03,-363.23 231.08,-371.45 295.26,-377.05"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="294.71,-380.52 304.98,-377.9 295.32,-373.54 294.71,-380.52"/>
+<path fill="none" stroke="#63b8ff" d="M42.76,-344.66C43.29,-304.01 50.05,-152.9 119.5,-59 125.42,-51 133.3,-44.17 141.65,-38.46"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="143.29,-41.57 149.91,-33.3 139.57,-35.63 143.29,-41.57"/>
 </a>
 </g>
 </g>
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="classgui_1_1_plot_widget.html#a8777dea901b530c295f95aa76c2ea8c5" target="_top" xlink:title="Sets the heat&#45;map layer, drawn under the series, with a colour bar right of the plot,...">
-<polygon fill="white" stroke="#666666" points="261.5,-536 119.5,-536 119.5,-516 261.5,-516 261.5,-536"/>
-<text xml:space="preserve" text-anchor="middle" x="190.5" y="-522.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setHeatmap</text>
+<g id="a_Node000019"><a xlink:href="classgui_1_1_plot_widget.html#ab92530d338973c58f38437c4306c3708" target="_top" xlink:title="Returns a series added before, for changing how it is drawn.">
+<polygon fill="white" stroke="#666666" points="421.88,-270 306.88,-270 306.88,-250 421.88,-250 421.88,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-256.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::series</text>
 </a>
 </g>
 </g>
@@ -281,17 +263,17 @@
 <g id="edge28_Node000001_Node000019" class="edge">
 <title>Node1&#45;&gt;Node19</title>
 <g id="a_edge28_Node000001_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M45.24,-365.21C52.23,-391.71 74.52,-463.34 119.5,-502 123.39,-505.34 127.76,-508.22 132.38,-510.71"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="130.86,-513.86 141.4,-514.9 133.81,-507.51 130.86,-513.86"/>
+<path fill="none" stroke="#63b8ff" d="M49.52,-344.59C61.36,-327.42 87.61,-293.59 119.5,-279 174.67,-253.76 244.22,-250.77 294.92,-253.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="294.72,-256.56 304.89,-253.6 295.1,-249.57 294.72,-256.56"/>
 </a>
 </g>
 </g>
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="classgui_1_1_plot_widget.html#a05965e3479dcd6ef037d0cdd1f65a7bc" target="_top" xlink:title="Sets the title and both axis labels at once.">
-<polygon fill="white" stroke="#666666" points="429.75,-355 299,-355 299,-335 429.75,-335 429.75,-355"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-341.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setLabels</text>
+<g id="a_Node000020"><a xlink:href="classgui_1_1_plot_widget.html#a8777dea901b530c295f95aa76c2ea8c5" target="_top" xlink:title="Sets the heat&#45;map layer, drawn under the series, with a colour bar right of the plot,...">
+<polygon fill="white" stroke="#666666" points="261.5,-536 119.5,-536 119.5,-516 261.5,-516 261.5,-536"/>
+<text xml:space="preserve" text-anchor="middle" x="190.5" y="-522.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setHeatmap</text>
 </a>
 </g>
 </g>
@@ -299,18 +281,17 @@
 <g id="edge30_Node000001_Node000020" class="edge">
 <title>Node1&#45;&gt;Node20</title>
 <g id="a_edge30_Node000001_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M83.68,-353.72C134.88,-352.13 223.57,-349.36 287.36,-347.37"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="287.17,-350.88 297.06,-347.07 286.95,-343.88 287.17,-350.88"/>
+<path fill="none" stroke="#63b8ff" d="M45.24,-365.21C52.23,-391.71 74.52,-463.34 119.5,-502 123.39,-505.34 127.76,-508.22 132.38,-510.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="130.86,-513.86 141.4,-514.9 133.81,-507.51 130.86,-513.86"/>
 </a>
 </g>
 </g>
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="classgui_1_1_plot_widget.html#aea07315ed779285c2887ddb52d243ae9" target="_top" xlink:title="Shows or hides the legend (also from the right&#45;click menu).">
-<polygon fill="white" stroke="#666666" points="431.25,-317 297.5,-317 297.5,-285 431.25,-285 431.25,-317"/>
-<text xml:space="preserve" text-anchor="start" x="305.5" y="-303.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setLegend</text>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-291.5" font-family="Helvetica,sans-Serif" font-size="10.00">Visible</text>
+<g id="a_Node000021"><a xlink:href="classgui_1_1_plot_widget.html#a05965e3479dcd6ef037d0cdd1f65a7bc" target="_top" xlink:title="Sets the title and both axis labels at once.">
+<polygon fill="white" stroke="#666666" points="429.75,-138 299,-138 299,-118 429.75,-118 429.75,-138"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-124.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setLabels</text>
 </a>
 </g>
 </g>
@@ -318,17 +299,18 @@
 <g id="edge32_Node000001_Node000021" class="edge">
 <title>Node1&#45;&gt;Node21</title>
 <g id="a_edge32_Node000001_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M83.68,-348.11C134.49,-339.55 222.19,-324.78 285.87,-314.05"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="286.29,-317.53 295.57,-312.42 285.13,-310.63 286.29,-317.53"/>
+<path fill="none" stroke="#63b8ff" d="M44.96,-344.75C51.38,-317.45 72.64,-242.36 119.5,-203 169.99,-160.59 198.49,-179.44 261.5,-160 280.57,-154.12 301.62,-147.52 319.61,-141.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="320.44,-145.26 328.92,-138.92 318.33,-138.59 320.44,-145.26"/>
 </a>
 </g>
 </g>
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="classgui_1_1_plot_widget.html#ad7a05637d8e72b98a0ff04963e30d6cd" target="_top" xlink:title="Sets the title drawn in bold above the plot.">
-<polygon fill="white" stroke="#666666" points="424.88,-267 303.88,-267 303.88,-247 424.88,-247 424.88,-267"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-253.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setTitle</text>
+<g id="a_Node000022"><a xlink:href="classgui_1_1_plot_widget.html#aea07315ed779285c2887ddb52d243ae9" target="_top" xlink:title="Shows or hides the legend (also from the right&#45;click menu).">
+<polygon fill="white" stroke="#666666" points="431.25,-100 297.5,-100 297.5,-68 431.25,-68 431.25,-100"/>
+<text xml:space="preserve" text-anchor="start" x="305.5" y="-86.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setLegend</text>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-74.5" font-family="Helvetica,sans-Serif" font-size="10.00">Visible</text>
 </a>
 </g>
 </g>
@@ -336,17 +318,17 @@
 <g id="edge34_Node000001_Node000022" class="edge">
 <title>Node1&#45;&gt;Node22</title>
 <g id="a_edge34_Node000001_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M59.22,-344.56C74.38,-335.37 97.73,-322.2 119.5,-314 175.94,-292.75 242.81,-277.79 292.24,-268.55"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="292.76,-272.01 301.97,-266.77 291.5,-265.13 292.76,-272.01"/>
+<path fill="none" stroke="#63b8ff" d="M43.55,-344.63C46.66,-312 60.84,-210.64 119.5,-160 168.55,-117.66 200.55,-148.97 261.5,-127 278.33,-120.93 281.12,-116.18 297.5,-109 300.8,-107.55 304.22,-106.1 307.68,-104.68"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="308.75,-108.02 316.72,-101.04 306.14,-101.53 308.75,-108.02"/>
 </a>
 </g>
 </g>
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="classgui_1_1_plot_widget.html#ae7277ec472ce105a1aad74a8ea4754f7" target="_top" xlink:title="Sets the view directly.">
-<polygon fill="white" stroke="#666666" points="426.38,-507 302.38,-507 302.38,-487 426.38,-487 426.38,-507"/>
-<text xml:space="preserve" text-anchor="middle" x="364.38" y="-493.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setView</text>
+<g id="a_Node000023"><a xlink:href="classgui_1_1_plot_widget.html#ad7a05637d8e72b98a0ff04963e30d6cd" target="_top" xlink:title="Sets the title drawn in bold above the plot.">
+<polygon fill="white" stroke="#666666" points="424.88,-460 303.88,-460 303.88,-440 424.88,-440 424.88,-460"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-446.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setTitle</text>
 </a>
 </g>
 </g>
@@ -354,8 +336,26 @@
 <g id="edge36_Node000001_Node000023" class="edge">
 <title>Node1&#45;&gt;Node23</title>
 <g id="a_edge36_Node000001_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M46.31,-365.42C54.82,-388.57 78.73,-444.21 119.5,-469 170.71,-500.13 239.24,-505.51 290.61,-504.04"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="290.59,-507.54 300.45,-503.65 290.32,-500.55 290.59,-507.54"/>
+<path fill="none" stroke="#63b8ff" d="M56.07,-365.49C70.76,-376.52 95.51,-393.57 119.5,-403 175.34,-424.96 242.54,-436.93 292.24,-443.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="291.67,-446.74 302.02,-444.49 292.52,-439.8 291.67,-446.74"/>
+</a>
+</g>
+</g>
+<!-- Node24 -->
+<g id="Node000024" class="node">
+<title>Node24</title>
+<g id="a_Node000024"><a xlink:href="classgui_1_1_plot_widget.html#ae7277ec472ce105a1aad74a8ea4754f7" target="_top" xlink:title="Sets the view directly.">
+<polygon fill="white" stroke="#666666" points="426.38,-498 302.38,-498 302.38,-478 426.38,-478 426.38,-498"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-484.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::setView</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node24 -->
+<g id="edge38_Node000001_Node000024" class="edge">
+<title>Node1&#45;&gt;Node24</title>
+<g id="a_edge38_Node000001_Node000024"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M49.63,-365.47C61.62,-382.84 88.09,-417.43 119.5,-435 172.32,-464.55 240.11,-477.63 290.8,-483.42"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="290.18,-486.87 300.49,-484.45 290.92,-479.91 290.18,-486.87"/>
 </a>
 </g>
 </g>
@@ -363,8 +363,8 @@
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M231.19,-591.52C241.11,-588.82 251.71,-585.86 261.5,-583 280.95,-577.31 302.36,-570.64 320.52,-564.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="321.45,-568.25 329.91,-561.87 319.32,-561.58 321.45,-568.25"/>
+<path fill="none" stroke="#63b8ff" d="M232.4,-591.58C242,-588.94 252.15,-586.01 261.5,-583 283.54,-575.92 307.83,-566.9 327.17,-559.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="328.19,-562.79 336.23,-555.9 325.65,-556.27 328.19,-562.79"/>
 </a>
 </g>
 </g>
@@ -372,8 +372,8 @@
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="classgui_1_1_plot_widget.html#a7ce11951be97a43ce181cc92419286c4" target="_top" xlink:title="With the aspect locked, widens the x or the y range about its centre so that a data unit takes as man...">
-<polygon fill="white" stroke="#666666" points="610,-515 467.25,-515 467.25,-495 610,-495 610,-515"/>
-<text xml:space="preserve" text-anchor="middle" x="538.62" y="-501.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::applyAspect</text>
+<polygon fill="white" stroke="#666666" points="610,-508 467.25,-508 467.25,-488 610,-488 610,-508"/>
+<text xml:space="preserve" text-anchor="middle" x="538.62" y="-494.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::applyAspect</text>
 </a>
 </g>
 </g>
@@ -381,8 +381,8 @@
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M404.46,-540.56C429.04,-534 460.99,-525.46 487.44,-518.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="488.18,-521.83 496.93,-515.87 486.37,-515.07 488.18,-521.83"/>
+<path fill="none" stroke="#63b8ff" d="M403.6,-534.57C428.6,-527.75 461.5,-518.77 488.44,-511.42"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="489.02,-514.89 497.75,-508.88 487.18,-508.14 489.02,-514.89"/>
 </a>
 </g>
 </g>
@@ -390,8 +390,8 @@
 <g id="Node000008" class="node">
 <title>Node8</title>
 <g id="a_Node000008"><a xlink:href="classgui_1_1_plot_widget.html#a94e10e2eff5cc95d06fba3517b03e3c1" target="_top" xlink:title="Computes the extent of the data that take part in the automatic scale: the finite points of every ser...">
-<polygon fill="white" stroke="#666666" points="608.88,-561 468.38,-561 468.38,-541 608.88,-541 608.88,-561"/>
-<text xml:space="preserve" text-anchor="middle" x="538.62" y="-547.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::dataBounds</text>
+<polygon fill="white" stroke="#666666" points="608.88,-555 468.38,-555 468.38,-535 608.88,-535 608.88,-555"/>
+<text xml:space="preserve" text-anchor="middle" x="538.62" y="-541.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::dataBounds</text>
 </a>
 </g>
 </g>
@@ -399,8 +399,8 @@
 <g id="edge7_Node000003_Node000008" class="edge">
 <title>Node3&#45;&gt;Node8</title>
 <g id="a_edge7_Node000003_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M430.99,-551C439.38,-551 448.05,-551 456.66,-551"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="456.38,-554.5 466.38,-551 456.38,-547.5 456.38,-554.5"/>
+<path fill="none" stroke="#63b8ff" d="M430.99,-545C439.38,-545 448.05,-545 456.66,-545"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="456.38,-548.5 466.38,-545 456.38,-541.5 456.38,-548.5"/>
 </a>
 </g>
 </g>
@@ -408,8 +408,8 @@
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="classgui_1_1_plot_widget.html#a46100ceaa197b98b6ae539457f227d4f" target="_top" xlink:title="Marks the image of the plot as out of date and schedules a repaint.">
-<polygon fill="white" stroke="#666666" points="603.62,-355 473.62,-355 473.62,-335 603.62,-335 603.62,-355"/>
-<text xml:space="preserve" text-anchor="middle" x="538.62" y="-341.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::invalidate</text>
+<polygon fill="white" stroke="#666666" points="603.62,-346 473.62,-346 473.62,-326 603.62,-326 603.62,-346"/>
+<text xml:space="preserve" text-anchor="middle" x="538.62" y="-332.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::invalidate</text>
 </a>
 </g>
 </g>
@@ -417,8 +417,8 @@
 <g id="edge8_Node000003_Node000009" class="edge">
 <title>Node3&#45;&gt;Node9</title>
 <g id="a_edge8_Node000003_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M392.43,-540.55C405.21,-534.68 420.08,-526.43 431.25,-516 479.23,-471.19 514.05,-400.11 529.21,-365.41"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="532.3,-367.1 532.99,-356.52 525.86,-364.35 532.3,-367.1"/>
+<path fill="none" stroke="#63b8ff" d="M389.83,-534.5C403.15,-527.95 419.29,-518.57 431.25,-507 478.21,-461.57 513.3,-391.35 528.82,-356.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="531.91,-358.4 532.71,-347.83 525.5,-355.59 531.91,-358.4"/>
 </a>
 </g>
 </g>
@@ -426,8 +426,8 @@
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:href="classgui_1_1_plot_widget.html#a5b8bbc7fec19beae816d7d1413a122af" target="_top" xlink:title="Returns the frame the data are drawn in: the widget less the margins for the y tick labels and y labe...">
-<polygon fill="white" stroke="#666666" points="771.5,-515 646,-515 646,-495 771.5,-495 771.5,-515"/>
-<text xml:space="preserve" text-anchor="middle" x="708.75" y="-501.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::plotRect</text>
+<polygon fill="white" stroke="#666666" points="771.5,-508 646,-508 646,-488 771.5,-488 771.5,-508"/>
+<text xml:space="preserve" text-anchor="middle" x="708.75" y="-494.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::plotRect</text>
 </a>
 </g>
 </g>
@@ -435,8 +435,8 @@
 <g id="edge4_Node000004_Node000005" class="edge">
 <title>Node4&#45;&gt;Node5</title>
 <g id="a_edge4_Node000004_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M610.44,-505C618.28,-505 626.27,-505 634.14,-505"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="634.04,-508.5 644.04,-505 634.04,-501.5 634.04,-508.5"/>
+<path fill="none" stroke="#63b8ff" d="M610.44,-498C618.28,-498 626.27,-498 634.14,-498"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="634.04,-501.5 644.04,-498 634.04,-494.5 634.04,-501.5"/>
 </a>
 </g>
 </g>
@@ -444,8 +444,8 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="classgui_1_1_plot_widget.html#a02e0b7e16892f05a56e6710be2b29a7a" target="_top" xlink:title="Formats a tick value with just enough decimals for the step, or in &#39;g&#39; format for very large or small...">
-<polygon fill="white" stroke="#666666" points="935.25,-534 807.5,-534 807.5,-514 935.25,-514 935.25,-534"/>
-<text xml:space="preserve" text-anchor="middle" x="871.38" y="-520.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::tickLabel</text>
+<polygon fill="white" stroke="#666666" points="935.25,-527 807.5,-527 807.5,-507 935.25,-507 935.25,-527"/>
+<text xml:space="preserve" text-anchor="middle" x="871.38" y="-513.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::tickLabel</text>
 </a>
 </g>
 </g>
@@ -453,8 +453,8 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M771.85,-512.35C779.71,-513.28 787.82,-514.23 795.85,-515.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="795.27,-518.64 805.61,-516.34 796.09,-511.69 795.27,-518.64"/>
+<path fill="none" stroke="#63b8ff" d="M771.85,-505.35C779.71,-506.28 787.82,-507.23 795.85,-508.18"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="795.27,-511.64 805.61,-509.34 796.09,-504.69 795.27,-511.64"/>
 </a>
 </g>
 </g>
@@ -462,8 +462,8 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="classgui_1_1_plot_widget.html#a121945e7dab8a2d738d9634c155ccaff" target="_top" xlink:title="Chooses tick positions for a range: a step of 1, 2 or 5 times a power of ten giving about &#39;approx&#39; ti...">
-<polygon fill="white" stroke="#666666" points="926.25,-496 816.5,-496 816.5,-476 926.25,-476 926.25,-496"/>
-<text xml:space="preserve" text-anchor="middle" x="871.38" y="-482.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::ticks</text>
+<polygon fill="white" stroke="#666666" points="926.25,-489 816.5,-489 816.5,-469 926.25,-469 926.25,-489"/>
+<text xml:space="preserve" text-anchor="middle" x="871.38" y="-475.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PlotWidget::ticks</text>
 </a>
 </g>
 </g>
@@ -471,8 +471,8 @@
 <g id="edge6_Node000005_Node000007" class="edge">
 <title>Node5&#45;&gt;Node7</title>
 <g id="a_edge6_Node000005_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M771.85,-497.65C782.66,-496.38 793.94,-495.04 804.84,-493.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="805,-497.26 814.52,-492.61 804.18,-490.31 805,-497.26"/>
+<path fill="none" stroke="#63b8ff" d="M771.85,-490.65C782.66,-489.38 793.94,-488.04 804.84,-486.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="805,-490.26 814.52,-485.61 804.18,-483.31 805,-490.26"/>
 </a>
 </g>
 </g>
@@ -480,8 +480,8 @@
 <g id="edge10_Node000010_Node000009" class="edge">
 <title>Node10&#45;&gt;Node9</title>
 <g id="a_edge10_Node000010_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M412.67,-229.45C419.14,-231.78 425.51,-234.6 431.25,-238 470.1,-261 504.86,-301.54 523.43,-325.57"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="520.63,-327.67 529.44,-333.55 526.22,-323.46 520.63,-327.67"/>
+<path fill="none" stroke="#63b8ff" d="M406.6,-401.56C414.87,-399.06 423.42,-396.18 431.25,-393 459.47,-381.52 489.96,-364.69 511.03,-352.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="512.75,-355.34 519.55,-347.21 509.17,-349.33 512.75,-355.34"/>
 </a>
 </g>
 </g>
@@ -489,8 +489,8 @@
 <g id="edge12_Node000011_Node000003" class="edge">
 <title>Node11&#45;&gt;Node3</title>
 <g id="a_edge12_Node000011_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M256.97,-559.05C266.58,-558.32 276.56,-557.57 286.38,-556.82"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="286.59,-560.32 296.29,-556.07 286.06,-553.34 286.59,-560.32"/>
+<path fill="none" stroke="#63b8ff" d="M256.97,-556.76C266.58,-555.7 276.56,-554.6 286.38,-553.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="286.74,-556.99 296.3,-552.41 285.98,-550.03 286.74,-556.99"/>
 </a>
 </g>
 </g>
@@ -498,80 +498,98 @@
 <g id="edge14_Node000012_Node000009" class="edge">
 <title>Node12&#45;&gt;Node9</title>
 <g id="a_edge14_Node000012_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M415.21,-191.49C420.88,-193.79 426.37,-196.59 431.25,-200 478.22,-232.78 512.5,-293.05 528.16,-324.57"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="524.92,-325.92 532.42,-333.42 531.23,-322.89 524.92,-325.92"/>
+<path fill="none" stroke="#63b8ff" d="M412.9,-363.52C433.42,-358.99 457.63,-353.65 479.23,-348.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="479.77,-352.35 488.78,-346.78 478.26,-345.51 479.77,-352.35"/>
 </a>
 </g>
 </g>
 <!-- Node13&#45;&gt;Node9 -->
-<g id="edge16_Node000013_Node000009" class="edge">
+<g id="edge18_Node000013_Node000009" class="edge">
 <title>Node13&#45;&gt;Node9</title>
-<g id="a_edge16_Node000013_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M248.85,-135.52C300.5,-129.22 376.49,-128.01 431.25,-162 491.39,-199.33 521.25,-284.08 532.35,-323.76"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="528.93,-324.51 534.87,-333.28 535.69,-322.71 528.93,-324.51"/>
+<g id="a_edge18_Node000013_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M222.2,-211.59C234.45,-207.41 248.65,-202.52 261.5,-198 332.87,-172.88 364.08,-150.16 431.25,-185 484.47,-212.61 516.69,-280.43 530.2,-315"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="526.9,-316.16 533.67,-324.3 533.45,-313.71 526.9,-316.16"/>
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node9 -->
-<g id="edge18_Node000014_Node000009" class="edge">
-<title>Node14&#45;&gt;Node9</title>
-<g id="a_edge18_Node000014_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M255.5,-452.07C305.08,-451.56 374.63,-446.18 431.25,-424 466.17,-410.32 499.75,-382.02 519.54,-363.28"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="521.81,-365.96 526.53,-356.48 516.93,-360.94 521.81,-365.96"/>
+<!-- Node14 -->
+<g id="Node000014" class="node">
+<title>Node14</title>
+<g id="a_Node000014"><a xlink:href="namespacegui_1_1ink.html#ae3a4bf8ebfda42e15b17672143523e3b" target="_top" xlink:title="The colour of the text.">
+<polygon fill="white" stroke="#666666" points="402.75,-214 326,-214 326,-194 402.75,-194 402.75,-214"/>
+<text xml:space="preserve" text-anchor="middle" x="364.38" y="-200.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::ink::black</text>
 </a>
 </g>
 </g>
-<!-- Node15&#45;&gt;Node15 -->
-<g id="edge21_Node000015_Node000015" class="edge">
-<title>Node15&#45;&gt;Node15</title>
-<g id="a_edge21_Node000015_Node000015"><a xlink:title=" ">
+<!-- Node13&#45;&gt;Node14 -->
+<g id="edge16_Node000013_Node000014" class="edge">
+<title>Node13&#45;&gt;Node14</title>
+<g id="a_edge16_Node000013_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M252.58,-215.6C272.89,-213.48 295.23,-211.14 314.49,-209.12"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="314.66,-212.62 324.24,-208.1 313.93,-205.66 314.66,-212.62"/>
+</a>
+</g>
+</g>
+<!-- Node14&#45;&gt;Node14 -->
+<g id="edge17_Node000014_Node000014" class="edge">
+<title>Node14&#45;&gt;Node14</title>
+<g id="a_edge17_Node000014_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M336.75,-214.34C324.94,-222.98 334.15,-232 364.38,-232 381.38,-232 391.73,-229.14 395.43,-225.11"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="398.83,-224.25 392.46,-215.78 392.16,-226.37 398.83,-224.25"/>
+</a>
+</g>
+</g>
+<!-- Node15&#45;&gt;Node9 -->
+<g id="edge20_Node000015_Node000009" class="edge">
+<title>Node15&#45;&gt;Node9</title>
+<g id="a_edge20_Node000015_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M255.39,-336C313.77,-336 400.18,-336 461.99,-336"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="461.72,-339.5 471.72,-336 461.72,-332.5 461.72,-339.5"/>
+</a>
+</g>
+</g>
+<!-- Node16&#45;&gt;Node16 -->
+<g id="edge23_Node000016_Node000016" class="edge">
+<title>Node16&#45;&gt;Node16</title>
+<g id="a_edge23_Node000016_Node000016"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M163.94,-100.44C158.99,-109.58 167.84,-118 190.5,-118 202.89,-118 211.16,-115.48 215.29,-111.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="218.73,-112.36 216.82,-101.94 211.81,-111.27 218.73,-112.36"/>
 </a>
 </g>
 </g>
-<!-- Node16&#45;&gt;Node9 -->
-<g id="edge23_Node000016_Node000009" class="edge">
-<title>Node16&#45;&gt;Node9</title>
-<g id="a_edge23_Node000016_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M245.4,-416.53C294.69,-419.1 369.16,-418.97 431.25,-402 461.68,-393.68 493.11,-375.43 513.84,-361.81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="515.79,-364.72 522.12,-356.22 511.87,-358.91 515.79,-364.72"/>
+<!-- Node17&#45;&gt;Node9 -->
+<g id="edge25_Node000017_Node000009" class="edge">
+<title>Node17&#45;&gt;Node9</title>
+<g id="a_edge25_Node000017_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M245.58,-303.94C303.82,-310.33 396.89,-320.55 462.27,-327.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="461.51,-331.16 471.83,-328.78 462.27,-324.21 461.51,-331.16"/>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node17 -->
-<g id="edge25_Node000017_Node000017" class="edge">
-<title>Node17&#45;&gt;Node17</title>
-<g id="a_edge25_Node000017_Node000017"><a xlink:title=" ">
+<!-- Node18&#45;&gt;Node18 -->
+<g id="edge27_Node000018_Node000018" class="edge">
+<title>Node18&#45;&gt;Node18</title>
+<g id="a_edge27_Node000018_Node000018"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M163.94,-32.44C158.99,-41.58 167.84,-50 190.5,-50 202.89,-50 211.16,-47.48 215.29,-43.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="218.73,-44.36 216.82,-33.94 211.81,-43.27 218.73,-44.36"/>
 </a>
 </g>
 </g>
-<!-- Node18&#45;&gt;Node9 -->
-<g id="edge27_Node000018_Node000009" class="edge">
-<title>Node18&#45;&gt;Node9</title>
-<g id="a_edge27_Node000018_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M412.9,-372.52C433.42,-367.99 457.63,-362.65 479.23,-357.88"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="479.77,-361.35 488.78,-355.78 478.26,-354.51 479.77,-361.35"/>
+<!-- Node19&#45;&gt;Node9 -->
+<g id="edge29_Node000019_Node000009" class="edge">
+<title>Node19&#45;&gt;Node9</title>
+<g id="a_edge29_Node000019_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M396.14,-270.45C407.3,-274.44 419.94,-279.19 431.25,-284 457.63,-295.22 486.83,-309.64 507.96,-320.45"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="506.08,-323.42 516.57,-324.9 509.29,-317.2 506.08,-323.42"/>
 </a>
 </g>
 </g>
-<!-- Node19&#45;&gt;Node3 -->
-<g id="edge29_Node000019_Node000003" class="edge">
-<title>Node19&#45;&gt;Node3</title>
-<g id="a_edge29_Node000019_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M261.9,-536.24C270.06,-537.43 278.41,-538.64 286.65,-539.84"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="285.89,-543.27 296.29,-541.24 286.89,-536.34 285.89,-543.27"/>
-</a>
-</g>
-</g>
-<!-- Node20&#45;&gt;Node9 -->
-<g id="edge31_Node000020_Node000009" class="edge">
-<title>Node20&#45;&gt;Node9</title>
-<g id="a_edge31_Node000020_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M430,-345C440.38,-345 451.2,-345 461.81,-345"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="461.69,-348.5 471.69,-345 461.69,-341.5 461.69,-348.5"/>
+<!-- Node20&#45;&gt;Node3 -->
+<g id="edge31_Node000020_Node000003" class="edge">
+<title>Node20&#45;&gt;Node3</title>
+<g id="a_edge31_Node000020_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M261.9,-533.78C269.97,-534.67 278.22,-535.59 286.37,-536.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="285.96,-539.96 296.28,-537.58 286.72,-533.01 285.96,-539.96"/>
 </a>
 </g>
 </g>
@@ -579,8 +597,8 @@
 <g id="edge33_Node000021_Node000009" class="edge">
 <title>Node21&#45;&gt;Node9</title>
 <g id="a_edge33_Node000021_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M429.51,-317.38C448.04,-322.12 468.02,-327.22 485.71,-331.74"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="484.65,-335.08 495.2,-334.16 486.38,-328.3 484.65,-335.08"/>
+<path fill="none" stroke="#63b8ff" d="M407.46,-138.37C415.93,-141.76 424.35,-146.21 431.25,-152 485.07,-197.15 517.68,-276.92 530.85,-314.84"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="527.47,-315.77 533.97,-324.15 534.11,-313.55 527.47,-315.77"/>
 </a>
 </g>
 </g>
@@ -588,26 +606,35 @@
 <g id="edge35_Node000022_Node000009" class="edge">
 <title>Node22&#45;&gt;Node9</title>
 <g id="a_edge35_Node000022_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M408.56,-267.47C416.26,-269.9 424.1,-272.74 431.25,-276 462.37,-290.2 494.9,-312.58 515.67,-327.98"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="513.3,-330.58 523.39,-333.81 517.51,-324.99 513.3,-330.58"/>
-</a>
-</g>
-</g>
-<!-- Node23&#45;&gt;Node4 -->
-<g id="edge37_Node000023_Node000004" class="edge">
-<title>Node23&#45;&gt;Node4</title>
-<g id="a_edge37_Node000023_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M426.59,-499.84C435.97,-500.28 445.79,-500.73 455.53,-501.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="455.25,-504.68 465.4,-501.65 455.57,-497.69 455.25,-504.68"/>
+<path fill="none" stroke="#63b8ff" d="M419.59,-100.44C423.79,-102.92 427.75,-105.76 431.25,-109 493.98,-167.16 523.09,-269.83 533.23,-314.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="529.79,-315.03 535.32,-324.06 536.63,-313.55 529.79,-315.03"/>
 </a>
 </g>
 </g>
 <!-- Node23&#45;&gt;Node9 -->
-<g id="edge38_Node000023_Node000009" class="edge">
+<g id="edge37_Node000023_Node000009" class="edge">
 <title>Node23&#45;&gt;Node9</title>
-<g id="a_edge38_Node000023_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M404.68,-486.51C413.87,-483.05 423.29,-478.61 431.25,-473 473.38,-443.34 508.43,-392.89 525.83,-365.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="528.8,-366.85 531.01,-356.49 522.82,-363.22 528.8,-366.85"/>
+<g id="a_edge37_Node000023_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M411.45,-439.6C418.29,-437.24 425.1,-434.4 431.25,-431 467.68,-410.86 502.14,-376.2 521.51,-354.78"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="524.06,-357.17 528.07,-347.36 518.82,-352.53 524.06,-357.17"/>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node4 -->
+<g id="edge39_Node000024_Node000004" class="edge">
+<title>Node24&#45;&gt;Node4</title>
+<g id="a_edge39_Node000024_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M426.59,-491.55C435.97,-492.1 445.79,-492.67 455.53,-493.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="455.21,-496.72 465.4,-493.81 455.62,-489.73 455.21,-496.72"/>
+</a>
+</g>
+</g>
+<!-- Node24&#45;&gt;Node9 -->
+<g id="edge40_Node000024_Node000009" class="edge">
+<title>Node24&#45;&gt;Node9</title>
+<g id="a_edge40_Node000024_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M414.39,-477.58C420.33,-475.26 426.1,-472.44 431.25,-469 475.52,-439.46 510.13,-385.7 526.77,-356.39"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="529.76,-358.23 531.52,-347.78 523.63,-354.85 529.76,-358.23"/>
 </a>
 </g>
 </g>

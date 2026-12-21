@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="1046" data-view-height="217" data-section-id="dynsection-2">
+<svg id="graph" class="graph" data-view-width="1392" data-view-height="217" data-section-id="dynsection-2">
 <g id="viewport">
 <title>gui::PositionPage::PositionPage</title>
 <!-- Node1 -->
@@ -107,9 +107,9 @@
 </g>
 </g>
 <!-- Node3&#45;&gt;Node3 -->
-<g id="edge11_Node000003_Node000003" class="edge">
+<g id="edge22_Node000003_Node000003" class="edge">
 <title>Node3&#45;&gt;Node3</title>
-<g id="a_edge11_Node000003_Node000003"><a xlink:title=" ">
+<g id="a_edge22_Node000003_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M172.98,-116.44C167.96,-125.58 176.93,-134 199.88,-134 212.42,-134 220.79,-131.48 224.98,-127.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="228.42,-128.36 226.53,-117.94 221.5,-127.26 228.42,-128.36"/>
 </a>
@@ -151,39 +151,39 @@
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classgui_1_1_position_page.html#a3db43d5219901abfc29dfc601193ed2f" target="_top" xlink:title="The time zone chosen in the time zone selector: UTC, the computer&#39;s own zone, or a named one.">
+<!-- Node16 -->
+<g id="Node000016" class="node">
+<title>Node16</title>
+<g id="a_Node000016"><a xlink:href="classgui_1_1_position_page.html#a3db43d5219901abfc29dfc601193ed2f" target="_top" xlink:title="The time zone chosen in the time zone selector: UTC, the computer&#39;s own zone, or a named one.">
 <polygon fill="white" stroke="#666666" points="399.75,-32 301.25,-32 301.25,0 399.75,0 399.75,-32"/>
 <text xml:space="preserve" text-anchor="start" x="309.25" y="-18.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PositionPage::</text>
 <text xml:space="preserve" text-anchor="middle" x="350.5" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">timeZone</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node9 -->
-<g id="edge12_Node000003_Node000009" class="edge">
-<title>Node3&#45;&gt;Node9</title>
-<g id="a_edge12_Node000003_Node000009"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node16 -->
+<g id="edge23_Node000003_Node000016" class="edge">
+<title>Node3&#45;&gt;Node16</title>
+<g id="a_edge23_Node000003_Node000016"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M229.88,-83.6C252.83,-70.64 285.09,-52.41 310.32,-38.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="312.01,-41.21 318.99,-33.24 308.56,-35.12 312.01,-41.21"/>
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="classgui_1_1_position_page.html#a06f0c993044b82690691c14e082149f2" target="_top" xlink:title="Seconds taken off GPS time of week on the plots&#39; time axes: GPS &#45; UTC (the leap seconds at the first ...">
+<!-- Node17 -->
+<g id="Node000017" class="node">
+<title>Node17</title>
+<g id="a_Node000017"><a xlink:href="classgui_1_1_position_page.html#a06f0c993044b82690691c14e082149f2" target="_top" xlink:title="Seconds taken off GPS time of week on the plots&#39; time axes: GPS &#45; UTC (the leap seconds at the first ...">
 <polygon fill="white" stroke="#666666" points="399.75,-138 301.25,-138 301.25,-106 399.75,-106 399.75,-138"/>
 <text xml:space="preserve" text-anchor="start" x="309.25" y="-124.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PositionPage::</text>
 <text xml:space="preserve" text-anchor="middle" x="350.5" y="-112.5" font-family="Helvetica,sans-Serif" font-size="10.00">utcShift</text>
 </a>
 </g>
 </g>
-<!-- Node3&#45;&gt;Node10 -->
-<g id="edge14_Node000003_Node000010" class="edge">
-<title>Node3&#45;&gt;Node10</title>
-<g id="a_edge14_Node000003_Node000010"><a xlink:title=" ">
+<!-- Node3&#45;&gt;Node17 -->
+<g id="edge25_Node000003_Node000017" class="edge">
+<title>Node3&#45;&gt;Node17</title>
+<g id="a_edge25_Node000003_Node000017"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M249.54,-107.2C262.44,-109.11 276.51,-111.2 289.92,-113.18"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="289.08,-116.59 299.48,-114.6 290.1,-109.67 289.08,-116.59"/>
 </a>
@@ -211,8 +211,26 @@
 <g id="edge7_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge7_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M564.29,-81C573.99,-81 584.06,-81 593.87,-81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="593.71,-84.5 603.71,-81 593.71,-77.5 593.71,-84.5"/>
+<path fill="none" stroke="#63b8ff" d="M564.29,-74.4C573.99,-74.23 584.06,-74.2 593.87,-74.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="593.64,-77.82 603.71,-74.51 593.77,-70.82 593.64,-77.82"/>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node5 -->
+<g id="edge18_Node000006_Node000005" class="edge">
+<title>Node6&#45;&gt;Node5</title>
+<g id="a_edge18_Node000006_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M605.22,-87.46C595.62,-87.7 585.49,-87.79 575.49,-87.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="575.84,-84.24 565.8,-87.62 575.76,-91.24 575.84,-84.24"/>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node6 -->
+<g id="edge21_Node000006_Node000006" class="edge">
+<title>Node6&#45;&gt;Node6</title>
+<g id="a_edge21_Node000006_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M635.31,-91.34C624.6,-99.98 632.95,-109 660.38,-109 675.37,-109 684.66,-106.3 688.26,-102.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="691.66,-101.64 685.81,-92.81 684.88,-103.36 691.66,-101.64"/>
 </a>
 </g>
 </g>
@@ -220,8 +238,8 @@
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="classgui_1_1_page_base.html#a7507c7615d115d1f366353d998d36e22" target="_top" xlink:title="Forgets everything shown from a recording: plots, tables and epoch selectors, and the labels,...">
-<polygon fill="white" stroke="#666666" points="897.75,-91 751.25,-91 751.25,-71 897.75,-71 897.75,-91"/>
-<text xml:space="preserve" text-anchor="middle" x="824.5" y="-77.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PageBase::clearContents</text>
+<polygon fill="white" stroke="#666666" points="901.12,-110 754.62,-110 754.62,-90 901.12,-90 901.12,-110"/>
+<text xml:space="preserve" text-anchor="middle" x="827.88" y="-96.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PageBase::clearContents</text>
 </a>
 </g>
 </g>
@@ -229,17 +247,62 @@
 <g id="edge8_Node000006_Node000007" class="edge">
 <title>Node6&#45;&gt;Node7</title>
 <g id="a_edge8_Node000006_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M715.36,-81C723.21,-81 731.45,-81 739.72,-81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="739.48,-84.5 749.48,-81 739.48,-77.5 739.48,-84.5"/>
+<path fill="none" stroke="#63b8ff" d="M715.57,-87.22C724.35,-88.23 733.61,-89.29 742.9,-90.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="742.38,-93.82 752.71,-91.49 743.17,-86.87 742.38,-93.82"/>
 </a>
 </g>
 </g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="namespacegui.html#a1e4f9887984bd159ac62fdb7ae8afb43" target="_top" xlink:title="Sets the range of an epoch selector to 0 .">
-<polygon fill="white" stroke="#666666" points="1038.25,-91 933.75,-91 933.75,-71 1038.25,-71 1038.25,-91"/>
-<text xml:space="preserve" text-anchor="middle" x="986" y="-77.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::setEpochRange</text>
+<g id="a_Node000008"><a xlink:href="classgui_1_1_page_base.html#a15573d21312e2ed4df384e37f8fabc24" target="_top" xlink:title="Gives the page&#39;s epoch selector one step per fix: the spin box epochSpin and the slider epochSlider o...">
+<polygon fill="white" stroke="#666666" points="1072.75,-138 940.5,-138 940.5,-118 1072.75,-118 1072.75,-138"/>
+<text xml:space="preserve" text-anchor="middle" x="1006.62" y="-124.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PageBase::setEpochs</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node8 -->
+<g id="edge19_Node000006_Node000008" class="edge">
+<title>Node6&#45;&gt;Node8</title>
+<g id="a_edge19_Node000006_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M680.33,-91.43C698.07,-100.59 725.61,-113.33 751.25,-119 809.92,-131.98 878.02,-133.71 928.99,-132.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="928.84,-135.98 938.73,-132.2 928.64,-128.99 928.84,-135.98"/>
+</a>
+</g>
+</g>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="classgui_1_1_page_base.html#adcc2e2b94838fce28377a898fdceeef8" target="_top" xlink:title="Tells whether anything of the page is on view: the page itself, or one of its plots in a window of it...">
+<polygon fill="white" stroke="#666666" points="886.88,-72 768.88,-72 768.88,-52 886.88,-52 886.88,-72"/>
+<text xml:space="preserve" text-anchor="middle" x="827.88" y="-58.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PageBase::onView</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node10 -->
+<g id="edge12_Node000006_Node000010" class="edge">
+<title>Node6&#45;&gt;Node10</title>
+<g id="a_edge12_Node000006_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M715.57,-74.78C728.96,-73.24 743.48,-71.57 757.48,-69.97"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="757.53,-73.48 767.07,-68.87 756.73,-66.53 757.53,-73.48"/>
+</a>
+</g>
+</g>
+<!-- Node15 -->
+<g id="Node000015" class="node">
+<title>Node15</title>
+<g id="a_Node000015"><a xlink:href="classgui_1_1_page_base.html#a812a61ff729930b5ba06121ad60584e0" target="_top" xlink:title="Locks or unlocks the view of every plot of the page, also of one that is open in a window of its own.">
+<polygon fill="white" stroke="#666666" points="904.5,-34 751.25,-34 751.25,-14 904.5,-14 904.5,-34"/>
+<text xml:space="preserve" text-anchor="middle" x="827.88" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PageBase::setPlotsLocked</text>
+</a>
+</g>
+</g>
+<!-- Node6&#45;&gt;Node15 -->
+<g id="edge20_Node000006_Node000015" class="edge">
+<title>Node6&#45;&gt;Node15</title>
+<g id="a_edge20_Node000006_Node000015"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M683.17,-70.67C701.15,-62.42 727.47,-50.96 751.25,-43 757.11,-41.04 763.28,-39.17 769.47,-37.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="770.35,-40.82 779.1,-34.83 768.53,-34.06 770.35,-40.82"/>
 </a>
 </g>
 </g>
@@ -247,78 +310,178 @@
 <g id="edge9_Node000007_Node000008" class="edge">
 <title>Node7&#45;&gt;Node8</title>
 <g id="a_edge9_Node000007_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M898.25,-81C906.2,-81 914.24,-81 922.06,-81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="921.8,-84.5 931.8,-81 921.8,-77.5 921.8,-84.5"/>
+<path fill="none" stroke="#63b8ff" d="M894.94,-110.47C906.05,-112.23 917.65,-114.06 929,-115.86"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="928.31,-119.3 938.73,-117.4 929.4,-112.38 928.31,-119.3"/>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node8 -->
-<g id="edge10_Node000008_Node000008" class="edge">
-<title>Node8&#45;&gt;Node8</title>
-<g id="a_edge10_Node000008_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M960.34,-91.34C949.37,-99.98 957.93,-109 986,-109 1001.35,-109 1010.87,-106.3 1014.54,-102.44"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1017.94,-101.6 1012.04,-92.8 1011.17,-103.36 1017.94,-101.6"/>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="namespacegui.html#a9485976ffa93c80a2a1daa2805464d7c" target="_top" xlink:title="Tells whether the user is in the middle of typing a number into a spin box: setting its value would w...">
+<polygon fill="white" stroke="#666666" points="1206.5,-138 1120,-138 1120,-118 1206.5,-118 1206.5,-138"/>
+<text xml:space="preserve" text-anchor="middle" x="1163.25" y="-124.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::isHalfTyped</text>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node9 -->
+<g id="edge10_Node000008_Node000009" class="edge">
+<title>Node8&#45;&gt;Node9</title>
+<g id="a_edge10_Node000008_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1073.2,-128C1085.05,-128 1097.28,-128 1108.74,-128"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1108.38,-131.5 1118.38,-128 1108.38,-124.5 1108.38,-131.5"/>
 </a>
 </g>
 </g>
 <!-- Node9&#45;&gt;Node9 -->
-<g id="edge13_Node000009_Node000009" class="edge">
+<g id="edge11_Node000009_Node000009" class="edge">
 <title>Node9&#45;&gt;Node9</title>
-<g id="a_edge13_Node000009_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M323.61,-32.44C318.59,-41.58 327.55,-50 350.5,-50 363.05,-50 371.42,-47.48 375.6,-43.71"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="379.04,-44.36 377.15,-33.94 372.13,-43.26 379.04,-44.36"/>
-</a>
-</g>
-</g>
-<!-- Node10&#45;&gt;Node4 -->
-<g id="edge15_Node000010_Node000004" class="edge">
-<title>Node10&#45;&gt;Node4</title>
-<g id="a_edge15_Node000010_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M386.86,-138.39C401.82,-145.1 419.5,-152.73 435.75,-159 442.7,-161.68 450.13,-164.35 457.4,-166.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="456.21,-170.14 466.81,-170.02 458.45,-163.51 456.21,-170.14"/>
-</a>
-</g>
-</g>
-<!-- Node10&#45;&gt;Node5 -->
-<g id="edge18_Node000010_Node000005" class="edge">
-<title>Node10&#45;&gt;Node5</title>
-<g id="a_edge18_Node000010_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M400.24,-108.69C417.1,-104.09 435.98,-98.93 452.84,-94.32"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="453.4,-97.8 462.12,-91.79 451.56,-91.05 453.4,-97.8"/>
-</a>
-</g>
-</g>
-<!-- Node10&#45;&gt;Node10 -->
-<g id="edge19_Node000010_Node000010" class="edge">
-<title>Node10&#45;&gt;Node10</title>
-<g id="a_edge19_Node000010_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M323.61,-138.44C318.59,-147.58 327.55,-156 350.5,-156 363.05,-156 371.42,-153.48 375.6,-149.71"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="379.04,-150.36 377.15,-139.94 372.13,-149.26 379.04,-150.36"/>
+<g id="a_edge11_Node000009_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1138.54,-138.34C1127.98,-146.98 1136.22,-156 1163.25,-156 1178.03,-156 1187.19,-153.3 1190.73,-149.44"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1194.15,-148.66 1188.32,-139.81 1187.35,-150.36 1194.15,-148.66"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="namespacegnss_1_1geo.html#a71a7544a9207e292d42aaa8dbcb0b56b" target="_top" xlink:title="Returns GPS minus UTC in whole seconds (the leap seconds since 1980) at a moment on the GPS time scal...">
+<g id="a_Node000011"><a xlink:href="classgui_1_1_pop_out_window.html#a07a6d54fc39672abb4352b83223bc079" target="_top" xlink:title="Returns the window a plot is shown in while it is out of its page.">
+<polygon fill="white" stroke="#666666" points="1065.25,-72 948,-72 948,-52 1065.25,-52 1065.25,-72"/>
+<text xml:space="preserve" text-anchor="middle" x="1006.62" y="-58.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PopOutWindow::of</text>
+</a>
+</g>
+</g>
+<!-- Node10&#45;&gt;Node11 -->
+<g id="edge13_Node000010_Node000011" class="edge">
+<title>Node10&#45;&gt;Node11</title>
+<g id="a_edge13_Node000010_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M887.24,-62C903.01,-62 920.22,-62 936.52,-62"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="936.11,-65.5 946.11,-62 936.11,-58.5 936.11,-65.5"/>
+</a>
+</g>
+</g>
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="classgui_1_1_pop_out_window.html#a6f6b28fe51da355ecd807fffccfef88a" target="_top" xlink:title="Returns the plot shown in the window.">
+<polygon fill="white" stroke="#666666" points="1381.12,-88 1256.38,-88 1256.38,-68 1381.12,-68 1381.12,-88"/>
+<text xml:space="preserve" text-anchor="middle" x="1318.75" y="-74.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PopOutWindow::plot</text>
+</a>
+</g>
+</g>
+<!-- Node11&#45;&gt;Node12 -->
+<g id="edge14_Node000011_Node000012" class="edge">
+<title>Node11&#45;&gt;Node12</title>
+<g id="a_edge14_Node000011_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1065.59,-64.99C1116.25,-67.6 1190.04,-71.41 1244.72,-74.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1244.4,-77.72 1254.57,-74.74 1244.76,-70.73 1244.4,-77.72"/>
+</a>
+</g>
+</g>
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="classgui_1_1_pop_out_window.html#a69523ee4cb98ac3fcf4385b473fb5cd3" target="_top" xlink:title="Builds the window around a plot that has just been taken out of its page.">
+<polygon fill="white" stroke="#666666" points="1217.75,-53 1108.75,-53 1108.75,-21 1217.75,-21 1217.75,-53"/>
+<text xml:space="preserve" text-anchor="start" x="1116.75" y="-39.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PopOutWindow::</text>
+<text xml:space="preserve" text-anchor="middle" x="1163.25" y="-27.5" font-family="Helvetica,sans-Serif" font-size="10.00">PopOutWindow</text>
+</a>
+</g>
+</g>
+<!-- Node11&#45;&gt;Node13 -->
+<g id="edge15_Node000011_Node000013" class="edge">
+<title>Node11&#45;&gt;Node13</title>
+<g id="a_edge15_Node000011_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1065.64,-52.62C1075.9,-50.96 1086.64,-49.22 1097.08,-47.54"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1097.44,-51.02 1106.76,-45.97 1096.33,-44.11 1097.44,-51.02"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node12 -->
+<g id="edge17_Node000013_Node000012" class="edge">
+<title>Node13&#45;&gt;Node12</title>
+<g id="a_edge17_Node000013_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1217.94,-51.34C1234.23,-55.69 1252.06,-60.45 1268.08,-64.73"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1266.82,-68.02 1277.38,-67.22 1268.62,-61.25 1266.82,-68.02"/>
+</a>
+</g>
+</g>
+<!-- Node14 -->
+<g id="Node000014" class="node">
+<title>Node14</title>
+<g id="a_Node000014"><a xlink:href="classgui_1_1_pop_out_window.html#aa8c65c1b942a5639a77c138685dca4f0" target="_top" xlink:title="Returns the page the plot came from.">
+<polygon fill="white" stroke="#666666" points="1383.75,-47 1253.75,-47 1253.75,-27 1383.75,-27 1383.75,-47"/>
+<text xml:space="preserve" text-anchor="middle" x="1318.75" y="-33.5" font-family="Helvetica,sans-Serif" font-size="10.00">gui::PopOutWindow::page</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node14 -->
+<g id="edge16_Node000013_Node000014" class="edge">
+<title>Node13&#45;&gt;Node14</title>
+<g id="a_edge16_Node000013_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1217.94,-37C1225.69,-37 1233.8,-37 1241.89,-37"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1241.76,-40.5 1251.76,-37 1241.76,-33.5 1241.76,-40.5"/>
+</a>
+</g>
+</g>
+<!-- Node16&#45;&gt;Node16 -->
+<g id="edge24_Node000016_Node000016" class="edge">
+<title>Node16&#45;&gt;Node16</title>
+<g id="a_edge24_Node000016_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M323.61,-32.44C318.59,-41.58 327.55,-50 350.5,-50 363.05,-50 371.42,-47.48 375.6,-43.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="379.04,-44.36 377.15,-33.94 372.13,-43.26 379.04,-44.36"/>
+</a>
+</g>
+</g>
+<!-- Node17&#45;&gt;Node4 -->
+<g id="edge26_Node000017_Node000004" class="edge">
+<title>Node17&#45;&gt;Node4</title>
+<g id="a_edge26_Node000017_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M386.86,-138.39C401.82,-145.1 419.5,-152.73 435.75,-159 442.7,-161.68 450.13,-164.35 457.4,-166.85"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="456.21,-170.14 466.81,-170.02 458.45,-163.51 456.21,-170.14"/>
+</a>
+</g>
+</g>
+<!-- Node17&#45;&gt;Node5 -->
+<g id="edge29_Node000017_Node000005" class="edge">
+<title>Node17&#45;&gt;Node5</title>
+<g id="a_edge29_Node000017_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M400.24,-108.69C417.1,-104.09 435.98,-98.93 452.84,-94.32"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="453.4,-97.8 462.12,-91.79 451.56,-91.05 453.4,-97.8"/>
+</a>
+</g>
+</g>
+<!-- Node17&#45;&gt;Node17 -->
+<g id="edge30_Node000017_Node000017" class="edge">
+<title>Node17&#45;&gt;Node17</title>
+<g id="a_edge30_Node000017_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M323.61,-138.44C318.59,-147.58 327.55,-156 350.5,-156 363.05,-156 371.42,-153.48 375.6,-149.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="379.04,-150.36 377.15,-139.94 372.13,-149.26 379.04,-150.36"/>
+</a>
+</g>
+</g>
+<!-- Node18 -->
+<g id="Node000018" class="node">
+<title>Node18</title>
+<g id="a_Node000018"><a xlink:href="namespacegnss_1_1geo.html#a71a7544a9207e292d42aaa8dbcb0b56b" target="_top" xlink:title="Returns GPS minus UTC in whole seconds (the leap seconds since 1980) at a moment on the GPS time scal...">
 <polygon fill="white" stroke="#666666" points="563.12,-132 442.12,-132 442.12,-112 563.12,-112 563.12,-132"/>
 <text xml:space="preserve" text-anchor="middle" x="502.62" y="-118.5" font-family="Helvetica,sans-Serif" font-size="10.00">gnss::geo::leapSeconds</text>
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node11 -->
-<g id="edge16_Node000010_Node000011" class="edge">
-<title>Node10&#45;&gt;Node11</title>
-<g id="a_edge16_Node000010_Node000011"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node18 -->
+<g id="edge27_Node000017_Node000018" class="edge">
+<title>Node17&#45;&gt;Node18</title>
+<g id="a_edge27_Node000017_Node000018"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M400.24,-122C409.88,-122 420.19,-122 430.4,-122"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="430.33,-125.5 440.33,-122 430.33,-118.5 430.33,-125.5"/>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node11 -->
-<g id="edge17_Node000011_Node000011" class="edge">
-<title>Node11&#45;&gt;Node11</title>
-<g id="a_edge17_Node000011_Node000011"><a xlink:title=" ">
+<!-- Node18&#45;&gt;Node18 -->
+<g id="edge28_Node000018_Node000018" class="edge">
+<title>Node18&#45;&gt;Node18</title>
+<g id="a_edge28_Node000018_Node000018"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M478.45,-132.34C468.12,-140.98 476.18,-150 502.62,-150 517.09,-150 526.05,-147.3 529.51,-143.44"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="532.93,-142.69 527.16,-133.81 526.13,-144.35 532.93,-142.69"/>
 </a>

@@ -117,11 +117,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_window_8
 
 <p>Main window of the GUI program: menus, toolbar, page tabs, processing log and status bar.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="_live_engine_8h_source.html">core/LiveEngine.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="_theme_8h_source.html">Theme.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_live_engine_8h_source.html">core/LiveEngine.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="_receiver_8h_source.html">core/Receiver.h</a>&quot;</code><br />
 <code>#include &lt;QElapsedTimer&gt;</code><br />
 <code>#include &lt;QList&gt;</code><br />
 <code>#include &lt;QMainWindow&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for MainWindow.h:</div>
 <div class="dyncontent">
@@ -139,6 +141,8 @@ This graph shows which files directly or indirectly include this file:</div>
 Classes</h2></td></tr>
 <tr class="memitem:gui_3A_3AMainWindow" id="r_gui_3A_3AMainWindow"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classgui_1_1_main_window.html">gui::MainWindow</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The main window: owns both receivers, wires every action and page, and decides when the pages refresh.  <a href="classgui_1_1_main_window.html#details">More...</a><br /></td></tr>
+<tr class="memitem:gui_3A_3AMainWindow_3A_3AThemeItem" id="r_gui_3A_3AMainWindow_3A_3AThemeItem"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structgui_1_1_main_window_1_1_theme_item.html">gui::MainWindow::ThemeItem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One item of View &gt; <a class="el" href="structgui_1_1_theme.html" title="The colours of one theme, and the functions that apply it.">Theme</a>.  <a href="structgui_1_1_main_window_1_1_theme_item.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
@@ -147,7 +151,7 @@ Namespaces</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Main window of the GUI program: menus, toolbar, page tabs, processing log and status bar. </p>
-<p><a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">gui::MainWindow</a> is created by <a class="el" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Starts the GUI program: parses the command line, shows the main window and runs the Qt event loop.">main()</a> and lives as long as the program. It owns the batch receiver (<a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">gnss::Receiver</a>), whose stages it runs on a worker QThread, and the real-time receiver (<a class="el" href="classgnss_1_1_live_engine.html" title="The real-time receiver.">gnss::LiveEngine</a>). Every tab of MainWindow.ui holds one page (a PageBase subclass) in a scroll area of its own. MainWindow attaches the receiver to every page and tells the pages when to refresh; it also enables the actions to suit what is running, shows the progress of a batch run, makes the pages read-only while a live run updates them, plays, pauses and moves a recording that is replayed live, and saves the settings and the window layout when it closes. </p>
+<p><a class="el" href="classgui_1_1_main_window.html" title="The main window: owns both receivers, wires every action and page, and decides when the pages refresh...">gui::MainWindow</a> is created by <a class="el" href="main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97" title="Starts the GUI program: parses the command line, shows the main window and runs the Qt event loop.">main()</a> and lives as long as the program. It owns the batch receiver (<a class="el" href="classgnss_1_1_receiver.html" title="Owns the signal source and all processing results, and runs the pipeline stages.">gnss::Receiver</a>), whose stages it runs on a worker QThread, and the real-time receiver (<a class="el" href="classgnss_1_1_live_engine.html" title="The real-time receiver.">gnss::LiveEngine</a>). Every tab of MainWindow.ui holds one page (a PageBase subclass) in a scroll area of its own. MainWindow attaches the receiver to every page and tells the pages when to refresh; it also enables the actions to suit what is running, shows the progress of a batch run, locks the pages' plots while a live run updates them, plays, pauses and moves a recording that is replayed live, and saves the settings and the window layout when it closes. </p>
 
 <p class="definition">Definition in file <a class="el" href="_main_window_8h_source.html">MainWindow.h</a>.</p>
 </div></div><!-- contents -->

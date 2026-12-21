@@ -43,8 +43,8 @@ namespace gui {
 ///   message of subframe 4 page 17; nmctTable with the NMCT of subframe 4 page 13 (AI and ERD1..ERD30 in metres);
 ///   pagesTable with every subframe 4/5 page received (transmitting PRN, subframe, page, SV ID, TOW, parity, content).
 ///
-/// The tables are read-only; the user can sort most of them by a column and copy or export them (DataTable). The
-/// base class setInteractive() disables the page while a live run updates it.
+/// The tables are read-only; the user can sort most of them by a column and copy or export them (DataTable), also
+/// while a live run updates them.
 class EphemerisPage : public PageBase
 {
     Q_OBJECT

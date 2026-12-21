@@ -8,8 +8,8 @@ digraph gui_main {
     edge  [fontname="Helvetica,Arial,sans-serif", fontsize=9, color="#4a5560", arrowsize=0.7];
 
     start   [label="main(argc, argv)", shape=oval, fillcolor="#d2e3fc"];
-    app     [label="QApplication app\nset organisation, application name and version\nFusion style, window icon"];
-    args    [label="Parse the arguments\n[recording.bin] [--screenshots dir] [--live seconds] [--usrp]"];
+    app     [label="QApplication app\nset organisation, application name and version\nThemeStyle, window icon"];
+    args    [label="Parse the arguments\n[recording.bin] [--screenshots dir] [--live seconds] [--usrp] [--dark]"];
     shots1  [label="--screenshots given?", shape=diamond, style=filled, fillcolor="#fff8c5", color="#a08a00"];
     font    [label="app.setFont(Segoe UI, 9)\n(the same font on every machine)"];
     ctor    [label="MainWindow w\n(constructor, right)", fillcolor="#d2e3fc"];

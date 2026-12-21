@@ -1,14 +1,14 @@
 <map id="gui::MainWindow::onSettings" name="gui::MainWindow::onSettings">
 <area shape="rect" id="Node000001" title="Shows the settings dialog (File &gt; Settings, or Settings on the Live page) and, on OK,..." alt="" coords="5,465,197,492"/>
-<area shape="poly" id="edge20_Node000001_Node000001" title=" " alt="" coords="59,465,52,457,57,447,74,441,101,439,131,441,148,450,143,451,130,446,101,444,75,446,61,451,57,456,64,464"/>
+<area shape="poly" id="edge23_Node000001_Node000001" title=" " alt="" coords="59,465,52,457,57,447,74,441,101,439,131,441,148,450,143,451,130,446,101,444,75,446,61,451,57,456,64,464"/>
 <area shape="rect" id="Node000002" href="$classgui_1_1_main_window.html#a726aa46c2031b30497584ec7ac87d83e" title="Takes new receiver settings: saves them at once and clears the results, which no longer match them." alt="" coords="245,220,453,247"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,463,322,255,325,259,118,467"/>
-<area shape="rect" id="Node000008" href="$namespacegui.html#a8c67a87eec72d4963feb580d9727e6b1" title="True while the receiver runs on a live stream and the pages show its latest snapshot." alt="" coords="1008,377,1106,404"/>
-<area shape="poly" id="edge19_Node000001_Node000008" title=" " alt="" coords="197,473,596,456,807,441,959,421,1006,410,1011,409,960,427,807,446,597,461,197,479"/>
-<area shape="rect" id="Node000011" href="$classgui_1_1_settings_dialog.html#a1c79ebda18cf398ee22bd9e65eff5f3b" title="Returns the settings as the dialog shows them: the copy given to the constructor with every field the..." alt="" coords="283,487,414,529"/>
-<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="197,487,270,498,265,499,197,493"/>
-<area shape="rect" id="Node000012" href="$structgnss_1_1_receiver_settings.html#a3ac8dde00e5cc849ff5456889f0004cd" title="Returns a one&#45;line summary of the main settings (rates, format, channels, loop bandwidths) for the lo..." alt="" coords="270,553,428,596"/>
-<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="132,490,246,539,265,548,260,548,244,544,131,495"/>
+<area shape="rect" id="Node000008" href="$namespacegui.html#a8c67a87eec72d4963feb580d9727e6b1" title="True while the receiver runs on a live stream and the pages show its latest snapshot." alt="" coords="1240,336,1338,363"/>
+<area shape="poly" id="edge22_Node000001_Node000008" title=" " alt="" coords="196,467,386,454,606,447,862,447,956,450,1031,454,1103,448,1144,438,1191,422,1231,399,1262,375,1267,373,1234,404,1193,426,1145,443,1104,453,1031,459,956,456,862,452,606,452,386,459,197,472"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1_settings_dialog.html#a1c79ebda18cf398ee22bd9e65eff5f3b" title="Returns the settings as the dialog shows them: the copy given to the constructor with every field the..." alt="" coords="283,487,414,529"/>
+<area shape="poly" id="edge24_Node000001_Node000012" title=" " alt="" coords="197,487,270,498,265,499,197,493"/>
+<area shape="rect" id="Node000013" href="$structgnss_1_1_receiver_settings.html#a3ac8dde00e5cc849ff5456889f0004cd" title="Returns a one&#45;line summary of the main settings (rates, format, channels, loop bandwidths) for the lo..." alt="" coords="270,553,428,596"/>
+<area shape="poly" id="edge25_Node000001_Node000013" title=" " alt="" coords="132,490,246,539,265,548,260,548,244,544,131,495"/>
 <area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="307,220,300,211,305,201,322,195,349,193,379,196,396,205,390,206,377,201,349,199,323,201,308,205,305,211,312,219"/>
 <area shape="rect" id="Node000003" href="$classgui_1_1_main_window.html#a9ba7a1f8e13524f9a453dabc835df802" title="Appends a line with the time of day (hh:mm:ss.zzz) to the processing log." alt="" coords="525,29,689,56"/>
 <area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="356,218,378,187,410,145,451,102,500,66,514,61,510,64,502,70,455,106,414,149,382,190,361,221"/>
@@ -24,16 +24,20 @@
 <area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="559,103,557,94,565,85,582,79,607,77,634,80,652,88,647,89,633,85,607,83,583,85,568,89,563,95,564,104"/>
 <area shape="poly" id="edge9_Node000006_Node000006" title=" " alt="" coords="564,260,557,253,562,243,579,237,607,235,638,237,655,246,650,247,636,242,607,240,580,242,566,247,562,252,570,261"/>
 <area shape="poly" id="edge15_Node000007_Node000007" title=" " alt="" coords="564,335,557,327,562,317,579,311,607,309,638,312,655,321,650,321,636,317,607,315,580,317,566,322,562,327,570,336"/>
-<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="643,333,712,298,725,287,734,275,744,265,760,256,815,238,862,229,908,235,961,256,991,278,1015,305,1034,335,1047,364,1042,362,1029,338,1011,309,987,282,958,261,907,240,862,235,817,243,762,261,748,269,738,279,729,290,715,302,645,338"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="643,333,712,298,725,287,734,275,744,265,760,256,828,239,898,234,968,238,1037,251,1101,268,1160,288,1251,329,1245,329,1158,293,1100,273,1036,256,968,244,898,239,829,244,762,261,748,269,738,279,729,290,715,302,645,338"/>
 <area shape="rect" id="Node000009" href="$namespacegui.html#a08d04fccad9055417fb006a8a2a5aeac" title="Returns the highest pipeline stage whose results may be read from the GUI thread." alt="" coords="796,295,925,321"/>
 <area shape="poly" id="edge13_Node000007_Node000009" title=" " alt="" coords="693,333,783,320,778,322,694,338"/>
 <area shape="rect" id="Node000010" href="$classgui_1_1_main_window.html#ade6d56c059e258a576922fda7c092398" title="Shows the live panel only in live mode, with the controls of the run: Freeze Pages for a radio,..." alt="" coords="761,369,960,412"/>
 <area shape="poly" id="edge16_Node000007_Node000010" title=" " alt="" coords="693,361,749,372,744,372,693,366"/>
-<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="1023,376,1017,369,1022,359,1035,353,1057,351,1080,353,1094,362,1089,362,1079,358,1057,356,1036,358,1025,363,1023,368,1028,378"/>
-<area shape="poly" id="edge14_Node000009_Node000009" title=" " alt="" coords="827,293,821,286,825,276,839,270,861,268,884,271,898,280,893,279,882,276,860,273,840,275,829,280,826,285,832,295"/>
-<area shape="poly" id="edge17_Node000010_Node000008" title=" " alt="" coords="960,388,995,390,989,391,960,393"/>
-<area shape="poly" id="edge18_Node000010_Node000010" title=" " alt="" coords="823,367,821,359,828,350,841,345,861,343,882,345,896,354,891,353,880,350,860,348,842,350,831,355,827,361,828,370"/>
-<area shape="rect" id="Node000013" href="$namespacegnss.html#ad0af3e09d4f69a8a8246b2688b58ff26" title="Returns a readable name of a sample format for the log and the Overview page, e.g." alt="" coords="520,561,695,588"/>
-<area shape="poly" id="edge23_Node000012_Node000013" title=" " alt="" coords="428,572,507,575,501,575,428,577"/>
-<area shape="poly" id="edge24_Node000013_Node000013" title=" " alt="" coords="564,560,557,553,562,543,579,537,607,535,638,537,655,547,650,546,636,542,607,540,580,542,566,547,562,552,569,562"/>
+<area shape="poly" id="edge12_Node000008_Node000008" title=" " alt="" coords="1257,335,1251,327,1255,318,1268,311,1289,309,1312,312,1325,321,1320,320,1310,317,1289,315,1269,317,1259,321,1256,327,1262,337"/>
+<area shape="poly" id="edge14_Node000009_Node000009" title=" " alt="" coords="820,294,813,286,818,276,834,270,861,268,889,271,906,280,901,280,888,276,860,273,835,275,822,280,818,285,825,295"/>
+<area shape="poly" id="edge17_Node000010_Node000008" title=" " alt="" coords="904,366,952,346,1007,331,1064,324,1123,324,1227,337,1222,337,1122,329,1065,329,1008,336,954,351,905,371"/>
+<area shape="poly" id="edge21_Node000010_Node000010" title=" " alt="" coords="815,367,813,359,821,350,837,345,861,343,886,345,903,354,898,354,885,350,860,348,838,350,824,355,819,361,820,370"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1_main_window.html#ad9ac80db7239f6f244c67bd5653a3963" title="Shows at the right end of the toolbar what the receiver is doing: no recording, ready,..." alt="" coords="1008,369,1192,412"/>
+<area shape="poly" id="edge18_Node000010_Node000011" title=" " alt="" coords="960,388,995,390,990,391,960,393"/>
+<area shape="poly" id="edge19_Node000011_Node000008" title=" " alt="" coords="1192,368,1222,364,1227,363,1193,373"/>
+<area shape="poly" id="edge20_Node000011_Node000011" title=" " alt="" coords="1064,367,1062,359,1068,350,1081,345,1100,343,1120,345,1134,354,1129,353,1119,350,1100,348,1082,350,1071,355,1067,361,1068,370"/>
+<area shape="rect" id="Node000014" href="$namespacegnss.html#ad0af3e09d4f69a8a8246b2688b58ff26" title="Returns a readable name of a sample format for the log and the Overview page, e.g." alt="" coords="520,561,695,588"/>
+<area shape="poly" id="edge26_Node000013_Node000014" title=" " alt="" coords="428,572,507,575,501,575,428,577"/>
+<area shape="poly" id="edge27_Node000014_Node000014" title=" " alt="" coords="564,560,557,553,562,543,579,537,607,535,638,537,655,547,650,546,636,542,607,540,580,542,566,547,562,552,569,562"/>
 </map>

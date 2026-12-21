@@ -21,10 +21,11 @@ var searchData=
   ['ephemeris_18',['ephemeris',['../structgnss_1_1_live_channel_status.html#a1d84322076164a18b3f625592d68493d',1,'gnss::LiveChannelStatus']]],
   ['epoch_19',['epoch',['../structgnss_1_1_channel_tracker_1_1_state.html#ac777fb0382ba83adc3e75f178afc55e9',1,'gnss::ChannelTracker::State']]],
   ['epoch_5f_20',['epoch_',['../classgnss_1_1_channel_tracker.html#a6f33407312ccee5e9148a8a7c5a46647',1,'gnss::ChannelTracker']]],
-  ['epochsec_21',['epochSec',['../structgnss_1_1_nav_channel.html#a21ffbd994aaa4cfbee7bb410eac8fafe',1,'gnss::NavChannel']]],
-  ['error_22',['error',['../structgnss_1_1_acquisition_output.html#a9c1d253f24cccbee5e1f927dbdec8dc4',1,'gnss::AcquisitionOutput::error'],['../structgnss_1_1_pvt_output.html#a18976abda48f09fcbcd615cd8b30145f',1,'gnss::PvtOutput::error']]],
-  ['error_5fname_23',['error_name',['../structgnss_1_1_hack_rf_input_1_1_api.html#ad22416609265f3656e1f15709628db48',1,'gnss::HackRfInput::Api']]],
-  ['errorstring_24',['errorString',['../structgnss_1_1_sm_input_1_1_api.html#a3533751a22fb1ed721c64cbfa70e67fc',1,'gnss::SmInput::Api']]],
-  ['estimatedber_25',['estimatedBer',['../structgnss_1_1_nav_channel.html#a542a32f50da1938e505770c22229d11a',1,'gnss::NavChannel']]],
-  ['exit_26',['exit',['../structgnss_1_1_hack_rf_input_1_1_api.html#a2c51d32b1880d1c0ed899485d63c0c02',1,'gnss::HackRfInput::Api']]]
+  ['epochfixes_5f_21',['epochFixes_',['../classgui_1_1_page_base.html#aa0e6cd10bfefa07d52a73f0a3704860b',1,'gui::PageBase']]],
+  ['epochsec_22',['epochSec',['../structgnss_1_1_nav_channel.html#a21ffbd994aaa4cfbee7bb410eac8fafe',1,'gnss::NavChannel']]],
+  ['error_23',['error',['../structgnss_1_1_acquisition_output.html#a9c1d253f24cccbee5e1f927dbdec8dc4',1,'gnss::AcquisitionOutput::error'],['../structgnss_1_1_pvt_output.html#a18976abda48f09fcbcd615cd8b30145f',1,'gnss::PvtOutput::error']]],
+  ['error_5fname_24',['error_name',['../structgnss_1_1_hack_rf_input_1_1_api.html#ad22416609265f3656e1f15709628db48',1,'gnss::HackRfInput::Api']]],
+  ['errorstring_25',['errorString',['../structgnss_1_1_sm_input_1_1_api.html#a3533751a22fb1ed721c64cbfa70e67fc',1,'gnss::SmInput::Api']]],
+  ['estimatedber_26',['estimatedBer',['../structgnss_1_1_nav_channel.html#a542a32f50da1938e505770c22229d11a',1,'gnss::NavChannel']]],
+  ['exit_27',['exit',['../structgnss_1_1_hack_rf_input_1_1_api.html#a2c51d32b1880d1c0ed899485d63c0c02',1,'gnss::HackRfInput::Api']]]
 ];
